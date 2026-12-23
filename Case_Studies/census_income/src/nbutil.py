@@ -52,6 +52,7 @@ def rate_by(df, col, order=None, min_n=30, target="y", weight=None):
     if order is not None:
         g = g.reindex([o for o in order if o in g.index])
     g["rate"] = g.k / g.n; g["lo"], g["hi"] = wilson(g.k, g.n)
+    g["lo"] = np.minimum(g.lo, g.rate); g["hi"] = np.maximum(g.hi, g.rate)    # guard against rounding noise
     return g
 
 
