@@ -169,7 +169,7 @@ rep.result("EXAM calibration error raw", ece(yex, pex)); rep.result("EXAM calibr
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8)); ax[0].hist(pex, bins=40, color="C0", alpha=.8, label="raw"); ax[0].hist(pcal, bins=40, color="C2", alpha=.5, label="after fix"); ax[0].legend(); ax[0].set_xlabel("predicted probability"); ax[0].set_title("how confident is the model?")
 dec = pd.qcut(pex, 10, labels=False, duplicates="drop"); dr = pd.Series(yex).groupby(dec).mean() * 100; ax[1].bar(range(len(dr)), dr.values, color="C3"); ax[1].set_xlabel("decile of predicted probability (0 = lowest)"); ax[1].set_ylabel("% really cancelled"); ax[1].set_title("real cancel rate by score decile")
-rep.fig(fig, "score_deciles", f"The lowest tenth of scores cancelled {dr.iloc[0]:.0f}% of the time and the highest tenth {dr.iloc[-1]:.0f}%, a {dr.iloc[-1]/max(dr.iloc[0], .1):.1f} times difference. {100*((pex < .1) | (pex > .9)).mean():.0f}% of exam bookings get a probability below 0.1 or above 0.9.", SEC)
+rep.fig(fig, "score_deciles", f"The lowest tenth of scores cancelled {dr.iloc[0]:.0f}% of the time and the highest tenth {dr.iloc[-1]:.0f}%, a very wide gap, but the top tenth is made up of Non Refund bookings, which cancel almost always (part 7), so read it with the AUC of 0.779 that leaves them out. {100*((pex < .1) | (pex > .9)).mean():.0f}% of exam bookings get a probability below 0.1 or above 0.9.", SEC)
 
 # %% [markdown]
 # ## 5. What is it worth? A cost view (example costs, not facts)

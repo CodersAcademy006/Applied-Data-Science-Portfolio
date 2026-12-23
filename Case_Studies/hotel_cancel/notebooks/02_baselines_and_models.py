@@ -196,7 +196,7 @@ with stage("training window", 900):
     for w in wins: wt[w] = cv(lambda: lgbm(num_leaves=best[0], learning_rate=best[1]), window=w)
 wd = pd.DataFrame({("all history" if w is None else f"last {w} months"): pd.Series({"auc": t.auc.mean(), "sd": t.auc.std()}) for w, t in wt.items()}).T; display(wd.round(4))
 fig, ax = plt.subplots(figsize=(8, 3.8)); ax.errorbar(range(len(wd)), wd.auc, yerr=wd.sd, marker="o", capsize=4, color="C1"); ax.set_xticks(range(len(wd)), wd.index, rotation=15); ax.set_ylabel("mean CV AUC")
-rep.fig(fig, "training_window", f"Training on only the last 3 months of history gives AUC {wd.auc.iloc[0]:.3f}, the last 12 months {wd.auc.iloc[3]:.3f} and everything {wd.auc.iloc[4]:.3f}. {'Older bookings still help, so I keep all the history.' if wd.auc.iloc[4] >= wd.auc.iloc[3] - wd.sd.iloc[4] else 'A recent window does better, which would point to drift.'}", SEC)
+rep.fig(fig, "training_window", f"Training on only the last 3 months of history gives AUC {wd.auc.iloc[0]:.3f}, the last 12 months {wd.auc.iloc[3]:.3f} and everything {wd.auc.iloc[4]:.3f}. {('The 3-month window scores ' + format(wd.auc.iloc[0] - wd.auc.iloc[4], '+.3f') + ' against all history, which is ' + ('inside' if abs(wd.auc.iloc[0] - wd.auc.iloc[4]) < wd.sd.iloc[4] else 'beyond') + ' the fold-to-fold spread of ' + format(wd.sd.iloc[4], '.3f') + (', so there is no clear winner and I keep all the history. A small hint that recent data matters, which fits the drift in part 1.' if abs(wd.auc.iloc[0] - wd.auc.iloc[4]) < wd.sd.iloc[4] else ', so a recent window does better, which points to drift.'))}", SEC)
 
 # %% [markdown]
 # ## 7. Where do the out-of-fold predictions go wrong?

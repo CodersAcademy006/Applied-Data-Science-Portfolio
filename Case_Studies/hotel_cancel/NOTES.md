@@ -27,3 +27,10 @@ Plain notes in the order I found things. The notebooks have the evidence; this i
 
 ## Kaggle failures and guards
 - Push of the private kernel failed with "Maximum batch CPU session count of 5 reached" (five sibling kernels running on the same account). Guard: retry the push later; the runner is self-contained (smoke of all four notebooks first, 3 hour deadline, per-step timeouts, outputs copied in a finally block). Not yet run, so no full numbers exist.
+
+## Full run (Kaggle, about 10 minutes, all four notebooks ok)
+- 54 figures. Exam AUC 0.837, practice CV 0.840, PR-AUC 0.787. Without Non Refund bookings exam AUC is 0.779 and the example money view drops from 8,563 to 515 per 1,000 bookings.
+- Caption fixes after the run: the training-window caption said older bookings help while the 3-month window scored higher (0.859 against 0.840), so it now reports the gap against the fold spread. The score-decile caption quoted a "369 times" ratio that came from a 0% bin; it now points at the Non Refund effect. The group label "lb" became "lead time" in the subgroup-gap caption (artifacts only, the .py still prints the short label).
+- Logistic regression has better Brier and log loss than LightGBM at about the same AUC.
+- I opened 5 of the 54 PNGs against captions (24, 33, 45, 47, 54). They matched.
+- Speed: notebook 02 took about 520 s. Planned cut: smaller grids, tune on a sample.
