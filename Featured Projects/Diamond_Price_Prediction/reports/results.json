@@ -1,0 +1,17 @@
+{
+ "old approach: Random Forest error ($)": 547.38,
+ "old approach: Random Forest explained share": 0.981,
+ "old notebook code cells with a saved result": "5 of 25",
+ "H1: Ideal vs Fair price gap with weight, colour, clarity held fixed (%)": 17.55972852376111,
+ "H2: premium at 1.0 ct (%)": 11.605806277274212,
+ "H3: price multiplier when weight doubles": 3.196888593477306,
+ "H3: share explained by weight alone on log scale (%)": 93.30380983652904,
+ "rows raw": 53940,
+ "rows after cleaning": 53772,
+ "baseline: weight-only log line, typical miss (%)": 16.7,
+ "full feature set typical miss (%) in CV": 4.133046993457686,
+ "tuned LightGBM: leaves": 127,
+ "tuned LightGBM: learning rate": 0.02,
+ "final model": "LightGBM on log price",
+ "CV typical miss (%) of final settings": 4.01675702599713
+}
