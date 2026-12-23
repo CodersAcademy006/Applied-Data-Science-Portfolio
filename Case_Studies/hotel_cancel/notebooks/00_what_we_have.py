@@ -93,7 +93,7 @@ ax[2].barh(z.index, z.values, color="C1"); ax[2].set_xlabel("% of bookings with 
 rep.fig(fig, "adr_traps", f"adr has {n0:,} zeros, {nneg} negative value (minimum {raw.adr.min():.2f}) and {nbig} value above 1000 (the maximum is {raw.adr.max():,.0f}, while the median is {raw.adr.median():.0f}). The zeros are concentrated in the {z.index[-1]} segment ({z.iloc[-1]:.0f}% of its bookings), which fits free stays.", "0. What we have")
 
 # %% [markdown]
-# **Note B1.** One entry of 5,400 per night: almost certainly a typo (the next highest is 510). One negative price (-6.38). Both are impossible and I will drop them. The 1,959 zeros are real: free stays, mostly in the Complementary segment, so zero means "no charge", not "unknown". I keep them and add a flag column `adr_zero`.
+# **Note B1.** One entry of 5,400 per night: almost certainly a typo (the next highest is 510). One negative price (-6.38). Both are impossible and I will drop them. The 1,959 zeros are real: free stays, mostly in the Complementary segment, so zero means "no charge". I keep them and add a flag column `adr_zero`.
 
 # %% [markdown]
 # ## C. Guests and missing values

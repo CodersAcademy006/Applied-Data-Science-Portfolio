@@ -12,6 +12,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from features import CAT, NUM
 
 SEED = 42
+import os
+NJ = 1 if os.environ.get("HOTEL_SMOKE") == "1" else 4   # one thread in smoke runs on the Mac, four on Kaggle
 
 
 def scores(y, p):
@@ -28,7 +30,7 @@ def month_folds(df, k=5, min_train_months=8):
     months = np.sort(np.unique(ym)); first = months[min_train_months:]
     blocks = np.array_split(first, k)
     for b in blocks:
-        yield np.where(ym < b[0])[0], np.where(np.isin(ym, b))[0], f"{b[0]//12}-{(b[0]-1)%12+1:02d} to {b[-1]//12}-{(b[-1]-1)%12+1:02d}"
+        yield np.where(ym < b[0])[0], np.where(np.isin(ym, b))[0], f"{(b[0]-1)//12}-{(b[0]-1)%12+1:02d} to {(b[-1]-1)//12}-{(b[-1]-1)%12+1:02d}"
 
 
 def logit(cols_num=NUM, cols_cat=CAT, C=1.0):
@@ -38,12 +40,12 @@ def logit(cols_num=NUM, cols_cat=CAT, C=1.0):
 
 def lgbm(**kw):
     import lightgbm as lgb
-    p = dict(n_estimators=300, learning_rate=.05, num_leaves=31, subsample=.8, subsample_freq=1, colsample_bytree=.8, random_state=SEED, n_jobs=2, verbose=-1)
+    p = dict(n_estimators=300, learning_rate=.05, num_leaves=31, subsample=.8, subsample_freq=1, colsample_bytree=.8, random_state=SEED, n_jobs=NJ, verbose=-1)
     p.update(kw); return lgb.LGBMClassifier(**p)
 
 
 def forest(**kw):
-    p = dict(n_estimators=150, min_samples_leaf=5, n_jobs=2, random_state=SEED); p.update(kw)
+    p = dict(n_estimators=150, min_samples_leaf=5, n_jobs=NJ, random_state=SEED); p.update(kw)
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import OrdinalEncoder
     pre = ColumnTransformer([("n", "passthrough", NUM), ("c", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1), CAT)])

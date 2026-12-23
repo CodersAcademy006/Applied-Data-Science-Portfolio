@@ -90,7 +90,7 @@ au = au.sort_values(); strength = (au - .5).abs()
 fig, ax = plt.subplots(figsize=(9, 5)); col = ["C3" if k in ("reservation_status (as 0/1/2)", "days from status date to arrival") else "C1" if k in ("parking spaces required", "room changed after booking", "booking changes", "special requests") else "C0" for k in au.index]
 ax.barh(au.index, au.values - .5, left=.5, color=col); ax.axvline(.5, color="k", lw=.8); ax.set_xlim(.2, 1.02); ax.set_xlabel("AUC of the single column (0.5 = no information)")
 for i, v in enumerate(au.values): ax.text(v + (.01 if v >= .5 else -.01), i, f"{v:.2f}", va="center", ha="left" if v >= .5 else "right", fontsize=8)
-rep.fig(fig, "single_column_auc", f"Alone, reservation_status reaches AUC {au['reservation_status (as 0/1/2)']:.2f} and the status-date gap {au['days from status date to arrival']:.2f} (red, the leaks). Of the late columns (orange), parking spaces ({au['parking spaces required']:.2f}) and room changes ({au['room changed after booking']:.2f}) sit furthest from 0.5. Blue columns known at booking time are weaker: lead time {au['lead time (known at booking)']:.2f}, adr {au['price per night (adr)']:.2f}.", SEC)
+rep.fig(fig, "single_column_auc", f"Alone, reservation_status reaches AUC {au['reservation_status (as 0/1/2)']:.2f} and the status-date gap {au['days from status date to arrival']:.2f} (red, the leaks). Of the late columns (orange), special requests ({au['special requests']:.2f}) sits furthest from 0.5, then room changes ({au['room changed after booking']:.2f}), booking changes ({au['booking changes']:.2f}) and parking spaces ({au['parking spaces required']:.2f}). Blue columns known at booking time are weaker: lead time {au['lead time (known at booking)']:.2f}, adr {au['price per night (adr)']:.2f}.", SEC)
 
 # %%
 pc = dev.groupby("is_canceled")[["required_car_parking_spaces", "total_of_special_requests", "booking_changes", "room_changed"]].mean().T
@@ -149,7 +149,7 @@ V("Guess D2", gd.loc["Non Refund", "mean"] < gd.loc["No Deposit", "mean"], f"My 
 fig, ax = plt.subplots(figsize=(10, 4)); t = dev.groupby(["market_segment", "deposit_type"], observed=True).is_canceled.agg(["mean", "size"]).reset_index(); t = t[t["size"] >= 50]
 pv = t.pivot(index="market_segment", columns="deposit_type", values="mean") * 100
 sns.heatmap(pv, annot=True, fmt=".0f", cmap="RdYlGn_r", ax=ax, cbar_kws={"label": "% cancelled"}); ax.set_xlabel(""); ax.set_ylabel(""); ax.set_title("cancel rate by segment and deposit (cells with 50+ bookings)")
-rep.fig(fig, "segment_deposit", f"Inside the same segment, Non Refund cancels {pv['Non Refund'].min():.0f}% to {pv['Non Refund'].max():.0f}% of the time, and No Deposit ranges {pv['No Deposit'].min():.0f}% to {pv['No Deposit'].max():.0f}%. The Non Refund effect shows up in every segment that has enough rows, so it is not a quirk of one segment.", SEC)
+rep.fig(fig, "segment_deposit", f"Inside the same segment, Non Refund cancels {pv['Non Refund'].min():.0f}% to {pv['Non Refund'].max():.0f}% of the time, and No Deposit ranges {pv['No Deposit'].min():.0f}% to {pv['No Deposit'].max():.0f}%. Non Refund only has {int(pv['Non Refund'].notna().sum())} segments with 50 or more bookings ({', '.join(pv['Non Refund'].dropna().index)}), and it cancels about the same share in each. So the pattern shows up in two segments and cannot be checked in the rest.", SEC)
 
 # %% [markdown]
 # **Guess D3:** the City Hotel cancels more than the Resort (business and short trips are easier to drop than a holiday).
@@ -187,7 +187,7 @@ for i, (m, n) in enumerate(zip(gr["mean"], gr["size"])): ax[0].text(i, 100 * m, 
 ax[1].bar(gp.index.astype(str), 100 * gp["mean"], color="C3"); ax[1].set_xlabel("earlier cancellations by the same guest"); ax[1].set_title("history of cancelling")
 for i, (m, n) in enumerate(zip(gp["mean"], gp["size"])): ax[1].text(i, 100 * m, f"n={n:,}", ha="center", va="bottom", fontsize=8)
 rep.fig(fig, "guest_history", f"Repeat guests cancel {100*gr.loc[1,'mean']:.0f}% of the time against {100*gr.loc[0,'mean']:.0f}% for new guests. Guests with 1 earlier cancellation cancel {100*gp.loc['1','mean']:.0f}% of the time, and with no earlier cancellation {100*gp.loc['0','mean']:.0f}%.", SEC)
-V("Guess D5", gr.loc[1, "mean"] < gr.loc[0, "mean"] and gp.loc["1", "mean"] > gp.loc["0", "mean"], f"Repeat guests are lower ({100*gr.loc[1,'mean']:.0f}% against {100*gr.loc[0,'mean']:.0f}%) and a past cancellation raises the rate to {100*gp.loc['1','mean']:.0f}%. Both halves of the guess hold. Repeat guests are few (n={gr.loc[1,'size']:,}), so the effect has a small audience.")
+V("Guess D5", gr.loc[1, "mean"] < gr.loc[0, "mean"] and gp.loc["1", "mean"] > gp.loc["0", "mean"], f"Repeat guests are lower ({100*gr.loc[1,'mean']:.0f}% against {100*gr.loc[0,'mean']:.0f}%) and a past cancellation raises the rate to {100*gp.loc['1','mean']:.0f}%. Both halves of the guess hold. A rate of {100*gp.loc['1','mean']:.0f}% for guests with exactly one earlier cancellation is so high that I suspect it overlaps with the Non Refund group from D2, so I treat it as a data quirk to watch. Repeat guests are few (n={gr.loc[1,'size']:,}), so the effect has a small audience.")
 
 # %% [markdown]
 # **Guess D6:** price per night and length of stay: higher prices and longer stays mean a bigger commitment and more cancelling.
@@ -270,6 +270,6 @@ print("figures so far:", rep.count())
 # %% [markdown]
 # **What changes in part 2:**
 # 1. Train only on columns known at booking time (decision C2). Late-information columns appear only in one clearly labelled experiment.
-# 2. Deposit type is a strong column but not an explanation: I will say so in the write-up.
+# 2. Deposit type is a strong column, and I will say in the write-up that it does not tell us why guests cancel.
 # 3. Cross-validation goes forward in time (train on earlier months, test on the next block), to match the drift in section E.
 # 4. Hotel and month are features. Both hotels are checked separately in part 3.
