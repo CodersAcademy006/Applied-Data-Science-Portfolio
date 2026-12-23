@@ -15,3 +15,11 @@ Plain notes in the order I found things. The notebooks have the evidence.
 - LightGBM class weight 100 made predict_proba saturate at 1.0 on full data (PR-AUC 0.12 vs 0.77 with oversampling). Guard: models.score ranks by raw margin; nb02 prints a tie check. Smoke on 20,000 rows did not show it, so full-data checks matter.
 - oversampler mapped an unknown kind to SMOTE silently. Guard: explicit KIND map in nb03.
 - Kaggle push: "Maximum batch CPU session count of 5 reached" means retry later.
+
+## Full run, second pass (notebooks 01 to 03)
+- Both bugs from the first run are fixed. The tie check printed PR-AUC 0.349 from probabilities and 0.635 from the raw margin, with 56 of 27,238 rows at probability exactly 1.0, so ties explained the low number.
+- Random oversampling and SMOTE now run as different methods. Their gap on the sealed test is +0.010 PR-AUC with a range of -0.005 to +0.024.
+- Random forest (0.816) edges the champion (0.812) on the sealed test. The champion was fixed on training folds first, and I left it as chosen.
+- The partial dependence figure is flat because its range covers ordinary rows. I added that to the caption.
+- Timings: notebook 02 took 627 s and notebook 03 took 506 s. That is far above the 60 second target. Planned cuts: tune on a sample, 3 folds, fewer bootstrap redraws, cached models.
+- I opened 4 of the 45 PNGs against their captions (21, 28, 38, 44). They matched, and I patched 44.

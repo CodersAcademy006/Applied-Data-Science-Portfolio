@@ -1,0 +1,142 @@
+{
+ "rows": 284807,
+ "frauds": 492,
+ "fraud_rate_pct": 0.1727485630620034,
+ "rows_after_cleaning": 283726,
+ "duplicates_removed": 1081,
+ "never_fraud_accuracy_pct": 99.83328986416473,
+ "train_frauds": 399,
+ "test_frauds": 74,
+ "train_vs_test_detector_auc": 0.8529265844444445,
+ "cv_pr_auc": {
+  "Logistic regression": 0.6961306657409494,
+  "Random forest": 0.742463147382084,
+  "Gradient boosting (LightGBM)": 0.5566899774553608
+ },
+ "features_used": "V1..V28, log_amount, hour",
+ "gb_weights_prob_vs_margin_pr_auc": [
+  0.34902931533414455,
+  0.6350491325141867
+ ],
+ "oversampling_gb_pr_auc": {
+  "no fix": 0.5324903836766073,
+  "class weights": 0.5566899774553608,
+  "random oversample": 0.7663590642047001,
+  "SMOTE": 0.7618088977865598
+ },
+ "oversampling_lr_pr_auc": {
+  "no fix": 0.627678484592938,
+  "class weights": 0.6961306657409494,
+  "random oversample": 0.7294896782589733,
+  "SMOTE": 0.7198988408877062
+ },
+ "final_imbalance_fix": "random oversample",
+ "lgbm_tuned": true,
+ "lgbm_params": {
+  "num_leaves": 63,
+  "learning_rate": 0.02,
+  "n_estimators": 500,
+  "min_child_samples": 10,
+  "colsample_bytree": 0.5
+ },
+ "shuffle_vs_time_gap": 0.09829115511009523,
+ "duplicates_kept_gap": -0.0762927726979542,
+ "train_frauds_used": 399,
+ "test_pr_auc": {
+  "Logistic regression": [
+   0.7570088865383813,
+   0.6383546921332074,
+   0.8476785347866573
+  ],
+  "Random forest": [
+   0.816331368470323,
+   0.7253294116575473,
+   0.8984183810848818
+  ],
+  "Boosting + random oversample": [
+   0.8124536931375935,
+   0.7186834712040049,
+   0.8905211699984711
+  ],
+  "Boosting + SMOTE": [
+   0.8027929803270214,
+   0.7062725181294951,
+   0.8764382080788026
+  ],
+  "Isolation forest (no labels)": [
+   0.07392666928052428,
+   0.0501032267615862,
+   0.11106148280480961
+  ]
+ },
+ "test_recall_at_p90": {
+  "Logistic regression": [
+   0.7162162162162162,
+   0.588172268907563,
+   0.8205357142857143
+  ],
+  "Random forest": [
+   0.7567567567567568,
+   0.6440619921058741,
+   0.8554647160068847
+  ],
+  "Boosting + random oversample": [
+   0.7432432432432432,
+   0.626625,
+   0.8413419913419913
+  ],
+  "Boosting + SMOTE": [
+   0.7297297297297297,
+   0.6028676470588235,
+   0.8474232456140349
+  ],
+  "Isolation forest (no labels)": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "test_roc_auc": {
+  "Logistic regression": [
+   0.9867907503777069,
+   0.9755936719958959,
+   0.996781985135706
+  ],
+  "Random forest": [
+   0.9676598005402354,
+   0.9383822732310388,
+   0.9913996787046785
+  ],
+  "Boosting + random oversample": [
+   0.98796774611992,
+   0.978914386552983,
+   0.9962202618593381
+  ],
+  "Boosting + SMOTE": [
+   0.9820233930288278,
+   0.966470842128599,
+   0.994223878246402
+  ],
+  "Isolation forest (no labels)": [
+   0.9504574450226624,
+   0.9214654405566661,
+   0.9747528750644232
+  ]
+ },
+ "champion": "Boosting + random oversample",
+ "champion_vs_challenger_pr_diff": [
+  0.009660712810572125,
+  -0.005219727609529345,
+  0.02366238583532454
+ ],
+ "cost_assumptions": "missed fraud costs its Amount; each alert costs 5 to review; both are examples, not facts",
+ "cost_test": {
+  "flag nothing": 7727.67,
+  "flag everything": 283730.0,
+  "probability >= 0.5": 3944.5400000000004,
+  "threshold 0.285 (chosen on training slice)": 3959.5400000000004,
+  "cost rule: p x Amount >= 5": 2711.7000000000003
+ },
+ "test_rows": 56746,
+ "figures": 45
+}
