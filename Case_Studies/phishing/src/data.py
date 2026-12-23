@@ -78,7 +78,7 @@ def load(path=CSV):
     d = prepare(load_raw(path))
     if SMOKE:
         rng = np.random.RandomState(0)
-        doms = d.domain.drop_duplicates().values.copy(); rng.shuffle(doms)
+        doms = np.array(d.domain.drop_duplicates().tolist()); rng.shuffle(doms)
         sizes = d.domain.value_counts().reindex(doms).values
         keep = doms[np.cumsum(sizes) <= 3000]
         d = d[d.domain.isin(keep)].reset_index(drop=True)
