@@ -10,3 +10,8 @@ Plain notes in the order I found things. The notebooks have the evidence.
 - Time runs 48 hours. Traffic follows the day but fraud does not: hour 11 has 43 frauds, hour 26 has 36 frauds in 1,752 transactions (205 per 10,000 against 17 overall).
 - 281 frauds fall in the first 24h and 211 in the second 24h.
 - Decisions so far: split by time; do not use raw Time as a number; main score is precision-recall AUC plus an expected-cost view.
+
+## Kaggle and modelling pitfalls (notebooks 01-03)
+- LightGBM class weight 100 made predict_proba saturate at 1.0 on full data (PR-AUC 0.12 vs 0.77 with oversampling). Guard: models.score ranks by raw margin; nb02 prints a tie check. Smoke on 20,000 rows did not show it, so full-data checks matter.
+- oversampler mapped an unknown kind to SMOTE silently. Guard: explicit KIND map in nb03.
+- Kaggle push: "Maximum batch CPU session count of 5 reached" means retry later.

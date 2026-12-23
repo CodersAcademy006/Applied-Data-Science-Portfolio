@@ -1,23 +1,29 @@
 # Handoff: credit card fraud case study (issue #16)
 
-Branch: case/credit-fraud. Folder: Case_Studies/credit-fraud. No Kaggle kernel has been pushed yet.
+Branch case/credit-fraud, folder Case_Studies/credit-fraud. Everything below is committed and pushed (HEAD 7c2ab9d plus this file).
 
 ## Done
-- get_data.py, .gitignore (data/ ignored), src/data.py (SMOKE=1 gives a 20,000-row sample; reads /kaggle/input/creditcardfraud/creditcard.csv on Kaggle), src/features.py, src/models.py (zoo, isolation forest, PR-AUC, recall at precision, cost, best_threshold, bootstrap, forward-chaining cv), tests/test_smoke.py (passes).
-- notebooks/00_what_we_have.py: written, ran once on full data (5 figures looked right), source committed.
-- NOTES.md: notebook 00 section.
+- Sources for notebooks 00-03 (.py, jupytext percent format), src/ (data, features, models), tests, kaggle_run.py (Kaggle runner: clones branch, runs 00-03 with nbconvert, copies to /kaggle/working/out).
+- All four notebooks smoke-tested on Mac (20,000 rows): 45 figures, each with an f-string takeaway.
+- First FULL Kaggle run (kernel srijan1upadhyay/ccf-fraud-case-study-16, private) completed, all four rc 0, 45 figures, ~20 min. Output was pulled to /tmp/ccf_out/out (scratch, may be gone). It exposed two bugs, both fixed in commit 7c2ab9d:
+  1. LightGBM with class weight 100: predict_proba ties at 1.0, PR-AUC read 0.12 (no fix 0.36, oversample 0.77). Ranking now uses raw margin (models.score). Cause is a hypothesis until the new run's tie check (nb02, result key gb_weights_prob_vs_margin_pr_auc) confirms it.
+  2. oversampler kind 'random oversample' fell through to SMOTE, so champion = challenger in nb03. Mapping fixed.
+  Also: part 1 verdicts are now computed in code (two hand-typed ones were wrong).
 
-## Half done
-- notebooks/01_audit_and_eda.py: written, source committed. Its SMOKE=1 run finished with exit 0 (no error), but figures were not opened and checked. Markdown verdicts use full-data numbers computed earlier (train 226,980 rows / 399 frauds, test 56,746 / 74; Amount 0 and 1.00 fraud rates); re-check them against the Kaggle output.
+## Blocked / next steps (exact)
+1. Re-run on Kaggle: `kaggle kernels push -p /tmp/ccf_kernel` (metadata and kaggle_run.py copy are there; if the dir is gone, recreate: id srijan1upadhyay/ccf-fraud-case-study-16, code_file kaggle_run.py, kernel_type script, is_private true, enable_internet true, dataset_sources [mlg-ulb/creditcardfraud]). It failed repeatedly with "Maximum batch CPU session count of 5 reached" (other kernels on the account). Retry every 2 min until accepted.
+2. Poll `kaggle kernels status srijan1upadhyay/ccf-fraud-case-study-16` until COMPLETE; `kaggle kernels output ... -p /tmp/ccf_out`.
+3. Copy only out/notebooks/*.ipynb and out/reports/{figures,captions.json,results.json,report.html,report.pdf} into this folder; delete the scratch. Check status.json all rc 0 and 45 figures.
+4. Open several PNGs with Read, match against captions (first run only checked in smoke). Check nb02 tie-check text, nb02 final_imbalance_fix, nb03 champion vs challenger now differ, no verdict text contradicts the numbers.
+5. Write README.md (headline numbers with intervals, caveats) and finish NOTES.md (nb01-03 sections plus Kaggle failures). Commit per notebook, reference #16, push. No PR, no merge.
+6. Trash data/creditcard.csv from the Mac when done (raw data must not stay).
 
-## Not started
-- notebooks 02 (baselines, CV, class weight vs SMOTE via imblearn Pipeline inside folds, tuning grid, learning curve, isolation forest), 03 (sealed test once, bootstrap CIs via models.bootstrap, calibration, cost threshold p*Amount>5, errors, permutation importance + SHAP), README.md, report.html/pdf (rep.html, rep.pdf), at least 40 figures (nb00 has 5, nb01 about 14).
-- Kaggle driver: private kernel, dataset_sources mlg-ulb/creditcardfraud, clone branch, run notebooks 00-03 in order with nbconvert, copy notebooks and reports to /kaggle/working.
+## Headline numbers from the FIRST run (superseded after fixes, shown for scale only)
+Test 56,746 rows, 74 frauds. PR-AUC: RF 0.82 (0.73-0.90), LR 0.76 (0.64-0.85), boosting+oversample 0.80 (0.71-0.88), isolation forest 0.07. RF ranks first in 82% of redraws. Assumed-cost rule (missed = Amount, alert = 5): 2,237 vs 7,728 for flagging nothing; misses 49 of 74 frauds, median missed Amount 1.00.
 
-## Next commands
-- Smoke: cd notebooks; jupytext --to ipynb X.py -o X.ipynb; SMOKE=1 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=adsp X.ipynb (tools in /Users/srijanupadhyay/Desktop/Project/ads-portfolio/.venv/bin).
-- Then author 02 and 03, smoke each, push, run on Kaggle, pull output, commit.
+## Data oddities
+1,081 exact duplicates (all within the same second, 19 fraud); train-vs-test detector AUC 0.85 (periods differ); test fraud rate 13.0 vs 17.6 per 10k (range excludes train rate); 13 of 29 V columns near random alone.
 
-## Known problems
-- Local ipynb files from smoke runs are not committed. Old full nb00 outputs are in /tmp/ccf_old.
-- Wildcard rm is blocked by a safety check; use mv.
+## Kaggle failures and guards
+- "Maximum batch CPU session count of 5 reached": retry loop on push.
+- Kernel log not visible mid-run: runner copies outputs after each notebook and writes status.json.
