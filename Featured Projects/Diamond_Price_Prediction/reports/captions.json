@@ -26,7 +26,7 @@
  "price_ceiling": {
   "n": 5,
   "file": "05_price_ceiling.png",
-  "takeaway": "Prices stop dead at $18,823, with 312 stones above $18,000. This is a slice of the market, not the full top end, so anything a model says above about $19k is a guess outside what the data shows.",
+  "takeaway": "Prices stop dead at $18,823, with 312 stones above $18,000. This is a slice of the market that ends at a price limit, so anything a model says above about $19k is a guess outside what the data shows.",
   "section": "1. Checking the data"
  },
  "numeric_distributions": {
@@ -38,7 +38,7 @@
  "price_log": {
   "n": 7,
   "file": "07_price_log.png",
-  "takeaway": "Price in dollars is bunched at the cheap end with a long tail of expensive stones. On the log scale (where each step is a percent change, not a dollar change) the shape is much more even, though it still has a few bumps that hint at different kinds of stone.",
+  "takeaway": "Price in dollars is bunched at the cheap end with a long tail of expensive stones. On the log scale (where each step is a percent change) the shape is much more even, though it still has a few bumps that hint at different kinds of stone.",
   "section": "2. One column at a time"
  },
  "categorical_counts": {
@@ -68,13 +68,13 @@
  "cut_vs_price_controlled": {
   "n": 12,
   "file": "12_cut_vs_price_controlled.png",
-  "takeaway": "Compare stones of similar weight and the cut premium appears, but not everywhere: Ideal beats Fair in the (1.0, 1.5], (1.5, 3.0] carat groups and loses in the others. In the 0.9-1.1 group typical price goes from $3,733 (Fair) to $5,222 (Ideal), p-value 5e-212. Across all stones with weight, colour and clarity held fixed, Ideal costs about 18% more than Fair.",
+  "takeaway": "Compare stones of similar weight and the cut premium appears and it depends on size: Ideal beats Fair in the (1.0, 1.5], (1.5, 3.0] carat groups and loses in the other groups. In the 0.9-1.1 group typical price goes from $3,733 (Fair) to $5,222 (Ideal), p-value 5e-212. Across all stones with weight, colour and clarity held fixed, Ideal costs about 18% more than Fair.",
   "section": "3. Testing the expectations"
  },
  "round_weight_premium": {
   "n": 13,
   "file": "13_round_weight_premium.png",
-  "takeaway": "Every round weight tested carries a premium after accounting for size and quality: about 24% at 0.5 ct, 12% at 1.0 ct and 8% at 2.0 ct. In the left chart the big jump near 1 carat happens between 0.98 and 0.99 ($3,696 to $4,828 per carat), not at 1.00 ($4,867), but only 31 and 23 stones sit there, so the exact spot is shaky.",
+  "takeaway": "Every round weight tested carries a premium after accounting for size and quality: about 24% at 0.5 ct, 12% at 1.0 ct and 8% at 2.0 ct. In the left chart the big jump near 1 carat happens between 0.98 and 0.99 ($3,696 to $4,828 per carat) and the price at 1.00 is $4,867. Only 31 and 23 stones sit at those two weights, so the exact spot is shaky.",
   "section": "3. Testing the expectations"
  },
  "log_log_form": {
@@ -122,13 +122,13 @@
  "cut_color_interaction": {
   "n": 21,
   "file": "21_cut_color_interaction.png",
-  "takeaway": "For similar-weight stones, going from Fair to Ideal cut (colour G) changes price per carat by about 66%, and going from colour J to D (Ideal cut) by about 48%. Both matter by similar amounts, so I should not call either one the minor factor.",
+  "takeaway": "For similar-weight stones, going from Fair to Ideal cut (colour G) changes price per carat by about 66%, and going from colour J to D (Ideal cut) by about 48%. Both matter by similar amounts.",
   "section": "4. How columns relate"
  },
  "carat_by_quality": {
   "n": 22,
   "file": "22_carat_by_quality.png",
-  "takeaway": "Weight differs by grade for all three quality columns (average carat by colour: D 0.66 against J 1.16). The hidden-third-factor problem isn't only about cut.",
+  "takeaway": "Weight differs by grade for all three quality columns (average carat by colour: D 0.66 against J 1.16). The hidden-third-factor problem applies to colour and clarity as well as cut.",
   "section": "4. How columns relate"
  },
  "minor_features_vs_price": {
@@ -182,7 +182,7 @@
  "tuning_grid": {
   "n": 31,
   "file": "31_tuning_grid.png",
-  "takeaway": "The best cell is 127 leaves with learning rate 0.02 (4.02% typical miss). The worst cell is 4.65%, so tuning is worth about 0.63 points: real but small.",
+  "takeaway": "The best cell is 127 leaves with learning rate 0.02 (4.02% typical miss). The worst cell is 4.65%, so tuning is worth about 0.63 points: real but small. The best cell sits at the edge of the grid, so a wider search could find slightly better settings.",
   "section": "10. Tuning"
  },
  "learning_curve": {
@@ -190,5 +190,95 @@
   "file": "32_learning_curve.png",
   "takeaway": "With 688 rows the typical miss is 6.9%; with 34,413 it is 3.97%. Going from 24,089 to 34,413 rows only changed it by 0.08 points, so the curve is flattening.",
   "section": "11. Would more data help?"
+ },
+ "exam_vs_practice": {
+  "n": 33,
+  "file": "33_exam_vs_practice.png",
+  "takeaway": "On the 20% the model never saw, the typical miss is 3.83% ($251) and the model explains 98.2% of price differences. The practice-set estimate was 4.02%, so the two agree and the practice score was honest.",
+  "section": "12. Final exam"
+ },
+ "old_vs_new": {
+  "n": 34,
+  "file": "34_old_vs_new.png",
+  "takeaway": "On the same exam rows, the old recipe misses by $270 (4.3%) and the new model by $251 (3.8%). The percent miss improves by 0.5 points; the dollar miss changes by $20.",
+  "section": "12. Final exam"
+ },
+ "pred_vs_actual": {
+  "n": 35,
+  "file": "35_pred_vs_actual.png",
+  "takeaway": "Predictions hug the diagonal across the whole range. 84% of exam stones are guessed within 10% of the real price and 97% within 20%. The misses are centred near zero (average +0.32%), so the model isn't consistently too high or too low.",
+  "section": "13. Where the model goes wrong"
+ },
+ "error_by_price": {
+  "n": 36,
+  "file": "36_error_by_price.png",
+  "takeaway": "The percent miss grows with price: 2.4% in the cheapest tenth (around $489) and 4.8% in the priciest tenth. In dollars the priciest tenth misses most ($903).",
+  "section": "13. Where the model goes wrong"
+ },
+ "error_by_group": {
+  "n": 37,
+  "file": "37_error_by_group.png",
+  "takeaway": "By weight group the typical miss runs from 2.7% ((0.0, 0.4] ct) to 6.1% ((2.0, 6.0] ct). By clarity it runs from 3.3% to 8.5% (I1 is the hardest). The model is weakest on the heaviest stones and on the lowest clarity grade, and steady everywhere else.",
+  "section": "13. Where the model goes wrong"
+ },
+ "worst_misses": {
+  "n": 38,
+  "file": "38_worst_misses.png",
+  "takeaway": "The 12 worst misses range from 53% to 265% and 4 of them are under 0.5 carat. Small, cheap stones have the biggest percent misses, in line with the previous section.",
+  "section": "13. Where the model goes wrong"
+ },
+ "ceiling_check": {
+  "n": 39,
+  "file": "39_ceiling_check.png",
+  "takeaway": "Above $15k (319 exam stones) the typical miss is 4.8% against 3.8% below, and the average guess is -4.9% off. This is the top of the data range, so I treat predictions above about $15k as less certain.",
+  "section": "13. Where the model goes wrong"
+ },
+ "prediction_range": {
+  "n": 40,
+  "file": "40_prediction_range.png",
+  "takeaway": "The range built to hold 80% of real prices holds 75% on the exam, so the ranges are a little too narrow (5 points short of the 80% target) but close. The typical range width is 17% of the predicted price, and coverage by price band runs from 73% to 77%.",
+  "section": "14. How sure is the model?"
+ },
+ "permutation_importance": {
+  "n": 41,
+  "file": "41_permutation_importance.png",
+  "takeaway": "Shuffling width y hurts most (+49 points; it is a size column that moves almost in step with weight), then weight (carat) (+38.5) and volume (+21.3). Columns near zero are mostly copies of weight and add little by themselves.",
+  "section": "15. What the model learned"
+ },
+ "shap_summary": {
+  "n": 42,
+  "file": "42_shap_summary.png",
+  "takeaway": "SHAP agrees with the shuffle test: width y moves predictions the most, followed by weight (carat) and volume. Heavier stones (red) push the price up, and better clarity and colour grades (red) also push it up, which is what a buyer would expect.",
+  "section": "15. What the model learned"
+ },
+ "shap_dependence": {
+  "n": 43,
+  "file": "43_shap_dependence.png",
+  "takeaway": "Weight's effect rises steadily and flattens a little for big stones. Clarity adds more at higher grades. Cut's effect on price is small in this view (average effect from Fair to Ideal: +0.059 in log price, about 6%), matching the finding in part 1 that cut matters but modestly once weight is fixed.",
+  "section": "15. What the model learned"
+ },
+ "partial_dependence": {
+  "n": 44,
+  "file": "44_partial_dependence.png",
+  "takeaway": "With everything else held equal, predicted price rises with weight (curving upward), with clarity (about $2,226 more for IF than I1) and with colour. Cut moves it the least, in the right direction.",
+  "section": "15. What the model learned"
+ },
+ "importance_agreement": {
+  "n": 45,
+  "file": "45_importance_agreement.png",
+  "takeaway": "The shuffle test and SHAP rank the columns almost the same way (rank agreement 0.99, where 1.0 is identical). Two independent methods pointing the same direction is the check I wanted.",
+  "section": "15. What the model learned"
+ },
+ "round_flag_test": {
+  "n": 46,
+  "file": "46_round_flag_test.png",
+  "takeaway": "Overall the flags change the typical miss from 3.83% to 3.83%. On the 2432 stones at or just below a round weight it goes from 3.86% to 3.89%.",
+  "section": "16. Checking my own ideas"
+ },
+ "scoreboard": {
+  "n": 47,
+  "file": "47_scoreboard.png",
+  "takeaway": "Final scoreboard on the exam: guessing the median misses by 71%, a line on weight alone by 17% (practice set), the old recipe by 4.3% and the new model by 3.8%.",
+  "section": "17. Summary"
  }
 }

@@ -13,5 +13,11 @@
  "tuned LightGBM: leaves": 127,
  "tuned LightGBM: learning rate": 0.02,
  "final model": "LightGBM on log price",
- "CV typical miss (%) of final settings": 4.01675702599713
+ "CV typical miss (%) of final settings": 4.01675702599713,
+ "EXAM typical miss ($)": 250.51335838246086,
+ "EXAM typical miss (%)": 3.8345377611049245,
+ "EXAM explained (%)": 98.24888874422868,
+ "OLD recipe on same exam: typical miss (%)": 4.3395046284713485,
+ "OLD recipe on same exam: typical miss ($)": 270.35000115671556,
+ "80% range: share of exam prices inside (%)": 74.71873547187354
 }

@@ -217,7 +217,7 @@ ax[1].bar(r.weight.astype(str), r.premium_pct, yerr=[r.premium_pct - r.lo, r.hi 
 ax[1].set_xlabel("round weight (carat)"); ax[1].set_ylabel("extra price at or above it (%)"); ax[1].set_title("premium for reaching a round weight")
 a98, a99, a100 = [df[df.carat.round(2) == v] for v in (.98, .99, 1.0)]
 pp = lambda t: (t.price / t.carat).median()
-rep.fig(fig, "round_weight_premium", f"Every round weight tested carries a premium after accounting for size and quality: about {r.premium_pct.iloc[0]:.0f}% at 0.5 ct, {r.premium_pct.iloc[3]:.0f}% at 1.0 ct and {r.premium_pct.iloc[5]:.0f}% at 2.0 ct. In the left chart the big jump near 1 carat happens between 0.98 and 0.99 (${pp(a98):,.0f} to ${pp(a99):,.0f} per carat), not at 1.00 (${pp(a100):,.0f}), but only {len(a98)} and {len(a99)} stones sit there, so the exact spot is shaky.", "3. Testing the expectations")
+rep.fig(fig, "round_weight_premium", f"Every round weight tested carries a premium after accounting for size and quality: about {r.premium_pct.iloc[0]:.0f}% at 0.5 ct, {r.premium_pct.iloc[3]:.0f}% at 1.0 ct and {r.premium_pct.iloc[5]:.0f}% at 2.0 ct. In the left chart the big jump near 1 carat happens between 0.98 and 0.99 (${pp(a98):,.0f} to ${pp(a99):,.0f} per carat) and the price at 1.00 is ${pp(a100):,.0f}. Only {len(a98)} and {len(a99)} stones sit at those two weights, so the exact spot is shaky.", "3. Testing the expectations")
 rep.result("H2: premium at 1.0 ct (%)", float(r.premium_pct.iloc[3]))
 
 # %% [markdown]

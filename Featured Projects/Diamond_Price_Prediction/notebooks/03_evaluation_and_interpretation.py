@@ -74,7 +74,7 @@ rep.fig(fig, "old_vs_new", f"On the same exam rows, the old recipe misses by ${s
 rep.result("OLD recipe on same exam: typical miss (%)", so["miss_pct"]); rep.result("OLD recipe on same exam: typical miss ($)", so["miss_usd"])
 
 # %% [markdown]
-# **Honest reading.** The old recipe was already strong in dollars. The gain from my changes is mostly in percent terms (cheap stones) and in trust (no duplicates, fair test, understood features), not a jump from "bad" to "good". The README claim of about 98% explained was correct for what it measured.
+# **Honest reading.** The old recipe was already strong in dollars. The gain from my changes shows up in percent terms (cheap stones) and in trust (no duplicates, fair test, understood features). The old score was already good. The README claim of about 98% explained was correct for what it measured.
 
 # %% [markdown]
 # ## 3. Where does the model go wrong?
@@ -93,7 +93,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 ax[0].scatter(t.pred, t.pct, s=3, alpha=.25); ax[0].axhline(0, color="r", lw=1); ax[0].set_xscale("log"); ax[0].set_ylim(-60, 60); ax[0].set_xlabel("predicted price ($)"); ax[0].set_ylabel("miss (%)"); ax[0].set_title("miss against predicted price")
 pb = pd.qcut(t.price, 10); m = t.groupby(pb, observed=True).agg(abs_pct=("abs_pct", "median"), usd=("err", lambda s: s.abs().mean()))
 ax[1].bar(range(10), m.abs_pct.values, color="C3"); ax[1].set_xticks(range(10), [f"${int(i.mid):,}" for i in m.index], rotation=45); ax[1].set_ylabel("typical miss (%)"); ax[1].set_title("typical miss (%) by price band (tenths)")
-rep.fig(fig, "error_by_price", f"The percent miss is largest for the cheapest stones ({m.abs_pct.iloc[0]:.1f}% in the bottom tenth, around ${int(m.index[0].mid):,}) and smallest in the middle ({m.abs_pct.min():.1f}%). In dollars the priciest tenth misses most (${m.usd.iloc[-1]:,.0f}).", "13. Where the model goes wrong")
+rep.fig(fig, "error_by_price", f"The percent miss grows with price: {m.abs_pct.iloc[0]:.1f}% in the cheapest tenth (around ${int(m.index[0].mid):,}) and {m.abs_pct.iloc[-1]:.1f}% in the priciest tenth. In dollars the priciest tenth misses most (${m.usd.iloc[-1]:,.0f}).", "13. Where the model goes wrong")
 
 # %% [markdown]
 # **Why the cheap end is harder (my reading).** Cheap stones are small, and for small stones a $20 difference is already several percent. Also, the price list on the cheapest stones moves in tiny steps that none of the 4 Cs can explain.
@@ -105,7 +105,7 @@ for a_, c in zip([ax[0, 0]], ["wband"]): g = t.groupby(c, observed=True).abs_pct
 for a_, (c, order) in zip([ax[0, 1], ax[1, 0], ax[1, 1]], [("cut", CUT), ("color", COLOR), ("clarity", CLARITY)]):
     g = t.groupby(c, observed=True).abs_pct.median().reindex(order); a_.bar(order, g.values, color=sns.color_palette("viridis", len(order))); a_.set_title(f"typical miss (%) by {c}")
 gw = t.groupby("wband", observed=True).abs_pct.median(); gc = t.groupby("clarity", observed=True).abs_pct.median()
-rep.fig(fig, "error_by_group", f"By weight group the typical miss runs from {gw.min():.1f}% ({gw.idxmin()} ct) to {gw.max():.1f}% ({gw.idxmax()} ct). By clarity it runs from {gc.min():.1f}% to {gc.max():.1f}% ({gc.idxmax()} is the hardest). No grade is wildly off, so there is no group the model handles badly.", "13. Where the model goes wrong")
+rep.fig(fig, "error_by_group", f"By weight group the typical miss runs from {gw.min():.1f}% ({gw.idxmin()} ct) to {gw.max():.1f}% ({gw.idxmax()} ct). By clarity it runs from {gc.min():.1f}% to {gc.max():.1f}% ({gc.idxmax()} is the hardest). The model is weakest on the heaviest stones and on the lowest clarity grade, and steady everywhere else.", "13. Where the model goes wrong")
 
 # %%
 worst = t.sort_values("abs_pct", ascending=False).head(12)[["carat", "cut", "color", "clarity", "depth", "table", "price", "pred", "pct"]].round(1)
@@ -125,7 +125,7 @@ ax[1].bar(["up to $15k", "above $15k"], [lo.pct.mean(), hi.pct.mean()], color=["
 rep.fig(fig, "ceiling_check", f"Above $15k ({len(hi)} exam stones) the typical miss is {hi.abs_pct.median():.1f}% against {lo.abs_pct.median():.1f}% below, and the average guess is {hi.pct.mean():+.1f}% off. This is the top of the data range, so I treat predictions above about $15k as less certain.", "13. Where the model goes wrong")
 
 # %% [markdown]
-# ## 4. How sure is it? An honest range, not just one number
+# ## 4. How sure is it? A price range to go with the single guess
 # **Why:** a buyer wants to know "$4,200, give or take what?". I train two extra models that predict the low end (10th percentile) and high end (90th percentile) of price, so a range should contain the real price about 80% of the time. Then I check whether it does.
 
 # %%
@@ -133,6 +133,9 @@ def q(alpha_):
     return lgb.LGBMRegressor(objective="quantile", alpha=alpha_, n_estimators=400, learning_rate=.05, num_leaves=63, random_state=SEED, n_jobs=4, verbose=-1).fit(train[ALL], np.log(train.price))
 with stage("quantile models", 600): lo_m, hi_m = q(.1), q(.9)
 t["lo"], t["hi"] = np.exp(lo_m.predict(test[ALL])), np.exp(hi_m.predict(test[ALL]))
+cross = int(((t.lo > t.pred) | (t.hi < t.pred)).sum())   # the two range models are trained separately and can disagree with the main guess on a few stones
+t["lo"], t["hi"] = np.minimum(t.lo, t.pred), np.maximum(t.hi, t.pred)   # stretch the range just enough to contain the guess
+print("stones where the range had to be stretched to contain the guess:", cross)
 t["inside"] = (t.price >= t.lo) & (t.price <= t.hi); t["width_pct"] = 100 * (t.hi - t.lo) / t.pred
 cov = 100 * t.inside.mean()
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
@@ -140,7 +143,7 @@ pbands = pd.qcut(t.price, 5, labels=["cheapest 20%", "20-40%", "40-60%", "60-80%
 cb = t.groupby(pbands, observed=True).inside.mean() * 100
 ax[0].bar(cb.index, cb.values, color="C0"); ax[0].axhline(80, color="r", ls="--"); ax[0].set_ylabel("% of real prices inside the range"); ax[0].set_title("does the 80% range hold 80%?"); ax[0].tick_params(axis="x", rotation=20)
 s = t.sample(60, random_state=1).sort_values("pred").reset_index(drop=True); ax[1].errorbar(range(len(s)), s.pred, yerr=[s.pred - s.lo, s.hi - s.pred], fmt="o", ms=3, alpha=.7, color="C1", ecolor="C7"); ax[1].scatter(range(len(s)), s.price, s=14, color="C3", zorder=3, label="real price"); ax[1].set_yscale("log"); ax[1].legend(); ax[1].set_title("60 random exam stones: guess, range, real price")
-rep.fig(fig, "prediction_range", f"The range built to hold 80% of real prices holds {cov:.0f}% on the exam, so the ranges are close to honest. The typical range width is {t.width_pct.median():.0f}% of the predicted price, and coverage by price band runs from {cb.min():.0f}% to {cb.max():.0f}%.", "14. How sure is the model?")
+rep.fig(fig, "prediction_range", f"The range built to hold 80% of real prices holds {cov:.0f}% on the exam, so the ranges are a little too narrow ({80-cov:.0f} points short of the 80% target) but close. The typical range width is {t.width_pct.median():.0f}% of the predicted price, and coverage by price band runs from {cb.min():.0f}% to {cb.max():.0f}%.", "14. How sure is the model?")
 rep.result("80% range: share of exam prices inside (%)", float(cov))
 
 # %% [markdown]
@@ -158,7 +161,7 @@ rep.result("80% range: share of exam prices inside (%)", float(cov))
 with stage("permutation", 900): pi = permutation_importance(final, test[ALL], test.price, n_repeats=8, random_state=SEED, scoring="neg_mean_absolute_percentage_error", n_jobs=1)
 imp = pd.Series(pi.importances_mean, index=ALL).rename(NICE).sort_values(); sd = pd.Series(pi.importances_std, index=ALL).rename(NICE).reindex(imp.index)
 fig, ax = plt.subplots(figsize=(8, 5)); ax.barh(imp.index, 100 * imp.values, xerr=100 * sd.values, color="C2", capsize=2); ax.set_xlabel("how much the typical percent miss grows when the column is shuffled (points)")
-rep.fig(fig, "permutation_importance", f"Shuffling weight hurts most (+{100*imp.iloc[-1]:.0f} points), then {imp.index[-2]} (+{100*imp.iloc[-2]:.1f}) and {imp.index[-3]} (+{100*imp.iloc[-3]:.1f}). Columns near zero are mostly copies of weight and add little by themselves.", "15. What the model learned")
+rep.fig(fig, "permutation_importance", f"Shuffling {imp.index[-1]} hurts most (+{100*imp.iloc[-1]:.0f} points; it is a size column that moves almost in step with weight), then {imp.index[-2]} (+{100*imp.iloc[-2]:.1f}) and {imp.index[-3]} (+{100*imp.iloc[-3]:.1f}). Columns near zero are mostly copies of weight and add little by themselves.", "15. What the model learned")
 
 # %% [markdown]
 # ### 5b. SHAP (how much each column pushes each price up or down)
@@ -185,7 +188,7 @@ rep.fig(fig, "shap_dependence", f"Weight's effect rises steadily and flattens a 
 # Take stones, change only one column to each value in a range, average the predictions. That draws "price as a function of this one column, other things equal".
 
 # %%
-Xp = test[ALL].sample(3000, random_state=SEED)
+Xp = test[ALL].sample(3000, random_state=SEED).astype(float)   # the plotting tool wants decimal columns, whole-number columns raise an error
 def pd_(col, grid=40):
     r = partial_dependence(final, Xp, [col], grid_resolution=grid, kind="average"); return r["grid_values"][0], r["average"][0]
 fig, ax = plt.subplots(1, 4, figsize=(17, 3.8))
