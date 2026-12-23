@@ -19,3 +19,11 @@ Plain notes in the order I found things. The notebooks have the evidence; this i
 ## Notebook 01 (authored, smoke-run on 20,000 rows only, not yet run in full)
 - Written: cleaning log, duplicates (31,994 exact twins on the full file, kept, 69% of Groups rows in the smoke sample), single-column AUC leak check, late-info columns (parking, room change, booking changes, special requests) excluded from the main model, ten guesses with computed verdicts, drift by hotel and month on practice data only (2015-2016), mutual information ranking.
 - Smoke-run numbers (sample, to be replaced by the full run): Non Refund cancels 99%, which contradicted my guess that deposits cut cancelling.
+
+## Notebooks 02 and 03 (authored, smoke-run on 20,000 rows only)
+- 02: baselines, logistic / forest / LightGBM on time-ordered CV (mean and sd), eight one-change experiments, group ablation, 3x3 tuning grid, learning curve, training window, out-of-fold slices. Fold labels had a month-arithmetic bug (December shown as next year), fixed.
+- 03: exam opened once; exam also scored without twin rows and without any copy in practice; drift by month and column; subgroup AUC and gap; worst mistakes; calibration with isotonic fix learned on practice; cost view with assumed G=80 and C=150 (threshold chosen on practice only, 16-cell sensitivity); permutation importance, SHAP, dependence; deposit by year.
+- Smoke finding: Non Refund bookings cancel about 100% and fill the top-scored decile, so headline numbers are also given without them. No causal claim about deposits.
+
+## Kaggle failures and guards
+- Push of the private kernel failed with "Maximum batch CPU session count of 5 reached" (five sibling kernels running on the same account). Guard: retry the push later; the runner is self-contained (smoke of all four notebooks first, 3 hour deadline, per-step timeouts, outputs copied in a finally block). Not yet run, so no full numbers exist.
