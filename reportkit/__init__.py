@@ -69,6 +69,33 @@ class Report:
         doc.build(s)
         return self.dir / "report.pdf"
 
+    def html(self, title, intro=""):
+        """One self-contained HTML page: sidebar by section, every figure with its takeaway, click to zoom."""
+        import base64, html as H
+        secs = {}
+        for name, c in sorted(self.caps.items(), key=lambda kv: kv[1]["n"]):
+            secs.setdefault(c["section"] or "Figures", []).append(c)
+        nav = "".join(f'<a href="#s{i}">{H.escape(k)} <span>{len(v)}</span></a>' for i, (k, v) in enumerate(secs.items()))
+        body = ""
+        for i, (k, v) in enumerate(secs.items()):
+            body += f'<h2 id="s{i}">{H.escape(k)}</h2><div class="grid">'
+            for c in v:
+                b64 = base64.b64encode((self.dir / "figures" / c["file"]).read_bytes()).decode()
+                body += (f'<figure><img loading="lazy" src="data:image/png;base64,{b64}" onclick="z(this)">'
+                         f'<figcaption><b>Fig {c["n"]}</b> {H.escape(c["takeaway"])}</figcaption></figure>')
+            body += "</div>"
+        res = "".join(f"<tr><td>{H.escape(k)}</td><td>{v:.4g}</td></tr>" if isinstance(v, float) else f"<tr><td>{H.escape(k)}</td><td>{H.escape(str(v))}</td></tr>" for k, v in self.res.items())
+        page = f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{H.escape(title)}</title>
+<style>body{{margin:0;font:15px/1.5 -apple-system,system-ui,sans-serif;color:#1d1d1f;display:flex}}nav{{position:sticky;top:0;height:100vh;width:250px;flex:none;overflow:auto;padding:20px;background:#f5f5f7;box-sizing:border-box}}
+nav h1{{font-size:17px;margin:0 0 14px}}nav a{{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;color:#1d1d1f;text-decoration:none}}nav a:hover{{background:#e8e8ed}}nav span{{color:#86868b}}
+main{{padding:28px 36px;max-width:1500px}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:22px}}figure{{margin:0;background:#fff;border:1px solid #e5e5ea;border-radius:14px;padding:12px}}
+img{{width:100%;border-radius:8px;cursor:zoom-in}}figcaption{{padding:8px 4px 2px;color:#424245}}table{{border-collapse:collapse}}td{{padding:4px 14px 4px 0;border-bottom:1px solid #eee}}
+#o{{display:none;position:fixed;inset:0;background:#000d;z-index:9;align-items:center;justify-content:center;cursor:zoom-out}}#o img{{max-width:95vw;max-height:95vh;width:auto;cursor:zoom-out}}
+@media(max-width:800px){{nav{{display:none}}.grid{{grid-template-columns:1fr}}main{{padding:16px}}}}</style>
+<nav><h1>{H.escape(title)}</h1>{nav}</nav><main><p>{H.escape(intro)}</p><h2>Headline numbers</h2><table>{res}</table>{body}</main>
+<div id=o onclick="this.style.display='none'"><img id=oi></div><script>function z(i){{document.getElementById('oi').src=i.src;document.getElementById('o').style.display='flex'}}</script>"""
+        out = self.dir / "report.html"; out.write_text(page); return out
+
 
 @contextmanager
 def stage(name, seconds=300):
