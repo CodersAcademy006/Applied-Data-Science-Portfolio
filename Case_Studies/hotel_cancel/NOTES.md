@@ -15,3 +15,7 @@ Plain notes in the order I found things. The notebooks have the evidence; this i
 
 ## Run setup
 - Mac is short on memory and disk, so only smoke runs (20,000 real rows, one thread, outputs to /tmp/hotel_smoke) happen locally via smoke.sh. Full runs happen on a private Kaggle kernel (kaggle/ folder).
+
+## Notebook 01 (authored, smoke-run on 20,000 rows only, not yet run in full)
+- Written: cleaning log, duplicates (31,994 exact twins on the full file, kept, 69% of Groups rows in the smoke sample), single-column AUC leak check, late-info columns (parking, room change, booking changes, special requests) excluded from the main model, ten guesses with computed verdicts, drift by hotel and month on practice data only (2015-2016), mutual information ranking.
+- Smoke-run numbers (sample, to be replaced by the full run): Non Refund cancels 99%, which contradicted my guess that deposits cut cancelling.
