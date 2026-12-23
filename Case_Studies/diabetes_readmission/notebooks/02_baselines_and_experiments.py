@@ -127,7 +127,7 @@ for a, c, t in zip(ax, ["pr_auc", "roc_auc"], ["PR-AUC", "ROC-AUC"]):
     a.set_xticks([0, 1]); a.set_xticklabels(list(leak)); a.set_title(t); a.set_ylim(0 if c == "pr_auc" else .5, None)
 ax[0].legend(fontsize=8)
 fl = leak["flexible (63 leaves)"]; ca = leak["cautious (8 leaves)"]
-rep.fig(fig, "leak_row_vs_patient", f"Splitting by row instead of by patient moves the PR-AUC of the flexible model from {M(fl['by patient']):.3f} to {M(fl['by row (leaky)']):.3f} ({M(fl['by row (leaky)'])-M(fl['by patient']):+.3f}) and the cautious one from {M(ca['by patient']):.3f} to {M(ca['by row (leaky)']):.3f} ({M(ca['by row (leaky)'])-M(ca['by patient']):+.3f}). Same data, same model; only the split changed.", "5. Experiments")
+rep.fig(fig, "leak_row_vs_patient", f"Splitting by row, with no patient grouping, moves the PR-AUC of the flexible model from {M(fl['by patient']):.3f} to {M(fl['by row (leaky)']):.3f} ({M(fl['by row (leaky)'])-M(fl['by patient']):+.3f}) and the cautious one from {M(ca['by patient']):.3f} to {M(ca['by row (leaky)']):.3f} ({M(ca['by row (leaky)'])-M(ca['by patient']):+.3f}). Same data, same model; only the split changed.", "5. Experiments")
 verdict("a row split flatters the flexible model more than the cautious one.", (M(fl["by row (leaky)"]) - M(fl["by patient"])) > (M(ca["by row (leaky)"]) - M(ca["by patient"])), f"Inflation is {M(fl['by row (leaky)'])-M(fl['by patient']):+.4f} for flexible and {M(ca['by row (leaky)'])-M(ca['by patient']):+.4f} for cautious.")
 rep.result("PR-AUC inflation from row split (flexible model)", M(fl["by row (leaky)"]) - M(fl["by patient"]))
 
@@ -145,7 +145,7 @@ fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 for a, v, t in zip(ax, [vals, rv], ["PR-AUC", "ROC-AUC"]):
     a.bar(labs, v, color=[C1, RED, C2]); a.set_title(t); a.set_ylim(min(v) * .9, max(v) * 1.03); plt.setp(a.get_xticklabels(), fontsize=8)
     for i, x in enumerate(v): a.text(i, x, f"{x:.3f}", ha="center", va="bottom")
-rep.fig(fig, "ended_rows_experiment", f"With the {int(ended.sum()):,} died or hospice stays kept in, ROC-AUC on all rows is {all_rows['roc_auc']:.3f} vs {M(clean_arm,'roc_auc'):.3f} with them removed, and PR-AUC is {all_rows['pr_auc']:.3f} vs {M(clean_arm):.3f}. On the normal rows only the PR-AUC is {norm_rows['pr_auc']:.3f}. The score on normal rows changes by {norm_rows['pr_auc']-M(clean_arm):+.3f} PR-AUC compared with the clean table. (Axes start above zero.)", "5. Experiments")
+rep.fig(fig, "ended_rows_experiment", f"With the {int(ended.sum()):,} died or hospice stays that belong to practice-set patients kept in (the other ended stays are not in this experiment), ROC-AUC on all rows is {all_rows['roc_auc']:.3f} vs {M(clean_arm,'roc_auc'):.3f} with them removed, and PR-AUC is {all_rows['pr_auc']:.3f} vs {M(clean_arm):.3f}. On the normal rows only the PR-AUC is {norm_rows['pr_auc']:.3f}. The score on normal rows changes by {norm_rows['pr_auc']-M(clean_arm):+.3f} PR-AUC compared with the clean table. (Axes start above zero.)", "5. Experiments")
 rep.result("ROC-AUC change if died/hospice stays are kept", all_rows["roc_auc"] - M(clean_arm, "roc_auc"))
 verdict("keeping died and hospice stays raises the all-rows score.", all_rows["roc_auc"] > M(clean_arm, "roc_auc"), f"ROC-AUC {all_rows['roc_auc']:.3f} vs {M(clean_arm,'roc_auc'):.3f} (a change of {all_rows['roc_auc']-M(clean_arm,'roc_auc'):+.3f}).")
 

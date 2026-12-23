@@ -194,13 +194,13 @@
  "leak_row_vs_patient": {
   "n": 33,
   "file": "33_leak_row_vs_patient.png",
-  "takeaway": "Splitting by row instead of by patient moves the PR-AUC of the flexible model from 0.217 to 0.218 (+0.002) and the cautious one from 0.221 to 0.221 (-0.001). Same data, same model; only the split changed.",
+  "takeaway": "Splitting by row, with no patient grouping, moves the PR-AUC of the flexible model from 0.217 to 0.218 (+0.002) and the cautious one from 0.221 to 0.221 (-0.001). Same data, same model; only the split changed.",
   "section": "5. Experiments"
  },
  "ended_rows_experiment": {
   "n": 34,
   "file": "34_ended_rows_experiment.png",
-  "takeaway": "With the 719 died or hospice stays kept in, ROC-AUC on all rows is 0.670 vs 0.672 with them removed, and PR-AUC is 0.215 vs 0.221. On the normal rows only the PR-AUC is 0.219. The score on normal rows changes by -0.002 PR-AUC compared with the clean table. (Axes start above zero.)",
+  "takeaway": "With the 719 died or hospice stays that belong to practice-set patients kept in (the other ended stays are not in this experiment), ROC-AUC on all rows is 0.670 vs 0.672 with them removed, and PR-AUC is 0.215 vs 0.221. On the normal rows only the PR-AUC is 0.219. The score on normal rows changes by -0.002 PR-AUC compared with the clean table. (Axes start above zero.)",
   "section": "5. Experiments"
  },
  "ablation_drop_one": {
