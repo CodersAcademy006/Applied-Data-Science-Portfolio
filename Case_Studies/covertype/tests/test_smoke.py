@@ -10,7 +10,7 @@ from models import zoo, cv_table, proba_full, score
 def test_pipeline_smoke():
     raw, df, ex, tries = load_dev_exam()
     assert len(raw) == 20000 and raw[RAW_FEATS].shape[1] == 54
-    assert (raw[[c for c in raw if c.startswith("Wilderness")]].sum(1) == 1).all()      # exactly one wilderness flag per row
+    assert (raw[[c for c in raw if c.startswith("Wilderness")]].sum(axis=1) == 1).all()      # exactly one wilderness flag per row
     assert df.y.between(0, 6).all() and 0.1 < ex.mean() < 0.4
     # exam and dev share no block, so no area is seen on both sides
     assert not set(df.block[ex]) & set(df.block[~ex])
