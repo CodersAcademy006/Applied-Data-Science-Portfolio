@@ -146,7 +146,7 @@
  "cohort_size_and_m1": {
   "n": 25,
   "file": "25_cohort_size_and_m1.png",
-  "takeaway": "New-customer counts range from 28 to 951 per month, biggest in 2009-12. Month-1 retention changes by about 0.13 points per cohort on average.",
+  "takeaway": "New-customer counts range from 28 to 951 per month, biggest in 2009-12. Month-1 retention swings from 9% to 35% between cohorts, with no clear drift (a straight-line trend of +0.13 points per cohort).",
   "section": "4. Cohorts"
  },
  "cohort_revenue_per_customer": {
