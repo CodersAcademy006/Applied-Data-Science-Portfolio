@@ -1,0 +1,314 @@
+{
+ "rows_per_month": {
+  "n": 1,
+  "file": "01_rows_per_month.png",
+  "takeaway": "Volume swings with the season: the busiest month is 2011-11 with 84,711 rows. The two sheets overlap in 2010-12, and 1,088 invoice numbers (45,046 rows) sit in both, so they must be de-duplicated.",
+  "section": "0. First look at the raw file"
+ },
+ "missing_id_by_month": {
+  "n": 2,
+  "file": "02_missing_id_by_month.png",
+  "takeaway": "22.8% of all rows have no Customer ID (between 14% and 38% depending on the month). On positive sales lines they carry 15% of the money on average. The model cannot see these buyers at all.",
+  "section": "0. First look at the raw file"
+ },
+ "qty_price_spread": {
+  "n": 3,
+  "file": "03_qty_price_spread.png",
+  "takeaway": "Normal lines are small: the middle line has 3 items at 2.10 pounds each. But the largest line has 80,995 items and the dearest unit costs 1,157 pounds, so averages need care.",
+  "section": "0. First look at the raw file"
+ },
+ "audit_scoreboard": {
+  "n": 4,
+  "file": "04_audit_scoreboard.png",
+  "takeaway": "Out of 1,067,371 rows the biggest issue is 'no Customer ID' with 243,007 rows (22.8%). Cancellation lines number 19,494 and exact duplicates 34,335. Every one of these needs a decision.",
+  "section": "1. Auditing and cleaning"
+ },
+ "cleaning_log": {
+  "n": 5,
+  "file": "05_cleaning_log.png",
+  "takeaway": "The rule that removes most rows is 'no Customer ID' (226,637 rows). Rows without a Customer ID are 22.8% of the file and carry 13.1% of positive sales money, so the study covers registered customers only.",
+  "section": "1. Auditing and cleaning"
+ },
+ "monthly_trend": {
+  "n": 6,
+  "file": "06_monthly_trend.png",
+  "takeaway": "Revenue is highest in 2010-11 (2010) and 2011-11 (2011), and lowest in 2011-02. The best full month brings 1.9 times the median month. Grey marks December 2011, which stops on the 9th and is incomplete.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "revenue_concentration": {
+  "n": 7,
+  "file": "07_revenue_concentration.png",
+  "takeaway": "The top 20% of customers bring 77% of revenue and the top 1% alone bring 32%. The dashed line is what it would look like if everyone spent the same.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "orders_per_customer": {
+  "n": 8,
+  "file": "08_orders_per_customer.png",
+  "takeaway": "27.6% of customers placed exactly one order. The typical customer placed 3 orders; the most active placed 373.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "country_split": {
+  "n": 9,
+  "file": "09_country_split.png",
+  "takeaway": "The UK is 84% of revenue. The middle invoice is 299 pounds for UK customers and 419 pounds for overseas customers.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "weekday_hour": {
+  "n": 10,
+  "file": "10_weekday_hour.png",
+  "takeaway": "Orders peak around 12:00. Saturday has 30 orders and Sunday 4740, against 7,693 on Thursday.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "invoice_value_and_basket": {
+  "n": 11,
+  "file": "11_invoice_value_and_basket.png",
+  "takeaway": "The average invoice is 466 pounds and the middle one is 303, a ratio of 1.54. Items per invoice and value have a rank correlation of 0.85.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "returns_by_spend": {
+  "n": 12,
+  "file": "12_returns_by_spend.png",
+  "takeaway": "Return lines per customer rise from 0.28 in the lowest spend group to 10.16 in the top group, while the share of lines returned runs from 1.6% to 2.5%.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "reorder_by_recency": {
+  "n": 13,
+  "file": "13_reorder_by_recency.png",
+  "takeaway": "Of customers last seen 0-30 days ago, 64% ordered again within 90 days, against 13% of those last seen 180+ days ago. That is a 4.9 times gap.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "reorder_by_frequency": {
+  "n": 14,
+  "file": "14_reorder_by_frequency.png",
+  "takeaway": "Customers with 9+ past orders reorder 82% of the time, one-order customers 14%. More history means more likely to return.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "product_concentration": {
+  "n": 15,
+  "file": "15_product_concentration.png",
+  "takeaway": "The top 10% of 4,619 products give 62% of revenue. The best seller is 'REGENCY CAKESTAND 3 TIER'.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "new_vs_returning": {
+  "n": 16,
+  "file": "16_new_vs_returning.png",
+  "takeaway": "In a typical month 83% of active customers have ordered before (range 48% to 95%). The first bar is all new because the file starts there, so it is not a real value.",
+  "section": "2. Exploring (hypotheses first)"
+ },
+ "rfm_raw_distributions": {
+  "n": 17,
+  "file": "17_rfm_raw_distributions.png",
+  "takeaway": "The raw RFM numbers are lopsided: 55% of customers have 3 orders or fewer while the busiest has 373, and total spend runs up to 580,987 pounds with a median of 856.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "rfm_log_distributions": {
+  "n": 18,
+  "file": "18_rfm_log_distributions.png",
+  "takeaway": "After the log step the three columns are far more even: skew drops from 25.3 to 0.3 for spend, so no single customer can dominate the grouping.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "choose_k": {
+  "n": 19,
+  "file": "19_choose_k.png",
+  "takeaway": "The silhouette is highest at k = 2 (0.44) but that is too coarse to act on. Within 4 to 6 groups, k = 4 scores best (0.37). The spread inside groups always falls as k grows, so it cannot choose k alone.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "segment_sizes_revenue": {
+  "n": 20,
+  "file": "20_segment_sizes_revenue.png",
+  "takeaway": "'Champions' is 19% of customers and 72% of revenue. The group with the most customers is 'Lapsed or one-off' at 35%.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "segment_profile": {
+  "n": 21,
+  "file": "21_segment_profile.png",
+  "takeaway": "Read across a row: 'Champions' has a median of 13 orders and 5,118 pounds with the last one 15 days ago; 'Lapsed or one-off' has 1 orders and 291 pounds, last seen 398 days ago.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "segment_map": {
+  "n": 22,
+  "file": "22_segment_map.png",
+  "takeaway": "Silhouette 0.37; the two axes keep 95% of the information. A silhouette this low is normal for customer data: recency and frequency slide into each other, so the borders are a convenience for action.",
+  "section": "3. Customer groups (RFM + clustering)"
+ },
+ "cohort_retention_heatmap": {
+  "n": 23,
+  "file": "23_cohort_retention_heatmap.png",
+  "takeaway": "Each row is a cohort. After month 0, a typical cohort keeps 21% of customers in month 1 and 17% in month 6.",
+  "section": "4. Cohorts"
+ },
+ "retention_curves": {
+  "n": 24,
+  "file": "24_retention_curves.png",
+  "takeaway": "The average cohort loses 79 points in the first month (100% to 21%) and then settles near 18% at month 6 and 20% at month 12.",
+  "section": "4. Cohorts"
+ },
+ "cohort_size_and_m1": {
+  "n": 25,
+  "file": "25_cohort_size_and_m1.png",
+  "takeaway": "New-customer counts range from 28 to 951 per month, biggest in 2009-12. Month-1 retention changes by about 0.13 points per cohort on average.",
+  "section": "4. Cohorts"
+ },
+ "cohort_revenue_per_customer": {
+  "n": 26,
+  "file": "26_cohort_revenue_per_customer.png",
+  "takeaway": "A customer who joins brings 472 pounds in their first month on average and 1,833 pounds cumulatively by month 12. 44% of that 12-month total has arrived by month 3.",
+  "section": "4. Cohorts"
+ },
+ "clv_check": {
+  "n": 27,
+  "file": "27_clv_check.png",
+  "takeaway": "Rank correlation with actual spend is 0.59 for the formula and 0.62 for the naive rule. The top 10% by formula captured 60% of the next year's revenue; the naive rule's top 10% captured 61%. The formula predicted 8,669,761 pounds in total against 6,758,884 actual.",
+  "section": "5. Customer lifetime value"
+ },
+ "clv_by_segment": {
+  "n": 28,
+  "file": "28_clv_by_segment.png",
+  "takeaway": "Groups are refit on the 2010-12-09 data and sorted by actual spend. The best group averaged 6,333 pounds (formula said 6,388); the weakest averaged 289 (formula said 479), and only 38% of that group ordered at all.",
+  "section": "5. Customer lifetime value"
+ },
+ "cutoff_overview": {
+  "n": 29,
+  "file": "29_cutoff_overview.png",
+  "takeaway": "The pool grows from 2,204 to 4,941 customers across the cutoffs. The share who buy again within 90 days ranges from 31% (cutoff 2010-12-09) to 58% (cutoff 2010-09-09), so a single date would mislead.",
+  "section": "6. Building the prediction table"
+ },
+ "feature_by_outcome": {
+  "n": 30,
+  "file": "30_feature_by_outcome.png",
+  "takeaway": "Returners have a median recency of 41 days against 113 for non-returners, 4 past orders against 2, and spend 1,207 against 425 pounds.",
+  "section": "6. Building the prediction table"
+ },
+ "feature_correlations": {
+  "n": 31,
+  "file": "31_feature_correlations.png",
+  "takeaway": "The features most linked to the answer are 'orders_180' (+0.43) and 'orders_90' (+0.38). The most overlapping pair is 'lines' and 'products' (0.99), so some features repeat each other.",
+  "section": "6. Building the prediction table"
+ },
+ "random_vs_time_split": {
+  "n": 32,
+  "file": "32_random_vs_time_split.png",
+  "takeaway": "The same model scores AUC 0.779 with a random split and 0.772 with time-ordered checks, a gap of +0.007. The honest number is the lower one. Error bars are the spread across folds.",
+  "section": "7. Honest validation and baselines"
+ },
+ "baselines": {
+  "n": 33,
+  "file": "33_baselines.png",
+  "takeaway": "The best simple rule is 'Most orders so far' with a mean AUC of 0.755; the others reach 0.745 and 0.713. A model that cannot beat 0.755 adds nothing.",
+  "section": "7. Honest validation and baselines"
+ },
+ "model_comparison": {
+  "n": 34,
+  "file": "34_model_comparison.png",
+  "takeaway": "'Logistic regression' averages AUC 0.776 against 0.755 for the best baseline, and wins at 10 of 10 test cutoffs. The average gain is +0.021 AUC and ranges from +0.007 to +0.048.",
+  "section": "8. Models and experiments"
+ },
+ "model_scores_bars": {
+  "n": 35,
+  "file": "35_model_scores_bars.png",
+  "takeaway": "Mean AUC runs from 0.769 to 0.776 across the three models, and the Brier score (honesty of the percentages) from 0.198 to 0.200. The best Brier model is 'Logistic regression'.",
+  "section": "8. Models and experiments"
+ },
+ "feature_group_ablation": {
+  "n": 36,
+  "file": "36_feature_group_ablation.png",
+  "takeaway": "Recency alone gives AUC 0.712. Adding feature groups lifts it to 0.772 in total. The biggest single step is '+ frequency, spend, tenure' (+0.056).",
+  "section": "8. Models and experiments"
+ },
+ "training_window": {
+  "n": 37,
+  "file": "37_training_window.png",
+  "takeaway": "Training on 'all earlier cutoffs' scores best at AUC 0.772; the spread between choices is 0.001. More history helps.",
+  "section": "8. Models and experiments"
+ },
+ "tuning_grid": {
+  "n": 38,
+  "file": "38_tuning_grid.png",
+  "takeaway": "All 16 settings land between AUC 0.754 and 0.775. The best is depth 2, learning rate 0.03, leaf 60 at 0.775. Tuning moves the score by +0.003 against the default.",
+  "section": "8. Models and experiments"
+ },
+ "learning_curve": {
+  "n": 39,
+  "file": "39_learning_curve.png",
+  "takeaway": "With 2,204 training rows the model reaches AUC 0.794 on unseen cutoffs; with 28,892 rows it reaches 0.799. The score on its own training rows is 0.739. That is lower than on the unseen cutoffs, so the model is not memorising; the later test cutoffs are simply easier to rank than the pooled training rows.",
+  "section": "8. Models and experiments"
+ },
+ "exam_vs_cv": {
+  "n": 40,
+  "file": "40_exam_vs_cv.png",
+  "takeaway": "On the final exam the model scores AUC 0.794 (95% range 0.782 to 0.806 from 500 bootstrap redraws) against 0.776 in development. The best simple rule scores 0.747 on the exam and 0.755 in development.",
+  "section": "9. Final exam"
+ },
+ "bootstrap_gain": {
+  "n": 41,
+  "file": "41_bootstrap_gain.png",
+  "takeaway": "The model beats 'Most orders so far' in 100% of bootstrap redraws. The 95% range of the AUC gain is +0.037 to +0.056, so the gain is larger than luck.",
+  "section": "9. Final exam"
+ },
+ "roc_and_gains": {
+  "n": 42,
+  "file": "42_roc_and_gains.png",
+  "takeaway": "Contacting the 20% of customers the model rates least likely to return reaches 30% of the customers who really lapse; the 'Most orders so far' rule reaches 28%. With no model, a random 20% would reach 20%.",
+  "section": "9. Final exam"
+ },
+ "calibration": {
+  "n": 43,
+  "file": "43_calibration.png",
+  "takeaway": "The average gap between predicted and real return rate (calibration error) is 0.080 as predicted and 0.162 after the development-only recalibration. Brier score moves from 0.187 to 0.213. The exam base rate is 43.4% against 37.8% in development. The recalibration made the gap larger: it learned the development base rate, and the exam season differs.",
+  "section": "10. Calibration"
+ },
+ "calibration_equal_width": {
+  "n": 44,
+  "file": "44_calibration_equal_width.png",
+  "takeaway": "Equal-width bins put 208 customers in the lowest bin and 145 in the highest. 0 of the 10 bins hold fewer than 20 customers, so every dot rests on a fair number of customers.",
+  "section": "10. Calibration"
+ },
+ "subgroup_calibration": {
+  "n": 45,
+  "file": "45_subgroup_calibration.png",
+  "takeaway": "The biggest gap between real and predicted return rate by recency is in '31-60' days: 68% really returned and the model averaged 56% (555 customers).",
+  "section": "11. Mistakes"
+ },
+ "subgroup_auc": {
+  "n": 46,
+  "file": "46_subgroup_auc.png",
+  "takeaway": "Ranking is hardest inside 'spend: 3rd' (AUC 0.637, 1051 customers) and easiest inside 'country: overseas' (0.822). Within a narrow group every customer looks alike, so some drop against the overall 0.794 is expected.",
+  "section": "11. Mistakes"
+ },
+ "confusion_matrix": {
+  "n": 47,
+  "file": "47_confusion_matrix.png",
+  "takeaway": "At the cut-off 0.45 (chosen on development data only), the model correctly flags 2603 of 2975 lapsing customers and wrongly flags 1060 of 2278 returners as lapsing. A different cut-off trades one mistake for the other.",
+  "section": "11. Mistakes"
+ },
+ "mistake_map": {
+  "n": 48,
+  "file": "48_mistake_map.png",
+  "takeaway": "The 12 worst misses (circled) include 12 customers the model gave a low chance who then returned and 0 given a high chance who did not. The largest miss was customer 17647 at predicted 0.03 (outcome 1).",
+  "section": "11. Mistakes"
+ },
+ "permutation_importance": {
+  "n": 49,
+  "file": "49_permutation_importance.png",
+  "takeaway": "Shuffling 'total spend' costs 0.359 AUC, 'product lines bought' 0.122 and 'average order value' 0.072. 5 of 16 features cost almost nothing on their own because other columns carry the same information.",
+  "section": "12. What the model learned"
+ },
+ "shap_beeswarm": {
+  "n": 50,
+  "file": "50_shap_beeswarm.png",
+  "takeaway": "By average push on the prediction the top features are 'total spend' (0.251), 'number of orders' (0.102) and 'average order value' (0.093). Higher values of 'total spend' raise the chance of returning (rank correlation +0.99).",
+  "section": "12. What the model learned"
+ },
+ "shap_dependence": {
+  "n": 51,
+  "file": "51_shap_dependence.png",
+  "takeaway": "For 'total spend', customers in the lowest 10% of values (at most 161) get an average push of -0.445 and those in the top 10% (at least 4,561) get +0.534. Wide vertical spread at one value means other features change the effect.",
+  "section": "12. What the model learned"
+ },
+ "partial_dependence": {
+  "n": 52,
+  "file": "52_partial_dependence.png",
+  "takeaway": "Sweeping 'total spend' from 112 to 9,190 moves the average predicted chance of returning from 4% to 92%. The small ticks at the bottom show where customers actually are, so ignore the parts of a curve with no ticks.",
+  "section": "12. What the model learned"
+ }
+}

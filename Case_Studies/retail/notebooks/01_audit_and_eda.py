@@ -124,7 +124,7 @@ for a_, c, t in zip(ax, ["revenue", "orders", "customers"], ["revenue (pounds)",
     a_.axvspan(len(m) - 1.5, len(m) - .5, color="grey", alpha=.2)
 tops = {y: m.loc[full][m.loc[full].index.year == y].revenue.idxmax() for y in (2010, 2011)}
 rep.fig(fig, "monthly_trend", f"Revenue is highest in {tops[2010]} (2010) and {tops[2011]} (2011), and lowest in {m.loc[full].revenue.idxmin()}. The best full month brings {m.loc[full].revenue.max()/m.loc[full].revenue.median():.1f} times the median month. Grey marks December 2011, which stops on the 9th and is incomplete.", "2. Exploring (hypotheses first)")
-verdict("H1", all(p.month == 11 for p in tops.values()), f"Top months were {tops[2010]} and {tops[2011]}. Part 2 therefore compares models only at cutoffs in the same relative positions across the year and never trusts a single season.")
+verdict("H1", all(p.month == 11 for p in tops.values()), f"Top months were {tops[2010]} and {tops[2011]}. Part 2 therefore scores every model at each of 16 monthly cutoffs and never trusts a single season.")
 
 # %% [markdown]
 # ### H2: how concentrated is the money?

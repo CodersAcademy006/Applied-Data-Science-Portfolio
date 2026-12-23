@@ -1,15 +1,20 @@
 # Handoff: Online Retail II case study (issue #11, branch case/retail)
 
-## Done (pushed)
+## Status: COMPLETE, full run done
 - Data code: get_data.py, src/data.py, src/features.py, src/models.py, tests/test_smoke.py (all pass in sample mode).
 - Notebooks as jupytext percent .py in notebooks/: 00_what_we_have, 01_audit_and_eda (audit, 11 hypotheses with computed verdicts, RFM + KMeans, cohorts, CLV), 02_repeat_purchase_model (time-ordered CV, baselines, experiments), 03_final_exam_and_interpretation (exam once, bootstrap, calibration, subgroups, permutation, SHAP, PDP).
 - All four run end to end in smoke mode (RETAIL_SAMPLE=1, 131 customers, about 1 minute total): 52 figures, each with a computed takeaway. Smoke metrics are noise (tiny sample), only the code path is checked.
 - build_report.py (report.html + report.pdf from reports/), kaggle/runner.py + kaggle/kernel-metadata.json (private script kernel srijan1upadhyay/retail-case-study-runner).
 
-## Not done
-- Full run on Kaggle (executed .ipynb, real figures, report.html, report.pdf). If the kernel is not pushed yet: `cd Case_Studies/retail/kaggle && kaggle kernels push -p .` (needs a free batch slot; the account had 5 busy sessions).
-- After the run: `kaggle kernels status srijan1upadhyay/retail-case-study-runner`, then `kaggle kernels output srijan1upadhyay/retail-case-study-runner -p /tmp/retail_out`; copy out/notebooks/*.ipynb to notebooks/, out/reports/{figures,captions.json,results.json,report.html,report.pdf} to reports/; delete /tmp/retail_out. Read 6+ PNGs against their captions, fix wrong captions in the .py, re-run.
-- Fill NOTES.md numbers from reports/results.json and write README.md with the real numbers. Log every Kaggle failure in NOTES.md with its guard.
+## What was done
+- Full Kaggle run (private kernel srijanup/retail-case-study-runner, second Kaggle account because the main one hit the 5-session cap) ran all 4 notebooks in about 8 minutes; executed .ipynb, 52 figures, report.html, report.pdf are in notebooks/ and reports/.
+- NOTES.md (findings, failures with guards) and README.md written from reports/results.json. Issue #11 has a comment per decision.
+- Captions were checked against 12+ real PNGs; three wording fixes were made and re-run.
+
+## If you continue
+- No PR opened and nothing merged (not asked). Open the PR from case/retail when the owner says so.
+- Re-run on Kaggle: copy kaggle/runner.py and kernel-metadata.json to a temp dir, set the id owner to the account in use, kaggle kernels push -p ., poll status, kaggle kernels output into a scratch dir, copy out/notebooks and out/reports into the project, delete the scratch.
+- Known weak spots: CLV formula loses to the naive rule; recalibration made calibration worse (kept raw probabilities); PDP for orders and order value slopes down (collinearity, noted in NOTES.md).
 
 ## How to smoke on the Mac
 Venv is ads-portfolio/.venv (kernel name adsp). `RETAIL_SAMPLE=1 .venv/bin/python -m pytest -q tests`; notebooks: jupytext --to ipynb into notebooks/_tmp.ipynb, nbconvert --execute, delete it. Smoke figures go to /tmp/retail_smoke, never into the repo.
