@@ -31,6 +31,8 @@ def full():
     print({k: len(v) for k, v in sheets.items()})
     df = pd.concat([v.assign(sheet=k) for k, v in sheets.items()], ignore_index=True)
     df["Customer ID"] = df["Customer ID"].astype("float64")
+    for c in ("Invoice", "StockCode", "Description", "Country"):   # a few Description cells are numbers: parquet needs one type per column
+        df[c] = df[c].astype("string")
     df.to_parquet(PQ)
     assert len(df) == EXPECT_ROWS, f"row count {len(df)} != {EXPECT_ROWS}"
     print("rows in parquet:", len(df))
