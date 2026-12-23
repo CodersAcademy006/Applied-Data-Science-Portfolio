@@ -85,3 +85,27 @@ def cv(model_fn, X, y, k=5, fit=None, extra=None):
         s = score(m, X.iloc[va]); oof[va] = s
         rows.append({**metrics(y.iloc[va], s), "n_fraud": int(y.iloc[va].sum())})
     return pd.DataFrame(rows), oof
+
+
+def paired_bootstrap(y, scores, fn, n=500, seed=SEED):
+    """Same resampled rows for every model, so differences between models are fair. scores: dict name -> score array.
+    Returns DataFrame (n_resamples x models) of fn(y, score)."""
+    rng = np.random.default_rng(seed); y = np.asarray(y); sc = {k: np.asarray(v) for k, v in scores.items()}
+    out = []
+    while len(out) < n:
+        i = rng.integers(0, len(y), len(y))
+        if y[i].sum() == 0: continue
+        out.append({k: fn(y[i], v[i]) for k, v in sc.items()})
+    return pd.DataFrame(out)
+
+
+def oversampler(kind, seed=SEED, ratio=.1):
+    """Returns a fit(model, X, y) function that resamples ONLY the data it is given (call it on a training fold)."""
+    def fit(m, X, y):
+        from imblearn.over_sampling import SMOTE, RandomOverSampler
+        if kind == "none":
+            return m.fit(X, y)
+        s = RandomOverSampler(sampling_strategy=ratio, random_state=seed) if kind == "random" else SMOTE(sampling_strategy=ratio, k_neighbors=5, random_state=seed)
+        Xr, yr = s.fit_resample(X, y)
+        return m.fit(Xr, yr)
+    return fit

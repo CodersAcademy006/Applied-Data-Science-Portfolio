@@ -53,7 +53,7 @@ print("\nmost common Amounts:"); print(df.Amount.round(2).value_counts().head(8)
 # %% [markdown]
 # **Note B1.** Amounts range from 0 to 25,691.16. The typical row is small (median 22). The most common Amount is exactly 1.00 (13,688 rows), then 1.98, 0.89, 9.99. Prices like 9.99 and 1.98 look like real shop prices.
 #
-# **Note B2.** Exactly 1,825 rows have an Amount of 0. Zero is probably a card check or a failed authorisation rather than a real sale. I will check later whether zeros are more common among frauds.
+# **Note B2.** Exactly 1,825 rows have an Amount of 0. Zero is probably a card check or a failed authorisation, which would make it a non-sale. I will check later whether zeros are more common among frauds.
 #
 # **Note B3.** The V columns have big outliers: V1 goes down to -56 and V7 up to 121 while most values sit near 0 to 2. These came out of PCA, so a large value means "far from usual" and is not an entry error.
 

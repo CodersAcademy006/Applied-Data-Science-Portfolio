@@ -5,9 +5,9 @@ import pandas as pd
 
 import os
 DATA = Path(__file__).resolve().parents[1] / "data" / "creditcard.csv"
-_KAGGLE = Path("/kaggle/input/creditcardfraud/creditcard.csv")
-if not DATA.exists() and _KAGGLE.exists():
-    DATA = _KAGGLE
+_KAGGLE = sorted(Path("/kaggle/input").glob("**/creditcard.csv")) if Path("/kaggle/input").exists() else []
+if not DATA.exists() and _KAGGLE:
+    DATA = _KAGGLE[0]
 V = [f"V{i}" for i in range(1, 29)]
 REVIEW_COST = 5.0   # assumed cost in currency units of a human reviewing one alert
 
