@@ -41,10 +41,10 @@ print(f"test rows {len(te):,}, frauds {int(yte.sum())}, total fraud Amount {amt[
 def gb(weight):
     p = dict(PARAMS or dict(num_leaves=31, learning_rate=.05, n_estimators=300, min_child_samples=20, colsample_bytree=.8))
     return lgb.LGBMClassifier(subsample=.8, subsample_freq=1, scale_pos_weight=(100 if weight else 1), random_state=SEED, n_jobs=2, verbose=-1, **p)
-kind = {"class weights": "none", "no fix": "none"}.get(FIX, FIX)
+KIND = {"class weights": "none", "no fix": "none", "random oversample": "random", "SMOTE": "smote"}
 CHAMP = f"Boosting + {FIX}"; CHALL = "Boosting + SMOTE" if FIX != "SMOTE" else "Boosting + class weights"
 def fit_gb(which, X, y):
-    if which == CHAMP: return oversampler(kind)(gb(FIX == "class weights"), X, y)
+    if which == CHAMP: return oversampler(KIND[FIX])(gb(FIX == "class weights"), X, y)
     return oversampler("smote" if FIX != "SMOTE" else "none")(gb(FIX == "SMOTE"), X, y)
 
 # %% [markdown]
@@ -148,11 +148,10 @@ rep.fig(fig, "cv_vs_test", f"Test minus training-fold PR-AUC is {gap_txt}; {sum(
 # %%
 cut = int(len(tr) * .8); Xa, ya, Xb, yb = Xtr.iloc[:cut], ytr.iloc[:cut], Xtr.iloc[cut:], ytr.iloc[cut:]; amt_b = tr.Amount.iloc[cut:].values
 with stage("calibration model", 900): mc = fit_gb(CHAMP, Xa, ya)
-sb = mc.predict_proba(Xb)[:, 1]; st = mc.predict_proba(Xte)[:, 1]
-logit = lambda p: np.log(np.clip(p, 1e-6, 1 - 1e-6) / (1 - np.clip(p, 1e-6, 1 - 1e-6)))
-platt = LogisticRegression(C=1e6, max_iter=1000).fit(logit(sb).reshape(-1, 1), yb)
-cal = lambda p: platt.predict_proba(logit(p).reshape(-1, 1))[:, 1]
-pb, pt = cal(sb), cal(st)
+mb, mt = mc.predict(Xb, raw_score=True), mc.predict(Xte, raw_score=True); st = mc.predict_proba(Xte)[:, 1]   # margins (log-odds) never saturate; raw probabilities are kept for the "before" picture
+platt = LogisticRegression(C=1e6, max_iter=1000).fit(mb.reshape(-1, 1), yb)
+cal = lambda m: platt.predict_proba(np.asarray(m).reshape(-1, 1))[:, 1]
+pb, pt = cal(mb), cal(mt)
 print(f"calibration slice: {len(yb):,} rows, {int(yb.sum())} frauds | Platt slope {platt.coef_[0,0]:.3f} intercept {platt.intercept_[0]:.3f}")
 brier = lambda y_, p_: float(np.mean((p_ - y_) ** 2))
 bs = pd.DataFrame({"raw": [brier(yte, st)], "calibrated": [brier(yte, pt)], "always the base rate": [brier(yte, np.full(len(yte), ytr.mean()))]}, index=["Brier score on test"]); print(bs.round(6).to_string())
@@ -166,9 +165,9 @@ for a_, (p_, t_) in zip(ax, [(st, "raw boosting scores"), (pt, "after Platt scal
     mp, fr, nf = reliability(yte, p_, 10); a_.loglog(mp, np.maximum(fr, 1e-5), "o-", color=BLUE); a_.loglog([1e-5, 1], [1e-5, 1], "k--", lw=1)
     for x_, y_, n_ in zip(mp, fr, nf): a_.text(x_, max(y_, 1e-5) * 1.3, int(n_), fontsize=7, ha="center")
     a_.set_xlabel("average predicted probability in the bin"); a_.set_ylabel("share that is really fraud (floor 1e-5)"); a_.set_title(t_)
-rep.fig(fig, "calibration_reliability", f"Top-score decile: raw scores average {reliability(yte, st, 10)[0][-1]:.2f} while {reliability(yte, st, 10)[1][-1]:.2f} are fraud; after Platt scaling the same decile averages {reliability(yte, pt, 10)[0][-1]:.2f} against {reliability(yte, pt, 10)[1][-1]:.2f} real. Numbers above points are frauds in the bin.", "3. Sealed test, uncertainty and cost")
+rep.fig(fig, "calibration_reliability", f"Top-score decile: raw scores average {reliability(yte, st, 10)[0][-1]:.3f} while {reliability(yte, st, 10)[1][-1]:.3f} are fraud; after Platt scaling the same decile averages {reliability(yte, pt, 10)[0][-1]:.3f} against {reliability(yte, pt, 10)[1][-1]:.3f} real. Numbers above points are frauds in the bin.", "3. Sealed test, uncertainty and cost")
 r_pred, r_real = reliability(yte, st, 10)[0][-1], reliability(yte, st, 10)[1][-1]; c_pred, c_real = reliability(yte, pt, 10)[0][-1], reliability(yte, pt, 10)[1][-1]
-md(f"**Verdict H2: {'right' if abs(c_pred - c_real) < abs(r_pred - r_real) else 'wrong'}.** The most suspicious decile is predicted at {r_pred:.2f} raw and is {r_real:.2f} fraud in reality. After Platt scaling it is predicted at {c_pred:.2f}. Brier score (lower is better; the 'always the base rate' score is the number to beat): raw {bs.raw.iloc[0]:.5f}, calibrated {bs.calibrated.iloc[0]:.5f}, base rate {bs['always the base rate'].iloc[0]:.5f}. Caveat: the bins hold few frauds (numbers above the points), so the picture is rough. The calibration slice itself has {int(yb.sum())} frauds, which is also thin.")
+md(f"**Verdict H2: {'right' if abs(c_pred - c_real) < abs(r_pred - r_real) else 'wrong'}.** The most suspicious decile is predicted at {r_pred:.3f} raw and is {r_real:.3f} fraud in reality. After Platt scaling it is predicted at {c_pred:.3f}. Brier score (lower is better; the 'always the base rate' score is the number to beat): raw {bs.raw.iloc[0]:.5f}, calibrated {bs.calibrated.iloc[0]:.5f}, base rate {bs['always the base rate'].iloc[0]:.5f}. Caveat: the bins hold few frauds (numbers above the points), so the picture is rough. The calibration slice itself has {int(yb.sum())} frauds, which is also thin.")
 
 # %%
 fig, ax = plt.subplots(figsize=(9, 3.8)); bins_ = np.logspace(-6, 0, 50)
@@ -281,7 +280,7 @@ rep.fig(fig, "shap_dependence", f"For {c0} the middle fraud value is {fm:.2f} ag
 Xp = Xte.sample(min(6000, len(Xte)), random_state=0); fig, ax = plt.subplots(figsize=(13, 3.8))
 PartialDependenceDisplay.from_estimator(models[CHAMP], Xp, top3, kind="average", grid_resolution=30, ax=ax, line_kw={"color": BLUE}); fig.suptitle(f"Partial dependence: average predicted risk as one column moves ({len(Xp):,} random test rows)", y=1.02, fontweight="bold")
 pdv = [models[CHAMP].predict_proba(Xp.assign(**{c: v}))[:, 1].mean() for c, v in [(top3[0], Xp[top3[0]].quantile(.02)), (top3[0], Xp[top3[0]].quantile(.98))]]
-rep.fig(fig, "partial_dependence", f"Moving {top3[0]} from its 2nd to its 98th percentile changes the average raw predicted risk from {pdv[0]:.3f} to {pdv[1]:.3f}; the curves for {top3[1]} and {top3[2]} are shown next to it.", "3. Sealed test, uncertainty and cost")
+rep.fig(fig, "partial_dependence", f"Moving {top3[0]} from its 2nd to its 98th percentile changes the average raw predicted risk from {pdv[0]:.4f} to {pdv[1]:.4f}; the curves for {top3[1]} and {top3[2]} are shown next to it.", "3. Sealed test, uncertainty and cost")
 agree = set(top3) & set(pim.head(5).index); strong = {"V17", "V14", "V12", "V10"} & (set(pim.head(10).index) | set(mabs.head(10).index))
 md(f"**Verdict H4: {'right' if len(agree) >= 2 and len(strong) >= 2 else 'partly right'}.** Top 3 by SHAP: {', '.join(top3)}. {len(agree)} of them are also in the permutation top 5. Of part 1's strongest single columns, {', '.join(sorted(strong)) or 'none'} are in the top 10 of at least one tool here. All three tools point at anonymised columns, so the plain-language finding is: fraud leaves its mark mainly in a few hidden PCA parts, and the readable columns (Amount, hour) matter less. Importance shows what the model uses, and says nothing about cause.")
 

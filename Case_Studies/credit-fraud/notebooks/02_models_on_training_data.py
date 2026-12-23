@@ -172,6 +172,16 @@ lr_gap = osr[("Logistic regression", "SMOTE")].pr_auc.mean() - osr[("Logistic re
 gb = "Gradient boosting (LightGBM)"; gb_gap = osr[(gb, "SMOTE")].pr_auc.mean() - osr[(gb, "class weights")].pr_auc.mean(); gb_gap_r = osr[(gb, "random oversample")].pr_auc.mean() - osr[(gb, "class weights")].pr_auc.mean()
 rep.fig(fig, "oversampling_vs_weights", f"For gradient boosting, SMOTE minus class weights is {gb_gap:+.3f} PR-AUC and random oversampling minus class weights is {gb_gap_r:+.3f}; for logistic regression SMOTE minus class weights is {lr_gap:+.3f}.", "2. Models on training data")
 
+# %% [markdown]
+# **A check I added after the first full run.** The first full run put gradient boosting with class weights far below the other methods (PR-AUC about 0.12), which looked wrong for a model that is usually strong here. A weight of 100 can push the predicted probability of many rows to exactly 1.0, and tied scores cannot be ranked. The cell below compares the ranking made from probabilities with the ranking made from the raw margin (the log-odds before squashing) on the same model and fold. All gradient boosting scores in this notebook use the margin.
+
+# %%
+a_, b_ = folds[-1]; mw = zoo(weight=True)[gb].fit(X.iloc[a_], y.iloc[a_]); pp = mw.predict_proba(X.iloc[b_])[:, 1]; mg = mw.predict(X.iloc[b_], raw_score=True)
+ap_p, ap_m = average_precision_score(y.iloc[b_], pp), average_precision_score(y.iloc[b_], mg)
+n_one = int((pp >= 1 - 1e-12).sum()); print(f"rows with probability exactly 1.0: {n_one} of {len(pp):,} | distinct probabilities {len(np.unique(pp)):,} vs distinct margins {len(np.unique(mg)):,}")
+md(f"**Tie check.** On the last fold, PR-AUC from probabilities is {ap_p:.3f} and from the margin is {ap_m:.3f}; {n_one:,} of {len(pp):,} rows have a probability of exactly 1.0. {'The ties explain the gap, so the margin is the fair ranking score.' if ap_m > ap_p + .02 else 'The two agree, so ties are not the cause.'}")
+rep.result("gb_weights_prob_vs_margin_pr_auc", [float(ap_p), float(ap_m)])
+
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 for a_, mname in zip(ax, ["Logistic regression", gb]):
@@ -226,7 +236,7 @@ FINAL_GB = best if USE_TUNED else None; rep.result("lgbm_tuned", bool(USE_TUNED)
 # %%
 Xl, yl = tr[FEATS], y; a_last, b_last = folds[-1]; pts = []
 for frac in [.1, .2, .4, .6, .8, 1.0]:
-    n = int(len(a_last) * frac); m = (mk(best) if USE_TUNED else zoo()[gb]).fit(Xl.iloc[:n], yl.iloc[:n]); s = m.predict_proba(Xl.iloc[b_last])[:, 1]
+    n = int(len(a_last) * frac); m = (mk(best) if USE_TUNED else zoo()[gb]).fit(Xl.iloc[:n], yl.iloc[:n]); s = score(m, Xl.iloc[b_last])
     pts.append({"frac": frac, "rows": n, "frauds": int(yl.iloc[:n].sum()), **metrics(yl.iloc[b_last], s)})
 lc = pd.DataFrame(pts); print(lc.round(4).to_string(index=False))
 fig, ax = plt.subplots(figsize=(8.5, 3.8)); ax.plot(lc.frauds, lc.pr_auc, "o-", color=BLUE); ax.set_xlabel("frauds in the learning part"); ax.set_ylabel("PR-AUC on the last check block"); ax.set_title("Learning curve, gradient boosting")
@@ -244,7 +254,7 @@ from sklearn.model_selection import StratifiedKFold
 def rand_cv(frame, cols_):
     out = []
     for a_, b_ in StratifiedKFold(5, shuffle=True, random_state=0).split(frame, frame.Class):
-        m = zoo()[gb].fit(frame[cols_].iloc[a_], frame.Class.iloc[a_]); out.append(average_precision_score(frame.Class.iloc[b_], m.predict_proba(frame[cols_].iloc[b_])[:, 1]))
+        m = zoo()[gb].fit(frame[cols_].iloc[a_], frame.Class.iloc[a_]); out.append(average_precision_score(frame.Class.iloc[b_], score(m, frame[cols_].iloc[b_])))
     return np.array(out)
 raw_f = add_features(load_raw().sort_values("Time", kind="stable").reset_index(drop=True)); raw_tr, _ = time_split(raw_f)
 with stage("careless", 900):

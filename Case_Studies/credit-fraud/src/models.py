@@ -30,8 +30,12 @@ def iso(seed=SEED):
 
 
 def score(model, X):
-    if isinstance(model[-1] if hasattr(model, "steps") else model, IsolationForest):
+    """Ranking score. Isolation forest: oddness. LightGBM: raw margin, because with a class weight of 100 predict_proba hits exactly 1.0 for many rows and the ties wreck the ranking."""
+    last = model[-1] if hasattr(model, "steps") else model
+    if isinstance(last, IsolationForest):
         return -model.score_samples(X)
+    if last.__class__.__name__ == "LGBMClassifier":
+        return model.predict(X, raw_score=True)
     return model.predict_proba(X)[:, 1]
 
 
