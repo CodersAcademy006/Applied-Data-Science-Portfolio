@@ -92,7 +92,7 @@ spread = mix.max() - mix.min()
 rep.fig(fig, "file_order", f"The class mix drifts along the file: the biggest swing between tenths is {spread.max():.1f} points (for {CLASSES[int(spread.idxmax())-1]}). In the first 15,120 rows the largest type has {sh_first:.1f}% of cells, against {top2.iloc[0]:.1f}% overall.", "0. First look at the raw file")
 
 # %% [markdown]
-# **Note 4.** The file is ordered in some way, so I will never cut it by position. Every split in this study is made from block groups (explained in notebook 01) and a fixed random seed.
+# **Note 4.** Figure 2 shows how much the class mix moves along the file. Whatever the size of the move, a cut by position would change the class mix, so I never cut by position. Every split in this study is made from block groups (explained in notebook 01) and a fixed random seed.
 #
 # ## 4. The numbers, one column at a time
 # **Why:** impossible values (negative distances, hillshade above 255) and ceilings show up as spikes in a histogram.
@@ -119,8 +119,8 @@ wa = pd.crosstab(raw[WILD].values.argmax(1), raw.Cover_Type, normalize="index") 
 wa.index = [f"{n} (area {i+1})" for i, n in enumerate(WILD_NAMES)] if len(wa) == 4 else wa.index
 fig, ax = plt.subplots(figsize=(8, 3.2)); sns.heatmap(wa.set_axis(CLASSES, axis=1), annot=True, fmt=".0f", cmap="YlGnBu", ax=ax, cbar_kws={"label": "% of the area's cells"})
 ax.set_ylabel(""); plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
-a4 = wa.iloc[-1]
-rep.fig(fig, "wilderness_by_class", f"Each wilderness area has its own mix. Area 1 ({WILD_NAMES[0]}) is mostly {CLASSES[int(wa.iloc[0].argmax())]} ({wa.iloc[0].max():.0f}%), and area 4 ({WILD_NAMES[3]}) is the only one with a big share of {CLASSES[3]} ({a4.iloc[3]:.0f}%) and Ponderosa ({a4.iloc[2]:.0f}%). Area alone is a strong hint.", "0. First look at the raw file")
+top_by_area = [(CLASSES[int(wa.iloc[i].argmax())], wa.iloc[i].max()) for i in range(len(wa))]
+rep.fig(fig, "wilderness_by_class", "The most common type in each area: " + "; ".join(f"{WILD_NAMES[i]} {n} ({v:.0f}%)" for i, (n, v) in enumerate(top_by_area)) + f". {CLASSES[3]} makes up {wa.iloc[:, 3].max():.0f}% of its best area and {wa.iloc[:, 3].min():.0f}% of its worst, so the area changes the odds a lot.", "0. First look at the raw file")
 
 # %%
 fig, ax = plt.subplots(figsize=(11, 3.6))

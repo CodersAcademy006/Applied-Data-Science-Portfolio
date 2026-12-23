@@ -28,7 +28,7 @@ WILD_NAMES = ["Rawah", "Neota", "Comanche Peak", "Cache la Poudre"]
 
 def load_raw(path=RAW):
     """The file as published, plus `row` (position in the original file). Target column Cover_Type is 1..7."""
-    return pd.read_parquet(path)
+    return pd.read_parquet(path).reset_index(drop=True)
 
 
 def tidy(raw):
