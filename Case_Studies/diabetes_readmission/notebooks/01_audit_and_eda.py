@@ -212,7 +212,7 @@ verdict("changing the diabetes drugs during the stay goes with more returns.", t
 # %%
 dr = f.assign(n_on=f.n_drugs_on.clip(upper=5).astype(str).replace({"5": "5+"})); tn = rate_by(dr, "n_on", order=["0", "1", "2", "3", "4", "5+"])
 fig, ax = plt.subplots(figsize=(6.5, 3.6)); rate_bars(ax, tn, base, "number of diabetes drugs given")
-rep.fig(fig, "n_drugs_rate", f"Return rate by how many of the 23 diabetes drugs were given: {100*tn.rate.iloc[0]:.1f}% with none, {100*tn.rate.iloc[-1]:.1f}% with 5 or more. Most patients get {int(f.n_drugs_on.mode()[0])} (the most common count).", "2. What goes with a return")
+rep.fig(fig, "n_drugs_rate", f"Return rate by how many of the 23 diabetes drugs were given: {100*tn.rate.iloc[0]:.1f}% with none, {100*tn.rate.iloc[-1]:.1f}% with 5 or more (only {tn.n.iloc[-1]:,} stays, so its whisker is very wide). Most patients get {int(f.n_drugs_on.mode()[0])} (the most common count).", "2. What goes with a return")
 
 # %% [markdown]
 # ### 2.7 Who is the patient: gender, race, specialty
@@ -278,7 +278,7 @@ orr = orr.sort_values("OR")
 fig, ax = plt.subplots(figsize=(8.5, 9)); y = np.arange(len(orr)); ax.errorbar(orr.OR, y, xerr=[orr.OR - orr.lo, orr.hi - orr.OR], fmt="o", color=C1, ecolor=C2, capsize=2, ms=4)
 ax.axvline(1, c="k", ls="--", lw=1); ax.set_yticks(y); ax.set_yticklabels(orr.index, fontsize=8); ax.set_xscale("log"); ax.set_xticks([.25, .5, 1, 2, 4]); ax.set_xticklabels(["0.25", "0.5", "1", "2", "4"]); ax.minorticks_off(); ax.set_xlabel("adjusted odds ratio (log scale, 95% range)")
 sigs = orr[(orr.lo > 1) | (orr.hi < 1)]; top = orr.loc[orr.OR.sub(1).abs().sort_values(ascending=False).index[:1]]
-rep.fig(fig, "adjusted_odds_ratios", f"After holding the others fixed, {len(sigs)} of {len(orr)} terms have a 95% range that excludes 1. The largest effect is '{top.index[0]}' at {top.OR.iloc[0]:.2f}. One standard step more earlier inpatient stays multiplies the odds by {orr.OR['number_inpatient']:.2f} (range {orr.lo['number_inpatient']:.2f} to {orr.hi['number_inpatient']:.2f}).", "3. Putting it together")
+rep.fig(fig, "adjusted_odds_ratios", f"After holding the others fixed, {len(sigs)} of {len(orr)} terms have a 95% range that excludes 1. The largest point estimate is '{top.index[0]}' at {top.OR.iloc[0]:.2f}{' (its range is very wide and includes 1)' if (top.lo.iloc[0] < 1 < top.hi.iloc[0]) else ''}; the largest effect with a range clear of 1 is '{sigs.OR.sub(1).abs().idxmax()}' at {sigs.OR[sigs.OR.sub(1).abs().idxmax()]:.2f}. One standard step more earlier inpatient stays multiplies the odds by {orr.OR['number_inpatient']:.2f} (range {orr.lo['number_inpatient']:.2f} to {orr.hi['number_inpatient']:.2f}).", "3. Putting it together")
 rep.result("adjusted odds ratio, +1 SD earlier inpatient stays", float(orr.OR["number_inpatient"]))
 verdict("earlier inpatient stays stay important after adjusting for everything else.", orr.lo["number_inpatient"] > 1, f"Odds ratio {orr.OR['number_inpatient']:.2f} with the whole range above 1.")
 

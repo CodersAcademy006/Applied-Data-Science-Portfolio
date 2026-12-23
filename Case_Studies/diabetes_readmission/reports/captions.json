@@ -1,0 +1,362 @@
+{
+ "question_marks": {
+  "n": 1,
+  "file": "01_question_marks.png",
+  "takeaway": "The usual check finds 0 empty cells, yet weight is '?' in 96.9% of rows, medical_specialty in 49.1% and payer_code in 39.6%. Race is '?' in 2.2%.",
+  "section": "0. What we have"
+ },
+ "readmitted_three_values": {
+  "n": 2,
+  "file": "02_readmitted_three_values.png",
+  "takeaway": "Of 101,766 stays, 53.9% had no return, 34.9% returned after more than 30 days and only 11.2% returned within 30 days. The outcome we care about is rare, which is the class imbalance.",
+  "section": "0. What we have"
+ },
+ "stays_per_patient": {
+  "n": 3,
+  "file": "03_stays_per_patient.png",
+  "takeaway": "101,766 stays belong to only 71,518 patients. 23% of patients appear more than once and they account for 46% of all rows. The busiest patient has 40 stays.",
+  "section": "0. What we have"
+ },
+ "age_bands": {
+  "n": 4,
+  "file": "04_age_bands.png",
+  "takeaway": "Age is only given as ten-year bands, so a '70 to 80' patient could be 70 or 79. The most common band is [70-80) with 26,068 stays and 67% of stays are for patients 60 and over.",
+  "section": "0. What we have"
+ },
+ "discharge_codes": {
+  "n": 5,
+  "file": "05_discharge_codes.png",
+  "takeaway": "59% of stays end with the patient going home. The red bars are the trap: 1,652 stays ended with the patient dying and 771 with a hospice discharge, and none of these patients were expected to be readmitted.",
+  "section": "0. What we have"
+ },
+ "ended_stays_labels": {
+  "n": 6,
+  "file": "06_ended_stays_labels.png",
+  "takeaway": "Among 1,652 stays that ended in death, 100% are labelled 'NO' and 0.0% are labelled as returning within 30 days. Among 771 hospice stays, 5.6% carry a '<30' label against 11.4% for everyone else.",
+  "section": "1. Cleaning and the target"
+ },
+ "cleaning_waterfall": {
+  "n": 7,
+  "file": "07_cleaning_waterfall.png",
+  "takeaway": "Cleaning removes 2,426 of 101,766 rows (2.4%): 1,652 who died, 771 sent to hospice and 3 with an invalid gender. 99,340 stays are left, and the figure axis starts above zero to make the small drops visible.",
+  "section": "1. Cleaning and the target"
+ },
+ "target_definition": {
+  "n": 8,
+  "file": "08_target_definition.png",
+  "takeaway": "After cleaning, 11.4% of stays are a 30-day return (11,314 of 99,340). A looser target (any return at all) would make 47.1% positive, about 4.1 times as many, and it would mix in patients who came back a year later.",
+  "section": "1. Cleaning and the target"
+ },
+ "missing_vs_outcome": {
+  "n": 9,
+  "file": "09_missing_vs_outcome.png",
+  "takeaway": "Return rate for stays where the value is missing vs known. race: missing 8.4% vs known 11.5%; payer_code: missing 11.7% vs known 11.2%; medical_specialty: missing 11.8% vs known 11.0%. Whiskers are 95% ranges.",
+  "section": "1. Cleaning and the target"
+ },
+ "repeat_patients": {
+  "n": 10,
+  "file": "10_repeat_patients.png",
+  "takeaway": "Patients with 6 or more stays return within 30 days 30.4% of the time vs 4.3% for one-stay patients. The first stay of a patient returns 9.0% and stays from the 4th on 23.9%.",
+  "section": "1. Cleaning and the target"
+ },
+ "dx1_groups": {
+  "n": 11,
+  "file": "11_dx1_groups.png",
+  "takeaway": "By main diagnosis group, the return rate runs from 9.5% (Musculoskeletal) to 16.2% (Supplementary (V/E codes)). Diabetes as the main diagnosis returns 13.1% (n=8,661).",
+  "section": "2. What goes with a return"
+ },
+ "age_rate": {
+  "n": 12,
+  "file": "12_age_rate.png",
+  "takeaway": "Return rate by age band runs from 1.9% ([0-10)) to 14.3% ([20-30)). Between 60 and 100 the rates are 11.3%, 12.1%, 12.6%, 11.9%. Bands under 30 hold few stays and have wide whiskers.",
+  "section": "2. What goes with a return"
+ },
+ "prior_visits_rate": {
+  "n": 13,
+  "file": "13_prior_visits_rate.png",
+  "takeaway": "Return rate climbs with earlier inpatient stays: 8.6% with none, 13.3% with one, 37.1% with 5 or more. Emergency visits go from 10.7% (none) to 28.7% (4 or more). Outpatient visits go from 10.9% (none) to 12.6% (5 or more).",
+  "section": "2. What goes with a return"
+ },
+ "inpatient_emergency_heatmap": {
+  "n": 14,
+  "file": "14_inpatient_emergency_heatmap.png",
+  "takeaway": "With both axes combined, the rate goes from 8.4% (no earlier inpatient and no emergency visits, n=61,738) to 34.0% (3 or more of each, n=739). The two clues add up, though the corner cell is small.",
+  "section": "2. What goes with a return"
+ },
+ "stay_length_diagnoses": {
+  "n": 15,
+  "file": "15_stay_length_diagnoses.png",
+  "takeaway": "Return rate by stay length goes from 8.4% (1 day) to 13.5% (12+ days). By number of diagnoses it goes from 7.0% (3 or fewer) to 12.8% (9 or more).",
+  "section": "2. What goes with a return"
+ },
+ "meds_labs_rate": {
+  "n": 16,
+  "file": "16_meds_labs_rate.png",
+  "takeaway": "Return rate across six equal-sized groups of medications runs from 9.0% to 13.2% and across lab procedures from 10.2% to 12.4%. The spread across the six groups is 4.2 points for medications and 2.2 for labs, against 28.5 for earlier inpatient stays.",
+  "section": "2. What goes with a return"
+ },
+ "discharge_destination_rate": {
+  "n": 17,
+  "file": "17_discharge_destination_rate.png",
+  "takeaway": "Return rate by where the patient went: Other hospital or institution 18.1% at the top, Home 9.3% at the bottom. Home is 9.3% (n=60,232).",
+  "section": "2. What goes with a return"
+ },
+ "admission_type_source": {
+  "n": 18,
+  "file": "18_admission_type_source.png",
+  "takeaway": "By admission type the rate is 11.8% for Emergency and 10.5% for Elective. By arrival route it is 12.0% for 'Emergency room' and 10.1% for 'Transfer from another facility'. The biggest gap between groups is 1.9 points, against 28.5 for earlier inpatient stays.",
+  "section": "2. What goes with a return"
+ },
+ "a1c_and_med_change": {
+  "n": 19,
+  "file": "19_a1c_and_med_change.png",
+  "takeaway": "A1c result: not tested 11.7% (n=82,506), normal 9.8%, above 7 10.1%, above 8 9.9%. Drug changed 12.0% vs unchanged 11.6% vs no diabetes drug 9.9%.",
+  "section": "2. What goes with a return"
+ },
+ "n_drugs_rate": {
+  "n": 20,
+  "file": "20_n_drugs_rate.png",
+  "takeaway": "Return rate by how many of the 23 diabetes drugs were given: 9.9% with none, 3.2% with 5 or more (a tiny group, so its whisker is very wide). Most patients get 1 (the most common count).",
+  "section": "2. What goes with a return"
+ },
+ "gender_race_rate": {
+  "n": 21,
+  "file": "21_gender_race_rate.png",
+  "takeaway": "Return rate by gender: 11.5% (Female) vs 11.3% (Male). By race it runs from 8.4% (Unknown, n=2,232) to 11.5% (Caucasian, n=74,220); the smaller groups have wide whiskers.",
+  "section": "2. What goes with a return"
+ },
+ "specialty_rate": {
+  "n": 22,
+  "file": "22_specialty_rate.png",
+  "takeaway": "Among specialties with 300 or more stays, the rate runs from 9.8% (Urology) to 20.1% (Oncology). The 'Missing' group (11.8%) is the largest at n=48,614.",
+  "section": "2. What goes with a return"
+ },
+ "correlation_heatmap": {
+  "n": 23,
+  "file": "23_correlation_heatmap.png",
+  "takeaway": "The strongest pair is time_in_hospital with num_medications (rank correlation +0.46). The target's strongest partner is number_inpatient at +0.14, which is small (1.0 would be a perfect match).",
+  "section": "3. Putting it together"
+ },
+ "mutual_information": {
+  "n": 24,
+  "file": "24_mutual_information.png",
+  "takeaway": "Top columns by shared information: number_inpatient, prior_visits, disp_group, number_diagnoses. The top one holds 8.6 units and the 10th holds 0.7. For scale, the target's own uncertainty is 355 units, so even the top column explains 2.4% of it.",
+  "section": "3. Putting it together"
+ },
+ "adjusted_odds_ratios": {
+  "n": 25,
+  "file": "25_adjusted_odds_ratios.png",
+  "takeaway": "After holding the others fixed, 22 of 35 terms have a 95% range that excludes 1. The largest point estimate is 'dx: Missing' at 2.10 (its range is very wide and includes 1); the largest effect with a range clear of 1 is 'to: Other_hospital_or_institution' at about 2.0. One standard step more earlier inpatient stays multiplies the odds by 1.40 (range 1.38 to 1.42).",
+  "section": "3. Putting it together"
+ },
+ "one_line_rule": {
+  "n": 26,
+  "file": "26_one_line_rule.png",
+  "takeaway": "The rule 'any inpatient stay last year' flags 33.3% of stays, 17.0% of them return (the overall rate is 11.4%, so 1.5 times as many) and it catches 49.7% of all returners.",
+  "section": "3. Putting it together"
+ },
+ "split_check": {
+  "n": 27,
+  "file": "27_split_check.png",
+  "takeaway": "The split puts 56,036 patients (79,309 stays) into practice and 13,951 patients (20,031 stays) into the locked test. No patient is on both sides (checked in code). The readmission rate is 11.34% vs 11.58%, so the two parts are alike.",
+  "section": "4. Split and baselines"
+ },
+ "model_race": {
+  "n": 28,
+  "file": "28_model_race.png",
+  "takeaway": "Best PR-AUC is LightGBM at 0.221. The floor is 0.113. The simple one-line rule scores 0.141. Logistic regression gets 0.207 and LightGBM 0.221, a gap of +0.014 where one fold sd is about 0.012.",
+  "section": "4. Split and baselines"
+ },
+ "metrics_panel": {
+  "n": 29,
+  "file": "29_metrics_panel.png",
+  "takeaway": "LightGBM: ROC-AUC 0.672, recall at precision 0.20 is 0.468, recall in the riskiest 10% is 0.229 (a random 10% would catch 0.100). The four views rank the models in a slightly different order.",
+  "section": "4. Split and baselines"
+ },
+ "fold_spread": {
+  "n": 30,
+  "file": "30_fold_spread.png",
+  "takeaway": "One dot per fold, red line is the mean. The widest spread across folds is 0.028 (HistGradBoost) and the smallest 0.021 (Logistic regression). Differences between models smaller than about this are not worth reading into.",
+  "section": "4. Split and baselines"
+ },
+ "pr_curves": {
+  "n": 31,
+  "file": "31_pr_curves.png",
+  "takeaway": "Out-of-fold precision-recall curves. At precision 0.20 the recall is 0.472 for LightGBM and 0.398 for logistic regression. The model curves start above the base rate and fall toward it as more patients are flagged.",
+  "section": "4. Split and baselines"
+ },
+ "paired_diff": {
+  "n": 32,
+  "file": "32_paired_diff.png",
+  "takeaway": "On the same folds LightGBM beats logistic regression in 5 of 5 folds, by +0.0136 on average (range +0.0105 to +0.0202).",
+  "section": "4. Split and baselines"
+ },
+ "leak_row_vs_patient": {
+  "n": 33,
+  "file": "33_leak_row_vs_patient.png",
+  "takeaway": "Splitting by row instead of by patient moves the PR-AUC of the flexible model from 0.217 to 0.218 (+0.002) and the cautious one from 0.221 to 0.221 (-0.001). Same data, same model; only the split changed.",
+  "section": "5. Experiments"
+ },
+ "ended_rows_experiment": {
+  "n": 34,
+  "file": "34_ended_rows_experiment.png",
+  "takeaway": "With the 719 died or hospice stays kept in, ROC-AUC on all rows is 0.670 vs 0.672 with them removed, and PR-AUC is 0.215 vs 0.221. On the normal rows only the PR-AUC is 0.219. The score on normal rows changes by -0.002 PR-AUC compared with the clean table. (Axes start above zero.)",
+  "section": "5. Experiments"
+ },
+ "ablation_drop_one": {
+  "n": 35,
+  "file": "35_ablation_drop_one.png",
+  "takeaway": "Removing prior hospital use costs 0.0446 PR-AUC, the most of any group. Removing this stay changes it by -0.0003. Full model: 0.2211. Losses smaller than about 0.012 (one fold sd) are within noise.",
+  "section": "5. Experiments"
+ },
+ "ablation_only_one": {
+  "n": 36,
+  "file": "36_ablation_only_one.png",
+  "takeaway": "Alone, prior hospital use reaches PR-AUC 0.185 (67% of the way from the base rate 0.113 to the full model's 0.221). The weakest group alone is who (age, race, gender) at 0.121.",
+  "section": "5. Experiments"
+ },
+ "class_weight": {
+  "n": 37,
+  "file": "37_class_weight.png",
+  "takeaway": "PR-AUC is 0.2211 with no weighting, 0.2197 with square-root weight and 0.2182 fully balanced. The Brier score goes from 0.0960 to 0.2226. (Axes start above zero.)",
+  "section": "5. Experiments"
+ },
+ "tuning_grid": {
+  "n": 38,
+  "file": "38_tuning_grid.png",
+  "takeaway": "The best cell is 31 leaves with 300 trees at PR-AUC 0.2243; the worst is 0.2116. The whole grid spans 0.0127, against a fold sd of about 0.0116, so tuning matters little here.",
+  "section": "5. Experiments"
+ },
+ "learning_curve": {
+  "n": 39,
+  "file": "39_learning_curve.png",
+  "takeaway": "PR-AUC goes from 0.181 with 10% of the training patients to 0.224 with all of them. The last step (80% to 100%) adds +0.0033, against a spread of 0.0120.",
+  "section": "5. Experiments"
+ },
+ "seed_stability": {
+  "n": 40,
+  "file": "40_seed_stability.png",
+  "takeaway": "Four different patient cuts give CV PR-AUC from 0.2228 to 0.2239, a range of 0.0011. Differences between settings below this range are not reliable. (Axis starts above zero.)",
+  "section": "5. Experiments"
+ },
+ "threshold_choice": {
+  "n": 41,
+  "file": "41_threshold_choice.png",
+  "takeaway": "Flagging patients with predicted risk at or above 0.137 gives precision 0.200 and recall 0.482, and flags 27.4% of discharges. Asking for higher precision means a shorter list that catches fewer returners.",
+  "section": "5. Experiments"
+ },
+ "exam_scores": {
+  "n": 42,
+  "file": "42_exam_scores.png",
+  "takeaway": "On 20,031 stays of 13,951 patients the model never saw: PR-AUC 0.224 (95% range 0.206 to 0.246) against the base rate 0.116; ROC-AUC 0.666; recall in the riskiest 10% is 0.234. Practice PR-AUC was 0.224.",
+  "section": "6. Final exam"
+ },
+ "exam_vs_baselines": {
+  "n": 43,
+  "file": "43_exam_vs_baselines.png",
+  "takeaway": "On the exam, PR-AUC is 0.144 for the one-line rule, 0.206 for logistic regression and 0.224 for LightGBM. Recall in the riskiest 10%: 0.153, 0.208, 0.234. (The rule has only two distinct scores, so it has no 10% cut and its recall there is whatever the ties give.)",
+  "section": "6. Final exam"
+ },
+ "exam_pr_curve": {
+  "n": 44,
+  "file": "44_exam_pr_curve.png",
+  "takeaway": "The precision-recall curve on the exam. At the threshold fixed on practice data (0.137) the exam precision is 0.202 (target 0.20) and recall 0.491, flagging 28.2% of discharges. The one-line rule sits at precision 0.172, recall 0.508.",
+  "section": "6. Final exam"
+ },
+ "gain_curve": {
+  "n": 45,
+  "file": "45_gain_curve.png",
+  "takeaway": "Flagging the riskiest 10% of discharges catches 23.4% of all returners (random order: 10%, so a lift of 2.34). Flagging 30% catches 51.4%.",
+  "section": "6. Final exam"
+ },
+ "calibration": {
+  "n": 46,
+  "file": "46_calibration.png",
+  "takeaway": "Raw model: average predicted risk 0.115 vs observed rate 0.116. Calibration error (ECE, the average gap between predicted and observed per bin) is 0.004 raw, 0.004 after Platt and 0.006 after isotonic. Brier: 0.0977, 0.0977, 0.0979.",
+  "section": "7. Calibration"
+ },
+ "risk_distribution": {
+  "n": 47,
+  "file": "47_risk_distribution.png",
+  "takeaway": "Returners have a median predicted risk of 0.136 and non-returners 0.092. The two curves overlap heavily, which is why PR-AUC and ROC-AUC are modest. Dotted line: the flag threshold.",
+  "section": "7. Calibration"
+ },
+ "subgroup_age": {
+  "n": 48,
+  "file": "48_subgroup_age.png",
+  "takeaway": "By age group, observed return rate runs from 9.4% to 13.5% and the mean predicted rate from 10.3% to 12.6%. PR-AUC runs from 0.186 (80+) to 0.326 (under 40); recall at the threshold from 0.46 (80+) to 0.60 (under 40). Left out: none.",
+  "section": "8. Subgroups"
+ },
+ "subgroup_race": {
+  "n": 49,
+  "file": "49_subgroup_race.png",
+  "takeaway": "By race (as recorded), observed rates run from 8.0% (Unknown) to 13.3% (Asian). PR-AUC runs from 0.123 (Unknown) to 0.364 (Asian); recall at the threshold from 0.25 to 0.50. Smaller groups have wide ranges. Left out: none.",
+  "section": "8. Subgroups"
+ },
+ "subgroup_gender": {
+  "n": 50,
+  "file": "50_subgroup_gender.png",
+  "takeaway": "Gender: observed Female 11.7%, Male 11.4%; predicted Female 11.9%, Male 11.2%. PR-AUC Female 0.229, Male 0.218; recall at threshold Female 0.50, Male 0.48.",
+  "section": "8. Subgroups"
+ },
+ "subgroup_flag_vs_recall": {
+  "n": 51,
+  "file": "51_subgroup_flag_vs_recall.png",
+  "takeaway": "Every group (bubble size is its test size) with the share flagged against the share of its returners caught. The dashed line is a random flag list. Overall 28.2% are flagged and 49.1% of returners are caught. The highest flag share is age: 80+ at 34.6%, the lowest race: Unknown at 18.5%.",
+  "section": "8. Subgroups"
+ },
+ "missed_returners": {
+  "n": 52,
+  "file": "52_missed_returners.png",
+  "takeaway": "Share of returners the model flags, split by two clues. With no inpatient stay last year it catches 22.9% of returners, with 3 or more 99.0%. Overall it catches 49.1% (dashed). Returners without an earlier inpatient stay are the hardest to catch, since the model has little to go on.",
+  "section": "9. Errors"
+ },
+ "hits_vs_false_alarms": {
+  "n": 53,
+  "file": "53_hits_vs_false_alarms.png",
+  "takeaway": "Among the 1,002 stays in the top 5% of predicted risk, 320 really returned (true hits) and 682 did not (false alarms). The largest difference between them is number_inpatient (+0.25 sd) and every difference is below 0.26 sd, so the two groups look alike on these columns.",
+  "section": "9. Errors"
+ },
+ "perm_importance": {
+  "n": 54,
+  "file": "54_perm_importance.png",
+  "takeaway": "Shuffling number_inpatient costs 0.0583 PR-AUC, the most of any column; disp_group costs 0.0293. Only 19 of 35 columns cost more than twice their own shuffle-to-shuffle sd. The columns are correlated, so a column can look unimportant because another one carries the same clue.",
+  "section": "10. Inside the model"
+ },
+ "perm_importance_groups": {
+  "n": 55,
+  "file": "55_perm_importance_groups.png",
+  "takeaway": "Shuffling a whole group together costs 0.0759 for prior hospital use and 0.0287 for admission and discharge; the smallest cost is 0.0018 for diabetes care. Groups are shuffled as a block so correlated columns cannot hide each other.",
+  "section": "10. Inside the model"
+ },
+ "shap_importance": {
+  "n": 56,
+  "file": "56_shap_importance.png",
+  "takeaway": "Mean absolute SHAP: number_inpatient 0.253, disp_group 0.208, dx1_group 0.094. The SHAP parts add up to the model's output to within 1.1e-14 on 3,000 rows (a check that the values are exact).",
+  "section": "10. Inside the model"
+ },
+ "shap_beeswarm": {
+  "n": 57,
+  "file": "57_shap_beeswarm.png",
+  "takeaway": "Each dot is one exam stay. Right of zero raises the risk, left lowers it; colour is the column's value (for category columns the colour is only the order of the category codes, so read those rows by position). Stays with an earlier inpatient stay get a positive SHAP for number_inpatient in 100% of cases.",
+  "section": "10. Inside the model"
+ },
+ "shap_dependence": {
+  "n": 58,
+  "file": "58_shap_dependence.png",
+  "takeaway": "SHAP value against column value for the four most important number columns: number_inpatient, prior_visits, number_diagnoses, age_mid. The cloud of dots at one x value shows that the same value pushes different patients differently, which is the model using other columns together with this one.",
+  "section": "10. Inside the model"
+ },
+ "partial_dependence": {
+  "n": 59,
+  "file": "59_partial_dependence.png",
+  "takeaway": "Average predicted risk (red) as one column moves across its range; thin lines are single patients. For number_inpatient the average goes from 0.094 at 0 to 0.255 at 5. Share of single patients whose own curve moves the same direction as the average, first to last grid point: number_inpatient 100%, prior_visits 98%, number_diagnoses 86%, age_mid 48%, on_diabetes_med 90%, time_in_hospital 48%.",
+  "section": "10. Inside the model"
+ },
+ "seed_exam_stability": {
+  "n": 60,
+  "file": "60_seed_exam_stability.png",
+  "takeaway": "Five fits with different internal seeds give exam PR-AUC from 0.2240 to 0.2253 (range 0.0013), against a bootstrap half-range of 0.0200. (Axis starts above zero.)",
+  "section": "11. Stability"
+ }
+}
