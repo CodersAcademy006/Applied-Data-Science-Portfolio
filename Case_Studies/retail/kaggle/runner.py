@@ -48,7 +48,7 @@ try:
     for nb in NOTEBOOKS:
         ok = run(f"jupytext {nb}", [sys.executable, "-m", "jupytext", "--to", "ipynb", f"notebooks/{nb}.py", "-o", f"notebooks/{nb}.ipynb"], 120, cwd=PROJ)
         ok = ok and run(f"execute {nb}", [sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace",
-                                         "--ExecutePreprocessor.kernel_name=python3", "--ExecutePreprocessor.timeout=3000", f"notebooks/{nb}.ipynb"], 3600, cwd=PROJ / "notebooks", env=env)
+                                         "--ExecutePreprocessor.kernel_name=python3", "--ExecutePreprocessor.timeout=3000", f"{nb}.ipynb"], 3600, cwd=PROJ / "notebooks", env=env)
         collect()
         if not ok: raise SystemExit(f"{nb} failed")
     run("report", [sys.executable, "build_report.py"], 900, cwd=PROJ)
