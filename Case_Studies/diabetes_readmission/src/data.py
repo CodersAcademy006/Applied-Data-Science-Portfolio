@@ -56,7 +56,7 @@ def audit(df):
     }
 
 
-def clean(df):
+def clean(df, keep_ended=False):
     """Returns (clean_df, log). Drops rows where readmission is impossible or the record is unusable, fixes '?'."""
     log, out = [], df.copy()
     for name, fn in [
@@ -64,7 +64,8 @@ def clean(df):
         ("discharged to hospice (comfort care, readmission is not the plan)", lambda d: d.discharge_disposition_id.isin(HOSPICE)),
         ("gender Unknown/Invalid", lambda d: d.gender == "Unknown/Invalid"),
     ]:
-        mask = fn(out); log.append((name, int(mask.sum()))); out = out[~mask]
+        mask = fn(out); log.append((name, int(mask.sum())))
+        if not (keep_ended and ("expired" in name or "hospice" in name)): out = out[~mask]
     consts = [c for c in out.columns if out[c].nunique() == 1]
     drop = ["weight"] + consts
     log.append((f"columns dropped: weight (97% '?') and single-value columns {consts}", len(drop)))

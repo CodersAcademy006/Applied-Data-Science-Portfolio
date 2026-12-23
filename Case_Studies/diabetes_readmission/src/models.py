@@ -66,9 +66,8 @@ def scores(y, p):
 
 
 def split(df, seed=SEED):
-    """One hold-out set of about 20% of PATIENTS (all of a patient's rows stay together), keeping the readmission rate level."""
-    tr, te = next(StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(df, df.y, df.patient_nbr))
-    return df.iloc[tr].reset_index(drop=True), df.iloc[te].reset_index(drop=True)
+    """Row positions (train, test) for a hold-out set of about 20% of PATIENTS (all of a patient's rows stay together), keeping the readmission rate level."""
+    return next(StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(df, df.y, df.patient_nbr))
 
 
 def cv_oof(model, X, y, groups, k=5, seed=SEED, fit_kw=None):

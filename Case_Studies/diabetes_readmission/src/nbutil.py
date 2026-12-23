@@ -42,3 +42,34 @@ def read_ids(path):
         if a.endswith("_id"): cur = {}; blocks.append(cur); continue
         cur[int(a)] = b.strip().strip('"')
     return blocks
+
+
+def wilson(k, n, z=1.96):
+    """95% range for a share k/n (stays sensible for small groups)."""
+    k, n = np.asarray(k, float), np.asarray(n, float)
+    p = k / np.maximum(n, 1); d = 1 + z**2 / np.maximum(n, 1)
+    c = (p + z**2 / (2 * np.maximum(n, 1))) / d
+    h = z * np.sqrt(p * (1 - p) / np.maximum(n, 1) + z**2 / (4 * np.maximum(n, 1)**2)) / d
+    return c - h, c + h
+
+
+def rate_by(df, col, order=None, min_n=30, target="y"):
+    """Table: stays, returners, rate and 95% range of the 30-day readmission rate for each value of col."""
+    g = df.groupby(col, observed=True)[target].agg(["size", "sum"]).rename(columns={"size": "n", "sum": "k"})
+    g = g[g.n >= min_n]
+    if order is not None: g = g.reindex([o for o in order if o in g.index])
+    g["rate"] = g.k / g.n; g["lo"], g["hi"] = wilson(g.k, g.n)
+    return g
+
+
+def rate_bars(ax, tab, base, xlabel="", horizontal=False, color="#5c7c8a"):
+    """Bars of readmission rate (%) with whiskers for the 95% range, a dashed line for the overall rate."""
+    lab = [str(i) for i in tab.index]; r, lo, hi = 100 * tab.rate.values, 100 * tab.lo.values, 100 * tab.hi.values
+    err = [r - lo, hi - r]
+    if horizontal:
+        ax.barh(lab, r, xerr=err, color=color, capsize=2); ax.axvline(100 * base, ls="--", c="k", lw=1); ax.set_xlabel("30-day readmission rate (%)"); ax.set_ylabel(xlabel); ax.invert_yaxis()
+        for i, (v, n) in enumerate(zip(r, tab.n)): ax.text(hi[i], i, f" {v:.1f}%  (n={n:,})", va="center", fontsize=8)
+    else:
+        ax.bar(lab, r, yerr=err, color=color, capsize=2); ax.axhline(100 * base, ls="--", c="k", lw=1); ax.set_ylabel("30-day readmission rate (%)"); ax.set_xlabel(xlabel)
+        for i, v in enumerate(r): ax.text(i, hi[i], f"{v:.1f}", ha="center", va="bottom", fontsize=8)
+    ax.plot([], [], ls="--", c="k", lw=1, label=f"overall {100*base:.1f}%"); ax.legend(loc="upper right" if not horizontal else "lower right", fontsize=8, frameon=False)
