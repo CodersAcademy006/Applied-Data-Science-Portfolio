@@ -207,7 +207,7 @@ rep.fig(fig, "mistake_map", f"The 12 worst misses (circled) include {int((bad.y 
 wr.head(12)[["cust", "p", "y", "recency", "frequency", "monetary", "orders_90", "since_gap"]].round(2)
 
 # %% [markdown]
-# **What the worst misses show.** Read the table of worst misses and the circled dots above: these are the first rows to study when improving the model. Some big surprises are the price of predicting human behaviour, and I show them instead of hiding them.
+# **What the worst misses show.** Read the table of worst misses and the circled dots above: these are the first rows to study when improving the model. Some big surprises are the price of predicting human behaviour, and I show every one of them.
 #
 # ## 4. What did the model learn?
 # ### Permutation importance

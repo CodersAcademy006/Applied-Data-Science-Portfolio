@@ -18,7 +18,7 @@
 # * **Silhouette score**: a number from -1 to 1 for how cleanly the groups separate. Close to 1 means tight groups far from each other, around 0 means they blur into one another.
 # * **Cohort**: all customers whose first order was in the same month.
 # * **CLV (customer lifetime value)**: how much money a customer is expected to bring in over some period.
-# * **Log scale**: each step on the axis multiplies the value (for example by 10) instead of adding. I use it when a few giant values would squash everything else.
+# * **Log scale**: each step on the axis multiplies the value (for example by 10). I use it when a few giant values would squash everything else.
 
 # %%
 import sys, pathlib, warnings
@@ -269,7 +269,7 @@ verdict("H11", share_ret.median() > .6, f"Median returning share {100*share_ret.
 #
 # **Why RFM and not every column:** these three numbers can be computed by any shop from an order list, they separate "active big spender" from "gone small spender" well, and the result is easy to explain to someone who runs the business.
 #
-# I describe customers as of 10 Dec 2011 (the day after the file ends). This is a description of the past, not a prediction, so using all the data here is fine.
+# I describe customers as of 10 Dec 2011 (the day after the file ends). This describes the past and predicts nothing, so using all the data here is fine.
 
 # %%
 snap = pd.Timestamp("2011-12-10")

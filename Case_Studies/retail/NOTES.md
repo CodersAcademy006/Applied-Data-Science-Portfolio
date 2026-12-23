@@ -19,7 +19,7 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 ## Customer groups (notebook 01)
 - Silhouette is highest at 2 groups (0.44). I chose 4 (silhouette 0.37) because 2 groups cannot drive different actions and 4 to 6 is what a marketing team can run. Restarts agree (adjusted Rand 0.96 mean, 0.93 worst).
 - Groups: Champions (19% of customers, 72% of revenue, median 13 orders, last seen 15 days ago), At risk, Recent newcomers, Lapsed or one-off (35% of customers). Names and actions come from a rule on the group medians and are printed in the notebook.
-- A silhouette of 0.37 means the borders blur. The groups are a convenience for action, not natural clusters.
+- A silhouette of 0.37 means the borders blur. The groups exist to help a team decide what to do next, and the data does not split into them on its own.
 
 ## Cohorts (notebook 01)
 - A typical cohort keeps 21% of its customers in month 1 and about 18% at month 6. Month-1 retention shows no clear trend across cohorts (+0.13 points per cohort).
