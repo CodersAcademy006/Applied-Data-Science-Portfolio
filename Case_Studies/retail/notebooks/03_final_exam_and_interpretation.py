@@ -142,7 +142,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
 ax[0].plot([0, 1], [0, 1], "k:", lw=1); ax[0].plot(g_raw.pred, g_raw.obs, "o-", label=f"as predicted (error {ece_raw:.3f})"); ax[0].plot(g_cal.pred, g_cal.obs, "s-", color="C3", label=f"after recalibration (error {ece_cal:.3f})")
 ax[0].set_xlabel("average predicted chance of returning"); ax[0].set_ylabel("share who really returned"); ax[0].legend(); ax[0].set_title("Reliability on the exam")
 ax[1].hist(p, bins=30, color="#4c78a8", alpha=.8); ax[1].set_xlabel("predicted chance of returning"); ax[1].set_ylabel("exam customers"); ax[1].set_title("How confident is the model?")
-rep.fig(fig, "calibration", f"The average gap between predicted and real return rate (calibration error) is {ece_raw:.3f} as predicted and {ece_cal:.3f} after the development-only recalibration. Brier score moves from {b_raw:.3f} to {b_cal:.3f}. The exam base rate is {y.mean():.1%} against {oof_y.mean():.1%} in development.", "10. Calibration")
+rep.fig(fig, "calibration", (f"The average gap between predicted and real return rate (calibration error) is {ece_raw:.3f} as predicted and {ece_cal:.3f} after the development-only recalibration. Brier score moves from {b_raw:.3f} to {b_cal:.3f}. The exam base rate is {y.mean():.1%} against {oof_y.mean():.1%} in development. " + ("The recalibration made the gap larger: it learned the development base rate, and the exam season differs." if ece_cal > ece_raw else "The recalibration helped.")), "10. Calibration")
 rep.result("EXAM calibration error raw", round(ece_raw, 4)); rep.result("EXAM calibration error recalibrated", round(ece_cal, 4)); rep.result("EXAM Brier recalibrated", round(float(b_cal), 4))
 
 # %% [markdown]
@@ -153,7 +153,7 @@ fig, ax = plt.subplots(figsize=(7, 4)); ax.plot([0, 1], [0, 1], "k:", lw=1)
 cb = pd.DataFrame({"p": p, "y": y}); cb["bin"] = pd.cut(cb.p, np.linspace(0, 1, 11)); gb = cb.groupby("bin").agg(pred=("p", "mean"), obs=("y", "mean"), n=("y", "size")).dropna()
 ax.scatter(gb.pred, gb.obs, s=gb.n / gb.n.max() * 400 + 20, alpha=.7); ax.set_xlabel("predicted chance (equal-width bins)"); ax.set_ylabel("share who really returned"); ax.set_title("Same check, equal-width bins (dot size = customers)")
 sparse = int((gb.n < 20).sum())
-rep.fig(fig, "calibration_equal_width", f"Equal-width bins put {gb.n.iloc[0]:,} customers in the lowest bin and {gb.n.iloc[-1]:,} in the highest. {sparse} of the {len(gb)} bins hold fewer than 20 customers, so read the small dots loosely.", "10. Calibration")
+rep.fig(fig, "calibration_equal_width", (f"Equal-width bins put {gb.n.iloc[0]:,} customers in the lowest bin and {gb.n.iloc[-1]:,} in the highest. {sparse} of the {len(gb)} bins hold fewer than 20 customers" + (", so read the small dots loosely." if sparse else ", so every dot rests on a fair number of customers.")), "10. Calibration")
 
 # %% [markdown]
 # ## 3. Where does the model go wrong?
