@@ -1,0 +1,38 @@
+{
+ "target_and_status": {
+  "n": 1,
+  "file": "01_target_and_status.png",
+  "takeaway": "37.0% of the 119,390 bookings were cancelled. The column reservation_status matches the target perfectly: every Canceled (43,017) and No-Show (1,207) row is a 1 and every Check-Out (75,166) row is a 0, with 0 statuses mixed. It is a copy of the answer.",
+  "section": "0. What we have"
+ },
+ "status_date_leak": {
+  "n": 2,
+  "file": "02_status_date_leak.png",
+  "takeaway": "For 95% of cancelled bookings the status date is before the arrival date (it is the day they cancelled) and for 0% of kept bookings it is the day the guest left (never before arrival). Knowing this date separates the two groups almost perfectly, so it leaks the answer too.",
+  "section": "0. What we have"
+ },
+ "adr_traps": {
+  "n": 3,
+  "file": "03_adr_traps.png",
+  "takeaway": "adr has 1,959 zeros, 1 negative value (minimum -6.38) and 1 value above 1000 (the maximum is 5,400, while the median is 95). The zeros are concentrated in the Complementary segment (92% of its bookings), which fits free stays.",
+  "section": "0. What we have"
+ },
+ "missing_and_adults": {
+  "n": 4,
+  "file": "04_missing_and_adults.png",
+  "takeaway": "The text NULL hides 94% of company cells, 14% of agent cells and 488 country cells; children has 4 NA cells. Bookings with 0 adults number 403, and 180 of them have no guests at all.",
+  "section": "0. What we have"
+ },
+ "country_leadtime": {
+  "n": 5,
+  "file": "05_country_leadtime.png",
+  "takeaway": "Portugal (PRT) alone is 41% of bookings, and the top 5 countries make up 73%, out of 178 codes. Lead time runs from 0 to 737 days (median 69); 3,148 bookings (2.6%) were made more than a year ahead.",
+  "section": "0. What we have"
+ },
+ "volume_by_month": {
+  "n": 6,
+  "file": "06_volume_by_month.png",
+  "takeaway": "Arrivals run from Jul 2015 to Aug 2017 (26 months). The first year covers only 6 months (July to December 2015), so seasons are not equally represented; the busiest month is 2017-05 with 6,313 bookings.",
+  "section": "0. What we have"
+ }
+}
