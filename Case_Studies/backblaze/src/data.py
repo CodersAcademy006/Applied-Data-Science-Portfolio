@@ -97,7 +97,7 @@ def add_labels(days, drives, horizon=HORIZON):
     d["fail_date"] = d.serial_number.map(fd)
     d["days_to_fail"] = (d.fail_date - d.date).dt.days
     last = d.date.max()
-    ok_failed = d.fail_date.notna() & (d.days_to_fail >= 1)
+    ok_failed = d.fail_date.notna() & (d.days_to_fail >= 1) & (d.date <= last - pd.Timedelta(days=horizon))      # same cut-off as healthy rows, otherwise the last month holds failed drives only and the weighted rates there are inflated
     ok_healthy = d.fail_date.isna() & (d.date <= last - pd.Timedelta(days=horizon))
     d = d[ok_failed | ok_healthy].copy()
     d["y"] = (d.days_to_fail.le(horizon) & d.days_to_fail.notna()).astype(int)
@@ -127,6 +127,7 @@ def thin(df, frac, seed=0):
     rng = np.random.default_rng(seed)
     keep = (df.y == 1) | (rng.random(len(df)) < frac)
     out = df[keep].copy()
+    out["drive_weight"] = out.weight                      # what one drive stands for in drive-level tables (thinning must not change it)
     out["weight"] = np.where(out.y == 1, out.weight, out.weight / frac)
     return out
 

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Backblaze Drive Stats, part 2: will this drive fail in the next 30 days?
 #
-# **The question.** Given a drive's readings **today**, will it fail within the next 30 days? If a data centre could answer that, it could swap the drive in a calm planned moment instead of rebuilding data after a surprise failure.
+# **The question.** Given a drive's readings **today**, will it fail within the next 30 days? If a data centre could answer that, it could swap the drive in a calm planned moment and avoid rebuilding data after a surprise failure.
 #
 # **Why this needs care.**
 # * **One drive gives many rows.** A drive's Tuesday and Wednesday look almost the same. If Tuesday is in training and Wednesday in testing, the model just recognises the drive. So **all days of a drive stay on one side** of every split.
@@ -174,7 +174,7 @@ bcfg = [v for k, v in grid.items() if k == best_by["Boost"]][0]
 rawf = raw_cols(dev); rule_f = [f"smart_{i}_raw" for i in RULE_IDS if f"smart_{i}_raw" in dev]
 normf = [c.replace("_raw", "_normalized") for c in rawf if c.replace("_raw", "_normalized") in dev]
 sets = {"rule counters only": rule_f, "all raw SMART": rawf, "raw SMART + age + size + maker (full)": FEATS,
-        "full without maker and size": [c for c in FEATS if c not in ("maker_code", "cap_tb")], "full with normalized instead of raw": normf + ["age_years", "cap_tb", "maker_code"],
+        "full without maker and size": [c for c in FEATS if c not in ("maker_code", "cap_tb")], "full with normalized columns in place of raw": normf + ["age_years", "cap_tb", "maker_code"],
         "age + size + maker only (no SMART)": ["age_years", "cap_tb", "maker_code"]}
 abl = []
 for name, cols in sets.items():
@@ -185,7 +185,7 @@ AB = pd.DataFrame(abl, columns=["set", "AP", "sd", "n features"]).set_index("set
 fig, ax = plt.subplots(figsize=(9, 3.8)); o = AB.sort_values("AP")
 ax.barh(range(len(o)), o.AP, xerr=o.sd, color="#7570b3", capsize=2); ax.set_yticks(range(len(o))); ax.set_yticklabels([f"{n} ({int(k)})" for n, k in zip(o.index, o["n features"])], fontsize=8); ax.set_xlabel("average precision (3 drive-folds)"); ax.axvline(p_w, color="k", ls=":")
 full = AB.loc["raw SMART + age + size + maker (full)"]; nosmart = AB.loc["age + size + maker only (no SMART)"]
-rep.fig(fig, "ablation_feature_sets", f"Full feature set AP {full.AP:.3f}. Rule counters alone: {AB.loc['rule counters only','AP']:.3f}. Age, size and maker without any SMART: {nosmart.AP:.3f}. Normalized instead of raw: {AB.loc['full with normalized instead of raw','AP']:.3f}. Dropping maker and size: {AB.loc['full without maker and size','AP']:.3f}. Training without weights: {AB.loc['full, trained without weights','AP']:.3f}. A gap smaller than about {full.sd:.3f} (the full set's fold spread) is within noise.", "4. Experiments and ablations")
+rep.fig(fig, "ablation_feature_sets", f"Full feature set AP {full.AP:.3f}. Rule counters alone: {AB.loc['rule counters only','AP']:.3f}. Age, size and maker without any SMART: {nosmart.AP:.3f}. Normalized columns in place of raw: {AB.loc['full with normalized columns in place of raw','AP']:.3f}. Dropping maker and size: {AB.loc['full without maker and size','AP']:.3f}. Training without weights: {AB.loc['full, trained without weights','AP']:.3f}. A gap smaller than about {full.sd:.3f} (the full set's fold spread) is within noise. Training without weights scored {'higher' if AB.loc['full, trained without weights','AP'] > full.AP else 'lower'} than with weights by {abs(AB.loc['full, trained without weights','AP'] - full.AP):.3f}, which is {'more' if abs(AB.loc['full, trained without weights','AP'] - full.AP) > full.sd else 'less'} than the fold spread.", "4. Experiments and ablations")
 for k, v in AB.AP.items(): rep.result(f"ablation AP: {k}", float(v))
 
 # %%
@@ -275,7 +275,7 @@ for n, s in curves.items():
 CT = pd.DataFrame(rows)
 fig, ax = plt.subplots(figsize=(8, 4.2))
 for n in curves: d = CT[CT.model == n]; ax.plot(d.budget, d.saved, "o-", label=n)
-ax.axhline(0, color="k", lw=1); ax.set_xscale("log"); ax.set_xlabel("alert budget (alerts per 1,000 drive-days)"); ax.set_ylabel("dollars saved per 1,000 drive-years"); ax.set_title(f"Savings against doing nothing (surprise ${C_FAIL:,.0f}, early swap ${C_SWAP:,.0f})"); ax.legend(fontsize=8)
+ax.axhline(0, color="k", lw=1); ax.set_xscale("log"); ax.set_xlabel("alert budget (alerts per 1,000 drive-days)"); ax.set_ylabel("dollars saved per 1,000 drive-years"); ax.set_title(f"Savings against doing nothing (surprise \\${C_FAIL:,.0f}, early swap \\${C_SWAP:,.0f})"); ax.legend(fontsize=8)
 bestrow = CT.loc[CT.saved.idxmax()]
 rep.fig(fig, "cost_vs_budget_oof", f"Doing nothing costs about ${CT.do_nothing.iloc[0]:,.0f} per 1,000 drive-years in surprise failures under these assumptions. The best point on the chart is '{bestrow.model}' at a budget of {bestrow.budget:g}, saving ${bestrow.saved:,.0f} per 1,000 drive-years. {'Some budgets lose money: the swaps of healthy drives cost more than the failures avoided.' if (CT.saved < 0).any() else 'Every budget tried saves money under these assumptions.'}", "5. Alert budget and lead time")
 

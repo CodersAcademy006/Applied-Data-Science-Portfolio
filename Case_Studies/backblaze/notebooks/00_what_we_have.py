@@ -124,7 +124,7 @@ fig, ax = plt.subplots(figsize=(9, 3.6))
 sh = (1 - desc["share empty"]).sort_values(ascending=False)
 ax.bar(range(len(sh)), sh.values * 100, color=["#4c78a8" if s > .5 else "#bbb" for s in sh.values]); ax.set_xticks(range(len(sh))); ax.set_xticklabels([smart_id(c) for c in sh.index], rotation=90, fontsize=7)
 ax.set_xlabel("SMART attribute number"); ax.set_ylabel("% of kept rows filled"); ax.set_title("How filled is each raw SMART column?")
-rep.fig(fig, "smart_filled_share", f"Of {len(sm)} raw SMART columns that exist in the kept rows, {int((sh>.9).sum())} are filled in over 90% of rows and {int((sh<.5).sum())} in under half. {len(info['empty_in_kept_rows'])} more columns were empty everywhere and were dropped. {len(big_cols)} columns hold values above 2^31 (packed counters).", "0. First look at the raw files")
+rep.fig(fig, "smart_filled_share", f"Of {len(sm)} raw SMART columns that exist in the kept rows, {int((sh>.9).sum())} are filled in over 90% of rows and {int((sh<.5).sum())} in under half. {len(info['empty_in_kept_rows'])} more columns (raw and normalized versions together) were empty everywhere and were dropped. {len(big_cols)} columns hold values above 2^31 (packed counters).", "0. First look at the raw files")
 
 # %% [markdown]
 # **Note 5.** The bar chart above says how many columns are filled. Whether the warning-sign counters I care about (5, 187, 188, 197, 198) are filled for every maker is checked by maker in notebook 01.

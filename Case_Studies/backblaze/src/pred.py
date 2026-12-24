@@ -110,7 +110,7 @@ def drive_alarms(df, s, thr):
     """One row per drive. A drive 'fails' here if some evaluated row has y = 1 (it fails within the horizon of that row).
     first_alarm = first day the score reached thr; lead = days between that first alarm and the failure."""
     y = df.y.to_numpy() == 1
-    t = pd.DataFrame({"serial_number": df.serial_number.to_numpy(), "date": df.date.to_numpy(), "weight": df.weight.to_numpy(),
+    t = pd.DataFrame({"serial_number": df.serial_number.to_numpy(), "date": df.date.to_numpy(), "weight": (df["drive_weight"] if "drive_weight" in df else df.weight).to_numpy(),
                       "fd": (df.date + pd.to_timedelta(df.days_to_fail, unit="D")).where(y).to_numpy(), "a": np.asarray(s) >= thr})
     t["alarm_date"] = t.date.where(t.a)
     g = t.groupby("serial_number").agg(weight=("weight", "first"), fail_date=("fd", "min"), first_alarm=("alarm_date", "min"))
@@ -140,7 +140,7 @@ def cluster_bootstrap(df, s, thr, n=200, seed=0):
     g = drive_alarms(df, s, thr).reindex(uniq)
     fail, caught = g.fail.to_numpy(bool), (g.alarmed & (g.lead >= 1)).to_numpy(bool)
     leads, dw = g.lead.to_numpy(float), g.weight.to_numpy(float)
-    order = np.argsort(-s)
+    order = np.argsort(-s); ss = np.asarray(s)[order]; last_of_tie = np.r_[ss[1:] != ss[:-1], True]
     rows = []
     for _ in range(n):
         mult = np.bincount(rng.integers(0, len(uniq), len(uniq)), minlength=len(uniq))
@@ -148,7 +148,7 @@ def cluster_bootstrap(df, s, thr, n=200, seed=0):
         if w.sum() == 0 or (w * y).sum() == 0: continue
         al = (w * a).sum()
         tp = (w * a * y).sum()
-        cs = np.cumsum((w * y)[order]); ca = np.cumsum(w[order])
+        cs = np.cumsum((w * y)[order])[last_of_tie]; ca = np.cumsum(w[order])[last_of_tie]       # read the curve only where the score changes, so tied scores (the rule) are not ordered by luck
         prec = cs / np.maximum(ca, 1e-12); rec = cs / cs[-1]
         ap = float(np.sum(np.diff(np.r_[0, rec]) * prec))
         fm = fail & (mult > 0)

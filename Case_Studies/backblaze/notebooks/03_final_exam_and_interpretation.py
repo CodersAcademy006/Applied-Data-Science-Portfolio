@@ -57,7 +57,7 @@ for n, s in scores.items():
 for n in thr:
     a = alarm_stats(exam, scores[n], thr[n]); ax.scatter(a["row_recall"], a["precision"], s=60, zorder=4, edgecolor="k")
 ax.axhline(p0, color="k", ls=":"); ax.set_yscale("log"); ax.set_xlabel("recall"); ax.set_ylabel("precision"); ax.set_title("Final exam: precision against recall (dots = the frozen alarm levels)"); ax.legend(fontsize=8)
-rep.fig(fig, "exam_pr_curves", f"Exam average precision: " + ", ".join(f"{n} {v['AP']:.3f}" for n, v in EX.items()) + f". No skill would score {p0:.4f}. Dots mark each policy at its frozen alarm level (chosen on development data, never tuned on the exam).", "6. Final exam")
+rep.fig(fig, "exam_pr_curves", f"Exam average precision: " + ", ".join(f"{n} {v['AP']:.3f}" for n, v in EX.items()) + f". No skill would score {p0:.4f}. " + (f"The other model family scored {'higher' if EX['other family']['AP'] > EX['champion']['AP'] else 'lower'} than the champion on the exam (gap {EX['other family']['AP'] - EX['champion']['AP']:+.3f}); the champion was frozen on development data and is not swapped after seeing the exam. " if 'other family' in EX else "") + "Dots mark each policy at its frozen alarm level (chosen on development data, never tuned on the exam).", "6. Final exam")
 rep.result("EXAM AP champion", float(EX["champion"]["AP"])); rep.result("EXAM AUC champion", float(EX["champion"]["AUC"])); rep.result("EXAM AP best baseline rule", float(max(EX["rule: number of counters above 0"]["AP"], EX["age only"]["AP"])))
 rep.result("EXAM AP no skill", float(p0))
 
@@ -74,7 +74,7 @@ for a_, (m, t) in zip(ax, mets):
     a_.set_yticks(range(len(thr))); a_.set_yticklabels(list(thr) if a_ is ax[0] else [], fontsize=8); a_.set_title(t, fontsize=9)
 ch = {m: ci(BS["champion"][m]) for m, _ in mets}; rl = {m: ci(BS["rule: number of counters above 0"][m]) for m, _ in mets}
 ov = lambda m: ch[m][0] <= rl[m][1] and rl[m][0] <= ch[m][1]
-rep.fig(fig, "exam_bootstrap_ranges", f"Champion: AP {BS['champion'].AP.median():.3f} (95% range {ch['AP'][0]:.3f} to {ch['AP'][1]:.3f}), catches {100*BS['champion'].drive_recall.median():.0f}% of failing drives (range {100*ch['drive_recall'][0]:.0f} to {100*ch['drive_recall'][1]:.0f}) while alarming {100*BS['champion'].healthy_alarmed.median():.1f}% of healthy drives. The counter rule: AP {BS['rule: number of counters above 0'].AP.median():.3f}, recall {100*BS['rule: number of counters above 0'].drive_recall.median():.0f}%. The AP ranges {'overlap, so the exam cannot separate them' if ov('AP') else 'do not overlap, so the model is better than the rule on this exam'}.", "6. Final exam")
+rep.fig(fig, "exam_bootstrap_ranges", f"Champion: AP {EX['champion']['AP']:.3f} on the full exam (95% range from drive redraws {ch['AP'][0]:.3f} to {ch['AP'][1]:.3f}), catches {100*BS['champion'].drive_recall.median():.0f}% of failing drives (range {100*ch['drive_recall'][0]:.0f} to {100*ch['drive_recall'][1]:.0f}) while alarming {100*BS['champion'].healthy_alarmed.median():.1f}% of healthy drives. The counter rule: AP {EX['rule: number of counters above 0']['AP']:.3f}, recall {100*BS['rule: number of counters above 0'].drive_recall.median():.0f}%. The AP ranges {'overlap, so the exam cannot separate them' if ov('AP') else 'do not overlap, so the model is better than the rule on this exam'}.", "6. Final exam")
 rep.result("EXAM drive recall champion", float(BS["champion"].drive_recall.median())); rep.result("EXAM drive recall rule", float(BS["rule: number of counters above 0"].drive_recall.median()))
 rep.result("EXAM median lead days champion", float(BS["champion"].median_lead.median()))
 
@@ -82,9 +82,9 @@ rep.result("EXAM median lead days champion", float(BS["champion"].median_lead.me
 dev_ap = rep.res.get("dev champion AP", np.nan); lo, hi = ci(BS["champion"].AP)
 real_alerts = alarm_stats(exam, scores["champion"], thr["champion"])["alerts_per_1000_drive_days"]
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
-ax[0].bar(["development folds\n(out-of-fold)", "final exam"], [dev_ap, BS["champion"].AP.median()], yerr=[[0, max(BS["champion"].AP.median() - lo, 0)], [0, max(hi - BS["champion"].AP.median(), 0)]], color=["#4c78a8", "#c0392b"], capsize=4); ax[0].set_ylabel("average precision"); ax[0].set_title("Does the score survive new days and new drives?")
+ax[0].bar(["development folds\n(out-of-fold)", "final exam"], [dev_ap, EX["champion"]["AP"]], yerr=[[0, max(EX["champion"]["AP"] - lo, 0)], [0, max(hi - EX["champion"]["AP"], 0)]], color=["#4c78a8", "#c0392b"], capsize=4); ax[0].set_ylabel("average precision"); ax[0].set_title("Does the score survive new days and new drives?")
 ax[1].bar(["budget chosen\non development", "alerts rung\non the exam"], [CH["budget"], real_alerts], color=["#4c78a8", "#c0392b"]); ax[1].set_ylabel("alerts per 1,000 drive-days"); ax[1].set_title("Did the threshold keep its alert rate?")
-rep.fig(fig, "dev_vs_exam", f"Development AP {dev_ap:.3f} against exam AP {BS['champion'].AP.median():.3f} (range {lo:.3f} to {hi:.3f}): the exam is {'inside' if lo <= dev_ap <= hi else 'outside'} the range around the development number. The frozen threshold was meant to ring {CH['budget']:g} alerts per 1,000 drive-days and rang {real_alerts:.1f} on the exam, a {'stable' if abs(real_alerts / CH['budget'] - 1) < .5 else 'shifted'} alert rate.", "6. Final exam")
+rep.fig(fig, "dev_vs_exam", f"Development AP {dev_ap:.3f} against exam AP {EX['champion']['AP']:.3f} (range {lo:.3f} to {hi:.3f}): the exam is {'inside' if lo <= dev_ap <= hi else 'outside'} the range around the development number. The frozen threshold was meant to ring {CH['budget']:g} alerts per 1,000 drive-days and rang {real_alerts:.1f} on the exam, a {'stable' if abs(real_alerts / CH['budget'] - 1) < .5 else 'shifted'} alert rate.", "6. Final exam")
 
 # %% [markdown]
 # ## 3. Lead time and timing
@@ -98,10 +98,11 @@ need = {d: (ld >= d).sum() / max(len(f_), 1) for d in (1, 7, 14, 30)}
 rep.fig(fig, "exam_lead_time", f"Of {len(f_)} failing exam drives, {100*f_.alarmed.mean():.0f}% rang the alarm at least once; the median warning among those was {ld.median():.0f} days. Share of ALL failing drives with at least 1 / 7 / 14 / 30 days of warning: {100*need[1]:.0f}% / {100*need[7]:.0f}% / {100*need[14]:.0f}% / {100*need[30]:.0f}%.", "6. Final exam")
 
 # %%
-ex2 = exam.assign(alarm=scores["champion"] >= thr["champion"], wk=exam.date.dt.to_period("W").dt.start_time)
+h_end = exam.loc[exam.weight > 1, "date"].max()      # healthy drives have no rows after (last date - 30 days); later weeks hold failed drives only, so their weighted alert rate is meaningless
+ex2 = exam[exam.date <= h_end].assign(alarm=(scores["champion"] >= thr["champion"])[(exam.date <= h_end).to_numpy()], wk=lambda d: d.date.dt.to_period("W").dt.start_time)
 wk = ex2.groupby("wk").apply(lambda d: pd.Series({"alerts": 1000 * np.average(d.alarm, weights=d.weight), "fails": d.loc[d.y == 1, "serial_number"].nunique()}))
 fig, ax = plt.subplots(figsize=(9, 3.6)); ax.bar(wk.index, wk.alerts, width=5, color="#4c78a8"); ax.set_ylabel("alerts per 1,000 drive-days"); ax2 = ax.twinx(); ax2.plot(wk.index, wk.fails, "o-", color="#c0392b"); ax2.set_ylabel("drives with a failure within 30 days (exam drives)", color="#c0392b"); ax2.grid(False)
-rep.fig(fig, "exam_weekly_alerts", f"Weekly alert rate ranges from {wk.alerts.min():.1f} to {wk.alerts.max():.1f} per 1,000 drive-days (mean {wk.alerts.mean():.1f}). Correlation between weekly alerts and weekly drives about to fail: {np.corrcoef(wk.alerts, wk.fails)[0,1] if len(wk) > 2 else np.nan:.2f}. The bars show whether the alert rate stayed steady over the exam weeks.", "6. Final exam")
+rep.fig(fig, "exam_weekly_alerts", f"Weeks after {h_end.date()} are left out because healthy drives have no usable rows there. Weekly alert rate ranges from {wk.alerts.min():.1f} to {wk.alerts.max():.1f} per 1,000 drive-days (mean {wk.alerts.mean():.1f}). Correlation between weekly alerts and weekly drives about to fail: {np.corrcoef(wk.alerts, wk.fails)[0,1] if len(wk) > 2 else np.nan:.2f}. The bars show whether the alert rate stayed steady over the exam weeks.", "6. Final exam")
 
 # %%
 pos = scores["champion"][ye == 1]; neg = scores["champion"][ye == 0]; wn = we[ye == 0]
@@ -151,7 +152,7 @@ for k, (lab_, col) in enumerate([(True, "#1b9e77"), (False, "#c0392b")]):
     if lab_ in prof.index: ax.bar(xx + (k - .5) * .4, prof.loc[lab_], .4, color=col, label="caught" if lab_ else "missed")
 ax.set_xticks(xx); ax.set_xticklabels([f"SMART {smart_id(c)}" for c in rc]); ax.set_ylabel("mean log(1 + counter), last day before failure"); ax.legend(); ax.set_title("What caught and missed failures looked like")
 miss = last[~last.alarmed.fillna(False).astype(bool)]
-rep.fig(fig, "exam_missed_vs_caught", f"{len(miss)} of {len(last)} failing exam drives were missed. Of those, {100*miss.silent.mean() if len(miss) else np.nan:.0f}% had all five warning counters at zero on their last day, against {100*last[last.alarmed.fillna(False).astype(bool)].silent.mean() if last.alarmed.fillna(False).any() else np.nan:.0f}% of the caught ones. Failures with silent counters cannot be seen by this feature set at all.", "7. Error analysis")
+rep.fig(fig, "exam_missed_vs_caught", f"{len(miss)} of {len(last)} failing exam drives were missed. Of those, {100*miss.silent.mean() if len(miss) else np.nan:.0f}% had all five warning counters at zero on their last day, against {100*last[last.alarmed.fillna(False).astype(bool)].silent.mean() if last.alarmed.fillna(False).any() else np.nan:.0f}% of the caught ones. Failures with silent counters are hard for the model to see, because those five counters are among its strongest inputs (other columns such as power-on hours are still available to it).", "7. Error analysis")
 rep.result("EXAM share of missed failures with silent counters", float(miss.silent.mean()) if len(miss) else None)
 
 # %%
@@ -193,7 +194,7 @@ CB = {n: boot_cost(g_) for n, g_ in pol.items()}
 fig, ax = plt.subplots(figsize=(8, 3.6))
 for i, n in enumerate(pol):
     v = np.median(CB[n][:, 0]); lo, hi = ci(CB[n][:, 0]); ax.errorbar(v, i, xerr=[[max(v - lo, 0)], [max(hi - v, 0)]], fmt="o", capsize=4)
-ax.axvline(0, color="k"); ax.set_yticks(range(len(pol))); ax.set_yticklabels(list(pol), fontsize=8); ax.set_xlabel("dollars saved per 1,000 drive-years against doing nothing (95% range)"); ax.set_title(f"Policies on the exam (surprise ${C_FAIL:,.0f}, early swap ${C_SWAP:,.0f})")
+ax.axvline(0, color="k"); ax.set_yticks(range(len(pol))); ax.set_yticklabels(list(pol), fontsize=8); ax.set_xlabel("dollars saved per 1,000 drive-years against doing nothing (95% range)"); ax.set_title(f"Policies on the exam (surprise \\${C_FAIL:,.0f}, early swap \\${C_SWAP:,.0f})")
 dn = np.median(CB["champion"][:, 1]); sv_ = np.median(CB["champion"][:, 0]); lo, hi = ci(CB["champion"][:, 0]); sv_rule = np.median(CB["rule: number of counters above 0"][:, 0]); sv_age = np.median(CB["age only"][:, 0])
 rep.fig(fig, "exam_cost_policies", f"Doing nothing costs about ${dn:,.0f} per 1,000 drive-years in surprise failures. The champion saves ${sv_:,.0f} (range ${lo:,.0f} to ${hi:,.0f}); the counter rule saves {sv_rule:+,.0f} dollars; age only {sv_age:+,.0f} dollars (negative means it loses money). {'The champion range excludes zero.' if lo > 0 else 'The champion range includes zero, so on this exam saving money is not certain.'} These dollars follow from the assumed prices.", "8. Cost story")
 rep.result("EXAM saved USD per 1000 drive-years champion", float(sv_))

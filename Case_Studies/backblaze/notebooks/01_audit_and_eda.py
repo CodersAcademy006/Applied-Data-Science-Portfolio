@@ -241,6 +241,7 @@ upper = 100 * np.array([sv.poisson_ci(overall / 100 * y, y)[1] if overall > 0 el
 ax.fill_between(xs, lower, upper, color="#1b9e77", alpha=.2, label="95% range if every model had the fleet rate"); ax.axhline(overall, color="#1b9e77", lw=1)
 ax.scatter(Af.drive_days, Af.afr, c=[MAKER_COLOR[m] for m in Af.maker], s=30, edgecolor="k", lw=.3, zorder=3)
 ax.set_xscale("log"); ax.set_xlabel("drive-days watched (log scale)"); ax.set_ylabel("AFR %"); ax.set_title("Funnel plot: small fleets scatter wide"); ax.legend(fontsize=8)
+ax.set_ylim(0, max(Af.afr.max() * 1.3, overall * 3, 5))      # the funnel is huge at 100 drive-days; cap the axis so the dots stay readable
 out = int(((Af.afr > np.interp(Af.drive_days, xs, upper)) | (Af.afr < np.interp(Af.drive_days, xs, lower))).sum())
 rho, pv = stats.spearmanr(np.log(Af.drive_days), np.abs(np.log((Af.afr + .01) / (overall + .01)))) if len(Af) > 4 else (np.nan, np.nan)
 rep.fig(fig, "afr_funnel", f"Models outside the funnel: {out} of {len(Af)} ({100*out/len(Af):.0f}%); chance alone would put about 5% outside. The distance of a model's AFR from the fleet rate shrinks as the fleet grows (Spearman {rho:.2f}, p = {pv:.2g}), which is why a tiny fleet at the top or bottom of a league table is weak evidence.", "3. Hazard and failure rate")
@@ -249,7 +250,7 @@ H6 = (rho, pv)
 # %%
 ac = sv.afr_table(T[T.cap_tb.notna()], "cap_tb"); ac = ac[ac.drives >= (10 if SMOKE else 50)]
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
-ax[0].bar(ac.cap_tb.astype(int).astype(str), ac.afr, yerr=[np.clip(ac.afr - ac.lo, 0, None), np.clip(ac.hi - ac.afr, 0, None)], capsize=3, color="#4c78a8"); ax[0].set_xlabel("capacity (TB)"); ax[0].set_ylabel("AFR %"); ax[0].set_title("Failure rate by drive size")
+ax[0].bar(ac.cap_tb.astype(int).astype(str), ac.afr, yerr=[np.clip(ac.afr - ac.lo, 0, None), np.clip(ac.hi - ac.afr, 0, None)], capsize=3, color="#4c78a8"); ax[0].set_xlabel("capacity (TB)"); ax[0].set_ylabel("AFR %"); ax[0].set_title("Failure rate by drive size"); ax[0].set_ylim(0, max(ac.afr.max() * 1.8, 5))      # one tiny fleet can have a huge error bar; the cap keeps the other bars readable
 Tm = T[T.maker.isin(mk_ok)].assign(ageband=lambda d: pd.cut(d.age_in / YR, [0, 1, 3, 5, 100], labels=["<1y", "1-3y", "3-5y", "5y+"], right=False))
 piv = {}
 for m in mk_ok:
@@ -259,8 +260,10 @@ P = pd.DataFrame(piv, index=["<1y", "1-3y", "3-5y", "5y+"]).T
 im = ax[1].imshow(P.values, cmap="YlOrRd", aspect="auto"); ax[1].set_xticks(range(4)); ax[1].set_xticklabels(P.columns); ax[1].set_yticks(range(len(P))); ax[1].set_yticklabels(P.index)
 for i in range(P.shape[0]):
     for j in range(P.shape[1]): ax[1].text(j, i, "n/a" if np.isnan(P.values[i, j]) else f"{P.values[i, j]:.1f}", ha="center", va="center", fontsize=9)
-ax[1].set_title("AFR % by maker and age band"); ax[1].grid(False); plt.colorbar(im, ax=ax[1])
-rep.fig(fig, "afr_capacity_and_maker_age", f"By size, the highest AFR is {ac.loc[ac.afr.idxmax(), 'afr']:.2f}% at {ac.loc[ac.afr.idxmax(), 'cap_tb']:.0f} TB and the lowest {ac.loc[ac.afr.idxmin(), 'afr']:.2f}% at {ac.loc[ac.afr.idxmin(), 'cap_tb']:.0f} TB (ranges are the error bars; compare them before reading a trend). The heat map shows the maker/age cells; n/a means too little exposure to trust.", "3. Hazard and failure rate")
+ax[1].set_title("AFR % by maker and age band"); ax[1].grid(False); plt.colorbar(im, ax=ax[1]); fig.tight_layout()
+ac_big = ac[ac.drive_days >= 100 * 365.25]
+if not len(ac_big): ac_big = ac
+rep.fig(fig, "afr_capacity_and_maker_age", f"Among sizes with at least 100 drive-years watched ({len(ac_big)} of {len(ac)} sizes), the highest AFR is {ac_big.loc[ac_big.afr.idxmax(), 'afr']:.2f}% at {ac_big.loc[ac_big.afr.idxmax(), 'cap_tb']:.0f} TB and the lowest {ac_big.loc[ac_big.afr.idxmin(), 'afr']:.2f}% at {ac_big.loc[ac_big.afr.idxmin(), 'cap_tb']:.0f} TB (ranges are the error bars; compare them before reading a trend; sizes with very few drive-years have huge bars). The heat map shows the maker/age cells; n/a means too little exposure to trust.", "3. Hazard and failure rate")
 
 # %%
 mo = days.assign(month=days.date.dt.to_period("M")).groupby("month").weight.sum() / YR
@@ -303,6 +306,7 @@ try:
     df_l = Xs.copy(); df_l["entry"], df_l["exit"], df_l["event"] = Us.age_in.to_numpy(), Us.age_out.to_numpy(), Us.event.to_numpy()
     cph = CoxPHFitter(penalizer=1e-4).fit(df_l, duration_col="exit", event_col="event", entry_col="entry")      # tiny penalty, like the ridge in the hand-written fit
     diff = float(np.max(np.abs(cph.params_.reindex(X.columns).to_numpy() - cox_s["beta"]))); print("largest coefficient difference to lifelines:", diff); rep.result("cox hand vs lifelines max abs coef diff", diff)
+    print(pd.DataFrame({"hand": cox_s["beta"], "lifelines": cph.params_.reindex(X.columns).to_numpy(), "failures in subset": [int(Us.event[Xs[c] > 0].sum()) if set(Xs[c].unique()) <= {0.0, 1.0} else -1 for c in X.columns]}, index=X.columns).round(3)); print("hand fit converged on the subset:", cox_s["converged"])
 except ImportError:
     print("lifelines is not installed here; the hand-written Cox is checked against a simulation in tests/test_smoke.py")
 except Exception as e:                                       # the cross-check is optional: a failure of the library must not stop the study
@@ -368,7 +372,7 @@ fig, ax = plt.subplots(figsize=(9, 4))
 ax.plot(curve.index, curve.values * 100, "o-", color="#c0392b", ms=3, label="failing drives"); ax.axhline(base * 100, color="#4c78a8", ls="--", label="healthy drives (weighted)")
 ax.invert_xaxis(); ax.set_xlabel("days before failure (0 = the day it failed)"); ax.set_ylabel("% with a warning counter above 0"); ax.set_title("Do the counters rise before a failure?"); ax.legend()
 two = curve[curve > 2 * base]; first_two = two.index.max() if len(two) else None
-rep.fig(fig, "warning_counters_before_failure", f"{100*base:.1f}% of healthy drive-days have one of SMART {', '.join(str(i) for i in RULE_IDS)} above zero. For failing drives the share is {100*curve.get(60, np.nan):.0f}% 60 days out, {100*curve.get(30, np.nan):.0f}% at 30 days, {100*curve.get(7, np.nan):.0f}% at 7 days, {100*curve.get(1, np.nan):.0f}% one day before and {100*curve.get(0, np.nan):.0f}% on the failure day itself. " + (f"The earliest day with a share above twice the healthy level was {int(first_two)} days before failing." if first_two is not None else "It never reaches twice the healthy level."), "5. SMART audit")
+rep.fig(fig, "warning_counters_before_failure", f"{100*base:.1f}% of healthy drive-days have one of SMART {', '.join(str(i) for i in RULE_IDS)} above zero. For failing drives the share is {100*curve.get(60, np.nan):.0f}% 60 days out, {100*curve.get(30, np.nan):.0f}% at 30 days, {100*curve.get(7, np.nan):.0f}% at 7 days, {100*curve.get(1, np.nan):.0f}% one day before and {100*curve.get(0, np.nan):.0f}% on the failure day itself. " + (f"The earliest day with a share above twice the healthy level was {int(first_two)} days before failing" + (" (the edge of the 60-day window I looked at, so the real start may be earlier)." if int(first_two) >= 60 else ".") if first_two is not None else "It never reaches twice the healthy level."), "5. SMART audit")
 H_leak = (curve.get(0, np.nan), curve.get(1, np.nan))
 
 # %% [markdown]
