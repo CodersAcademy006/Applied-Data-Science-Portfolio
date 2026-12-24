@@ -2,7 +2,7 @@
 
 About 5.8 million domestic US flights in 2015 (DOT on-time file, Kaggle `usdot/flight-delays`). An airline operations desk has to decide two hours before a flight leaves whether to rebook, hold a gate or add a crew. This study asks what a model may legitimately know at that moment and how well it does with it.
 
-**Status: code complete and smoke-tested on a small made-up frame. Full numbers: TODO-after-run (the full run happens on Kaggle). Every figure below this line is a placeholder until `reports/results.json` exists.**
+**Status: full run finished on Kaggle (all stages ok, no error cells). Numbers below come from `reports/results.json`.**
 
 **Read first (after the run):** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.
 
@@ -18,7 +18,20 @@ About 5.8 million domestic US flights in 2015 (DOT on-time file, Kaggle `usdot/f
 Every departure from ATL, ORD and DFW (weight 1) plus a random 5% of all other departures (weight 20). Chain and airport features are computed on **all** rows before sampling, so a sampled flight still knows about its unsampled earlier leg. Notebook 00 checks that the weights recover the true monthly and airport totals.
 
 ## Results in plain words
-TODO-after-run. Fill from `reports/results.json` (keys that start with `EXAM`, plus `H1` to `H12` verdict lines in notebook 01).
+Exam = November and December 2015, opened once. 193,168 sampled flights; 18.2% of them landed 15 or more minutes late.
+
+* **Late or not.** The model reaches exam AUC 0.758 (95% range 0.747 to 0.771). AUC is the chance that a random late flight gets a higher score than a random on-time one (0.5 is a coin flip). The best simple rule table, airline by hour plus a late previous leg, reaches 0.622. The gain is +0.137 (range +0.125 to +0.148) and the model came out ahead in all 200 redraws of the exam days.
+* **The champion beats the simple rival by a wide margin.** On the October tuning month logistic regression scores 0.698 and boosting 0.735, and tuning moved boosting by only 0.004. The last step up in training rows (60,000 to 400,000) adds +0.013 AUC.
+* **What carries the signal.** The previous leg of the same aircraft: adding the aircraft chain lifts schedule-only AUC (0.634) by +0.098, the airport state by +0.032. Dropping the chain costs the full model 0.080 AUC. The top feature by shuffling and by SHAP is `prev_dep_delay` (a previous leg that left late). The two rankings agree with a rank correlation of 0.68 and share 3 of their top 5.
+* **The leak.** `DEPARTURE_DELAY` alone scores AUC 0.925 and lifts the October model from 0.735 to 0.926. It does not exist at the prediction moment, so it stays out.
+* **Calibration.** The predicted late rate is 16.9% against 18.2% real, so the model is a little optimistic. Decile gaps average 1.5 points. Daily predicted and actual late rates correlate at 0.94 (0.83 for the rule); the worst day is 23 December (actual 42%, predicted 29%).
+* **Minutes late as a range.** The 10th to 90th percentile range is meant to cover 80%. After a calibration step it covers 77.6% of exam flights (it covered 71.7% before), so it still falls short. Its average width is 48 minutes.
+* **Cancellations.** The cancellation rate is 1.34%. The model has PR-AUC 0.543 (average precision for a rare event) and its riskiest 1% of flights hold 41% of the cancellations.
+* **Where the model is weaker.** It ranks flights better than the rule inside 25 of 25 busy airports and 13 of 13 big airlines, but its late-rate bias reaches -8.1 points at SLC. Gains over the rule are smallest when the previous leg had already landed (+0.022).
+* **Hypotheses.** Of 12 written before testing, 8 were confirmed. H2 (late previous leg doubles the late rate) was not: the ratio is 1.31. H4 (hubs differ by 2 points or more) was not: +1.4 points. H7 (five worst days hold 20% of cancellations) was not: 16.7%. H11 (the best single feature is an airport-state one) was not: it is `prev_dep_delay`.
+
+## Kaggle run time
+Seconds on a Kaggle CPU: data build 49, notebook 00 = 26, 01 = 62, 02 = 178, 03 = 114. Notebooks 01, 02 and 03 run above the 60 second target; 02 is the slowest by far (many model fits and the quantile models).
 
 ## Files
 | Path | What |
@@ -43,4 +56,4 @@ FLIGHTS_SAMPLE=1 python get_data.py --synthetic && FLIGHTS_SAMPLE=1 python -m py
 Smoke mode (`FLIGHTS_SAMPLE=1`) writes figures to `/tmp/flights_smoke`, never into the project. Its numbers are noise.
 
 ## Limits
-TODO-after-run (the list in notebook 03 section 7 is the starting point: one lead time, one year, no weather forecast, noise at small airports, cancellation timing assumption).
+One lead time (2 hours), one year (2015), no weather forecast as an input, noise at small airports because of the 5% sample, and the cancellation timing assumption described in notebook 03 section 7. The minutes-late range under-covers (77.6% against a target of 80%).
