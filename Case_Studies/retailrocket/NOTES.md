@@ -28,7 +28,7 @@ Other stages: data 26.9 s, pip 6.5 s, sample 2.4 s, smoke of all four notebooks 
 Speed-up candidates: notebook 02 (cache fitted models between sweeps, fewer sweep values, 2 folds in smoke), and Co-visit, the slowest single fit (29.6 s).
 
 ## Figure review of the rerun
-Checked and fixed: 66 (exam scoreboard, names no longer cut), 63 (example recommendations, cells wrap), 58 (y label fits), "Popular last 1 day" wording in legends, 32 (hit rate labels), 57 (activity), 61 (exam coverage, points readable).
+Checked and fixed: 66 (exam scoreboard, names no longer cut), 63 (example recommendations, cells wrap), 58 (y label fits), "Popular last 1 day" wording in legends, 32 (hit rate labels), 57 (activity).
 Still broken in the saved PNGs, fixed in the code after the rerun and awaiting the next run:
 - 33 and 49 recall and MRR panels: x labels of the first three models ran into each other. Labels now wrap at 10 characters in a smaller font (`V.grouped_ci` and the MRR bars).
 - 34 and 61 coverage scatter: the log axis showed a "0" tick and the labels of the three best models overlapped. Ticks are now 0.1, 1, 10; the three best points get labels on different sides; the two panels are spaced further apart so model names stay out of the left panel.
