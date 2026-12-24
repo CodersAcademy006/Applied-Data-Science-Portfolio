@@ -1,6 +1,6 @@
 """Download the Stack Overflow Developer Survey public results file (official StackExchange/Survey GitHub archive).
    python get_data.py            full file (about 120 MB) into data/survey_results_public.csv
-   python get_data.py --sample   first ~60 MB only, trimmed to complete rows (max 20,000), into data/sample.csv (Mac smoke test)
+   python get_data.py --sample   first ~45 MB only, trimmed to complete rows (max 10,000), into data/sample.csv (Mac smoke test)
 Uses curl because python urllib has SSL trouble on the Mac. No raw data is ever committed (data/ is gitignored)."""
 import csv, io, subprocess, sys
 from pathlib import Path
@@ -39,7 +39,7 @@ def trim_to_rows(src, dst, max_rows):
 
 if __name__ == "__main__":
     if "--sample" in sys.argv:
-        tmp = D / "head.tmp"; fetch(tmp, "0-60000000"); n = trim_to_rows(tmp, SAMPLE, 20000); tmp.unlink()
+        tmp = D / "head.tmp"; fetch(tmp, "0-45000000"); n = trim_to_rows(tmp, SAMPLE, 10000); tmp.unlink()
         print(f"{SAMPLE.name}: {SAMPLE.stat().st_size/1e6:.1f} MB, {n} rows"); assert n >= 1000
     else:
         if not FULL.exists(): print("source:", fetch(FULL))

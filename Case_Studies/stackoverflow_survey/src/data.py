@@ -169,12 +169,15 @@ def country_outlier_flag(t, min_n=15, z=3.5):
     return ((zz.abs() > z) & (n >= min_n)).fillna(False)
 
 
+def is_exam(resp, frac=0.2, seed=SEED):
+    """True for the rows that belong to the sealed exam. A pure function of ResponseId, so every table (salary, satisfaction) agrees on who is in the exam."""
+    h = (np.asarray(resp, dtype=np.int64) * 2654435761 + seed * 40503) % (2 ** 31 - 1)
+    return h / float(2 ** 31 - 1) < frac
+
+
 def split(d, frac_exam=0.2, seed=SEED):
-    """Fixed random split. The exam rows are used once, in notebook 03."""
-    rng = np.random.RandomState(seed)
-    ids = d.resp.values.copy(); rng.shuffle(ids)
-    exam_ids = set(ids[: int(len(ids) * frac_exam)])
-    m = d.resp.isin(exam_ids)
+    """Dev rows and exam rows. The exam rows are used once, in notebook 03."""
+    m = is_exam(d.resp.values, frac_exam, seed)
     return d[~m].copy(), d[m].copy()
 
 
