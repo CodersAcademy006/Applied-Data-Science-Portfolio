@@ -422,7 +422,7 @@
  "permutation_importance": {
   "n": 71,
   "file": "71_permutation_importance.png",
-  "takeaway": "Shuffling 'zone-to-zone geometry' hurts most (+6.82 min on the average miss), then 'hour, weekday, rush' (+1.10). The group with the smallest effect is 'airport flags' (-0.00).",
+  "takeaway": "Shuffling 'zone-to-zone geometry' hurts most (+6.82 min on the average miss), then 'hour, weekday, rush' (+1.10). The group with the smallest effect is 'airport flags' (+0.00).",
   "section": "6. Interpretation"
  },
  "shap_importance": {
