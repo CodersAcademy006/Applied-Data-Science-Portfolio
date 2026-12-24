@@ -3,7 +3,7 @@
 #
 # **The question.** In the 1994 and 1995 US Current Population Surveys, about 300,000 people answered questions about work, family and money. Can we tell from their answers who earned more than 50,000 dollars in a year, and is the answer equally fair to women and men, to different races and to different ages?
 #
-# **The twist of this data set.** Each row is one person, but the people were not sampled evenly. Every row carries an **instance weight**: the number of people in the whole US population that this one person stands for. The file's own documentation says: "to do real analysis and derive conclusions, this field must be used". So this study keeps asking one extra question at every step: does the answer change when each person counts as many people instead of one?
+# **The twist of this data set.** Each row is one person, but the people were not sampled evenly. Every row carries an **instance weight**: the number of people in the whole US population that this one person stands for. The file's own documentation says: "to do real analysis and derive conclusions, this field must be used". So this study keeps asking one extra question at every step: does the answer change when each person counts as the many people the weight says they stand for, against counting each row once?
 #
 # **How this study is organised**
 # * Part 0 (this file): read real rows and learn what the codes mean.
