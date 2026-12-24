@@ -17,19 +17,21 @@
 
 ## Findings (all from `reports/results.json`)
 - Audio-only popularity models barely beat the median rule on unseen artists (16.0 against 17.1 points typical miss, 7.9% explained). Genre adds most of the explainable part (30.2% with genre).
-- The two-step model matches the plain tree (R2 difference +0.0021, range includes zero). The notebook picked the plain tree for the exam.
+- On the exam the two-step model matches the plain tree (R2 difference +0.0021, range includes zero). On the development folds the two-step model scored slightly higher, so notebook 02 recorded it as the chosen popularity model.
 - Genre: flat boosted trees 20.7% top-1 and 47.0% top-5 on the exam, family-first 19.2% top-1; family-first minus flat is -0.015 (range -0.021 to -0.008).
-- On the development folds 69 of 114 genres had F1 under 0.1; on the exam 28 genres score under 0.05.
+- On the development folds 70 of 114 genres had F1 under 0.1; on the exam 28 genres score under 0.05.
 - Popularity importance by permutation and SHAP agree at 0.95; for genre at 0.90.
 - Same song under two ids: popularity correlates at 0.41 between the two ids, differing by 17.0 points on average. This is the noise floor for any popularity model on this file.
 
 ## What did not work
-- The two-step (hurdle) idea gave no gain; at a 0.5 cut-off its zero step recognises 0% of true zeros on the exam.
+- The two-step (hurdle) idea gave no clear gain on the exam; at a 0.5 cut-off its zero step recognises 0% of true zeros on the exam.
 - Family-first genre prediction scored below the flat model on both top-1 and top-5.
-- Tuning moved popularity R2 by only 0.026 across 12 settings and genre accuracy by about 1 point across 4 settings.
+- Tuning moved popularity R2 by only 0.032 across 12 settings and genre accuracy by about 0.8 points across 4 settings.
+
+## Run times (full data, Mac)
+Seconds per notebook from the write times of the executed notebooks: 00 not separable, 01 = 43, 02 = 145, 03 = 302. Speed-up candidate: notebook 03 (SHAP, partial dependence for 114 genres, bootstrap redraws), then 02.
 
 ## Figure problems and caption fixes
-- Caption 13 (`mi_vs_correlation`) said the two scores rank columns "almost alike" while the rank agreement was 0.22. Fixed in the source: the wording is now computed from the agreement.
-- Caption 58 (`error_zero_vs_nonzero`) said the two-step model "gives a different trade-off" while the errors were identical to one decimal. Fixed the same way.
-- Code fixed, awaiting Kaggle rerun. In `13_mi_vs_correlation` the time_signature bar had no mutual information bar. Mutual information was computed for that column and came out as zero, which draws no bar. Each bar now has its number printed (0.000 for a zero), each panel is sorted by its own score, and the caption names any column with exactly zero. The same pass fixed legends sitting on bars in figures 35, 45, 49 and 63, a clipped axis label in figure 46, the missing label on the zero-distance pair in figure 24, and the legend over the curves in figure 81.
-- `66_partial_dependence_four` and `77_genre_confidence_calibration` match their captions.
+- The figures that had layout problems (13, 24, 35, 45, 46, 49, 63, 81) now read cleanly. `66_partial_dependence_four` and `77_genre_confidence_calibration` match their captions.
+- `13_mi_vs_correlation`: the time_signature bar shows mutual information of exactly 0.000, which is odd because its rank correlation is 0.046. Cause: the estimator treated whole-number columns (explicit, mode, key, time_signature) as smooth, and ties make it report zero. Code fixed in notebook 01 (those four columns are now declared discrete), awaiting rerun. The caption of this figure and the mutual information numbers will change after the rerun.
+- Several development-fold sentences flipped between the first run and this run and are now computed from the new numbers: the learning curve for popularity has flattened (was "still rising"), the two-step model leads on the development folds, and the best and worst genres by F1 changed names (the zero-score genres are a tie, so the one named "worst" is arbitrary).

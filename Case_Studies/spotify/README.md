@@ -17,17 +17,17 @@ Exam = about 19% of rows, chosen by artist (3,504 artists the models never saw).
 
 * **Popularity from audio alone is weak.** The audio-only tree misses by 16.0 points (95% range 15.4 to 16.7) against 17.1 for always guessing the median. It explains 7.9% of the spread (range 5.9% to 10.1%). The win over the median rule is real but small, and the two ranges nearly touch.
 * **A simple rival beats the audio model, using a label.** Guessing each track's genre average misses by 12.6 points and explains 28.1%. It uses the genre label, which the audio model never sees, so it is only a reference point and could not run on new tracks. Adding genre to the tree gives 12.4 points and 30.2%, so genre carries most of what can be explained here.
-* **The two-step model (zero or not, then how high) does not beat one plain tree.** Share explained differs by +0.0021 (range -0.0014 to +0.0056), which includes zero. The zero-or-not step alone has AUC 0.688 (0.5 is a coin flip). Its errors on true zeros (32.5 points) and non-zeros (13.8) match the plain tree.
+* **The two-step model (zero or not, then how high) does not beat one plain tree.** Share explained differs by +0.0021 (range -0.0014 to +0.0056), which includes zero. The zero-or-not step alone has AUC 0.688 (0.5 is a coin flip). Its errors on true zeros (32.5 points) and non-zeros (13.8) match the plain tree. On the development folds the two-step model edged ahead, so notebook 02 chose it; the exam shows no clear difference between the two.
 * **About 70% of popularity stays unexplained** even with audio and genre (69.8%). Artist fame, playlists and release timing are candidates and none of them is in the file.
-* **The leakage check matters.** On random rows popularity share explained is 0.26 and genre accuracy 24.9%; with whole artists held out they fall to 0.04 and 13.5%.
+* **The leakage check matters.** On random rows popularity share explained is 0.26 and genre accuracy 25.0%; with whole artists held out they fall to 0.06 and 13.3%.
 * **Genre from audio is hard.** Over 114 genres the best model (flat boosted trees) gets the exact genre right for 20.7% of exam tracks (range 19.0% to 22.2%), the right genre is among its top 5 for 47.0%, and a blind guess scores 0.9%. The nearest-average-sound rule gets 13.4%. Counting any listed genre as right lifts top-1 to 26.7%.
-* **Family-first loses to flat.** The two-stage model (family, then genre) is 1.5 points worse on top-1 (range -2.1 to -0.8), so the extra structure did not help. It does train faster (7 s against 34 s).
+* **Family-first loses to flat.** The two-stage model (family, then genre) is 1.5 points worse on top-1 (range -2.1 to -0.8), so the extra structure did not help. It does train faster (4 s against 25 s).
 * **Mix-ups follow sound.** Genres that sound alike get confused more often (rank correlation -0.31 between distance and mix-up rate). The most common single mix-up is techno called minimal-techno (38%). Best genre by F1 is sleep (0.63); several genres, blues among them, score 0.00.
 * **What the models use.** For popularity, instrumentalness and then valence and acousticness lead, and permutation and SHAP agree (rank correlation 0.95). Over the 2nd to 98th percentile, danceability moves the average prediction +3.3 points, energy -2.5, loudness +1.9 and speechiness -1.7; loudness and energy overlap (Spearman 0.75), so credit is shared between them.
 * **Hypotheses.** All 12 written before testing came out supported by their computed tests. Two verdicts deserve care: H3 rests on a weak rank correlation of 0.09 and the means are not steady (tracks listed under 5 or more genres average 19.2, those listed once 32.4), and H4 only says no audio column passes 0.2 (strongest is instrumentalness at -0.12).
 
-## Kaggle run time
-Seconds on a Kaggle CPU: data 1.5, notebook 00 = 12, 01 = 67, 02 = 236, 03 = 412. Notebooks 01, 02 and 03 run above the 60 second target; 03 is the slowest (SHAP, partial dependence for 114 genres and bootstrap redraws).
+## Run time
+Full-data run on the Mac, seconds per notebook, read from the write times of the executed notebooks: 00 not separable (it includes the data load), 01 = 43, 02 = 145, 03 = 302. Notebooks 01, 02 and 03 run above the 60 second target; 03 is the slowest (SHAP, partial dependence for 114 genres and bootstrap redraws) and is the main speed-up candidate.
 
 ## Files
 | Path | What |

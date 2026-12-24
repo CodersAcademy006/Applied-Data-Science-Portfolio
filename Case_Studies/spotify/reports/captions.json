@@ -44,7 +44,7 @@
  "zero_by_genre": {
   "n": 8,
   "file": "08_zero_by_genre.png",
-  "takeaway": "Zero popularity ranges from 0.0% in comedy to 68.0% in jazz (overall 13.7%). A test of 'same zero rate in every genre' gives p below 0.0001.",
+  "takeaway": "Zero popularity ranges from 0.0% in honky-tonk to 68.0% in jazz (overall 13.7%). A test of 'same zero rate in every genre' gives p below 0.0001.",
   "section": "3. Popularity: guesses and tests"
  },
  "zero_is_artist_level": {
@@ -74,7 +74,7 @@
  "mi_vs_correlation": {
   "n": 13,
   "file": "13_mi_vs_correlation.png",
-  "takeaway": "The two scores rank the columns quite differently (rank agreement 0.22, where 1 means the same order); the biggest disagreement is acousticness. The largest mutual information is 0.066 (instrumentalness); no column stands far above the rest.",
+  "takeaway": "The two scores rank the columns quite differently (rank agreement 0.22, where 1 means the same order); the biggest disagreement is acousticness. The largest mutual information is 0.066 (instrumentalness); no column stands far above the rest. Mutual information is exactly zero for time_signature, so no bar is drawn there (the printed 0.000 marks it).",
   "section": "3. Popularity: guesses and tests"
  },
  "genre_vs_audio_explained": {
@@ -200,115 +200,115 @@
  "leak_gap": {
   "n": 34,
   "file": "34_leak_gap.png",
-  "takeaway": "The same models score R2 0.26 on random rows but 0.04 when whole artists are held out, and genre accuracy 24.9% against 13.5%. 35% of randomly chosen test rows have their song in training; with artist groups that falls to 0%. Holding out songs only (middle bar) removes part of the leak (0.07 and 21.1%).",
+  "takeaway": "The same models score R2 0.26 on random rows but 0.06 when whole artists are held out, and genre accuracy 25.0% against 13.3%. 35% of randomly chosen test rows have their song in training; with artist groups that falls to 0%. Holding out songs only (middle bar) removes part of the leak (0.07 and 21.5%).",
   "section": "6. Leakage: random split against artist split"
  },
  "what_leaks": {
   "n": 35,
   "file": "35_what_leaks.png",
-  "takeaway": "With random rows 91% of test rows have a known artist in training. Holding out songs drops the same-song share to 0% but the same-artist share stays at 89%; only the artist split gets both to 0%.",
+  "takeaway": "With random rows 91% of test rows have a known artist in training. Holding out songs drops the same-song share to 0% but the same-artist share stays at 88%; only the artist split gets both to 0%.",
   "section": "6. Leakage: random split against artist split"
  },
  "popularity_model_table": {
   "n": 36,
   "file": "36_popularity_model_table.png",
-  "takeaway": "Among audio-only models the smallest typical miss is 16.4 points (tree model, absolute miss, audio) and the best share explained is 0.047 (tree model, squared miss, audio). Always guessing the median misses by 17.8; the genre average, which uses a label, misses by 13.1. Audio alone moves the typical miss by 1.4 points from the median rule.",
+  "takeaway": "Among audio-only models the smallest typical miss is 16.4 points (tree model, absolute miss, audio) and the best share explained is 0.059 (two-step, expected value, audio). Always guessing the median misses by 17.8; the genre average, which uses a label, misses by 12.8. Audio alone moves the typical miss by 1.4 points from the median rule.",
   "section": "7. Popularity models"
  },
  "hurdle_parts": {
   "n": 37,
   "file": "37_hurdle_parts.png",
-  "takeaway": "Step 1 separates zeros from non-zeros with AUC 0.63 (0.5 would be a coin flip). On non-zero tracks the step 2 model misses by 13.8 points against 14.2 for the plain tree. At a 0.5 cut-off it catches 3% of true zeros and keeps 99% of non-zeros.",
+  "takeaway": "Step 1 separates zeros from non-zeros with AUC 0.63 (0.5 would be a coin flip). On non-zero tracks the step 2 model misses by 13.9 points against 14.2 for the plain tree. At a 0.5 cut-off it catches 3% of true zeros and keeps 99% of non-zeros.",
   "section": "7. Popularity models"
  },
  "pred_vs_true_popularity": {
   "n": 38,
   "file": "38_pred_vs_true_popularity.png",
-  "takeaway": "Predictions from audio alone are bunched in a narrow band (spread 7.8 points for the plain tree, 8.6 for the absolute-miss tree, 7.9 for the two-step) while the true values spread over 21.1. Correlation between prediction and truth: 0.26 (plain tree), 0.26 (absolute-miss tree), 0.26 (two-step).",
+  "takeaway": "Predictions from audio alone are bunched in a narrow band (spread 7.7 points for the plain tree, 8.4 for the absolute-miss tree, 7.8 for the two-step) while the true values spread over 21.1. Correlation between prediction and truth: 0.26 (plain tree), 0.27 (absolute-miss tree), 0.27 (two-step).",
   "section": "7. Popularity models"
  },
  "ceiling_ladder": {
   "n": 39,
   "file": "39_ceiling_ladder.png",
-  "takeaway": "How much of popularity can be explained, rung by rung: audio only 0.05, adding family 0.11, adding genre 0.22. Knowing the artist's other tracks lifts a random split to 0.61, yet with whole artists held out the same trick gives 0.09: that rung only works when the artist is already known. Audio alone leaves 95% of the spread unexplained.",
+  "takeaway": "How much of popularity can be explained, rung by rung: audio only 0.06, adding family 0.13, adding genre 0.29. Knowing the artist's other tracks lifts a random split to 0.61, yet with whole artists held out the same trick gives 0.12: that rung only works when the artist is already known. Audio alone leaves 94% of the spread unexplained.",
   "section": "7. Popularity models"
  },
  "feature_group_ablation": {
   "n": 40,
   "file": "40_feature_group_ablation.png",
-  "takeaway": "Removing the group 'sound' (loudness, acousticness, instrumentalness, liveness) costs 0.026 R2, the most of any group; removing 'voice' changes it by +0.004. Every change is tiny next to the whole-genre gain of 0.17.",
+  "takeaway": "Removing the group 'sound' (loudness, acousticness, instrumentalness, liveness) costs 0.023 R2, the most of any group; removing 'voice' changes it by +0.006. Every change is tiny next to the whole-genre gain of 0.23.",
   "section": "7. Popularity models"
  },
  "tuning_grid_popularity": {
   "n": 41,
   "file": "41_tuning_grid_popularity.png",
-  "takeaway": "All 12 settings land between R2 0.009 and 0.035; the best is 15 leaves, 100 rounds, 40 rows per leaf. Tuning moves the score by 0.026, a small amount next to the gap between audio-only and audio + genre in the ceiling figure.",
+  "takeaway": "All 12 settings land between R2 -0.008 and 0.024; the best is 15 leaves, 100 rounds, 40 rows per leaf. Tuning moves the score by 0.032, a small amount next to the gap between audio-only and audio + genre in the ceiling figure.",
   "section": "7. Popularity models"
  },
  "learning_curve_popularity": {
   "n": 42,
   "file": "42_learning_curve_popularity.png",
-  "takeaway": "Going from 6,260 to 12,521 training tracks moves audio-only R2 by +0.016 (to 0.047); with genre added the last step moves it +0.018. The curve is still rising, so more data would help a little.",
+  "takeaway": "Going from 6,260 to 12,521 training tracks moves audio-only R2 by +0.003 (to 0.055); with genre added the last step moves it +0.048. The curve has flattened, so more of the same data is unlikely to help.",
   "section": "7. Popularity models"
  },
  "genre_model_comparison": {
   "n": 43,
   "file": "43_genre_model_comparison.png",
-  "takeaway": "Best top-1 accuracy is 14.3% (boosted trees, flat); blind guessing gets 0.9% and the nearest-average-sound rule gets 10.4%. Top-3 reaches 27.3% and top-5 35.1%. Flat against two-step boosted trees: 14.3% against 12.8% exact, 35.1% against 34.0% top-5.",
+  "takeaway": "Best top-1 accuracy is 14.7% (boosted trees, flat); blind guessing gets 0.9% and the nearest-average-sound rule gets 11.0%. Top-3 reaches 27.6% and top-5 35.5%. Flat against two-step boosted trees: 14.7% against 13.9% exact, 35.5% against 35.0% top-5.",
   "section": "8. Genre models"
  },
  "topk_curves": {
   "n": 44,
   "file": "44_topk_curves.png",
-  "takeaway": "Allowing more guesses: the flat boosted model goes from 14.3% at k = 1 to 48.7% at k = 10 (blind guessing: 8.8%). Even ten guesses leave the true genre out for 51% of tracks.",
+  "takeaway": "Allowing more guesses: the flat boosted model goes from 14.7% at k = 1 to 48.9% at k = 10 (blind guessing: 8.8%). Even ten guesses leave the true genre out for 51% of tracks.",
   "section": "8. Genre models"
  },
  "family_accuracy_flat_vs_hier": {
   "n": 45,
   "file": "45_family_accuracy_flat_vs_hier.png",
-  "takeaway": "The family is predicted right for 36.2% of tracks by the flat model and 36.5% by the family-first model; the family-first model is ahead in 5 of 12 families. The hardest family is urban (11% flat).",
+  "takeaway": "The family is predicted right for 36.1% of tracks by the flat model and 35.8% by the family-first model; the family-first model is ahead in 6 of 12 families. The hardest family is urban (10% flat).",
   "section": "8. Genre models"
  },
  "errors_stay_in_family": {
   "n": 46,
   "file": "46_errors_stay_in_family.png",
-  "takeaway": "When the flat boosted model is wrong, 25% of the time the guess is still a genre of the true family; a random wrong guess would be 11%. The family-first model gives 27%.",
+  "takeaway": "When the flat boosted model is wrong, 25% of the time the guess is still a genre of the true family; a random wrong guess would be 11%. The family-first model gives 25%.",
   "section": "8. Genre models"
  },
  "family_confusion_cv": {
   "n": 47,
   "file": "47_family_confusion_cv.png",
-  "takeaway": "Out-of-fold family confusion for the flat model. The most common mix-up is true urban predicted as latin (20% of urban tracks); the best-recognised family is electronic (61%).",
+  "takeaway": "Out-of-fold family confusion for the flat model. The most common mix-up is true urban predicted as latin (21% of urban tracks); the best-recognised family is electronic (62%).",
   "section": "8. Genre models"
  },
  "per_genre_f1_cv": {
   "n": 48,
   "file": "48_per_genre_f1_cv.png",
-  "takeaway": "The easiest genres to recognise are sleep, comedy, grindcore (F1 0.78 to 0.66); the hardest are alternative, anime, cantopop (F1 0.00 to 0.00). 69 of 114 genres score under 0.1.",
+  "takeaway": "The easiest genres to recognise are sleep, comedy, study (F1 0.75 to 0.57); the hardest are indie, punk-rock, latin (F1 0.00 to 0.00). 70 of 114 genres score under 0.1.",
   "section": "8. Genre models"
  },
  "tuning_grid_genre": {
   "n": 49,
   "file": "49_tuning_grid_genre.png",
-  "takeaway": "Across 4 settings each, flat scores 11.0% to 12.1% and family-first 9.8% to 11.8%. The best cell is flat, 7 leaves, 80 rounds (12.1%).",
+  "takeaway": "Across 4 settings each, flat scores 12.6% to 13.4% and family-first 11.0% to 12.6%. The best cell is flat, 7 leaves, 80 rounds (13.4%).",
   "section": "8. Genre models"
  },
  "feature_group_ablation_genre": {
   "n": 50,
   "file": "50_feature_group_ablation_genre.png",
-  "takeaway": "For genre, removing 'sound' (loudness, acousticness, instrumentalness, liveness) costs 2.1% accuracy, the most of any group; removing 'voice' costs 0.9%. The full random forest scores 12.4%.",
+  "takeaway": "For genre, removing 'rhythm' (danceability, tempo, time_signature) costs 1.8% accuracy, the most of any group; removing 'voice' costs 0.6%. The full random forest scores 12.9%.",
   "section": "8. Genre models"
  },
  "learning_curve_genre": {
   "n": 51,
   "file": "51_learning_curve_genre.png",
-  "takeaway": "Doubling the training rows from 4,523 to 9,046 moves top-1 accuracy from 10.1% to 14.4% (+4.3%). Still climbing: the final model trains on all dev artists for that reason.",
+  "takeaway": "Doubling the training rows from 4,523 to 9,046 moves top-1 accuracy from 10.5% to 14.9% (+4.4%). Still climbing: the final model trains on all dev artists for that reason.",
   "section": "8. Genre models"
  },
  "training_time_genre": {
   "n": 52,
   "file": "52_training_time_genre.png",
-  "takeaway": "Cost matters too: nearest average sound takes 0 s and logistic regression takes 17 s for the three folds. The best model is boosted trees, flat at 14.3% top-1.",
+  "takeaway": "Cost matters too: nearest average sound takes 0 s and boosted trees, flat takes 7 s for the three folds. The best model is boosted trees, flat at 14.7% top-1.",
   "section": "8. Genre models"
  },
  "exam_popularity_scores": {
@@ -410,7 +410,7 @@
  "hier_vs_flat_exam": {
   "n": 69,
   "file": "69_hier_vs_flat_exam.png",
-  "takeaway": "Family-first minus flat on the exam: top-1 -0.015 (95% range -0.021 to -0.008) and top-5 -0.010 (range -0.021 to -0.000). The top-1 range excludes zero; training took 7 s for family-first and 34 s for flat.",
+  "takeaway": "Family-first minus flat on the exam: top-1 -0.015 (95% range -0.021 to -0.008) and top-5 -0.010 (range -0.021 to -0.000). The top-1 range excludes zero; training took 4 s for family-first and 25 s for flat.",
   "section": "12. Final exam: genre"
  },
  "topk_curve_exam": {
@@ -428,7 +428,7 @@
  "per_genre_f1_exam": {
   "n": 72,
   "file": "72_per_genre_f1_exam.png",
-  "takeaway": "All 114 genres ranked. Best: sleep, comedy, study (F1 0.63 to 0.60). Worst: blues, electro, groove (F1 0.00 to 0.00). 28 genres score under 0.05 and 23 score above 0.3.",
+  "takeaway": "All 114 genres ranked. Best: sleep, comedy, study (F1 0.63 to 0.60). Worst: indie, rock, swedish (F1 0.00 to 0.00). 28 genres score under 0.05 and 23 score above 0.3.",
   "section": "12. Final exam: genre"
  },
  "family_confusion_exam": {

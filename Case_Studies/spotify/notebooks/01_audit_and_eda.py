@@ -158,7 +158,7 @@ rep.fig(fig, "hexbin_popularity_vs_audio", f"The red averages stay within a narr
 # %%
 from sklearn.feature_selection import mutual_info_regression
 d = tr[AUDIO].fillna(tr[AUDIO].median()).sample(min(15000, len(tr)), random_state=0)
-mi = pd.Series(mutual_info_regression(d, tr.loc[d.index, "popularity"], random_state=0, n_neighbors=5), index=AUDIO).sort_values()
+mi = pd.Series(mutual_info_regression(d, tr.loc[d.index, "popularity"], random_state=0, n_neighbors=5, discrete_features=[c in ("explicit", "mode", "key", "time_signature") for c in AUDIO]), index=AUDIO)   # whole-number columns are told apart from smooth ones, otherwise the estimator reports exactly zero for ties.sort_values()
 cmp_ = pd.DataFrame({"rank correlation (size)": rs.abs(), "mutual information": mi}).loc[mi.index]
 # each panel is sorted by its own score (largest at the top) so the two orders can be compared by eye
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
