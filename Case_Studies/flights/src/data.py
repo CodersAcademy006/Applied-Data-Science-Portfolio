@@ -11,6 +11,7 @@ DATA = ROOT / "data"
 SMOKE = os.environ.get("FLIGHTS_SAMPLE") == "1"          # tiny made-up frame, code check only
 _p = "smoke_" if SMOKE else ""
 SAMPLE, POP, JUNK = DATA / f"{_p}flights_sample.parquet", DATA / f"{_p}population.json", DATA / f"{_p}junk_codes.parquet"
+MODELS = DATA / ("smoke_models" if SMOKE else "models")        # cached fitted models (not committed)
 AIRPORTS_F, AIRLINES_F = DATA / f"{_p}airports.parquet", DATA / f"{_p}airlines.parquet"
 HUBS = ["ATL", "ORD", "DFW"]                              # every departure from these is kept in the sample
 RATE = float(os.environ.get("FLIGHTS_RATE", "0.05"))      # share of all other departures kept

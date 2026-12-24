@@ -8,7 +8,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 SEED = 42
 NJ = int(os.environ.get("FLIGHTS_JOBS", "2"))
 SMOKE = os.environ.get("FLIGHTS_SAMPLE") == "1"
-CV_CAP = 3000 if SMOKE else int(os.environ.get("FLIGHTS_CV_CAP", "90000"))          # rows per training fold during experiments
+CV_CAP = 3000 if SMOKE else int(os.environ.get("FLIGHTS_CV_CAP", "60000"))          # rows per training fold during experiments
 FINAL_CAP = 6000 if SMOKE else int(os.environ.get("FLIGHTS_FINAL_CAP", "400000"))    # rows for the final fits
 TREES = 30 if SMOKE else 200
 BASE = dict(n_estimators=TREES, learning_rate=0.08, num_leaves=31, min_child_samples=80, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,

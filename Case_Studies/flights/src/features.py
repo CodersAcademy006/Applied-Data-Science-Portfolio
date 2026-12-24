@@ -77,6 +77,19 @@ def rule_quantiles_apply(df, tab, keys, min_n=30):
     return np.column_stack([np.where(ok, out[q].reindex(idx).to_numpy(), allq[i]) for i, q in enumerate(out)])
 
 
+RULES = {"R0 overall rate": None, "R1 hour": ["hour"], "R2 airline": ["airline"], "R3 departure airport": ["origin"], "R4 airline and hour": ["airline", "hour"]}
+def rule_scores(train, test):
+    """All simple rules fitted on `train`, scored on `test`. R6 adds a bump when the aircraft's previous leg is known to be 30+ minutes late."""
+    out = {}
+    out["R0 overall rate"] = np.full(len(test), train.y15.mean())
+    for name, keys in RULES.items():
+        if keys: t, g0 = rule_fit(train, keys); out[name] = rule_apply(test, t, g0, keys)
+    rt = train.assign(route=train.origin.astype(str) + "-" + train.dest.astype(str)); te = test.assign(route=test.origin.astype(str) + "-" + test.dest.astype(str))
+    t, g0 = rule_fit(rt, ["route"]); out["R5 route"] = rule_apply(te, t, g0, ["route"])
+    bump = ((test.prev_dep_delay >= 30) | (test.prev_arr_delay >= 30)).to_numpy() * 0.35
+    out["R6 airline-hour + late previous leg"] = np.clip(out["R4 airline and hour"] + bump, 0, 1)
+    return out
+
 def weighted_mean(x, w):
     x, w = np.asarray(x, float), np.asarray(w, float); m = np.isfinite(x)
     return float((x[m] * w[m]).sum() / w[m].sum()) if m.any() else np.nan
