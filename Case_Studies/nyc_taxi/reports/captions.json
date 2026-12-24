@@ -74,7 +74,7 @@
  "before_after": {
   "n": 13,
   "file": "13_before_after.png",
-  "takeaway": "After cleaning, trip minutes run from 1.0 to 179 and fares from $0.01 to $999. The tails that remain are long (the 99th percentile is 57 minutes). The right panel clips fares at $120, so the last bar piles up everything above it. No rule calls a high fare impossible, so those trips were kept; check them before using fares for money decisions.",
+  "takeaway": "After cleaning, trip minutes run from 1.0 to 179 and fares from $0.01 to $999. The tails that remain are long (the 99th percentile is 57 minutes). The right panel clips fares at $120; 168 cleaned trips pay more than that and were kept because no rule calls a high fare impossible, so check them before using fares for money decisions.",
   "section": "1. Validity rules"
  },
  "hypotheses_scoreboard": {
@@ -98,7 +98,7 @@
  "map_tip": {
   "n": 17,
   "file": "17_map_tip.png",
-  "takeaway": "Median card tip share runs from 14.9% (Old Astoria) to 20.0% (Baisley Park), a spread of 5.1 percentage points across zones. The colour scale only covers the 5th to 95th percentile (about 19.6% to 20.0%), so the map looks almost one colour: most riders press the 20% button in every zone. 99% of zones have a median within one point of the 20% button.",
+  "takeaway": "Median card tip share runs from 14.9% (Old Astoria) to 20.0% (Baisley Park), a spread of 5.1 percentage points across the 90 zones with at least 30 card trips. The colour scale only covers the 5th to 95th percentile (19.6% to 20.0%), so the map looks almost one colour: most riders press the 20% button in every zone. 99% of zones have a median within one point of the 20% button.",
   "section": "2. Maps and flows"
  },
  "heat_borough_hour": {
@@ -338,7 +338,7 @@
  "map_error": {
   "n": 57,
   "file": "57_map_error.png",
-  "takeaway": "Largest average miss: Sunnyside (6.5 min over 43 trips). Smallest: Stuy Town/Peter Cooper Village (2.4 min). Zones with under 30 exam trips are grey (84 of 147). The colour scale stops at the 95th percentile (about 5.1 min), so zones above it all show the darkest red.",
+  "takeaway": "Largest average miss: Sunnyside (6.5 min over 43 trips). Smallest: Stuy Town/Peter Cooper Village (2.4 min). Zones with under 30 exam trips are grey (84 of 147). The colour scale stops at the 95th percentile (5.1 min), so zones above it all show the darkest red.",
   "section": "2. Where the errors live"
  },
  "map_bias": {
@@ -380,7 +380,7 @@
  "exam_coverage": {
   "n": 64,
   "file": "64_exam_coverage.png",
-  "takeaway": "On the exam week the 10th-to-90th range covers 77.0% of trips (95% range 76.7 to 77.3; target 80%) with a mean width of 9.6 minutes. A one-size band would cover 77.5% with width 11.2. Coverage by hour runs from 74% to 81%. The whole 95% range sits below the 80% target, so the ranges are a little too narrow.",
+  "takeaway": "On the exam week the 10th-to-90th range covers 77.0% of trips (95% range 76.7 to 77.3; target 80%) with a mean width of 9.6 minutes. A one-size band would cover 77.5% with width 11.2. Coverage by hour runs from 74% to 81%. The whole range sits below the 80% target, so the ranges are a little too narrow.",
   "section": "3. Duration ranges"
  },
  "coverage_by_actual": {
@@ -392,13 +392,13 @@
  "exam_tip": {
   "n": 66,
   "file": "66_exam_tip.png",
-  "takeaway": "Boosted trees miss card tip share by 4.03 points (3.99 to 4.08) against 4.04 for the same guess; the paired gap is -0.02 points (-0.02 to -0.02). Within 2 points: 57% against 57%. The paired range excludes zero, yet the gain is only 0.4% of the flat guess, which is negligible in practice: the model barely beats guessing the same share for everyone.",
+  "takeaway": "Boosted trees miss card tip share by 4.03 points (3.99 to 4.08) against 4.04 for the same guess; the paired gap is -0.02 points (-0.02 to -0.02). Within 2 points: 57% against 57%. The paired range excludes zero, yet the gain is only 0.4% of the flat guess, which is negligible in practice.",
   "section": "4. Exam: tips"
  },
  "tip_reliability": {
   "n": 67,
   "file": "67_tip_reliability.png",
-  "takeaway": "Predicted tip share across deciles spans only 0.5 points (from 19.5% to 20.0%) while actual means span 1.1 points. Predictions track the actual means (correlation of the ten points +0.79). The predicted spread is small next to the real spread of tips (the screen buttons), so the model carries little signal about the next tip. The mean actual points sit about 2 points under the diagonal (17% to 18% against predictions near 20%) while the median points sit on it: the model aims at the typical tip near the 20% button, so it sits above the mean.",
+  "takeaway": "Predicted tip share across deciles spans only 0.5 points (from 19.5% to 20.0%) while actual means span 1.1 points. Predictions track the actual means (correlation of the ten points +0.79). The predicted spread is small next to the real spread of tips (the screen buttons), so the model carries little signal about the next tip. Over all exam card trips it averages 19.9% against an actual mean of 17.9%: it aims at the typical tip near the 20% button, so it sits above the mean while the median points sit on the line.",
   "section": "4. Exam: tips"
  },
  "exam_fare": {
@@ -422,7 +422,7 @@
  "permutation_importance": {
   "n": 71,
   "file": "71_permutation_importance.png",
-  "takeaway": "Shuffling 'zone-to-zone geometry' hurts most (+6.82 min on the average miss), then 'hour, weekday, rush' (+1.10). The group with the smallest effect is 'airport flags' (0.00).",
+  "takeaway": "Shuffling 'zone-to-zone geometry' hurts most (+6.82 min on the average miss), then 'hour, weekday, rush' (+1.10). The group with the smallest effect is 'airport flags' (-0.00).",
   "section": "6. Interpretation"
  },
  "shap_importance": {
@@ -476,7 +476,7 @@
  "summary_table": {
   "n": 80,
   "file": "80_summary_table.png",
-  "takeaway": "Exam-week results in one table: Duration, at booking: worked; Duration, after the ride: better than booking, but unavailable at booking; Duration range: a little too narrow (77.0% against 80%); Tip share (card): gain too small to matter (4.03 against 4.04 points); Fare, formula against model: model adds value, and a refit line gets 89% of that gain.",
+  "takeaway": "Exam-week results in one table: Duration, at booking: worked; Duration, after the ride: better than booking, but unavailable at booking; Duration range: a little too narrow; Tip share (card): gain too small to matter; Fare, formula against model: model adds value; a refit line gets 89% of that gain.",
   "section": "7. Summary"
  }
 }

@@ -22,8 +22,8 @@ Numbers come from the full Kaggle run (`reports/results.json`). Sample: 716,658 
 - **Tip share (card payers).** The cash trap is real: averaging over all payers gives 15.05% and card payers alone give 17.97%. The trees miss by 4.03 points against 4.04 for the same guess for everyone, a gain of 0.4% that is statistically clear and negligible in practice. Predictions pile up near the 20% button.
 - **Fare.** The published meter formula misses by $1.55. A plain refit line (base, mile, minute) misses by $0.56. Formula plus trees on the leftover misses by $0.44 (paired gap to the formula -$1.11). The refit line therefore gets about 89% of the gain a tree model gives, so the trees add a modest amount on top of a simple rival. Flat-fare JFK trips are best predicted as $70.
 - **Interpretation.** Permutation importance and SHAP both rank zone-to-zone geometry first and agree on the order of the six feature groups (rank correlation 1.00).
-- **Kaggle time.** Data 4 s, notebook 0 16 s, notebook 1 36 s, notebook 2 103 s, notebook 3 95 s, report 8 s, whole run 415 s. Notebooks 2 and 3 are above the 60 s target.
-- **Needs a rerun for looks only.** Figure 31 (bars for cash, dispute and no charge are zero and had no labels) and figure 80 (table text was clipped) were fixed in code after the run; the captions were corrected by hand in `reports/captions.json`.
+- **Kaggle time.** Data 4 s, notebook 0 17 s, notebook 1 37 s, notebook 2 108 s, notebook 3 99 s, report 8 s, whole run 433 s. Notebooks 2 and 3 are above the 60 s target (speed-up candidates are listed in NOTES.md).
+- **Still open for looks only.** Figure 14 (long text in two table rows runs past the edge) and the figure 71 caption ("-0.00") are fixed in the notebook code and wait for the next run.
 
 ## Run it
 - `python get_data.py --sample` (20,000 rows read over HTTP range requests, for a smoke test), then `python -m pytest tests`.

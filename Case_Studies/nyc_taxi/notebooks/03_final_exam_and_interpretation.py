@@ -314,7 +314,7 @@ display(pi)
 fig, ax = plt.subplots(figsize=(8, 3.8)); p2 = pi.iloc[::-1]
 ax.barh(p2.feature, p2.loss, xerr=np.clip(p2["std"], 0, None), color="#4472c4", capsize=3); ax.set_xlabel("minutes added to the average miss when the group is shuffled"); ax.set_title("Permutation importance (exam sample, 3 shuffles)")
 rep.result("permutation top group", pi.feature.iloc[0]); rep.result("permutation top group loss min", round(float(pi.loss.iloc[0]), 3))
-rep.fig(fig, "permutation_importance", f"Shuffling '{pi.feature.iloc[0]}' hurts most ({pi.loss.iloc[0]:+.2f} min on the average miss), then '{pi.feature.iloc[1]}' ({pi.loss.iloc[1]:+.2f}). The group with the smallest effect is '{pi.feature.iloc[-1]}' ({pi.loss.iloc[-1]:+.2f}).", S6)
+rep.fig(fig, "permutation_importance", f"Shuffling '{pi.feature.iloc[0]}' hurts most ({pi.loss.iloc[0]:+.2f} min on the average miss), then '{pi.feature.iloc[1]}' ({pi.loss.iloc[1]:+.2f}). The group with the smallest effect is '{pi.feature.iloc[-1]}' ({pi.loss.iloc[-1] + 0.0 if abs(pi.loss.iloc[-1]) >= .005 else 0:+.2f}).", S6)
 
 # %%
 sh = ex.sample(min(len(ex), 20000), random_state=1); Xh = F.as_model_frame(sh, F.BOOK)

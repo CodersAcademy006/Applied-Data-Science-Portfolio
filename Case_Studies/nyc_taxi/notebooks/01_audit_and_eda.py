@@ -188,8 +188,9 @@ for t, v, _ in SCORE: rep.result(f"hypothesis {t}", v)
 
 # %%
 fig, ax = plt.subplots(figsize=(11, 5.2)); ax.axis("off")
-tab = ax.table(cellText=[[t, v, x] for t, v, x in SCORE], colLabels=["", "verdict", "numbers from the data"], loc="center", cellLoc="left", colWidths=[.05, .12, .83])
-tab.auto_set_font_size(False); tab.set_fontsize(8); tab.scale(1, 1.9)
+import textwrap
+tab = ax.table(cellText=[[t, v, textwrap.fill(x, 95)] for t, v, x in SCORE], colLabels=["", "verdict", "numbers from the data"], loc="center", cellLoc="left", colWidths=[.05, .12, .83])
+tab.auto_set_font_size(False); tab.set_fontsize(8); tab.scale(1, 2.6)
 for (r, c), cell in tab.get_celld().items():
     if r > 0 and c == 1: cell.set_facecolor("#d9ead3" if cell.get_text().get_text() == "confirmed" else "#f4cccc")
 nconf = sum(v == "confirmed" for _, v, _ in SCORE)
