@@ -50,3 +50,6 @@ python get_data.py
 python -m pytest -q tests
 ```
 Full run: `kaggle/runner.py` (a private Kaggle script kernel) clones the branch, smoke-runs every notebook, runs them in full and builds the report.
+
+## Where this was last run
+Where this study was last run and with which library versions was not recorded. `reports/environment.json` says so.
