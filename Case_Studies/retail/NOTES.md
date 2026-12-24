@@ -61,3 +61,6 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 - I wrote guesses before looking, and two of them were wrong (Saturday orders, the size of the leakage gap).
 - The CLV formula lost to the naive rule, and my recalibration made calibration worse. I kept both results and the simpler choices.
 - The headline gain over a "most orders" rule is statistically real and small in business terms.
+
+## Figure layout fixes
+- Code fixed, awaiting Kaggle rerun. Fixed in the notebook sources: the empty negative half on the SHAP dependence axes (figure 51), partial dependence curves squeezed into a sliver by far-out customers (figure 52), long rule names sitting on the left panel and a legend over the lines in figure 33, value labels sitting on error whiskers (figures 32 and 40), overlapping tick numbers in figure 17.

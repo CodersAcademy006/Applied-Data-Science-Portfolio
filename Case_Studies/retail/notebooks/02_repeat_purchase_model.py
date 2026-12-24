@@ -101,7 +101,7 @@ with stage("random vs time", 600):
     tcv = cv_table(hgb, data, FEATS, folds)
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.bar(["random 5-fold\n(looks at the future)", "time-ordered\n(honest)"], [np.mean(rnd), tcv.auc.mean()], color=["#c0504d", "#4c78a8"], yerr=[np.std(rnd), tcv.auc.std()], capsize=6)
-for i, v in enumerate([np.mean(rnd), tcv.auc.mean()]): ax.text(i, v + .005, f"{v:.3f}", ha="center")
+for i, (v, e_) in enumerate(zip([np.mean(rnd), tcv.auc.mean()], [np.std(rnd), tcv.auc.std()])): ax.text(i, v + e_ + .006, f"{v:.3f}", ha="center")  # above the whisker
 ax.set_ylim(.5, 1); ax.set_ylabel("AUC (0.5 = coin flip, 1 = perfect)")
 leak_gap = np.mean(rnd) - tcv.auc.mean()
 rep.fig(fig, "random_vs_time_split", (f"The same model scores AUC {np.mean(rnd):.3f} with a random split and {tcv.auc.mean():.3f} with time-ordered checks, a gap of {leak_gap:+.3f}. " + ("The honest number is the lower one. " if leak_gap > 0 else "Here the random split is not higher, so leakage is not visible in this run. ") + "Error bars are the spread across folds."), "7. Honest validation and baselines")
@@ -129,8 +129,8 @@ bsum.round(3)
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(13, 4))
 for name, g in bt.groupby("model"): ax[0].plot(g.val_cutoff.dt.strftime("%b %y"), g.auc, marker="o", label=name)
-ax[0].set_ylabel("AUC"); ax[0].set_xlabel("test cutoff"); ax[0].legend(fontsize=7); plt.setp(ax[0].get_xticklabels(), rotation=60, ha="right", fontsize=8); ax[0].set_title("Baseline AUC at each test cutoff")
-sns.boxplot(data=bt, y="model", x="auc", ax=ax[1], order=list(bsum.index)); ax[1].set_xlabel("AUC across test cutoffs"); ax[1].set_ylabel(""); ax[1].tick_params(axis="y", labelsize=7)
+ax[0].set_ylabel("AUC"); ax[0].set_xlabel("test cutoff"); ax[0].legend(fontsize=7, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.3), frameon=False); plt.setp(ax[0].get_xticklabels(), rotation=60, ha="right", fontsize=8); ax[0].set_title("Baseline AUC at each test cutoff")
+sns.boxplot(data=bt, y="model", x="auc", ax=ax[1], order=list(bsum.index)); ax[1].set_xlabel("AUC across test cutoffs"); ax[1].set_ylabel(""); ax[1].tick_params(axis="y", labelsize=7); ax[1].set_yticklabels(["\n".join(__import__("textwrap").wrap(t.get_text(), 22)) for t in ax[1].get_yticklabels()]); fig.subplots_adjust(wspace=.5)  # long rule names sat on the left panel
 best_b = bsum.index[0]
 rep.fig(fig, "baselines", f"The best simple rule is '{best_b}' with a mean AUC of {bsum.auc.iloc[0]:.3f}; the others reach {bsum.auc.iloc[1]:.3f} and {bsum.auc.iloc[2]:.3f}. A model that cannot beat {bsum.auc.iloc[0]:.3f} adds nothing.", "7. Honest validation and baselines")
 rep.result("baseline best rule", best_b); rep.result("baseline best mean AUC", round(float(bsum.auc.iloc[0]), 4))

@@ -84,7 +84,7 @@ labs = ["development CV\n(part 2)", "exam"]
 ax.bar([0, 1], [cv_auc, ex["auc"]], color=["#9ecae1", "#4c78a8"], width=.55, yerr=[[0, ex["auc"] - lo], [0, hi - ex["auc"]]], capsize=6)
 ax.bar([2.1, 3.1], [bsl_cv, b_auc[rule]], color=["#c9c9c9", "#7f7f7f"], width=.55)
 ax.set_xticks([0, 1, 2.1, 3.1]); ax.set_xticklabels(["model: dev CV", "model: exam", f"'{rule[:18]}':\ndev CV", f"'{rule[:18]}':\nexam"], fontsize=8)
-for x_, v in zip([0, 1, 2.1, 3.1], [cv_auc, ex["auc"], bsl_cv, b_auc[rule]]): ax.text(x_, v + .004, f"{v:.3f}", ha="center")
+for x_, v, up_ in zip([0, 1, 2.1, 3.1], [cv_auc, ex["auc"], bsl_cv, b_auc[rule]], [0, hi - ex["auc"], 0, 0]): ax.text(x_, v + up_ + .006, f"{v:.3f}", ha="center")  # above the whisker
 ax.set_ylim(.5, 1); ax.set_ylabel("AUC")
 rep.fig(fig, "exam_vs_cv", f"On the final exam the model scores AUC {ex['auc']:.3f} (95% range {lo:.3f} to {hi:.3f} from {len(boot)} bootstrap redraws) against {cv_auc:.3f} in development. The best simple rule scores {b_auc[rule]:.3f} on the exam and {bsl_cv:.3f} in development.", "9. Final exam")
 rep.result("EXAM AUC 95% low", round(float(lo), 4)); rep.result("EXAM AUC 95% high", round(float(hi), 4))
@@ -249,10 +249,10 @@ rep.result("top feature by mean |SHAP|", ms.index[0])
 c0 = ms.index[0]; i0 = FEATS.index(c0)
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 ax[0].scatter(Xs[c0], sv.values[:, i0], s=10, alpha=.5); ax[0].axhline(0, color="k", lw=.8); ax[0].set_xlabel(NICE[c0]); ax[0].set_ylabel("push on predicted chance"); ax[0].set_title(f"SHAP dependence: {NICE[c0]}")
-if c0 in ("recency", "tenure", "monetary", "rev_90", "frequency"): ax[0].set_xscale("symlog")
+if c0 in ("recency", "tenure", "monetary", "rev_90", "frequency"): ax[0].set_xscale("log" if Xs[c0].min() > 0 else "symlog", **({} if Xs[c0].min() > 0 else {"linthresh": 1}))  # a symlog axis drew an empty negative half
 c1 = ms.index[1]; i1 = FEATS.index(c1)
 ax[1].scatter(Xs[c1], sv.values[:, i1], s=10, alpha=.5, color="C1"); ax[1].axhline(0, color="k", lw=.8); ax[1].set_xlabel(NICE[c1]); ax[1].set_title(f"SHAP dependence: {NICE[c1]}")
-if c1 in ("recency", "tenure", "monetary", "rev_90", "frequency"): ax[1].set_xscale("symlog")
+if c1 in ("recency", "tenure", "monetary", "rev_90", "frequency"): ax[1].set_xscale("log" if Xs[c1].min() > 0 else "symlog", **({} if Xs[c1].min() > 0 else {"linthresh": 1}))
 lowv, highv = Xs[c0].quantile(.1), Xs[c0].quantile(.9)
 sl = sv.values[Xs[c0].values <= lowv, i0].mean(); sh = sv.values[Xs[c0].values >= highv, i0].mean()
 rep.fig(fig, "shap_dependence", f"For '{NICE[c0]}', customers in the lowest 10% of values (at most {lowv:,.0f}) get an average push of {sl:+.3f} and those in the top 10% (at least {highv:,.0f}) get {sh:+.3f}. Wide vertical spread at one value means other features change the effect.", "12. What the model learned")
@@ -267,7 +267,7 @@ fig, ax = plt.subplots(1, 4, figsize=(16, 3.8)); ends = {}
 for a_, c in zip(ax, top4):
     r = partial_dependence(model, Xp, [c], grid_resolution=30, kind="average")
     gv, av = r["grid_values"][0], r["average"][0]; a_.plot(gv, av * 100, lw=2); a_.set_xlabel(NICE[c]); a_.set_ylabel("average predicted chance (%)")
-    sns.rugplot(Xp[c], ax=a_, height=.04, alpha=.2, color="k"); ends[c] = (gv[0], av[0], gv[-1], av[-1])
+    sns.rugplot(Xp[c], ax=a_, height=.04, alpha=.2, color="k"); a_.set_xlim(gv[0], gv[-1]); ends[c] = (gv[0], av[0], gv[-1], av[-1])
 c = top4[0]
 rep.fig(fig, "partial_dependence", f"Sweeping '{NICE[c]}' from {ends[c][0]:,.0f} to {ends[c][2]:,.0f} moves the average predicted chance of returning from {100*ends[c][1]:.0f}% to {100*ends[c][3]:.0f}%. The small ticks at the bottom show where customers actually are, so ignore the parts of a curve with no ticks.", "12. What the model learned")
 

@@ -277,7 +277,7 @@ R = rfm(sales, snap)
 cols = ["recency", "frequency", "monetary"]
 fig, ax = plt.subplots(1, 3, figsize=(14, 3.6))
 for a_, c, lab in zip(ax, cols, ["days since last order", "number of orders", "total spend (pounds)"]):
-    a_.hist(R[c], bins=60); a_.set_xlabel(lab); a_.set_ylabel("customers")
+    a_.hist(R[c], bins=60); a_.set_xlabel(lab); a_.set_ylabel("customers"); a_.ticklabel_format(axis="x", style="plain"); plt.setp(a_.get_xticklabels(), rotation=30, ha="right")
 rep.fig(fig, "rfm_raw_distributions", f"The raw RFM numbers are lopsided: {100*(R.frequency<=3).mean():.0f}% of customers have 3 orders or fewer while the busiest has {int(R.frequency.max())}, and total spend runs up to {R.monetary.max():,.0f} pounds with a median of {R.monetary.median():,.0f}.", "3. Customer groups (RFM + clustering)")
 
 # %% [markdown]
