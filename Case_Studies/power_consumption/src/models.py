@@ -80,3 +80,9 @@ def conformal_halfwidth(abs_resid, level):
 def coverage(y, lo, hi):
     y = np.asarray(y)
     return float(np.mean((y >= np.asarray(lo)) & (y <= np.asarray(hi))))
+
+
+def hgb(depth=3, lr=0.05, loss="squared_error", leaf=20, iters=200, quantile=None):
+    """Gradient boosting with the knobs I tune. Passing quantile gives a model that predicts that share of the distribution (for intervals)."""
+    kw = dict(max_depth=depth, learning_rate=lr, max_iter=iters, min_samples_leaf=leaf, random_state=SEED)
+    return HistGradientBoostingRegressor(loss="quantile", quantile=quantile, **kw) if quantile is not None else HistGradientBoostingRegressor(loss=loss, **kw)

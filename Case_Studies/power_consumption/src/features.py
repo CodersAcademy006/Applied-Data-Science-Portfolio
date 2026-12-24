@@ -50,9 +50,10 @@ def daily_features(daily, h=1):
 def groups(h=1):
     w = weekly_lag(h)
     cal = [f"dow{k}" for k in range(7)] + ["weekend", "sin_year", "cos_year", "sin_year2", "cos_year2"]
+    recent = [f"lag{h}", f"lag{h+1}", f"lag{h+2}"]
     return {
-        "recent days": [f"lag{h}", f"lag{h+1}", f"lag{h+2}"],
-        "same weekday": [f"lag{w}", f"lag{w+7}", "weekday_mean4"],
+        "recent days": recent,
+        "same weekday": [c for c in (f"lag{w}", f"lag{w+7}") if c not in recent] + ["weekday_mean4"],
         "rolling averages": ["roll7", "roll28", "roll7_std"],
         "same day last year": ["lag364"],
         "calendar": cal,
