@@ -1,6 +1,6 @@
 # Notes: Census-Income (KDD)
 
-Written decisions and guards. Result sentences are added after the Kaggle run (TODO-after-run) and each is checked against its figure.
+Written decisions and guards. Each result sentence was checked against its figure after the Kaggle run.
 
 ## Decisions
 * Official train file = development data. Official test file = exam, opened once in part 3.
