@@ -61,3 +61,6 @@ Environment switches: `CRITEO_KEEP` (sample size, default 1,500,000), `CRITEO_TU
 - Conversions are rare, so every conversion result carries wide ranges, and the study says so each time.
 - The money story rests on assumed costs and values. Break-even logic is shown for a sweep of costs.
 - Exposure (whether a treated user really saw an ad) is decided after assignment and is never a model input. The study reports the assigned-group (intention-to-treat) effect.
+
+## Where this was last run
+Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
