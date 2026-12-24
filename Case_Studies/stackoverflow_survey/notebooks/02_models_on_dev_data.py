@@ -232,7 +232,7 @@ last = LC.mae.iloc[-2] - LC.mae.iloc[-1]
 rep.fig(fig, "learning_curve", f"Going from {int(LC.n.iloc[0]):,} to {int(LC.n.iloc[-1]):,} training rows lowers the miss from {LC.mae.iloc[0]:.3f} to {LC.mae.iloc[-1]:.3f}; the last step alone ({int(LC.n.iloc[-2]):,} to {int(LC.n.iloc[-1]):,}) lowers it by {last:.3f}. {'The curve is still dropping, so more responses would help.' if last > LC.sd.iloc[-1] else 'The curve has flattened, so more of the same data would not help much.'}", SEC)
 
 # %% [markdown]
-# ## A6. Quantile regression: honest ranges, not only a single number
+# ## A6. Quantile regression: honest ranges around the single number
 # **Why:** "you will earn 85,000" is a false promise. A range should say where most people with this profile land. First a linear quantile model, whose slopes show whether experience matters more at the top than at the bottom. Then boosted-tree quantile models with conformal calibration, checked for whether the stated 80% range really holds 80%.
 
 # %%

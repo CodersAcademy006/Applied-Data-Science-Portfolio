@@ -26,17 +26,19 @@ This is a survey, so the interesting work is in the survey craft, and a bigger m
 The split is a fixed rule on `ResponseId` (80% dev, 20% exam). Every figure goes through `reportkit` with a takeaway built from computed numbers. `build_report.py` writes `reports/report.html` and `reports/report.pdf`.
 
 ## Results
-TODO-after-run: the lead fills this table from `reports/results.json` after the full run. No number is written here before it is computed.
+All values come from `reports/results.json`. Ranges are 90% bootstrap ranges on the untouched exam.
 
 | Item | Value |
 |---|---|
-| Responses in the file | TODO-after-run |
-| Share with a usable pay figure | TODO-after-run |
-| Who-answers model AUC | TODO-after-run |
-| Best napkin rule, typical % off (exam) | TODO-after-run |
-| Final model, typical % off (exam, with range) | TODO-after-run |
-| Promised 80% range, actual coverage (exam) | TODO-after-run |
-| Satisfaction R2 (exam, with range) | TODO-after-run |
+| Responses in the file | 30,903 rows, 212 columns (179 columns answered by under half) |
+| Share with a usable pay figure | 39.3% of responses (12,145 rows); 50.5% of the employed |
+| Who-answers model AUC | 0.884 (pay answers depend strongly on country and job type) |
+| Best napkin rule, typical % off (exam) | 35.2% (country plus experience) |
+| Final model, typical % off (exam, with range) | 28.9%, R2 0.545 (range 0.507 to 0.574); gain over the rule in R2 terms 0.054 to 0.075 |
+| Promised 80% range, actual coverage (exam) | 79.3% after widening (73.5% before); high end is about 2.9 times the low end |
+| Satisfaction R2 (exam, with range) | 0.074 (range 0.059 to 0.089) |
+
+What stands out: country alone explains about 46% of the spread in log pay (in sample), and country is the top SHAP driver. Pay against the number of languages ticked is flat (rank correlation 0.04 raw, -0.04 inside country). The raw gender gap is -7.5% and grows to -11.5% after adjusting. Plain and country-equal global medians differ a lot ($85,096 against $73,923) because the plain median follows the countries that supplied the most answers. 8 of 9 written guesses held. Job satisfaction is barely predictable from this file.
 
 ## Run it
 ```
@@ -46,3 +48,6 @@ python -m jupytext --to ipynb notebooks/*.py
 python build_report.py
 ```
 Mac smoke test (10,000-row real sample, one thread): `python get_data.py --sample`, then `SO_SAMPLE=1 python -m pytest -q tests` and the notebooks with `SO_SAMPLE=1` (outputs go to `/tmp/so_smoke`). Kaggle: `kaggle/runner.py` and `kaggle/kernel-metadata.json`.
+
+## Where this was last run
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.

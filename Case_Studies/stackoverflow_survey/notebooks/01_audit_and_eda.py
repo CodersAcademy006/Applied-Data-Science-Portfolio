@@ -221,7 +221,7 @@ rep.fig(fig, "role_prevalence", f"'{D.LABELS[Rr.index[0]]}' is the most ticked r
 
 # %% [markdown]
 # ## 7. Pay patterns
-# **Why:** the basic shape of pay against experience, country, work setup and company size. Each chart shows ranges, not only averages.
+# **Why:** the basic shape of pay against experience, country, work setup and company size. Each chart shows ranges as well as averages.
 
 # %%
 t["exp_band"] = pd.cut(t.exp, [-1, 1, 3, 5, 8, 12, 17, 25, 60], labels=["0-1", "2-3", "4-5", "6-8", "9-12", "13-17", "18-25", "26+"])
