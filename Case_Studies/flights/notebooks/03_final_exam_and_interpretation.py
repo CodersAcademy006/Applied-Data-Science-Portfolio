@@ -66,10 +66,10 @@ def fn(i):
     return [wauc(yi, pm_[i], wi), wauc(yi, rr_[i], wi), brier_score_loss(yi, pm_[i], sample_weight=wi), brier_score_loss(yi, rr_[i], sample_weight=wi)]
 with stage("bootstrap", 1800): bs = day_bootstrap(ev.reset_index(drop=True), fn, B=B)
 lo, hi = np.percentile(bs, [2.5, 97.5], axis=0); diff = bs[:, 0] - bs[:, 1]; dlo, dhi = np.percentile(diff, [2.5, 97.5])
-fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.9))
+fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.9), constrained_layout=True)      # constrained layout keeps the axis labels inside the picture
 ax[0].errorbar([0, 1], [m_model["auc"], m_rule["auc"]], yerr=[[m_model["auc"] - lo[0], m_rule["auc"] - lo[1]], [hi[0] - m_model["auc"], hi[1] - m_rule["auc"]]], fmt="o", color="k", capsize=6, ms=8)
-ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(["boosting model", "best simple rule"]); ax[0].set_xlim(-.5, 1.5); ax[0].set_ylabel("AUC on the exam months (95% range from day bootstrap)"); ax[0].set_title("Exam AUC")
-ax[1].hist(diff, bins=30, color=BLUE); ax[1].axvline(0, color=RED, ls="--"); ax[1].axvline(diff.mean(), color="k"); ax[1].set_xlabel("model AUC minus rule AUC across 200 redraws of the exam days"); ax[1].set_title("Is the gain real?")
+ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(["boosting model", "best simple rule"]); ax[0].set_xlim(-.5, 1.5); ax[0].set_ylabel("exam AUC (95% day-bootstrap range)"); ax[0].set_title("Exam AUC")
+ax[1].hist(diff, bins=30, color=BLUE); ax[1].axvline(0, color=RED, ls="--"); ax[1].axvline(diff.mean(), color="k"); ax[1].set_xlabel(f"model AUC minus rule AUC, {B} redraws of exam days"); ax[1].set_title("Is the gain real?")
 wins = float((diff > 0).mean())
 rep.fig(fig, "exam_auc", f"Exam AUC is {m_model['auc']:.3f} (95% range {lo[0]:.3f} to {hi[0]:.3f}) for the model and {m_rule['auc']:.3f} ({lo[1]:.3f} to {hi[1]:.3f}) for '{rule_name}'. The gain is {m_model['auc']-m_rule['auc']:+.3f} with a 95% range of {dlo:+.3f} to {dhi:+.3f}; the model came out ahead in {100*wins:.0f}% of the {B} redraws. {'Zero is outside the range, so the gain is real by this test' if dlo > 0 else 'Zero is inside the range, so this test cannot separate the two'}.", "19. Exam: late 15+")
 for k, v in {"EXAM AUC model": m_model["auc"], "EXAM AUC best rule": m_rule["auc"], "EXAM AUC gain": m_model["auc"] - m_rule["auc"], "EXAM AUC gain low": dlo, "EXAM AUC gain high": dhi, "EXAM late rate %": 100 * m_model["base"], "EXAM brier model": m_model["brier"], "EXAM brier rule": m_rule["brier"], "EXAM AP model": m_model["ap"]}.items(): rep.result(k, round(float(v), 4))
@@ -272,8 +272,8 @@ mp_ = msh.sort_values()
 common = perm.index.intersection(msh.index); rho_ps = stats.spearmanr(perm[common], msh[common])[0]
 fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.2)); ax[0].barh(mp_.index, mp_.values, color=[gcol[f] for f in mp_.index]); ax[0].set_xlabel("mean |SHAP| (log-odds)"); ax[0].set_title("SHAP importance")
 rk = pd.DataFrame({"permutation": perm.rank(ascending=False), "SHAP": msh.rank(ascending=False)}).loc[common]; ax[1].scatter(rk.permutation, rk.SHAP, c=[gcol[f] for f in rk.index], s=35); ax[1].plot([1, len(rk)], [1, len(rk)], "k:", lw=.8)
-for f, r in rk.iterrows():
-    if r.permutation <= 5 or r.SHAP <= 5: ax[1].annotate(f, (r.permutation, r.SHAP), fontsize=7, xytext=(3, 3), textcoords="offset points")
+for (px, sy), grp in rk.groupby(["permutation", "SHAP"]):      # features that tie on both ranks share one label so the names do not print over each other
+    ax[1].annotate(", ".join(grp.index), (px, sy), fontsize=6.5, xytext=(3, 3), textcoords="offset points")      # every dot carries its name
 ax[1].set_xlabel("rank by permutation importance (1 = most important)"); ax[1].set_ylabel("rank by SHAP importance"); ax[1].set_title("Do the two methods agree?")
 top5 = set(perm.index[-5:]) & set(msh.index[:5])
 rep.fig(fig, "perm_vs_shap", f"The two rankings have rank correlation {rho_ps:.2f}. {len(top5)} of the top 5 features agree between the methods ({', '.join(sorted(top5)) if top5 else 'none'}). {'The methods broadly agree.' if rho_ps > 0.7 else 'The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit.'}", "24. Interpretation")
@@ -294,11 +294,12 @@ def ice(f, grid, rows):
     return out
 prow = Xs.sample(min(len(Xs), 600 if SMOKE else 1500), random_state=SEED)
 specs = {"sched_hour": np.linspace(5, 23, 19), "prev_dep_delay": np.array([-10, 0, 10, 20, 30, 45, 60, 90, 120]), "slack": np.array([30, 45, 60, 90, 120, 180, 300]), "origin_delay_2h": np.array([-5, 0, 5, 10, 20, 30, 45, 60]), "distance": np.array([200, 400, 700, 1000, 1500, 2000, 2600]), "days_to_holiday": np.array([0, 1, 2, 3, 5, 7, 14, 30])}
-fig, axs = plt.subplots(2, 3, figsize=(14, 6.4)); pdps = {}
+fig, axs = plt.subplots(2, 3, figsize=(14, 6.8), constrained_layout=True); pdps = {}
 for a, (f, grid) in zip(axs.ravel(), specs.items()):
     ic = ice(f, grid, prow); pdps[f] = ic.mean(axis=0)
     for line in ic[:40]: a.plot(grid, 100 * line, color=GREY, lw=.5, alpha=.5)
-    a.plot(grid, 100 * ic.mean(axis=0), color=BLUE, lw=2.5); a.set_xlabel(f); a.set_ylabel("predicted % late"); a.set_title(f"{f}: partial dependence (blue) and 40 single flights (grey)", fontsize=8)
+    a.plot(grid, 100 * ic.mean(axis=0), color=BLUE, lw=2.5); a.set_xlabel(f); a.set_ylabel("predicted % late"); a.set_title(f, fontsize=10)
+fig.suptitle("Blue line: average over flights. Grey lines: 40 single flights.", fontsize=10)
 rng_ = {f: 100 * (v.max() - v.min()) for f, v in pdps.items()}
 rep.fig(fig, "pdp_ice", "Average response of the predicted late chance to each feature (blue), with 40 individual flights (grey). Total swing of the average line: " + ", ".join(f"{f} {r:.1f} points" for f, r in rng_.items()) + f". The hour curve peaks at {specs['sched_hour'][pdps['sched_hour'].argmax()]:.0f}:00.", "24. Interpretation")
 

@@ -38,8 +38,8 @@ Plain notes. The notebooks hold the evidence; every number here comes from `repo
 - Guard idea: `get_data.py` could assert the row count (5,819,079 matched this run).
 
 ## Figure problems that need a rerun to fix
-- `56_exam_auc`: both axis labels are cut off at the picture edge.
-- `72_pdp_ice`: the panel titles are long and overlap each other and the x labels.
-- `40_ladder`: bar value labels sit on top of the error bars.
-- `70_perm_vs_shap`: only some dots carry names in the right panel.
+- `56_exam_auc`: both axis labels are cut off at the picture edge. Code fixed, awaiting Kaggle rerun.
+- `72_pdp_ice`: the panel titles are long and overlap each other and the x labels. Code fixed, awaiting Kaggle rerun.
+- `40_ladder`: bar value labels sit on top of the error bars. Code fixed, awaiting Kaggle rerun.
+- `70_perm_vs_shap`: only some dots carry names in the right panel. Code fixed, awaiting Kaggle rerun.
 - `73_pdp_2d` caption was wrong ("adds 1 points" while the row averages go up then back down); the text is fixed, the picture is fine.

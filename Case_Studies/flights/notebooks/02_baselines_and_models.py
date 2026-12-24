@@ -119,9 +119,10 @@ fig, ax = plt.subplots(figsize=(9, 3.9)); x = np.arange(len(ladder))
 ax.bar(x, ladder["mean"], yerr=ladder["std"], color=[GREY, ORANGE, RED, BLUE], capsize=4)
 for i, k in enumerate(ladder.index):
     ax.plot([i] * 3, ladder.drop(columns=["mean", "std"]).loc[k], "k.", ms=5)
-    ax.text(i, ladder["mean"].iloc[i], f"{ladder['mean'].iloc[i]:.3f}", ha="center", va="bottom", fontsize=9)
-ax.axhline(tab.loc[bestR, "CV mean"], color="k", ls="--", lw=1); ax.text(len(ladder) - .5, tab.loc[bestR, "CV mean"], f" best rule {tab.loc[bestR, 'CV mean']:.3f}", va="bottom", ha="right", fontsize=8)
-ax.set_xticks(x); ax.set_xticklabels(ladder.index); ax.set_ylim(.5, ladder["mean"].max() + .05); ax.set_ylabel("AUC, 3-fold time CV (dots: folds)"); ax.set_title("Adding feature groups one at a time")
+    top = max(ladder["mean"].iloc[i] + ladder["std"].iloc[i], ladder.drop(columns=["mean", "std"]).loc[k].max())      # label sits above the error bar and the fold dots
+    ax.text(i, top + .003, f"{ladder['mean'].iloc[i]:.3f}", ha="center", va="bottom", fontsize=9)
+ax.axhline(tab.loc[bestR, "CV mean"], color="k", ls="--", lw=1); ax.text(len(ladder) - .45, tab.loc[bestR, "CV mean"], f"best rule\n{tab.loc[bestR, 'CV mean']:.3f}", va="center", ha="left", fontsize=8); ax.set_xlim(-.6, len(ladder) + .4)      # the rule label sits in the right margin, clear of the bars
+ax.set_xticks(x); ax.set_xticklabels(ladder.index); ax.set_ylim(.5, (ladder["mean"] + ladder["std"]).max() + .05); ax.set_ylabel("AUC, 3-fold time CV (dots: folds)"); ax.set_title("Adding feature groups one at a time")
 gain_state = ladder.loc["+ airport state", "mean"] - ladder.loc["schedule only", "mean"]; gain_chain = ladder.loc["+ aircraft chain", "mean"] - ladder.loc["schedule only", "mean"]
 gain_all = ladder.loc["all three groups", "mean"] - ladder.loc["schedule only", "mean"]
 rep.fig(fig, "ladder", f"Schedule alone gives AUC {ladder.loc['schedule only','mean']:.3f}. Adding the airport state changes it by {gain_state:+.3f}, adding the aircraft chain by {gain_chain:+.3f}, and all three groups by {gain_all:+.3f}. The best simple rule scores {tab.loc[bestR,'CV mean']:.3f} on the same folds. Dots are the three folds; bars show the average with its spread.", "12. Feature groups")
