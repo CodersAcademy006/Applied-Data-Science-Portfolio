@@ -1,0 +1,482 @@
+{
+ "missing_columns": {
+  "n": 1,
+  "file": "01_missing_columns.png",
+  "takeaway": "5.4% of rows leave passenger count, rate code and congestion surcharge empty together, and 100% of those rows have payment type 0 (flex fare). The holes come as one block, so they belong to one kind of record.",
+  "section": "0. What we have"
+ },
+ "pickup_dates": {
+  "n": 2,
+  "file": "02_pickup_dates.png",
+  "takeaway": "2 rows carry a pickup date outside the study months (Jan 2024 to Feb 2024); the years in the file are [2009, 2023, 2024]. The file is mostly clean at the month level but 2 rows are strays.",
+  "section": "0. What we have"
+ },
+ "duration_distance_raw": {
+  "n": 3,
+  "file": "03_duration_distance_raw.png",
+  "takeaway": "201 trips end at or before they start, 472 last over three hours, and 15546 have zero meter distance. A bell-shaped main body (median 11.8 minutes, 1.7 miles) sits next to a long tail of impossible values.",
+  "section": "0. What we have"
+ },
+ "fare_tip_raw": {
+  "n": 4,
+  "file": "04_fare_tip_raw.png",
+  "takeaway": "9429 fares are negative and 226 are exactly zero. 24% of all rows show a tip of exactly zero, a huge spike that the cash-payment rows will explain later.",
+  "section": "0. What we have"
+ },
+ "code_columns": {
+  "n": 5,
+  "file": "05_code_columns.png",
+  "takeaway": "Cards pay 78% of trips and cash 14%. Passenger count has 7995 zeros and 39046 empties; rate code has 7023 rows with the made-up code 99.",
+  "section": "0. What we have"
+ },
+ "zone_ids_raw": {
+  "n": 6,
+  "file": "06_zone_ids_raw.png",
+  "takeaway": "Zone 161 is the busiest pickup. Ids 264 and 265 mean 'unknown': 2770 trips start there and 6470 end there. Many zones are quiet, so a model must handle thin zones.",
+  "section": "0. What we have"
+ },
+ "total_vs_parts": {
+  "n": 7,
+  "file": "07_total_vs_parts.png",
+  "takeaway": "26.1% of rows have a total that differs from fare plus all extras by more than 5 cents, almost always by an exact amount (-2.50, +2.50, -4.25). The surcharge columns and the total disagree, so I never use total_amount as an input.",
+  "section": "0. What we have"
+ },
+ "oddities_list": {
+  "n": 8,
+  "file": "08_oddities_list.png",
+  "takeaway": "The longest bar is 'total differs from sum of parts' with 187,399 rows (26.1% of the sample). Part 1 gives each of these a precise rule and counts the overlap.",
+  "section": "0. What we have"
+ },
+ "rules_alone": {
+  "n": 9,
+  "file": "09_rules_alone.png",
+  "takeaway": "The biggest rule is 'total does not add up' with 187,399 rows (26.15%). 'distance over 100 miles' overlaps most: 100% of the rows that break it also break another rule, which is why order matters in the waterfall.",
+  "section": "1. Validity rules"
+ },
+ "rules_overlap": {
+  "n": 10,
+  "file": "10_rules_overlap.png",
+  "takeaway": "The strongest link: 100% of rows that break 'negative surcharge' also break 'fare zero or negative'. Junk rows come in clusters, so one broken meter record usually breaks several rules at once.",
+  "section": "1. Validity rules"
+ },
+ "waterfall": {
+  "n": 11,
+  "file": "11_waterfall.png",
+  "takeaway": "11.0% of rows are removed (78,740 of 716,658). The largest single step is 'missing passenger and rate code' (31,452); steps are counted in order, so earlier steps already took the rows that also fail this rule, which would remove 39,046 rows on its own. The rule 'total does not add up' is flagged but its rows stay, because only the money column is wrong and the trip is real.",
+  "section": "1. Validity rules"
+ },
+ "junk_where": {
+  "n": 12,
+  "file": "12_junk_where.png",
+  "takeaway": "Removal rates by group: vendor 6 is highest (100.0% against 8.5% for the lowest vendor), and payment type 'flex fare (type 0)' loses 100% of its rows. Hour of day moves it between 8.3% and 28.9%.",
+  "section": "1. Validity rules"
+ },
+ "before_after": {
+  "n": 13,
+  "file": "13_before_after.png",
+  "takeaway": "After cleaning, trip minutes run from 1.0 to 179 and fares from $0.01 to $999. The tails that remain are long (the 99th percentile is 57 minutes). The right panel clips fares at $120, so the last bar piles up everything above it. No rule calls a high fare impossible, so those trips were kept; check them before using fares for money decisions.",
+  "section": "1. Validity rules"
+ },
+ "hypotheses_scoreboard": {
+  "n": 14,
+  "file": "14_hypotheses_scoreboard.png",
+  "takeaway": "I was right on 10 of 11 guesses; wrong on H2. The wrong ones are the useful ones, they correct my picture of the data.",
+  "section": "1. Validity rules"
+ },
+ "map_pickups": {
+  "n": 15,
+  "file": "15_map_pickups.png",
+  "takeaway": "The busiest pickup zone is Midtown Center (5.1% of trips). The 10 busiest zones hold 40% of all pickups; 124 of 219 zones that appear have under 30 trips.",
+  "section": "2. Maps and flows"
+ },
+ "map_speed": {
+  "n": 16,
+  "file": "16_map_speed.png",
+  "takeaway": "Slowest start zone: Penn Station/Madison Sq West at 8.0 mph. Fastest: Briarwood/Jamaica Hills at 36.4 mph. The spread of 4.6 times across zones is large, so zone belongs in a duration model.",
+  "section": "2. Maps and flows"
+ },
+ "map_tip": {
+  "n": 17,
+  "file": "17_map_tip.png",
+  "takeaway": "Median card tip share runs from 14.9% (Old Astoria) to 20.0% (Baisley Park), a spread of 5.1 percentage points across zones. The colour scale only covers the 5th to 95th percentile (about 19.6% to 20.0%), so the map looks almost one colour: most riders press the 20% button in every zone. 99% of zones have a median within one point of the 20% button.",
+  "section": "2. Maps and flows"
+ },
+ "heat_borough_hour": {
+  "n": 18,
+  "file": "18_heat_borough_hour.png",
+  "takeaway": "Peak pickup hour by borough: Manhattan 18:00, Brooklyn 23:00, Queens 16:00, Bronx 12:00, Staten Island 3:00, EWR 3:00. The peak hours span 20 hours across boroughs, so the hour effect depends on the zone.",
+  "section": "2. Maps and flows"
+ },
+ "heat_zone_hour": {
+  "n": 19,
+  "file": "19_heat_zone_hour.png",
+  "takeaway": "The 25 busiest zones peak at hours from 0:00 to 23:00. 1 of them peak in the small hours (East Village).",
+  "section": "2. Maps and flows"
+ },
+ "flow_counts": {
+  "n": 20,
+  "file": "20_flow_counts.png",
+  "takeaway": "88% of trips start and end in the same borough and Manhattan to Manhattan alone is 86%. The other cells hold 12% of trips between them, so each cross-borough pair has fewer rows to learn from.",
+  "section": "2. Maps and flows"
+ },
+ "flow_rows": {
+  "n": 21,
+  "file": "21_flow_rows.png",
+  "takeaway": "Trips that stay in their own borough: Manhattan 95% (highest) down to Queens 20% (lowest). Queens sends 80% of its trips elsewhere, mostly to Manhattan (62%).",
+  "section": "2. Maps and flows"
+ },
+ "top_od_pairs": {
+  "n": 22,
+  "file": "22_top_od_pairs.png",
+  "takeaway": "2 of the 15 busiest pairs start and end in the same zone. Of 9,651 zone pairs seen, 51% have under 5 trips (they carry 1% of trips), so a lookup table by zone pair will often have to fall back to something coarser.",
+  "section": "2. Maps and flows"
+ },
+ "heat_week_hour": {
+  "n": 23,
+  "file": "23_heat_week_hour.png",
+  "takeaway": "Busiest slot: Thu 18:00 with 7,605 trips; quietest: Tue 3:00 with 145. The ratio is 52 to 1.",
+  "section": "3. Time rhythms"
+ },
+ "heat_week_speed": {
+  "n": 24,
+  "file": "24_heat_week_speed.png",
+  "takeaway": "Slowest slot: Wed 12:00 at 7.3 mph. Fastest: Sun 5:00 at 21.6 mph. Speed swings by a factor of 3.0 within a week.",
+  "section": "3. Time rhythms"
+ },
+ "speed_duration_hour": {
+  "n": 25,
+  "file": "25_speed_duration_hour.png",
+  "takeaway": "Weekday median trip minutes peak at 14:00 (13.0 min), weekends at 5:00 (12.5 min). The left panel shows the borough curves differ in level and shape, which is why the model gets hour and zone together.",
+  "section": "3. Time rhythms"
+ },
+ "log_target": {
+  "n": 26,
+  "file": "26_log_target.png",
+  "takeaway": "The log turns a lopsided shape (skew 2.15) into a nearly symmetric one (skew -0.07). Models for the log treat a 2-minute miss on a 5-minute trip as bigger than on a 50-minute trip, which matches how riders feel it.",
+  "section": "3. Time rhythms"
+ },
+ "same_distance_spread": {
+  "n": 27,
+  "file": "27_same_distance_spread.png",
+  "takeaway": "Trips of (2.0, 3.0] miles: the slowest tenth take 2.3 times as long as the fastest tenth. One number per trip hides this spread, so the model also gets a likely range (10th to 90th percentile).",
+  "section": "3. Time rhythms"
+ },
+ "regimes_box": {
+  "n": 28,
+  "file": "28_regimes_box.png",
+  "takeaway": "JFK flat-fare trips have a median fare of $70, standard metered city trips $12.1. Median fare per mile is $7.5 for city trips and the flat fares follow their own rule, so the regimes are scored separately.",
+  "section": "4. Airports and fares"
+ },
+ "fare_vs_distance": {
+  "n": 29,
+  "file": "29_fare_vs_distance.png",
+  "takeaway": "98% of metered city trips pay more than the 'fast driving' line 3.00 + 3.50 per mile: slow traffic is charged by the minute. The flat $70 band is a separate horizontal stripe.",
+  "section": "4. Airports and fares"
+ },
+ "formula_residual": {
+  "n": 30,
+  "file": "30_formula_residual.png",
+  "takeaway": "For metered city trips the published formula (3.00 + 0.70 per max of minutes and 5 times miles) lands within one dollar of the real fare 51% of the time; the median gap is $+0.93. Part 2 checks what a model adds on top.",
+  "section": "4. Airports and fares"
+ },
+ "cash_trap": {
+  "n": 31,
+  "file": "31_cash_trap.png",
+  "takeaway": "Averaging tips over every trip gives 15.05%; card payers alone give 17.97%. The gap of 2.92 points is the cash trap: the meter does not see cash tips, so cash rows show a tip of zero (0.0% have any tip). The tip model uses card trips only.",
+  "section": "5. Tips and the cash trap"
+ },
+ "tip_share_hist": {
+  "n": 32,
+  "file": "32_tip_share_hist.png",
+  "takeaway": "Spikes sit on the 20%, 25% and 30% buttons (20%: 87.7 times its neighbours, 25%: 71.5 times its neighbours, 30%: 53.6 times its neighbours); 3% of card trips tip nothing. A model that predicts one smooth number will miss this lumpy shape, which is why I also score the share of trips it gets close.",
+  "section": "5. Tips and the cash trap"
+ },
+ "tip_borough": {
+  "n": 33,
+  "file": "33_tip_borough.png",
+  "takeaway": "Mean card tip share is highest for pickups in Brooklyn (18.2%) and lowest in Bronx (11.6%). The whiskers show how well each mean is pinned down, they are wide where trips are few.",
+  "section": "5. Tips and the cash trap"
+ },
+ "tip_vs_fare": {
+  "n": 34,
+  "file": "34_tip_vs_fare.png",
+  "takeaway": "Mean tip share goes from 18.9% on the smallest fares to 15.7% on the largest; rank correlation -0.050. This is the hypothesis H9 result drawn out.",
+  "section": "5. Tips and the cash trap"
+ },
+ "split_timeline": {
+  "n": 35,
+  "file": "35_split_timeline.png",
+  "takeaway": "Training holds 485,321 trips from 01 Jan to 15 Feb; the tune week holds 73,581 from 16 Feb to 22 Feb. A model fitted on 120,000 training rows is scored here, because that is how it would be used: past data, future trips.",
+  "section": "1. The split"
+ },
+ "baselines_duration": {
+  "n": 36,
+  "file": "36_baselines_duration.png",
+  "takeaway": "Best simple rule: 'median by zone pair' with an average miss of 3.93 minutes. The best rule that works at booking time is 'median by zone pair' (3.93 min); the same-guess-for-everyone rule misses by 7.70 minutes. The models below must beat 3.93.",
+  "section": "2. Duration baselines"
+ },
+ "distance_lines": {
+  "n": 37,
+  "file": "37_distance_lines.png",
+  "takeaway": "Meter distance tracks log minutes with correlation 0.85; the booking-time centre-to-centre distance reaches 0.74. The slopes are 0.64 (meter miles) and 0.62 (zone centres), both below 1 (trips of twice the distance take less than twice as long), which fits longer trips using faster roads.",
+  "section": "2. Duration baselines"
+ },
+ "ablation_ladder": {
+  "n": 38,
+  "file": "38_ablation_ladder.png",
+  "takeaway": "Time alone gives 7.63 minutes of average miss; adding zones and centre geometry reaches 3.32 (15.7% better than the best simple rule). Adding the meter distance (only known after the ride) reaches 2.71. The rolling-fold average (3.61 +/- 0.10) and the tune week (3.32) tell a different story.",
+  "section": "3. Duration models and tuning"
+ },
+ "pred_vs_actual": {
+  "n": 39,
+  "file": "39_pred_vs_actual.png",
+  "takeaway": "The at-booking model's predictions follow the diagonal with a spread of misses (average 3.32 minutes). For actual trips over 40 minutes the average prediction is 42.8 minutes against 52.2 actual (predicted short). Bias overall is -0.81 minutes.",
+  "section": "3. Duration models and tuning"
+ },
+ "learning_curve": {
+  "n": 40,
+  "file": "40_learning_curve.png",
+  "takeaway": "Going from 40,000 to 120,000 training rows moves the tune-week miss from 3.40 to 3.32 minutes (2.4% better). The curve is still falling, so the full sample on Kaggle should beat this.",
+  "section": "3. Duration models and tuning"
+ },
+ "tuning_grid": {
+  "n": 41,
+  "file": "41_tuning_grid.png",
+  "takeaway": "Best setting: 63 leaves and at least 20 rows per leaf (3.609 minutes). The whole grid spans only 0.032 minutes while the fold-to-fold spread is about 0.102, so the settings matter little compared with the choice of features.",
+  "section": "3. Duration models and tuning"
+ },
+ "log_vs_raw": {
+  "n": 42,
+  "file": "42_log_vs_raw.png",
+  "takeaway": "Training on log minutes gives MAE 3.32 against 3.37 for raw minutes, and a typical % error of 19.7% against 20.2%. The log target wins on average miss and wins on typical % error; its bias in minutes is -0.81 against -0.11.",
+  "section": "3. Duration models and tuning"
+ },
+ "interval_calibration": {
+  "n": 43,
+  "file": "43_interval_calibration.png",
+  "takeaway": "Overall coverage is 77.2% for the quantile model (target 80%) and 78.2% for a one-size band; the mean widths are 9.7 and 11.4 minutes. Coverage across deciles runs from 74% to 79% for the quantile model and from 62% to 93% for the band. The quantile model falls short of the 80% target.",
+  "section": "4. Duration ranges"
+ },
+ "interval_examples": {
+  "n": 44,
+  "file": "44_interval_examples.png",
+  "takeaway": "Of these 70 trips, 53 actual times fall inside their range (76%). The ranges widen as the predicted time grows, so a 40-minute prediction comes with a visibly wider band than a 6-minute one.",
+  "section": "4. Duration ranges"
+ },
+ "interval_borough": {
+  "n": 45,
+  "file": "45_interval_borough.png",
+  "takeaway": "Coverage by borough runs from 72% (Brooklyn, 207 trips) to 78% (Manhattan). The target is 80%; the borough furthest away is Brooklyn at 72%.",
+  "section": "4. Duration ranges"
+ },
+ "tip_models": {
+  "n": 46,
+  "file": "46_tip_models.png",
+  "takeaway": "The boosted model misses by 4.02 points on average against 4.04 for the same guess, 0.5% better, too small a gain to matter in practice. The trap model, trained with the cash rows included, misses card payers by 4.33 points and its average error is +1.22 points (predicts too high).",
+  "section": "5. Tip share"
+ },
+ "tip_pred_shape": {
+  "n": 47,
+  "file": "47_tip_pred_shape.png",
+  "takeaway": "54% of real card trips tip within half a point of 20%, and 96% of predictions land there. A model that minimises average error predicts a typical share, so its predictions form a narrower pile than the real lumpy tips and give no sign of the next customer's exact tip.",
+  "section": "5. Tip share"
+ },
+ "tip_leakage": {
+  "n": 48,
+  "file": "48_tip_leakage.png",
+  "takeaway": "Adding total_amount (it contains the tip) moves the miss from 4.02 to 1.46 points, a gain that comes from the answer hiding in the input, so it is never used. The pre-tip bill is a fair input and gives 4.02; fare, extras and tolls already carry almost all of it.",
+  "section": "5. Tip share"
+ },
+ "fare_methods": {
+  "n": 49,
+  "file": "49_fare_methods.png",
+  "takeaway": "The published formula misses by $1.55 on average. The refit line gives $0.55. Trees that know only time and zones (a quote at booking) miss by $2.34. Adding the formula's own inputs and letting trees fix what it misses reaches $0.44 (72% better than the formula alone). JFK flat-fare trips miss by $0.00 if you simply say $70.",
+  "section": "6. Fare check"
+ },
+ "fare_residuals": {
+  "n": 50,
+  "file": "50_fare_residuals.png",
+  "takeaway": "The trees help most on trips of (12, 50] miles (average miss $7.08 falls to $2.21). The other distance bands are shown on the right.",
+  "section": "6. Fare check"
+ },
+ "exam_duration": {
+  "n": 51,
+  "file": "51_exam_duration.png",
+  "takeaway": "On the exam week, trees at booking miss by 3.40 minutes (95% range 3.37 to 3.43); the best simple at-booking rule misses by 4.11 (4.07 to 4.14). With the meter distance the trees reach 2.76. The typical error is 19.8% against 23.6% for the rule.",
+  "section": "1. Exam: duration"
+ },
+ "exam_paired_diff": {
+  "n": 52,
+  "file": "52_exam_paired_diff.png",
+  "takeaway": "The trees beat the best at-booking rule on 100% of the 200 redraws; the gap is -0.71 minutes (95% range -0.73 to -0.69). The range excludes zero, so the gain is larger than the luck in which trips were drawn.",
+  "section": "1. Exam: duration"
+ },
+ "tune_vs_exam": {
+  "n": 53,
+  "file": "53_tune_vs_exam.png",
+  "takeaway": "The at-booking model scored 3.32 minutes on the tune week and 3.40 on the exam week (2.5% higher). The exam bootstrap range is 3.37 to 3.43 and the tune-week score lies outside it. Different weeks bring different demand and weather, so some week-to-week gap is expected.",
+  "section": "1. Exam: duration"
+ },
+ "exam_pred_vs_actual": {
+  "n": 54,
+  "file": "54_exam_pred_vs_actual.png",
+  "takeaway": "The shortest tenth of trips are predicted +57% off (median signed error) and the longest tenth -15%. A model that shrinks toward the middle over-predicts short trips and under-predicts long ones; here the pattern is present.",
+  "section": "2. Where the errors live"
+ },
+ "error_by_hour": {
+  "n": 55,
+  "file": "55_error_by_hour.png",
+  "takeaway": "The average miss is largest at 15:00 (4.2 min) and smallest at 2:00 (2.4 min). The model is most too long at 3:00 (+5%) and most too short at 18:00 (-7%).",
+  "section": "2. Where the errors live"
+ },
+ "heat_week_error": {
+  "n": 56,
+  "file": "56_heat_week_error.png",
+  "takeaway": "The most biased slot is Mon 1:00 at +22%. Across the week the median signed error stays between -14% and +22%.",
+  "section": "2. Where the errors live"
+ },
+ "map_error": {
+  "n": 57,
+  "file": "57_map_error.png",
+  "takeaway": "Largest average miss: Sunnyside (6.5 min over 43 trips). Smallest: Stuy Town/Peter Cooper Village (2.4 min). Zones with under 30 exam trips are grey (84 of 147). The colour scale stops at the 95th percentile (about 5.1 min), so zones above it all show the darkest red.",
+  "section": "2. Where the errors live"
+ },
+ "map_bias": {
+  "n": 58,
+  "file": "58_map_bias.png",
+  "takeaway": "3 of 63 mapped zones are over-predicted (too long) and 60 under-predicted. Most over-predicted: Sunnyside (+3%). Most under-predicted: Downtown Brooklyn/MetroTech (-12%).",
+  "section": "2. Where the errors live"
+ },
+ "grid_bias": {
+  "n": 59,
+  "file": "59_grid_bias.png",
+  "takeaway": "19 grid squares of 1.5 miles hold 50 or more exam trips. Signed error runs from -9% to +3%; the squares with the most extreme values are thin ones (61 trips against a median of 1477).",
+  "section": "2. Where the errors live"
+ },
+ "borough_pair_bias": {
+  "n": 60,
+  "file": "60_borough_pair_bias.png",
+  "takeaway": "The pair with the largest bias is Brooklyn to Brooklyn (-10%, 130 trips). Borough pairs with under 50 exam trips are left blank.",
+  "section": "2. Where the errors live"
+ },
+ "borough_error": {
+  "n": 61,
+  "file": "61_borough_error.png",
+  "takeaway": "Average miss by pickup borough runs from 3.2 min (Manhattan) to 5.8 min (Queens). Mean signed error runs from -0.8% to +4.2%.",
+  "section": "2. Where the errors live"
+ },
+ "error_vs_volume": {
+  "n": 62,
+  "file": "62_error_vs_volume.png",
+  "takeaway": "Zones with fewer trips than the median zone miss by 3.6 minutes on average and busier zones by 3.3 (rank correlation of volume and error -0.19). Thin zones are harder in this week.",
+  "section": "2. Where the errors live"
+ },
+ "error_by_regime": {
+  "n": 63,
+  "file": "63_error_by_regime.png",
+  "takeaway": "The regime with the largest average miss is 'JFK flat fare' (7.6 min, 2,529 trips); the largest typical % error is 'metered city trip' (21%).",
+  "section": "2. Where the errors live"
+ },
+ "exam_coverage": {
+  "n": 64,
+  "file": "64_exam_coverage.png",
+  "takeaway": "On the exam week the 10th-to-90th range covers 77.0% of trips (95% range 76.7 to 77.3; target 80%) with a mean width of 9.6 minutes. A one-size band would cover 77.5% with width 11.2. Coverage by hour runs from 74% to 81%. The whole 95% range sits below the 80% target, so the ranges are a little too narrow.",
+  "section": "3. Duration ranges"
+ },
+ "coverage_by_actual": {
+  "n": 65,
+  "file": "65_coverage_by_actual.png",
+  "takeaway": "Judged by actual length, coverage is 59% for the shortest tenth and 61% for the longest tenth, against 84% in the middle. Judging by actual length always lowers coverage at the two ends, because trips that turn out unusually short or long are the ones the booking-time facts could not foresee.",
+  "section": "3. Duration ranges"
+ },
+ "exam_tip": {
+  "n": 66,
+  "file": "66_exam_tip.png",
+  "takeaway": "Boosted trees miss card tip share by 4.03 points (3.99 to 4.08) against 4.04 for the same guess; the paired gap is -0.02 points (-0.02 to -0.02). Within 2 points: 57% against 57%. The paired range excludes zero, yet the gain is only 0.4% of the flat guess, which is negligible in practice: the model barely beats guessing the same share for everyone.",
+  "section": "4. Exam: tips"
+ },
+ "tip_reliability": {
+  "n": 67,
+  "file": "67_tip_reliability.png",
+  "takeaway": "Predicted tip share across deciles spans only 0.5 points (from 19.5% to 20.0%) while actual means span 1.1 points. Predictions track the actual means (correlation of the ten points +0.79). The predicted spread is small next to the real spread of tips (the screen buttons), so the model carries little signal about the next tip. The mean actual points sit about 2 points under the diagonal (17% to 18% against predictions near 20%) while the median points sit on it: the model aims at the typical tip near the 20% button, so it sits above the mean.",
+  "section": "4. Exam: tips"
+ },
+ "exam_fare": {
+  "n": 68,
+  "file": "68_exam_fare.png",
+  "takeaway": "The published formula misses by $1.55 and the refit line by $0.56. Trees that see only time and zones (a quote at booking) miss by $2.37. Formula plus trees reaches $0.44; the paired gap to the formula is -1.11 dollars (-1.12 to -1.09).",
+  "section": "5. Exam: fares"
+ },
+ "fare_by_regime": {
+  "n": 69,
+  "file": "69_fare_by_regime.png",
+  "takeaway": "The formula and the city-trained trees fit metered city trips (miss $0.44) but miss JFK flat-fare trips by $9.62, where saying $70 is off by $0.03. Flat fares follow their own rule, which is why they are a separate regime.",
+  "section": "5. Exam: fares"
+ },
+ "fare_gap_by_hour": {
+  "n": 70,
+  "file": "70_fare_gap_by_hour.png",
+  "takeaway": "The trees add the most at 22:00 (formula miss $1.92, with trees $0.44) and the least at 5:00 ($+0.80 difference). Over the day the formula's miss ranges from $1.22 to $1.92.",
+  "section": "5. Exam: fares"
+ },
+ "permutation_importance": {
+  "n": 71,
+  "file": "71_permutation_importance.png",
+  "takeaway": "Shuffling 'zone-to-zone geometry' hurts most (+6.82 min on the average miss), then 'hour, weekday, rush' (+1.10). The group with the smallest effect is 'airport flags' (0.00).",
+  "section": "6. Interpretation"
+ },
+ "shap_importance": {
+  "n": 72,
+  "file": "72_shap_importance.png",
+  "takeaway": "The largest mean SHAP effect belongs to 'dist_c' (0.388 log minutes, about 47% of trip time), then 'hour' (0.099) and 'do' (0.065). The SHAP values add up to each prediction exactly (checked).",
+  "section": "6. Interpretation"
+ },
+ "shap_beeswarm": {
+  "n": 73,
+  "file": "73_shap_beeswarm.png",
+  "takeaway": "Each dot is a trip. For zone-centre distance the colour and the push line up: correlation of the distance with its SHAP value is +0.85, so a larger distance pushes the prediction up. Zone ids (pu, do) show no colour order, since an id is a label that carries no size.",
+  "section": "6. Interpretation"
+ },
+ "method_agreement": {
+  "n": 74,
+  "file": "74_method_agreement.png",
+  "takeaway": "The two methods rank the six feature groups with rank correlation +1.00. They tell the same story.",
+  "section": "6. Interpretation"
+ },
+ "pdp_hour_distance": {
+  "n": 75,
+  "file": "75_pdp_hour_distance.png",
+  "takeaway": "The predicted time peaks at 14:00 on a weekday (14.1 min) and 16:00 on a weekend day (11.5 min), with a lowest point of 8.0 minutes. Distance slopes up: 5.8 minutes at 0.3 miles and 34.5 at 13.0 miles.",
+  "section": "6. Interpretation"
+ },
+ "pdp_week_hour": {
+  "n": 76,
+  "file": "76_pdp_week_hour.png",
+  "takeaway": "With zones held at their usual mix, the model's slowest slot is Thu 14:00 (13.9 min) and its fastest Sun 6:00 (8.0 min), a spread of 5.9 minutes from time alone.",
+  "section": "6. Interpretation"
+ },
+ "shap_zone_map": {
+  "n": 77,
+  "file": "77_shap_zone_map.png",
+  "takeaway": "Starting in Penn Station/Madison Sq West adds +15% to the predicted time on average; starting in East Harlem North changes it by -13%. Zones with fewer than 20 sampled trips are grey.",
+  "section": "6. Interpretation"
+ },
+ "tip_interpretation": {
+  "n": 78,
+  "file": "78_tip_interpretation.png",
+  "takeaway": "For tips the top SHAP feature is 'extra' (0.03 points), then 'air_pu' (0.03). Partial dependence on fare goes from 20.0% at $4 to 19.8% at $60 (falling), matching the rank correlation of -0.050 found in part 1.",
+  "section": "6. Interpretation"
+ },
+ "fare_leftover_shap": {
+  "n": 79,
+  "file": "79_fare_leftover_shap.png",
+  "takeaway": "The correction the trees add to the formula leans most on 'trip_distance' (0.97 dollars on average), then 'dur_min' (0.41). Minutes and miles (the formula's own inputs) carry 79% of the correction, so the trees mostly reshape the formula's curve; the other 21% comes from time and zone facts.",
+  "section": "6. Interpretation"
+ },
+ "summary_table": {
+  "n": 80,
+  "file": "80_summary_table.png",
+  "takeaway": "Exam-week results in one table: Duration, at booking: worked; Duration, after the ride: better than booking, but unavailable at booking; Duration range: a little too narrow (77.0% against 80%); Tip share (card): gain too small to matter (4.03 against 4.04 points); Fare, formula against model: model adds value, and a refit line gets 89% of that gain.",
+  "section": "7. Summary"
+ }
+}

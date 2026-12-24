@@ -13,7 +13,17 @@ Issue #14. Data: NYC Taxi and Limousine Commission (TLC) yellow-cab trip records
 8. **Interpretation.** Permutation importance, SHAP and partial dependence (computed by hand).
 
 ## Results
-TODO-after-run. All numbers come from `reports/results.json` after the Kaggle run; none are written here before they are computed.
+Numbers come from the full Kaggle run (`reports/results.json`). Sample: 716,658 of 5,972,150 rows (12%); 637,918 remain after cleaning (11.0% removed). Exam week 2024-02-23 to 2024-02-29, 79,016 trips, opened once.
+
+- **Validity rules.** 78,740 rows removed by the dropping rules. The biggest step is missing passenger count and rate code (31,452 in the ordered waterfall; 39,046 on its own). 26.1% of rows have a total that does not match the sum of its parts; these are flagged and kept, and `total_amount` is never a model input.
+- **Trip duration at booking time.** Trees miss by 3.40 minutes on the exam (range 3.37 to 3.43) against 4.11 for the best simple rule, median by zone pair (range 4.07 to 4.14); the gain of 0.71 minutes beats the rule in all 200 bootstrap redraws. A same-guess rule misses by 7.87. With meter miles (known only after the ride) the miss falls to 2.76. The tune week scored 3.32, so the exam week is 2.5% worse.
+- **Duration range (10th to 90th percentile).** It covers 77.0% of exam trips (range 76.7 to 77.3) against a target of 80%, so the ranges are a little too narrow. Coverage is 59% to 61% for the shortest and longest tenth of trips by actual length.
+- **Where the duration model misses.** It under-predicts long trips (the longest tenth by -15%) and over-predicts the shortest tenth (+57%). 60 of 63 mapped zones are under-predicted. The worst zone is Sunnyside (6.5 minutes over only 43 trips).
+- **Tip share (card payers).** The cash trap is real: averaging over all payers gives 15.05% and card payers alone give 17.97%. The trees miss by 4.03 points against 4.04 for the same guess for everyone, a gain of 0.4% that is statistically clear and negligible in practice. Predictions pile up near the 20% button.
+- **Fare.** The published meter formula misses by $1.55. A plain refit line (base, mile, minute) misses by $0.56. Formula plus trees on the leftover misses by $0.44 (paired gap to the formula -$1.11). The refit line therefore gets about 89% of the gain a tree model gives, so the trees add a modest amount on top of a simple rival. Flat-fare JFK trips are best predicted as $70.
+- **Interpretation.** Permutation importance and SHAP both rank zone-to-zone geometry first and agree on the order of the six feature groups (rank correlation 1.00).
+- **Kaggle time.** Data 4 s, notebook 0 16 s, notebook 1 36 s, notebook 2 103 s, notebook 3 95 s, report 8 s, whole run 415 s. Notebooks 2 and 3 are above the 60 s target.
+- **Needs a rerun for looks only.** Figure 31 (bars for cash, dispute and no charge are zero and had no labels) and figure 80 (table text was clipped) were fixed in code after the run; the captions were corrected by hand in `reports/captions.json`.
 
 ## Run it
 - `python get_data.py --sample` (20,000 rows read over HTTP range requests, for a smoke test), then `python -m pytest tests`.
