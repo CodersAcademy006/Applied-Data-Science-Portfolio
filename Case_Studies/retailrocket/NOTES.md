@@ -17,28 +17,26 @@ Findings come from the full Kaggle run (`reports/results.json`, `reports/caption
 - Interpretation: hiding the newest item costs 0.027; shuffled histories give 0.001. Median top pick shares 1 session with the newest history item (39 shoppers checked).
 - Sample: view scoring uses 20,000 sampled exam shoppers; all buyers and carts are scored in full.
 
-## Kaggle seconds per notebook (full run, 515 s total)
+## Kaggle seconds per notebook (full rerun, 490 s in all)
 | Notebook | Seconds | Flag |
 |---|---|---|
-| 00_what_we_have | 15.9 | |
-| 01_audit_and_eda | 59.6 | at the limit |
-| 02_recommenders_and_validation | 205.7 | above 60 s (about 30 model fits plus sweeps and 3 folds) |
-| 03_final_exam_and_interpretation | 70.2 | above 60 s |
-Other stages: data 28.9 s, pip 8.0 s, smoke of all four notebooks 92.6 s, report 6.0 s.
+| 00_what_we_have | 14.9 | |
+| 01_audit_and_eda | 58.4 | at the limit |
+| 02_recommenders_and_validation | 201.6 | above 60 s (about 30 model fits plus sweeps and 3 folds; model fits alone took 122 s) |
+| 03_final_exam_and_interpretation | 65.4 | slightly above 60 s |
+Other stages: data 26.9 s, pip 6.5 s, sample 2.4 s, smoke of all four notebooks 95.2 s, report 5.0 s.
+Speed-up candidates: notebook 02 (cache fitted models between sweeps, fewer sweep values, 2 folds in smoke), and Co-visit, the slowest single fit (29.6 s).
 
-## Figure layout problems to fix on the next rerun
-Fixed in code already (takes effect at the next run, the saved PNGs still show the old layout):
-- 66 exam scoreboard: model names cut at the left edge (wider figure, auto column width).
-- 63 example recommendations: long cells cut off (cells now wrap, taller rows).
-- 58 error by item popularity: y-axis label cut at the top (shorter label).
-- Legends and bars say "Popular last 1 days" in the saved PNGs (model name now says "1 day").
-Still open:
-- 32/33 recall and MRR panels: x labels of the first three models run into each other (needs a smaller font or rotation in `V.grouped_ci` and the MRR bar).
-- 34/61 coverage scatter: the log-scale axis shows a "0" tick and a couple of labels overlap.
-Caption fixes already in captions.json and the notebooks: MRR wording, popularity-bias wording, activity curve, exam winner versus validation pick.
+## Figure review of the rerun
+Checked and fixed: 66 (exam scoreboard, names no longer cut), 63 (example recommendations, cells wrap), 58 (y label fits), "Popular last 1 day" wording in legends, 32 (hit rate labels), 57 (activity), 61 (exam coverage, points readable).
+Still broken in the saved PNGs, fixed in the code after the rerun and awaiting the next run:
+- 33 and 49 recall and MRR panels: x labels of the first three models ran into each other. Labels now wrap at 10 characters in a smaller font (`V.grouped_ci` and the MRR bars).
+- 34 and 61 coverage scatter: the log axis showed a "0" tick and the labels of the three best models overlapped. Ticks are now 0.1, 1, 10; the three best points get labels on different sides; the two panels are spaced further apart so model names stay out of the left panel.
+- Caption 57 missed a full stop before "The curve is not a straight climb"; fixed in the code.
+The saved captions.json and report still show the old wording for these until the rerun.
 
 ## Decisions made while building (with reasons)
-- Smoke sample = all rows of 1 in 138 visitors (about 18.7k rows), so the whole 4.5 months is covered and a time split still works. Item categories are synthetic in smoke mode only.
+- Smoke sample = all rows of 1 in 18 shoppers (about 150,000 rows, real categories), so the whole 4.5 months is covered and a time split still works. Item categories are synthetic only in the 20,000-row table made by `get_data.py --sample`.
 - Abnormal visitors: rule is 500 or more events. In a first look at the full file about 75 visitors qualify and they own about a fifth of purchase rows, so removing them has a cost. Notebook 02 trains with and without them.
 - A hit counts only items the visitor had not touched before the window, and seen items are never recommended. The relaxed rule (repeats allowed) is reported separately.
 - Fallback for visitors with no history: the most popular items. All personalised models share it.

@@ -20,7 +20,7 @@ def grouped_ci(ax, tab, metric, ks=(5, 10, 20), models=None):
         t = tab[(tab.metric == metric) & (tab.k == k)].set_index("model").reindex(models)
         x = np.arange(len(models)) + (i - (len(ks) - 1) / 2) * w
         ax.bar(x, t["mean"].fillna(0), w, yerr=ci_err(t["mean"].fillna(0), t.low.fillna(0), t.high.fillna(0)), label=f"k={k}", capsize=2)
-    ax.set_xticks(np.arange(len(models))); ax.set_xticklabels([short(m) for m in models], fontsize=7.5)
+    ax.set_xticks(np.arange(len(models))); ax.set_xticklabels([short(m, 10) for m in models], fontsize=7)
     ax.legend(fontsize=8)
 
 

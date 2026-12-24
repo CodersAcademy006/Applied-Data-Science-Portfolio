@@ -156,7 +156,7 @@ rep.fig(fig, "models_hit_at_k", f"On {nm:,} warm visitors the best model at k = 
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.7))
 V.grouped_ci(ax[0], tab_v, "recall"); ax[0].set_ylabel("recall (share of wanted items found)"); ax[0].set_title("Recall at k")
 t = tab_v[(tab_v.metric == "mrr")].set_index("model").reindex([m.name for m in models])
-ax[1].bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#b279a2"); ax[1].set_xticks(range(len(t))); ax[1].set_xticklabels([V.short(m) for m in t.index], fontsize=7.5); ax[1].set_title("MRR (top 20)")
+ax[1].bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#b279a2"); ax[1].set_xticks(range(len(t))); ax[1].set_xticklabels([V.short(m, 10) for m in t.index], fontsize=7); ax[1].set_title("MRR (top 20)")
 mr, mrv = V.best(tab_v, "mrr", 20); rc, rcv = V.best(tab_v, "recall", 10)
 rep.fig(fig, "models_recall_mrr", f"Best recall@10 is '{rc}' at {rcv:.3f}, best MRR is '{mr}' at {mrv:.3f}. {'Both metrics crown the same model.' if rc == mr else 'The two metrics crown different models, which is possible because recall rewards finding many wanted items and MRR rewards a good first one.'} MRR is averaged over every visitor, including those with no hit in the top 20 (they score 0), so a value like {mrv:.3f} is small mainly because most visitors have no hit.", "10. Model comparison")
 
@@ -165,8 +165,9 @@ b_ = pd.DataFrame({m.name: {"coverage": res_v[m.name]["beyond"]["coverage10"], "
                             "hit": V.get(tab_v, m.name, "hit", 10)} for m in models}).T
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.8))
 ax[0].scatter(100 * b_.coverage, b_.hit, s=60, color="#4c78a8")
-for n_, r_ in b_.iterrows(): ax[0].annotate(V.short(n_, 18), (100 * r_.coverage, r_.hit), fontsize=7, xytext=(4, 3), textcoords="offset points")
-ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xlabel("catalogue coverage at k=10 (% of items ever recommended, log-ish)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("Accuracy against coverage")
+OFF = [(4, 3, "left"), (4, -10, "left"), (-5, 3, "right")]  # the three best points sit close together, so their labels go to different sides
+for i_, (n_, r_) in enumerate(b_.sort_values("hit", ascending=False).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 18), (100 * r_.coverage, r_.hit), fontsize=7, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
+ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xticks([.1, 1, 10]); ax[0].set_xticklabels(["0.1", "1", "10"]); fig.subplots_adjust(wspace=.7); ax[0].set_xlabel("catalogue coverage at k=10 (% of items ever recommended, log-ish)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("Accuracy against coverage")
 ax[1].barh([V.short(i, 22) for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of the top 10 (1 = most popular)"); ax[1].set_title("Popularity bias")
 real = b_.drop(index="Random items", errors="ignore"); bh = b_.hit.idxmax()
 rep.fig(fig, "coverage_and_popularity_bias", f"'{real.coverage.idxmax()}' reaches the widest coverage among the non-random models ({100*real.coverage.max():.2f}% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so this scale hardly separates them; coverage tells them apart better. The most accurate model, '{bh}', covers {100*b_.coverage[bh]:.2f}% of the catalogue (average popularity percentile {b_['pop'][bh]:.2f}).", "10. Model comparison")
@@ -185,7 +186,7 @@ if es["buy"].warm.sum() >= MIN_N:
     fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
     for a_, tb, nm_, ttl in [(ax[0], tab_v, int(es["view"].warm.sum()), "View target"), (ax[1], tab_b, int(es["buy"].warm.sum()), "Buy target")]:
         t = tb[(tb.metric == "hit") & (tb.k == 10)].set_index("model").reindex(ordr)
-        a_.bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#4c78a8" if ttl[0] == "V" else "#54a24b"); a_.set_xticks(range(len(t))); a_.set_xticklabels([V.short(m) for m in t.index], fontsize=7.5)
+        a_.bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#4c78a8" if ttl[0] == "V" else "#54a24b"); a_.set_xticks(range(len(t))); a_.set_xticklabels([V.short(m, 10) for m in t.index], fontsize=7)
         a_.set_title(f"{ttl}: hit@10 (n = {nm_:,} warm visitors)")
     wv, _ = V.best(tab_v, "hit", 10); wb, wbv = V.best(tab_b, "hit", 10)
     mv = tab_v[(tab_v.metric == "hit") & (tab_v.k == 10)].set_index("model")["mean"].reindex(ordr); mb = tab_b[(tab_b.metric == "hit") & (tab_b.k == 10)].set_index("model")["mean"].reindex(ordr)

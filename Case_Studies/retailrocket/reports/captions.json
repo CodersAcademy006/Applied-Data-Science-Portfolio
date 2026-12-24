@@ -98,7 +98,7 @@
  "gap_by_visitor_type": {
   "n": 17,
   "file": "17_gap_by_visitor_type.png",
-  "takeaway": "The median pause between a visitor's events is 140 s for ordinary visitors and 100 s for the heavy group, only a little shorter.",
+  "takeaway": "The median pause between a visitor's events is 140 s for ordinary visitors and 100 s for the heavy group, not much shorter.",
   "section": "3. Abnormal visitors"
  },
  "session_gap_choice": {
@@ -200,7 +200,7 @@
  "coverage_and_popularity_bias": {
   "n": 34,
   "file": "34_coverage_and_popularity_bias.png",
-  "takeaway": "'Item-item cosine' reaches the widest coverage among the non-random models (4.56% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile about 0.99 to 1.00), so this scale hardly separates them; coverage tells them apart better. The most accurate model, 'Co-visit (also viewed)', covers 3.46% of the catalogue.",
+  "takeaway": "'Item-item cosine' reaches the widest coverage among the non-random models (4.56% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so this scale hardly separates them; coverage tells them apart better. The most accurate model, 'Co-visit (also viewed)', covers 3.46% of the catalogue (average popularity percentile 1.00).",
   "section": "10. Model comparison"
  },
  "views_vs_buys": {
@@ -278,13 +278,13 @@
  "fit_time": {
   "n": 47,
   "file": "47_fit_time.png",
-  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (31.3 s in total) and the quickest 'Random items' (0.00 s). All fits together took 122 s on this machine.",
+  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (29.6 s in total) and the quickest 'Random items' (0.00 s). All fits together took 122 s on this machine.",
   "section": "12. Ablations"
  },
  "exam_hit_at_k": {
   "n": 48,
   "file": "48_exam_hit_at_k.png",
-  "takeaway": "On 1,566 warm exam visitors the best model at k = 10 is 'Item-item cosine (1/1/1)' (hit@10 0.052, range 0.040 to 0.063); runner-up 'Co-visit (also viewed)' 0.050. The model picked on validation was 'Co-visit (also viewed)' (0.050), which came second on the exam; the two 95% ranges overlap so the order may be luck.",
+  "takeaway": "On 1,566 warm exam visitors the best model at k = 10 is 'Item-item cosine (1/1/1)' (hit@10 0.052, range 0.040 to 0.063); runner-up 'Co-visit (also viewed)' 0.050. The model picked on validation was 'Co-visit (also viewed)' (0.050), second on the exam; the two 95% ranges overlap so the order may be luck.",
   "section": "13. Final exam"
  },
  "exam_recall_mrr": {
@@ -314,7 +314,7 @@
  "exam_views_carts_buys": {
   "n": 53,
   "file": "53_exam_views_carts_buys.png",
-  "takeaway": "Winners at hit@10: view: 'Item-item cosine (1/1/1)' (0.052), cart: 'Co-visit (also viewed)' (0.077), buy: 'Co-visit (also viewed)' (0.041). The rank correlation between the view and buy orderings is 0.90. The model that wins on views has a different winner on purchases, and on purchases their ranges overlap, so the flip may be noise.",
+  "takeaway": "Winners at hit@10: view: 'Item-item cosine (1/1/1)' (0.052), cart: 'Co-visit (also viewed)' (0.077), buy: 'Co-visit (also viewed)' (0.041). The rank correlation between the view and buy orderings is 0.90. Purchases have a different winner than views; on purchases their ranges overlap, so the flip may be noise.",
   "section": "14. What counts as a hit"
  },
  "exam_seen_allowed": {
@@ -338,7 +338,7 @@
  "error_by_activity": {
   "n": 57,
   "file": "57_error_by_activity.png",
-  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.044 for the least active group (1 item) to 0.061 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise. The curve is not a straight climb (the 5-19 group scores highest at 0.076). The last group is small (n=33), so its range is wide.",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.044 for the least active group (1 item) to 0.061 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise The curve is not a straight climb (the groups in between do not rise in order). The last group is small (n=33), so its range is wide.",
   "section": "16. Error analysis"
  },
  "error_by_item_popularity": {

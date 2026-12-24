@@ -70,7 +70,7 @@ rep.result("EXAM best simple baseline hit@10", float(bl[1]))
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.7))
 V.grouped_ci(ax[0], tv, "recall"); ax[0].set_ylabel("recall"); ax[0].set_title("Recall at k")
-t = tv[tv.metric == "mrr"].set_index("model").reindex(names); ax[1].bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#b279a2"); ax[1].set_xticks(range(len(t))); ax[1].set_xticklabels([V.short(m) for m in t.index], fontsize=7.5); ax[1].set_title("MRR (top 20)")
+t = tv[tv.metric == "mrr"].set_index("model").reindex(names); ax[1].bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#b279a2"); ax[1].set_xticks(range(len(t))); ax[1].set_xticklabels([V.short(m, 10) for m in t.index], fontsize=7); ax[1].set_title("MRR (top 20)")
 rc, rcv = V.best(tv, "recall", 10); mr, mrv = V.best(tv, "mrr", 20)
 rep.fig(fig, "exam_recall_mrr", f"Exam recall@10 is best for '{rc}' ({rcv:.3f}) and MRR for '{mr}' ({mrv:.3f}); {'one model leads both' if rc == mr else 'two different models lead the two metrics'}.", "13. Final exam")
 
@@ -189,7 +189,7 @@ if rows:
         t = ac[ac.model == n_].set_index("bucket").reindex(bks); ax.bar(np.arange(len(bks)) + (i - .5) * w, t.m, w, yerr=V.ci_err(t.m, t.lo, t.hi), capsize=2, label=n_)
     ax.set_xticks(range(len(bks))); ax.set_xticklabels([f"{b}\n(n={int(ac[ac.bucket == b].n.iloc[0])})" for b in bks]); ax.set_xlabel("distinct items the visitor touched before"); ax.set_ylabel("hit@10 (views)"); ax.legend(fontsize=8); ax.set_title("Error analysis by visitor activity")
     a1 = ac[ac.model == head_name].set_index("bucket").m
-    rep.fig(fig, "error_by_activity", f"For '{head_name}' hit@10 goes from {a1.iloc[0]:.3f} for the least active group ({a1.index[0]}) to {a1.iloc[-1]:.3f} for the most active ({a1.index[-1]}). {('The rise is clear' if ac[ac.model == head_name].set_index('bucket').lo.iloc[-1] > ac[ac.model == head_name].set_index('bucket').hi.iloc[0] else 'The ranges of the first and last group overlap, so the rise may be noise') if a1.iloc[-1] > a1.iloc[0] else 'More history does not help here.'}{'' if a1.is_monotonic_increasing else ' The curve is not a straight climb (the groups in between do not rise in order).'} The last group is small (n={int(ac[ac.bucket == a1.index[-1]].n.iloc[0])}), so its range is wide.", "16. Error analysis")
+    rep.fig(fig, "error_by_activity", f"For '{head_name}' hit@10 goes from {a1.iloc[0]:.3f} for the least active group ({a1.index[0]}) to {a1.iloc[-1]:.3f} for the most active ({a1.index[-1]}). {('The rise is clear' if ac[ac.model == head_name].set_index('bucket').lo.iloc[-1] > ac[ac.model == head_name].set_index('bucket').hi.iloc[0] else 'The ranges of the first and last group overlap, so the rise may be noise.') if a1.iloc[-1] > a1.iloc[0] else 'More history does not help here.'}{'' if a1.is_monotonic_increasing else ' The curve is not a straight climb (the groups in between do not rise in order).'} The last group is small (n={int(ac[ac.bucket == a1.index[-1]].n.iloc[0])}), so its range is wide.", "16. Error analysis")
 
 # %%
 bi_ = res["view"][head_name]["rec"]; bp_ = res["view"][names[2]]["rec"]
@@ -244,8 +244,9 @@ if rows:
 b_ = pd.DataFrame({n_: {"cov": res["view"][n_]["beyond"]["coverage10"], "pop": res["view"][n_]["beyond"]["pop_pct10"], "hit": V.get(tv, n_, "hit", 10)} for n_ in names}).T
 real = b_.drop(index="Random items", errors="ignore")
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.8)); ax[0].scatter(100 * b_["cov"], b_.hit, s=60)
-for n_, r_ in b_.iterrows(): ax[0].annotate(V.short(n_, 16).replace("\n", " "), (100 * r_["cov"], r_.hit), fontsize=6.5, xytext=(3, 3), textcoords="offset points")
-ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xlabel("coverage at 10 (% of catalogue)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("EXAM accuracy against coverage")
+OFF = [(4, 3, "left"), (4, -10, "left"), (-5, 3, "right")]  # the three best points sit close together, so their labels go to different sides
+for i_, (n_, r_) in enumerate(b_.sort_values("hit", ascending=False).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 16).replace("\n", " "), (100 * r_["cov"], r_.hit), fontsize=6.5, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
+ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xticks([.1, 1, 10]); ax[0].set_xticklabels(["0.1", "1", "10"]); fig.subplots_adjust(wspace=.7); ax[0].set_xlabel("coverage at 10 (% of catalogue)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("EXAM accuracy against coverage")
 ax[1].barh([V.short(i, 22).replace("\n", " ") for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of top 10"); ax[1].set_title("Popularity bias")
 rep.fig(fig, "exam_coverage_popularity", f"'{real['cov'].idxmax()}' has the widest coverage among non-random models ({100*real['cov'].max():.2f}%), and every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so that scale hardly separates them. The exam winner '{top}' covers {100*b_['cov'][top]:.2f}% of the catalogue.", "16. Error analysis")
 rep.result("EXAM coverage@10 of best model %", float(100 * b_["cov"][top]))
