@@ -110,7 +110,7 @@ rep.result("distinct main artists", int(n_art)); rep.result("rows share of 100 b
 
 # %% [markdown]
 # ## 5. Junk codes and impossible values
-# **Why check:** audio analysis sometimes fails and writes a placeholder (0) instead of a number. No real song has a tempo of zero.
+# **Why check:** audio analysis sometimes fails and writes a placeholder (0) where the number should be. No real song has a tempo of zero.
 
 # %%
 a = audit(raw)
