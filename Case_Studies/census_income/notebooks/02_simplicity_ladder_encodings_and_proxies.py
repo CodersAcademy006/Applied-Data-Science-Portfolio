@@ -39,7 +39,7 @@ train = clean(load_raw("train"))
 gids = train.group.drop_duplicates().sample(frac=min(CFG["cv_frac"], 1.0), random_state=SEED)
 dev = train[train.group.isin(gids)].reset_index(drop=True)
 tune = dev[dev.group.isin(dev.group.drop_duplicates().sample(frac=min(CFG["tune_frac"] / CFG["cv_frac"], 1.0), random_state=1))].reset_index(drop=True)
-EXP_TREES = max(40, CFG["n_trees"] // 2); F = CFG["folds"]
+EXP_TREES = max(40, CFG["n_trees"] // 3); F = CFG["folds"]
 SEC_A, SEC_B, SEC_C, SEC_D = "5. The simplicity ladder", "6. Encoding columns with many answers", "7. Experiments and tuning", "8. Dropping sex and race, and the proxies left behind"
 print(f"development rows {len(dev):,} of {len(train):,}; tuning rows {len(tune):,}; trees in experiments {EXP_TREES}; folds {F}")
 STAMP = hashlib.md5((open(PROJ / "src" / "models.py").read() + json.dumps(CFG)).encode()).hexdigest()[:8]
@@ -114,11 +114,16 @@ rep.fig(fig, "explainable_tree", f"The first question is '{root} <= {thr0:.1f}'.
 rep.result("depth-3 tree root question", f"{root} <= {thr0:.1f}")
 
 # %%
-depths = [1, 2, 3, 4, 6, 8, 10, 14]; dc = []
+from sklearn.tree import DecisionTreeClassifier
+depths = [1, 2, 3, 4, 6, 8, 12]; dc = []
+Xt = make("tree").named_steps["e"].fit(dev[ALL], dev.y).transform(dev[ALL]).tocsr()    # one-hot encoding reads only the answers, never the label, so it is encoded once for speed
 with stage("depth curve", 600):
     for d_ in depths:
-        o, f_ = cv_oof(lambda: make("tree", depth=d_, leaf=30), dev, folds=F); lv = make("tree", depth=d_, leaf=30).fit(dev[ALL], dev.y)[-1].get_n_leaves()
-        dc.append((d_, f_.auc.mean(), f_.auc.std(), lv))
+        sc, lv = [], []
+        for a_, b_ in splits:
+            m = DecisionTreeClassifier(max_depth=d_, min_samples_leaf=30, random_state=SEED).fit(Xt[a_], dev.y.values[a_])
+            sc.append(roc_auc_score(dev.y.values[b_], m.predict_proba(Xt[b_])[:, 1])); lv.append(m.get_n_leaves())
+        dc.append((d_, np.mean(sc), np.std(sc), int(np.mean(lv))))
 dc = pd.DataFrame(dc, columns=["depth", "auc", "sd", "leaves"])
 fig, ax = plt.subplots(figsize=(7.5, 4)); ax.errorbar(dc.depth, dc.auc, yerr=dc.sd, marker="o", capsize=3); ax.set_xlabel("maximum tree depth"); ax.set_ylabel("AUC (3 grouped folds)"); ax.set_title("How deep should a single tree go?")
 bd = dc.loc[dc.auc.idxmax()]
@@ -248,7 +253,7 @@ rep.fig(fig, "feature_group_ablation", f"Removing '{ab.index[-1]}' costs {ab.ilo
 
 # %%
 space = [dict(num_leaves=nl, learning_rate=lr, min_child_samples=mc, reg_lambda=rl) for nl, lr, mc, rl in
-         [(15, .1, 40, 0), (31, .08, 40, 0), (63, .05, 40, 1), (15, .05, 100, 1), (7, .1, 20, 0), (31, .05, 100, 5), (63, .08, 20, 5), (15, .15, 60, 0), (31, .1, 200, 1), (7, .15, 100, 5)]]
+         [(15, .1, 40, 0), (31, .08, 40, 0), (63, .05, 40, 1), (15, .05, 100, 1), (7, .1, 20, 0), (31, .05, 100, 5), (63, .08, 20, 5), (15, .15, 60, 0)]]
 srows = []
 with stage("tuning", 1200):
     for p in space:
@@ -256,9 +261,8 @@ with stage("tuning", 1200):
         srows.append({**p, "auc": f_.auc.mean(), "sd": f_.auc.std(), "ap": f_.ap.mean(), "seconds": time.perf_counter() - t0})
 sr = pd.DataFrame(srows).sort_values("auc", ascending=False).reset_index(drop=True); display(sr.round(4))
 fig, ax = plt.subplots(figsize=(9, 4)); ax.errorbar(range(len(sr)), sr.auc, yerr=sr.sd, fmt="o", capsize=3); ax.set_xticks(range(len(sr)))
-ax.set_xticklabels([f"leaves {int(r.num_leaves)}\nlr {r.learning_rate}\nmin {int(r.min_child_samples)}" for r in sr.itertuples()], fontsize=7); ax.set_ylabel("AUC (3 folds, tuning sample)"); ax.set_title("Ten settings, best to worst")
-best = sr.iloc[0]; dflt = srows[1]
-rep.fig(fig, "tuning_search", f"The best of ten settings has {int(best.num_leaves)} leaves, learning rate {best.learning_rate} and minimum leaf size {int(best.min_child_samples)}, with AUC {best.auc:.4f}. The worst scores {sr.auc.iloc[-1]:.4f}, so the whole grid spans {sr.auc.iloc[0]-sr.auc.iloc[-1]:.4f}, which is {(sr.auc.iloc[0]-sr.auc.iloc[-1])/sr.sd.mean():.1f} times the typical fold-to-fold spread ({sr.sd.mean():.4f}).", SEC_C)
+ax.set_xticklabels([f"leaves {int(r.num_leaves)}\nlr {r.learning_rate}\nmin {int(r.min_child_samples)}" for r in sr.itertuples()], fontsize=7); ax.set_ylabel("AUC (3 folds, tuning sample)"); ax.set_title("Eight settings, best to worst")
+best = sr.iloc[0]; rep.fig(fig, "tuning_search", f"The best of eight settings has {int(best.num_leaves)} leaves, learning rate {best.learning_rate} and minimum leaf size {int(best.min_child_samples)}, with AUC {best.auc:.4f}. The worst scores {sr.auc.iloc[-1]:.4f}, so the whole grid spans {sr.auc.iloc[0]-sr.auc.iloc[-1]:.4f}, which is {(sr.auc.iloc[0]-sr.auc.iloc[-1])/sr.sd.mean():.1f} times the typical fold-to-fold spread ({sr.sd.mean():.4f}).", SEC_C)
 BEST = {k: (int(best[k]) if k in ("num_leaves", "min_child_samples") else float(best[k])) for k in ("num_leaves", "learning_rate", "min_child_samples", "reg_lambda")}
 cfg["tuned boosted params"] = BEST; rep.result("tuned boosted params", BEST)
 

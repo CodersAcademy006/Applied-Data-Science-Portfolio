@@ -40,8 +40,8 @@ class Freq(BaseEstimator, TransformerMixin):
         return np.column_stack([X[c].fillna("?").map(self.maps_[c]).fillna(0).astype(float) for c in self.cat])
 
 
-def _to_cat(X, cat=None):
-    X = X.copy()
+def _to_cat(X, cat=None, num=None):
+    X = X[cat + num].copy()           # keep only the columns this model may see
     for c in cat:
         X[c] = X[c].astype("category")
     return X
@@ -50,7 +50,7 @@ def _to_cat(X, cat=None):
 def encoder(enc, cat, num):
     """Turns the raw table into numbers. Every encoder is fitted on the training rows only (inside each CV fold)."""
     if enc == "native":                                   # LightGBM reads the categories itself
-        return FunctionTransformer(_to_cat, kw_args={"cat": cat})
+        return FunctionTransformer(_to_cat, kw_args={"cat": cat, "num": num})
     if enc == "ordinal":                                  # arbitrary integer per answer, in alphabetical order
         c = OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1, encoded_missing_value=-1)
     elif enc == "onehot":                                 # one yes/no column per answer; rare answers share one column
