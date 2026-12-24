@@ -31,3 +31,10 @@ def add_model_cols(d):
     d["dest_new"] = (d.dest_n_past == 0).astype("int8")
     d["amt_vs_dest_mean"] = np.where(d.dest_n_past > 0, d.amount / (d.dest_amt_past / d.dest_n_past.clip(lower=1)), 0.0)
     return d
+
+# Columns that only exist AFTER the transaction clears (they use the new balances). A live fraud screen cannot see them.
+POST = ["new_orig", "new_dest", "err_orig", "err_dest", "emptied", "dest_zero_new", "dest_zero_both"]
+ALL = feats(["plain", "balances", "consistency", "network"])
+PRE = [c for c in ALL if c not in POST]                         # everything a screen could know before the money moves
+NOBAL = feats(HONEST)                                           # no balance column at all
+READABLE = ["amount", "is_transfer", "hour", "old_orig", "amount_eq_old", "dest_zero_old", "dest_new", "dest_n_past", "dest_fraud_past"]
