@@ -21,3 +21,6 @@ Full Kaggle run took about 2.5 minutes for all four notebooks, no errors, 60 fig
 * HistGradientBoosting hung on the Mac with more than one OpenMP thread. Smoke runs set OMP_NUM_THREADS=1.
 * For horizon 7 the weekly lag and the recent lag are the same column, which gave a duplicate-column error. `groups()` now removes the duplicate.
 * The Mac smoke needs the notebooks in order (00, 01, 02, 03) because 03 reads results.json and the odd-day list written by 01 and 02.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figure 2 (the kVA x label is cut) and figure 50 (the y label is cut). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
