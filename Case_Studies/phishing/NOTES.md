@@ -19,3 +19,6 @@
 ## Kaggle failures and guards
 - First Kaggle smoke failed in notebook 03: scikit-learn's partial dependence helper hit "cannot reshape array of size 1 into shape (2)" on the newer version Kaggle ships. It passed on the Mac. Guard: partial dependence and the ICE plot are now computed by hand (set one column to each grid value and average the predictions), so the code does not depend on the library version.
 - Second Kaggle run: smoke passed but the full run of notebook 01 failed with "'yerr' must not contain negative values". On the full data a group with every page phishing gives a confidence range whose edge lands a hair below the average (a rounding effect), and the bar chart refuses negative error sizes. It never showed on the small smoke sample. Guard: the three bar charts clip the error sizes at zero.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figures 14 and 16 (y labels cut), figures 51 and 55 (x labels cut at the right edge). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
