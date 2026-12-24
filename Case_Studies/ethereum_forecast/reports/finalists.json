@@ -1,0 +1,15 @@
+{
+ "ridge": {
+  "alpha": 30000,
+  "lags": 1
+ },
+ "lgbm": {
+  "leaves": 5,
+  "n": 50
+ },
+ "lstm": {
+  "hidden": 4,
+  "T": 20
+ },
+ "best_rule": "drift: average daily return so far"
+}
