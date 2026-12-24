@@ -206,49 +206,49 @@
  "ladder_auc": {
   "n": 35,
   "file": "35_ladder_auc.png",
-  "takeaway": "The coin-flip rung scores 0.500. One rule reaches 0.761, five added questions 0.739, logistic regression 0.944, depth-3 tree 0.868 and boosted trees 0.949. The weighted bars sit within 0.5 AUC points of the one-vote bars. The hand-made points rule scores below the single 52-week rule, so those five extra questions did not help; the big jump comes with logistic regression.",
+  "takeaway": "The coin-flip rung scores 0.500. One rule reaches 0.761, five added questions 0.893, logistic regression 0.944, depth-3 tree 0.869 and boosted trees 0.949. The weighted bars sit within 0.4 AUC points of the one-vote bars. The points rule scores above the single 52-week rule.",
   "section": "5. The simplicity ladder"
  },
  "ladder_precision_recall": {
   "n": 36,
   "file": "36_ladder_precision_recall.png",
-  "takeaway": "At each model's best-F1 threshold boosted trees flag 6.1% of people with precision 59% and recall 60%; logistic regression gets precision 54% and recall 61%. The dashed line is the 6.1% base rate.",
+  "takeaway": "At each model's best-F1 threshold boosted trees flag 6.8% of people with precision 56% and recall 63%; logistic regression gets precision 54% and recall 60%. The dashed line is the 6.1% base rate.",
   "section": "5. The simplicity ladder"
  },
  "explainable_tree": {
   "n": 37,
   "file": "37_explainable_tree.png",
-  "takeaway": "The first question is 'edu_rank <= 11.5'. With only 8 leaves the tree reaches AUC 0.868, against 0.949 for boosted trees. The highest-probability leaf has 93% high earners and the base rate is 6.1%.",
+  "takeaway": "The first question is 'edu_rank <= 11.5'. With only 8 leaves the tree reaches AUC 0.869, against 0.949 for boosted trees. The highest-probability leaf has 93% high earners and the base rate is 6.1%.",
   "section": "5. The simplicity ladder"
  },
  "tree_depth_curve": {
   "n": 38,
   "file": "38_tree_depth_curve.png",
-  "takeaway": "Validation AUC climbs from 0.749 at depth 1 to a best of 0.924 at depth 8 (74 leaves) and ends at 0.919 at depth 12. Depth 3 already holds 87% of the best tree's lift over a coin flip.",
+  "takeaway": "Validation AUC climbs from 0.749 at depth 1 to a best of 0.925 at depth 8 (72 leaves) and ends at 0.915 at depth 12. Depth 3 already holds 87% of the best tree's lift over a coin flip.",
   "section": "5. The simplicity ladder"
  },
  "complexity_vs_auc": {
   "n": 39,
   "file": "39_complexity_vs_auc.png",
-  "takeaway": "The biggest single step up the ladder is to 'one rule: worked all 52 weeks' (+0.261 AUC). The last rung uses about 388 times as many leaves as the depth-3 tree for +0.082 AUC.",
+  "takeaway": "The biggest single step up the ladder is to 'one rule: worked all 52 weeks' (+0.261 AUC). The last rung uses about 388 times as many leaves as the depth-3 tree for +0.080 AUC.",
   "section": "5. The simplicity ladder"
  },
  "threshold_tradeoff": {
   "n": 40,
   "file": "40_threshold_tradeoff.png",
-  "takeaway": "The best F1 (59%) is at threshold 0.32, flagging 6.1% of people with precision 59% and recall 60%. A higher threshold gives purer lists and misses more high earners.",
+  "takeaway": "The best F1 (59%) is at threshold 0.28, flagging 6.8% of people with precision 56% and recall 63%. A higher threshold gives purer lists and misses more high earners.",
   "section": "5. The simplicity ladder"
  },
  "encoding_comparison": {
   "n": 41,
   "file": "41_encoding_comparison.png",
-  "takeaway": "The best encoding is onehot (AUC 0.9498) and the worst is ordinal (0.9488), a spread of 0.0010. Removing the 7 high-cardinality columns gives 0.9491, so those columns add +0.0004 AUC with native encoding. The fold-to-fold spread is about 0.0023, so the gap between best and worst encoding is smaller than the noise and no encoding clearly wins.",
+  "takeaway": "The best encoding is onehot (AUC 0.9498) and the worst is ordinal (0.9492), a spread of 0.0005. Removing the 7 high-cardinality columns gives 0.9488, so those columns add +0.0005 AUC with native encoding. The fold-to-fold spread is about 0.0009, so the gap between best and worst encoding is smaller than the noise and no encoding clearly wins.",
   "section": "6. Encoding columns with many answers"
  },
  "encoding_average_precision": {
   "n": 42,
   "file": "42_encoding_average_precision.png",
-  "takeaway": "On average precision (the demanding score for rare high earners) the best encoding is onehot at 0.645 and the worst is target at 0.640; with the high-cardinality columns removed it is 0.638.",
+  "takeaway": "On average precision (the demanding score for rare high earners) the best encoding is onehot at 0.647 and the worst is native at 0.638; with the high-cardinality columns removed it is 0.639.",
   "section": "6. Encoding columns with many answers"
  },
  "target_encoding_leak": {
@@ -260,55 +260,55 @@
  "weights_and_dedupe_experiment": {
   "n": 44,
   "file": "44_weights_and_dedupe_experiment.png",
-  "takeaway": "Fitting with the instance weights changes one-vote AUC by -0.0006 and weighted AUC by -0.0004. Training on one row per twin group changes AUC by -0.0001 (validation rows are never altered).",
+  "takeaway": "Fitting with the instance weights changes one-vote AUC by -0.0011 and weighted AUC by -0.0011. Training on one row per twin group changes AUC by -0.0003 (validation rows are never altered).",
   "section": "7. Experiments and tuning"
  },
  "class_weight_experiment": {
   "n": 45,
   "file": "45_class_weight_experiment.png",
-  "takeaway": "Up-weighting the 6.1% of high earners by 8 moves AUC from 0.9495 to 0.9482 but the Brier score from 0.0338 to 0.0569, and the probabilities no longer match real rates (left).",
+  "takeaway": "Up-weighting the 6.1% of high earners by 8 moves AUC from 0.9492 to 0.9477 but the Brier score from 0.0339 to 0.0564, and the probabilities no longer match real rates (left).",
   "section": "7. Experiments and tuning"
  },
  "feature_group_ablation": {
   "n": 46,
   "file": "46_feature_group_ablation.png",
-  "takeaway": "Removing 'work and job' costs 0.0151 AUC, the most of any family; removing 'migration' costs -0.0003. Because the families overlap (job, education and capital income all tell about income) the losses do not add up to the full score.",
+  "takeaway": "Removing 'work and job' costs 0.0159 AUC, the most of any family; removing 'birth and citizenship' costs -0.0003. Because the families overlap (job, education and capital income all tell about income) the losses do not add up to the full score.",
   "section": "7. Experiments and tuning"
  },
  "tuning_search": {
   "n": 47,
   "file": "47_tuning_search.png",
-  "takeaway": "The best of eight settings has 15 leaves, learning rate 0.05 and minimum leaf size 100, with AUC 0.9479. The worst scores 0.9437, so the whole grid spans 0.0042, which is 5.0 times the typical fold-to-fold spread (0.0008).",
+  "takeaway": "The best of eight settings has 15 leaves, learning rate 0.05 and minimum leaf size 100, with AUC 0.9467. The worst scores 0.9443, so the whole grid spans 0.0024, which is 0.8 times the typical fold-to-fold spread (0.0028).",
   "section": "7. Experiments and tuning"
  },
  "learning_curve": {
   "n": 48,
   "file": "48_learning_curve.png",
-  "takeaway": "Using 4,221 training rows gives AUC 0.9325; with 41,366 rows it is 0.9492. The last step (from 20,775 rows) adds +0.0021, so the curve is still rising. The full 199,523-row file is larger than this development sample.",
+  "takeaway": "Using 4,146 training rows gives AUC 0.9313; with 40,632 rows it is 0.9492. The last step (from 20,417 rows) adds +0.0031, so the curve is still rising. The full 199,523-row file is larger than this development sample.",
   "section": "7. Experiments and tuning"
  },
  "price_of_dropping_sensitive": {
   "n": 49,
   "file": "49_price_of_dropping_sensitive.png",
-  "takeaway": "Dropping the three columns changes AUC from 0.9492 to 0.9463 (-0.0029) and average precision from 0.6356 to 0.6191. Fold-to-fold spread is about 0.0025.",
+  "takeaway": "Dropping the three columns changes AUC from 0.9492 to 0.9462 (-0.0030) and average precision from 0.6357 to 0.6197. Fold-to-fold spread is about 0.0013.",
   "section": "8. Dropping sex and race, and the proxies left behind"
  },
  "selection_rate_by_group": {
   "n": 50,
   "file": "50_selection_rate_by_group.png",
-  "takeaway": "Weighted, men are flagged 9.5 points more often than women with the sex column and 6.7 points more often without it; the real high-earner rate gap is 7.3 points. Dropping the column moves the flagged-rate gap by -2.8 points.",
+  "takeaway": "Weighted, men are flagged 9.1 points more often than women with the sex column and 6.7 points more often without it; the real high-earner rate gap is 7.3 points. Dropping the column moves the flagged-rate gap by -2.4 points.",
   "section": "8. Dropping sex and race, and the proxies left behind"
  },
  "error_rates_by_group_dev": {
   "n": 51,
   "file": "51_error_rates_by_group_dev.png",
-  "takeaway": "With the sex column the model finds 68% of high-earning men and 42% of high-earning women (TPR gap 26.6 points); false alarms hit 5.55% of other men and 1.16% of other women (FPR gap 4.39 points). The false-alarm bars are drawn 10 times taller.",
+  "takeaway": "With the sex column the model finds 66% of high-earning men and 39% of high-earning women (TPR gap 26.9 points); false alarms hit 5.14% of other men and 1.07% of other women (FPR gap 4.07 points). The false-alarm bars are drawn 10 times taller.",
   "section": "8. Dropping sex and race, and the proxies left behind"
  },
  "proxy_reconstruction": {
   "n": 52,
   "file": "52_proxy_reconstruction.png",
-  "takeaway": "From the remaining columns alone a model guesses sex with AUC 0.819, Black versus others with 0.787 and Asian or Pacific Islander versus others with 0.957. All three are above the 0.5 coin-flip line.",
+  "takeaway": "From the remaining columns alone a model guesses sex with AUC 0.833, Black versus others with 0.785 and Asian or Pacific Islander versus others with 0.955. All three are above the 0.5 coin-flip line.",
   "section": "8. Dropping sex and race, and the proxies left behind"
  },
  "proxy_drivers_sex": {
@@ -320,19 +320,19 @@
  "mean_score_by_sex": {
   "n": 54,
   "file": "54_mean_score_by_sex.png",
-  "takeaway": "The average predicted probability is 0.096 for men and 0.028 for women with the sex column, and 0.087 versus 0.036 without it. The real rates are 0.098 and 0.026.",
+  "takeaway": "The average predicted probability is 0.095 for men and 0.028 for women with the sex column, and 0.086 versus 0.036 without it. The real rates are 0.098 and 0.026.",
   "section": "8. Dropping sex and race, and the proxies left behind"
  },
  "exam_ladder": {
   "n": 55,
   "file": "55_exam_ladder.png",
-  "takeaway": "On the exam the final model scores AUC 0.9530 (95% range 0.9509 to 0.9553); logistic regression 0.9485, the points rule 0.7340, the depth-3 tree 0.8721. The points rule (0.7340) again scores below the single 52-week rule (0.7605).",
+  "takeaway": "On the exam the final model scores AUC 0.9530 (95% range 0.9509 to 0.9553); logistic regression 0.9485, the points rule 0.8973, the depth-3 tree 0.8719. The points rule (0.8973) scores above the single 52-week rule (0.7605).",
   "section": "9. The exam, opened once"
  },
  "bootstrap_ranges": {
   "n": 56,
   "file": "56_bootstrap_ranges.png",
-  "takeaway": "Across 200 redraws the final AUC varies by 0.0011 (sd). The gain over logistic regression is +0.0045 with a 95% range of +0.0035 to +0.0054, excluding zero. Average precision runs from 0.661 to 0.683.",
+  "takeaway": "Across 200 redraws the final AUC varies by 0.0011 (sd). The gain over logistic regression is +0.0044 with a 95% range of +0.0035 to +0.0054, excluding zero. Average precision runs from 0.661 to 0.683.",
   "section": "9. The exam, opened once"
  },
  "exam_roc_and_pr": {
@@ -344,7 +344,7 @@
  "validation_vs_exam": {
   "n": 58,
   "file": "58_validation_vs_exam.png",
-  "takeaway": "Validation AUC in part 2 was 0.9443 for logistic regression and 0.9495 for boosted trees (on a development sample); the exam gives 0.9485 and 0.9530. The boosted model moves by +0.0035.",
+  "takeaway": "Validation AUC in part 2 was 0.9443 for logistic regression and 0.9493 for boosted trees (on a development sample); the exam gives 0.9485 and 0.9530. The boosted model moves by +0.0037.",
   "section": "9. The exam, opened once"
  },
  "exam_twins_vs_new": {
@@ -356,13 +356,13 @@
  "exam_one_vote_vs_weighted": {
   "n": 60,
   "file": "60_exam_one_vote_vs_weighted.png",
-  "takeaway": "Weighted to the US population the exam gives AUC 0.9528 and AP 0.6803, against 0.9530 and 0.6726 one vote each. At the frozen threshold 6.5% of the population is flagged (weighted) against 6.4% of the people in the file.",
+  "takeaway": "Weighted to the US population the exam gives AUC 0.9528 and AP 0.6802, against 0.9530 and 0.6726 one vote each. At the frozen threshold 6.5% of the population is flagged (weighted) against 6.4% of the people in the file.",
   "section": "9. The exam, opened once"
  },
  "exam_confusion": {
   "n": 61,
   "file": "61_exam_confusion.png",
-  "takeaway": "Of 6,186 exam people above 50k, 3,863 are flagged and 2,323 are missed. Of 93,576 others, 2,493 are flagged by mistake. Weighted, that is 6.9 million found, 4.1 million missed and 4.3 million falsely flagged.",
+  "takeaway": "Of 6,186 exam people above 50k, 3,868 are flagged and 2,318 are missed. Of 93,576 others, 2,499 are flagged by mistake. Weighted, that is 7.0 million found, 4.1 million missed and 4.4 million falsely flagged.",
   "section": "9. The exam, opened once"
  },
  "calibration_three_views": {
@@ -374,7 +374,7 @@
  "score_distribution": {
   "n": 63,
   "file": "63_score_distribution.png",
-  "takeaway": "The median score is 0.004 for people at 50k or less and 0.450 for people above. The dashed line is the frozen threshold at 0.31; 38% of high earners score under it.",
+  "takeaway": "The median score is 0.004 for people at 50k or less and 0.450 for people above. The dashed line is the frozen threshold at 0.31; 37% of high earners score under it.",
   "section": "10. Calibration"
  },
  "exam_selection_rate": {
@@ -386,7 +386,7 @@
  "exam_tpr_fpr_by_group": {
   "n": 65,
   "file": "65_exam_tpr_fpr_by_group.png",
-  "takeaway": "The model finds 66% of high-earning men and 49% of high-earning women, a TPR gap of 17.2 points; the false-alarm gap is 2.46 points. By race TPR runs from 43% to 70% and by age band from 0% to 69%.",
+  "takeaway": "The model finds 66% of high-earning men and 49% of high-earning women, a TPR gap of 17.1 points; the false-alarm gap is 2.46 points. By race TPR runs from 43% to 70% and by age band from 0% to 69%.",
   "section": "11. Error rates by sex, race and age"
  },
  "exam_precision_by_group": {
@@ -404,7 +404,7 @@
  "exam_with_vs_without_sensitive": {
   "n": 68,
   "file": "68_exam_with_vs_without_sensitive.png",
-  "takeaway": "On the exam, dropping sex, race and Hispanic origin moves the man-woman flagged gap from 10.1 to 7.6 points and the TPR gap from 29.9 to 17.2 points, at AUC 0.9553 versus 0.9530.",
+  "takeaway": "On the exam, dropping sex, race and Hispanic origin moves the man-woman flagged gap from 9.9 to 7.6 points and the TPR gap from 30.2 to 17.1 points, at AUC 0.9553 versus 0.9530.",
   "section": "11. Error rates by sex, race and age"
  },
  "fairness_vs_threshold": {
@@ -428,13 +428,13 @@
  "error_rate_by_segment": {
   "n": 72,
   "file": "72_error_rate_by_segment.png",
-  "takeaway": "The overall wrong-call rate is 4.8%. It is highest for Masters+ (edu group) at 21.1%, which also has 38% high earners; segments with few high earners have few errors simply because there is little to get wrong.",
+  "takeaway": "The overall wrong-call rate is 4.8%. It is highest for Masters+ (edu group) at 21.0%, which also has 38% high earners; segments with few high earners have few errors simply because there is little to get wrong.",
   "section": "12. The mistakes"
  },
  "error_kinds": {
   "n": 73,
   "file": "73_error_kinds.png",
-  "takeaway": "Among missed high earners 74% worked all year and 29% had capital income; among false alarms 89% worked all year and 58% had capital income. The tables above list the most confident individual mistakes.",
+  "takeaway": "Among missed high earners 74% worked all year and 28% had capital income; among false alarms 89% worked all year and 58% had capital income. The tables above list the most confident individual mistakes.",
   "section": "12. The mistakes"
  },
  "permutation_importance": {
@@ -458,7 +458,7 @@
  "permutation_vs_shap": {
   "n": 77,
   "file": "77_permutation_vs_shap.png",
-  "takeaway": "The two rankings agree with a rank correlation of 0.80. 4 of the top five columns appear in both lists (age, occupation code, tax filer status, weeks worked).",
+  "takeaway": "The two rankings agree with a rank correlation of 0.80. 4 of the top five columns appear in both lists (age, weeks worked, occupation code, tax filer status).",
   "section": "13. Why the model answers as it does"
  },
  "shap_dependence": {
@@ -476,7 +476,7 @@
  "flip_sex_whatif": {
   "n": 80,
   "file": "80_flip_sex_whatif.png",
-  "takeaway": "In the model that sees sex, changing only that answer raises the average predicted chance by 3.45 points from female to male overall, and by up to 8.8 points in the 45-54 band. The model without sex cannot make this change, yet part 2 showed other columns still rebuild sex with AUC 0.82.",
+  "takeaway": "In the model that sees sex, changing only that answer raises the average predicted chance by 3.45 points from female to male overall, and by up to 8.8 points in the 45-54 band. The model without sex cannot make this change, yet part 2 showed other columns still rebuild sex with AUC 0.83.",
   "section": "13. Why the model answers as it does"
  },
  "shap_by_sex": {

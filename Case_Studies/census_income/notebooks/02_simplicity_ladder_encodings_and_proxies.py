@@ -133,7 +133,8 @@ rep.fig(fig, "tree_depth_curve", f"Validation AUC climbs from {dc.auc.iloc[0]:.3
 cx = {"nobody": 1, "one rule: worked all 52 weeks": 2, "best single split (stump)": 2, "points rule (5 yes/no questions added)": 6, "logistic regression": int((make("logit").fit(dev[ALL], dev.y)[-1].coef_ != 0).sum()),
       "tree, depth 3": 8, "tree, depth 6": int(dc.leaves[dc.depth == 6].iloc[0]), "boosted trees, small": 40 * 7, "boosted trees, full": EXP_TREES * 31}
 fig, ax = plt.subplots(figsize=(8, 4.6)); ax.scatter([cx[k] for k in ladder], tab.AUC, s=60, color="#4c78a8")
-for k in ladder: ax.annotate(k[:22], (cx[k], tab.AUC[k]), fontsize=7, xytext=(4, -9), textcoords="offset points")
+for i_, k in enumerate(ladder): ax.annotate(k, (cx[k], tab.AUC[k]), fontsize=7, xytext=(5, -10 if i_ % 2 == 0 else 6), textcoords="offset points")   # full names, alternate above and below so neighbours do not overlap
+ax.margins(x=.3)
 ax.set_xscale("log"); ax.set_xlabel("size of the model (leaves or weights, log scale)"); ax.set_ylabel("AUC"); ax.set_title("Accuracy bought per unit of model size")
 step = tab.AUC.diff().dropna(); big = step.idxmax()
 rep.fig(fig, "complexity_vs_auc", f"The biggest single step up the ladder is to '{big}' ({step.max():+.3f} AUC). The last rung uses about {cx['boosted trees, full']/cx['tree, depth 3']:.0f} times as many leaves as the depth-3 tree for {gb_ - tab.loc['tree, depth 3','AUC']:+.3f} AUC.", SEC_A)

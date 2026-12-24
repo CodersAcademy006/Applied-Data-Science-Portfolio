@@ -11,7 +11,7 @@ Code complete and smoke-tested. NOT run on Kaggle yet, so no full-data number ex
 1. Kernel: copy `kaggle/runner.py` and `kaggle/kernel-metadata.json` to a temp dir, then `kaggle kernels push -p <dir>`. Id: `srijan1upadhyay/census-income-case-study`, private, CPU, internet on. The runner clones the branch from GitHub, downloads the data itself (no dataset to attach), runs the tests, smokes every notebook, then runs all four in full.
 2. Poll status, then `kaggle kernels output srijan1upadhyay/census-income-case-study -p <scratch>`. Output holds `out/notebooks/*.ipynb`, `out/reports/` (figures, captions.json, results.json, report.html, report.pdf), `out/run_log.txt`, `out/status.json`.
 3. Copy `out/notebooks` and `out/reports` into `Case_Studies/census_income/`.
-4. Open the PNGs and check every takeaway in `reports/captions.json` against its picture. Guesses G1 and G5 in notebook 01 were WRONG on the sample (verdicts are computed, not typed), so re-read the text around them after the full run.
+4. Open the PNGs and check every takeaway in `reports/captions.json` against its picture. Guesses G1 and G5 in notebook 01 were WRONG on the sample (verdicts are computed from the numbers), so re-read the text around them after the full run.
 5. Fill the README table and NOTES findings from `reports/results.json`, commit, push. No PR was opened.
 
 ## Risks

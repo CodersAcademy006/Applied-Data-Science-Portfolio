@@ -364,6 +364,7 @@ for a, c in zip(ax, pcols):
         sub = Q.sample(40, random_state=0)
         for _, r in sub.iterrows():
             Xp = pd.concat([r.to_frame().T] * len(g)).reset_index(drop=True).astype(Q.dtypes.to_dict()); Xp[c] = g; a.plot(g, 100 * mdl.predict_proba(Xp)[:, 1], c="grey", alpha=.15, lw=.8)
+        a.set_ylim(0, 100 * y_.max() * 4); a.text(.02, .96, "lines above the axis are cut off", transform=a.transAxes, fontsize=7, va="top", color="grey")   # keeps the average curve readable
 rep.fig(fig, "partial_dependence", f"Setting everyone's age to a single value, the average predicted chance peaks at age {eff['age'][0]:.0f} ({100*eff['age'][1]:.1f}%) and is lowest at {100*eff['age'][2]:.1f}%. The grey lines on the age panel are 40 individual people, and they do not all share the average shape. Over the sweep, weeks worked moves the average chance from {100*eff['weeks_worked'][3]:.1f}% to {100*eff['weeks_worked'][4]:.1f}%, education rank from {100*eff['edu_rank'][3]:.1f}% to {100*eff['edu_rank'][4]:.1f}% and dividends from {100*eff['dividends'][3]:.1f}% to {100*eff['dividends'][4]:.1f}%.", SEC5)
 
 # %%

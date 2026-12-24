@@ -3,7 +3,7 @@
  "share of cells with ?": 0.0744126527482331,
  "capital gains at the 99999 cap": 390,
  "train share above 50k (unweighted)": 0.06205800834991455,
- "train share above 50k (weighted)": 0.06405041998278355,
+ "train share above 50k (weighted)": 0.06405041998278356,
  "audit of the raw training file": {
   "rows": 199523,
   "columns": 42,
@@ -23,14 +23,14 @@
  "twin groups with both labels (share)": 0.012426696453504608,
  "best possible accuracy on twin rows (lookup ceiling)": 0.9983109989234938,
  "test rows with a twin in train (share)": 0.26915057837653616,
- "sex gap, everyone (points)": 7.650031673847847,
- "sex gap, 25-64 full-year bachelors+ (points)": 27.53459223500211,
- "sex rate ratio, everyone": 3.8629067395341194,
- "sex rate ratio, narrowest group": 2.4137772558529327,
- "White-Black gap, everyone (points)": 4.5549782875576765,
- "White-Black gap, narrowest group (points)": 14.642591974649429,
- "man vs woman odds ratio, no controls": 4.656291185118472,
- "man vs woman odds ratio, all controls": 3.816259823413358,
+ "sex gap, everyone (points)": 7.6500316738478515,
+ "sex gap, 25-64 full-year bachelors+ (points)": 27.53459223500212,
+ "sex rate ratio, everyone": 3.8629067395341217,
+ "sex rate ratio, narrowest group": 2.413777255852933,
+ "White-Black gap, everyone (points)": 4.554978287557676,
+ "White-Black gap, narrowest group (points)": 14.642591974649436,
+ "man vs woman odds ratio, no controls": 4.656291185118461,
+ "man vs woman odds ratio, all controls": 3.8162598234133664,
  "sex proxy candidates": [
   "occupation_code",
   "major_occupation",
@@ -43,28 +43,28 @@
  ],
  "best single-column AUC": 0.8662921275432143,
  "best single column": "occupation_code",
- "ladder AUC: points rule": 0.7386866867208006,
- "ladder AUC: logistic": 0.944331378361714,
- "ladder AUC: boosted (dev)": 0.9494773114820821,
+ "ladder AUC: points rule": 0.8929750647682493,
+ "ladder AUC: logistic": 0.9443372929695628,
+ "ladder AUC: boosted (dev)": 0.9492975747493961,
  "depth-3 tree root question": "edu_rank <= 11.5",
- "threshold (dev, best F1, boosted)": 0.3222010230788214,
+ "threshold (dev, best F1, boosted)": 0.2803954067724462,
  "best encoding": "onehot",
- "encoding spread (AUC)": 0.0010444601268732034,
- "target-encoding leak inflation (AUC)": 0.005287358861215119,
- "fit-with-weights effect on weighted AUC": -0.00039815136012555374,
- "dedupe-training effect on AUC": -7.556868804292627e-05,
+ "encoding spread (AUC)": 0.0005338004136350438,
+ "target-encoding leak inflation (AUC)": 0.005332036379521066,
+ "fit-with-weights effect on weighted AUC": -0.0011456922881579734,
+ "dedupe-training effect on AUC": -0.0003348323656598984,
  "tuned boosted params": {
   "num_leaves": 15,
   "learning_rate": 0.05,
   "min_child_samples": 100,
   "reg_lambda": 1.0
  },
- "AUC lost by dropping sensitive columns": 0.002880309159360328,
- "sex selection gap with sex column (points)": 9.533361070928366,
- "sex selection gap without (points)": 6.69496851547966,
- "proxy AUC sex = Male": 0.8188327405936012,
- "proxy AUC race = Black": 0.7868353670189535,
- "proxy AUC race = Asian or Pacific Islander": 0.9574047880614525,
+ "AUC lost by dropping sensitive columns": 0.0029913954125487807,
+ "sex selection gap with sex column (points)": 9.0685451711009,
+ "sex selection gap without (points)": 6.669976339185622,
+ "proxy AUC sex = Male": 0.8329309222407851,
+ "proxy AUC race = Black": 0.7850119034707991,
+ "proxy AUC race = Asian or Pacific Islander": 0.9553287569119413,
  "top sex-proxy columns": [
   "household_detail",
   "occupation_code",
@@ -79,48 +79,48 @@
    "min_child_samples": 100,
    "reg_lambda": 1.0
   },
-  "threshold_with": 0.27856961962104104,
-  "threshold_without": 0.30619144354633165
+  "threshold_with": 0.2902075919947805,
+  "threshold_without": 0.3052999322736155
  },
- "EXAM auc (final)": 0.9530027992758526,
- "EXAM ap (final)": 0.6725616753950177,
- "EXAM brier (final)": 0.032583698022505506,
+ "EXAM auc (final)": 0.9530029754839164,
+ "EXAM ap (final)": 0.6725610016237342,
+ "EXAM brier (final)": 0.032583698022693904,
  "EXAM threshold metrics (final)": {
-  "selected": 0.06371163368817787,
-  "tpr": 0.6244746201099256,
-  "fpr": 0.026641446524749937,
-  "ppv": 0.6077721837633732,
-  "accuracy": 0.951725105751689,
-  "f1": 0.6160102057088184
+  "selected": 0.06382189611274834,
+  "tpr": 0.6252828968638862,
+  "fpr": 0.02670556552962298,
+  "ppv": 0.6075074603423904,
+  "accuracy": 0.9517150818949098,
+  "f1": 0.6162670278021191
  },
  "EXAM weighted threshold metrics (final)": {
-  "selected": 0.06503888976459758,
-  "tpr": 0.6310262961875485,
-  "fpr": 0.0267297227200166,
-  "ppv": 0.6150733581892072,
-  "accuracy": 0.9515738414282305,
-  "f1": 0.622947710062398
+  "selected": 0.06514486666392703,
+  "tpr": 0.6317569858589211,
+  "fpr": 0.026793415593822718,
+  "ppv": 0.6147838226409964,
+  "accuracy": 0.9515605081542576,
+  "f1": 0.6231548491603628
  },
- "EXAM AUC best baseline rule": 0.7604525172337706,
+ "EXAM AUC best baseline rule": 0.8973048771061389,
  "EXAM AUC 95% range": [
-  0.9508775628900598,
-  0.955332797316909
+  0.9508780773365508,
+  0.9553323688848175
  ],
  "EXAM AUC gain over logistic, 95% range": [
-  0.0035445166433886706,
-  0.005409887097152238
+  0.003514394048296618,
+  0.00539480244289102
  ],
- "EXAM AUC, rows without a training twin": 0.937715054605048,
+ "EXAM AUC, rows without a training twin": 0.9377150546050479,
  "EXAM calibration gap (points)": 0.17982746045459996,
- "EXAM TPR gap men minus women (points)": 17.183637232807484,
- "EXAM FPR gap men minus women (points)": 2.460527855827571,
+ "EXAM TPR gap men minus women (points)": 17.09184334282357,
+ "EXAM FPR gap men minus women (points)": 2.457246315408107,
  "EXAM sex selection gap with / without (points)": [
-  10.14416465397633,
-  7.583899694092058
+  9.87513401174209,
+  7.5827376335409715
  ],
  "EXAM AUC with / without sensitive columns": [
-  0.9553402873465666,
-  0.9530029754839163
+  0.9553402873465667,
+  0.9530029754839164
  ],
  "permutation vs SHAP rank correlation": 0.7997557997557998,
  "top columns (SHAP)": [
@@ -130,5 +130,5 @@
   "occupation_code",
   "edu_rank"
  ],
- "what-if flip female to male, average change (points)": 3.4490423196768045
+ "what-if flip female to male, average change (points)": 3.4490423196768036
 }
