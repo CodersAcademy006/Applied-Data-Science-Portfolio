@@ -21,15 +21,19 @@ It is a time series, so it is built around time-ordered tests.
 | 03_sealed_forecast | the exam, block bootstrap, interval calibration, error cuts, worst days, SHAP, permutation, partial dependence |
 
 ## Results
-TODO-after-run: fill from `reports/results.json` after the Kaggle run. No number is quoted here until it is computed.
+The model forecasts tomorrow a bit better than the simple rules, but on the sealed exam the gap is smaller than the noise.
 
 | quantity | value |
 |---|---|
-| exam average miss, gradient boosting (kWh per day) | TODO-after-run |
-| exam average miss, best simple rule chosen on development days | TODO-after-run |
-| 95% bootstrap range for the model's miss | TODO-after-run |
-| 90% interval coverage on the exam (conformal / normal / quantile) | TODO-after-run |
-| skill at 1 day and at 14 days ahead | TODO-after-run |
+| exam average miss, gradient boosting | 4.0 kWh per day (95% range 3.46 to 4.73) |
+| exam average miss, best simple rule picked on development days (average of the last 7 days) | 4.1 kWh per day (range 3.40 to 4.99) |
+| how often the model beats that rule in 200 resampled exams | 69%, with a gap of 0.11 kWh whose range (-0.59 to +0.40) includes zero |
+| 90% interval coverage on the exam (conformal / normal / quantile) | 94% / 95% / 89% |
+| gain over seasonal naive, 1 day and 14 days ahead (development) | 29% and 25% |
+
+On the development backtest the model beat the best rule by 9% (4.34 against 4.75 kWh), and the weekly pattern and the winter peak are strong (winter uses 1.95 times as much as summer). On the six-month exam that lead shrank to about 2% and the ranges overlap, so I call it a small edge and not a clear win. Intervals were close to their promise on average, but the 30-day rolling coverage of the conformal interval swung between 80% and 100%.
+
+Things worth knowing: 1.25% of minutes are blank, six stretches of a day or more hold 95% of them, and 24 days are unknown. 28 days sit far from the usual pattern.
 
 ## Honest limits
 One household; no weather data; the exam is six months from one period; holidays are French public holidays plus a rough break calendar. Notebook 01 describes all measured days including the sealed ones, but no model setting comes from it.

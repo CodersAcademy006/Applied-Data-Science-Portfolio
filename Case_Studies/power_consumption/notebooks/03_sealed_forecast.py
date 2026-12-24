@@ -132,7 +132,7 @@ rep.fig(fig, "error_by_weekday", f"The largest average miss is on {DOW[int(bw.id
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 bm_ = e.groupby("month")["abs"].mean(); ax[0].bar(bm_.index.astype(str), bm_.values, color="#e6550d"); ax[0].set_xlabel("month"); ax[0].set_ylabel("average miss (kWh)")
 bp = e.groupby("period").agg(m=("abs", "mean"), n=("abs", "size")); ax[1].barh(bp.index, bp.m, color="#fd8d3c"); ax[1].set_xlabel("average miss (kWh)"); ax[1].invert_yaxis()
-rep.fig(fig, "error_by_month_period", f"By month the miss runs from {bm_.min():.2f} kWh (month {int(bm_.idxmin())}) to {bm_.max():.2f} kWh (month {int(bm_.idxmax())}). By period: " + ", ".join(f"{k} {r_.m:.2f} kWh ({int(r_.n)} days)" for k, r_ in bp.iterrows()) + ".", "3. Error analysis")
+rep.fig(fig, "error_by_month_period", f"By month the miss runs from {bm_.min():.2f} kWh (month {int(bm_.idxmin())}, {int(e.groupby('month').size()[bm_.idxmin()])} days) to {bm_.max():.2f} kWh (month {int(bm_.idxmax())}, {int(e.groupby('month').size()[bm_.idxmax()])} days). Months with few days are noisy. By period: " + ", ".join(f"{k} {r_.m:.2f} kWh ({int(r_.n)} days)" for k, r_ in bp.iterrows()) + ".", "3. Error analysis")
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 ax[0].scatter(e.y, e.pred, s=14, alpha=.6); lim = [float(e.y.min()) - 1, float(e.y.max()) + 1]; ax[0].plot(lim, lim, color="k", lw=.8); ax[0].set_xlabel("actual (kWh)"); ax[0].set_ylabel("forecast (kWh)")
 ax[1].hist(e.signed, bins=30, color="#4c78a8"); ax[1].axvline(0, color="k"); ax[1].set_xlabel("forecast minus actual (kWh)")

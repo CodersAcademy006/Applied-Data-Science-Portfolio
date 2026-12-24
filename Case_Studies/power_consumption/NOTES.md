@@ -10,7 +10,12 @@ Findings are filled in after the full Kaggle run. Everything here comes from `re
 * Final settings (depth, learning rate, loss, feature groups, window) are written to results.json by notebook 02 and read by notebook 03.
 
 ## Findings
-TODO-after-run: list the nine guesses with verdicts, the leaderboard, the horizon curve, the coverage numbers and the worst days from the real output.
+Full Kaggle run took about 2.5 minutes for all four notebooks, no errors, 60 figures.
+* Development backtest: best simple rule is the 7-day average (4.75 kWh a day), gradient boosting 4.34 (4.24 after tuning), Holt-Winters 4.41. Tuning moved the score by only 0.53 across the whole grid.
+* Missing days: zero-filling, carrying forward and keeping the hole all give about the same score (4.25, 4.25 and 4.24).
+* Exam (last 170 measured days): model 4.04 kWh against 4.14 for the rule. The model wins in 69% of resamples and the range of the gap includes zero.
+* Intervals: on the exam, conformal 94%, normal 95%, quantile boosting 89% at the 90% promise.
+* Checked 4 of 60 PNGs against captions (8, 36, 45, 48). Fixed 48: the lowest month bar (0.44 kWh, month 5) holds only 2 exam days, so the caption now gives day counts.
 
 ## Failures and guards
 * HistGradientBoosting hung on the Mac with more than one OpenMP thread. Smoke runs set OMP_NUM_THREADS=1.
