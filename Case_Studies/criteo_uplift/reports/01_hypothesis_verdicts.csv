@@ -1,0 +1,10 @@
+hypothesis,evidence (computed),verdict
+H1 features are balanced (|SMD| < 0.1),max |SMD| = 0.0442 on f3,CONFIRMED
+H2 features cannot predict treatment,3-fold AUC = 0.5073 (shuffled label 0.4998),CONFIRMED
+H3 treatment raises the visit rate,"diff +1.0654%, range +0.9419% to +1.1888%",CONFIRMED
+H4 treatment raises the conversion rate,"diff +0.11322%, range +0.08449% to +0.14195%",CONFIRMED
+H5 conversion effect is less precisely measured than visit effect,range width / effect = 0.51 (conversion) vs 0.23 (visit),CONFIRMED
+H6 the effect differs between user groups,2 features pass the Bonferroni line; strongest f6 (p = 2.2e-64; cells cut by row position in this run),NEEDS RERUN
+H7 the real effect beats every shuffled-label effect,"largest |z| in 500 shuffles = 3.92, real z = 16.9",CONFIRMED
+H8 the effect is steady across random shards,10/10 shard ranges cover the overall effect,CONFIRMED
+H9 control users are never exposed,exposure share in control = 0.0000%,CONFIRMED

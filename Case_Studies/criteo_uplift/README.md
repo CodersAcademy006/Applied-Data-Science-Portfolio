@@ -2,7 +2,7 @@
 
 An advertiser can show an ad or hold it back. The useful question is which users the ad changes, since showing it to someone who would act anyway wastes money. This study uses the Criteo incrementality-test data (Hugging Face `criteo/criteo-uplift`, licence CC BY-NC-SA 4.0, non-commercial and share-alike, cite Diemert et al., AdKDD 2018). The dataset card lists 13,979,592 users, 12 anonymous features, a random treatment flag (about 85% treated), and two outcomes (`visit`, `conversion`).
 
-**Read first (after the Kaggle run):** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.
+**Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.
 
 ## What is different about this study
 Treatment was assigned at random, so the work is causal and the yardsticks differ from ordinary prediction:
@@ -20,7 +20,17 @@ No claim goes beyond the randomised assignment: statements describe groups of us
 The file is large (297 MB compressed), so `get_data.py` streams it and keeps a **fixed random sample of about 1.5 million rows** (seeded, so the same rows every run) and counts the whole file on the way for a sample-versus-file check. A fixed random shuffle splits the sample into a development half (notebooks 0 to 2) and a sealed exam half (notebook 3, opened once, marker file written).
 
 ## Results
-TODO-after-run: this section is filled from `reports/results.json` after the full Kaggle run. No number is quoted before it exists.
+Numbers below come from the full Kaggle run (`reports/results.json`). Sample: 1,499,303 of 13,979,592 rows; 749,652 development users and 749,651 exam users.
+
+- **The experiment is balanced where it counts.** Largest standardised difference 0.044 (limit 0.1) and a boosted-tree model guesses treatment with AUC 0.507, a coin flip. Treated share is 85.0%.
+- **Average effect (development half).** Visit rate 4.85% treated against 3.79% control, a gap of +1.065 points (range +0.942 to +1.189). Conversion 0.302% against 0.189%, a gap of +0.113 points (range +0.085 to +0.142). The exam half gives +1.004 and +0.105 points. Only 3.6% of treated users were exposed, so these are assigned-group (intention-to-treat) effects.
+- **Ranking users beats random, but the winner is not clear.** Exam AUUC (extra visits per 1,000 users over random): X-learner 3.74, S-learner 3.63, response model 3.51, S-logistic 3.36, T-learner 3.34, best single raw feature 3.29, class transformation 2.75, random 0.22. The ranges (about 0.5 either side) overlap among the top five learners and the baselines; only class transformation sits clearly lower. The S-learner, picked on development data, scored 3.63 (range 3.13 to 4.10). The simple response model and the best single feature land inside those ranges, so a plain "who visits anyway" ranking is a strong rival here and the extra machinery is not shown to pay off.
+- **Where the gain sits.** On the exam the top decile of the S-learner score shows a measured effect of +5.79 points and the bottom decile +0.02. Ten random re-splits crown different winners (the top learner won 4 of 10) and the top-10% lists overlap by 53%.
+- **Money (assumed numbers).** With an assumed value of 10 per conversion and 0.008 per ad, targeting the top 25% gives about 693 per 100,000 users against 250 for everyone; choosing the share on one half and measuring on the other gives 671. The bootstrap ranges of the targeted options and of "everyone" overlap, so the exam does not settle that targeting pays. Both money numbers are assumptions.
+- **Who is hurt.** Only 141 exam users (0.019%) get a negative predicted effect. Their measured effect is -2.66 points with a range from -14.27 to +8.95, which includes zero, so no harm is shown.
+- **Importance.** Permutation importance and SHAP agree only moderately (rank correlation 0.52): f6 and f2 matter most for permutation, f8 and f6 for SHAP.
+- **Known flaw in six figures.** In this run, groups of features with many repeated values were cut with a tie rule that followed row position, and the file is in blocks with different treated shares. Figures 8, 19, 20, 21, 59 and 64 (and the heterogeneity verdict H6) are affected. The code is fixed (`qbin` in `src/uplift.py`); these figures need a rerun on Kaggle. The headline numbers above do not use these cells.
+- **Kaggle time.** Data 52 s, notebook 0 17 s, notebook 1 49 s, notebook 2 224 s, notebook 3 339 s, report 6 s, whole run 867 s. Notebooks 2 and 3 are well above the 60 s target.
 
 ## Files
 | Path | What |
@@ -34,7 +44,7 @@ TODO-after-run: this section is filled from `reports/results.json` after the ful
 | `get_data.py` | streaming download and fixed sample (`--synthetic` for the Mac smoke test) |
 | `kaggle/` | runner (smokes first, then the full run) and kernel metadata |
 | `NOTES.md` | decisions, failures and guards |
-| `reports/` | figures, `captions.json`, `results.json`, `report.html`, `report.pdf` (after the run) |
+| `reports/` | figures, `captions.json`, `results.json`, `report.html`, `report.pdf` |
 
 ## Run it
 ```

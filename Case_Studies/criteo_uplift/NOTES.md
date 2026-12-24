@@ -22,4 +22,17 @@ Decisions and pitfalls, in the order they came up. Findings (numbers) go here on
 - A learner tuned on the same folds it is judged on can look better than it is. Tuning uses development folds and the exam removes that bias (stated in notebooks 2 and 3).
 
 ## Findings
-TODO-after-run.
+Taken from `reports/results.json` of the full Kaggle run (867 s in total).
+
+- Design held: balance max |SMD| 0.044, propensity AUC 0.507, exposure 3.6% treated and 0% control, placebo z 16.9 against a largest shuffled value of 3.92.
+- Exam scoreboard (AUUC per 1,000 users): X-learner 3.74, S-learner 3.63, response model 3.51, S-logistic 3.36, T-learner 3.34, best single feature 3.29, class transform 2.75, random 0.22. Ranges overlap among the top five learners and the baselines, so no learner is shown to win; class transformation sits lower. The development pick (S-learner, 3.63) was not the exam top. The response model and the best single feature are inside the ranges of the pick, so the simple rivals are not beaten.
+- Class-transform weights scored lower with the 1/e weights (1.84) than without (2.97). Noted as a result, with a fold spread of 0.66.
+- Conversion rankings have wide ranges (few events per decile); the visit-trained ranking was used for the money story (dev conversion AUUC 0.538 against 0.381 for the conversion-trained one).
+- Money story: best share 25% (693 per 100,000) against 250 for everyone and 671 on the split-half check. Ranges of the targeted options overlap the range for everyone. Break-even ad cost for treating everyone is 0.0105 (assumed value 10). All assumptions.
+- Stability: top learner won 4 of 10 re-splits, rank correlation between re-splits 0.51, top-10% overlap 53%. One shuffled-label T-learner run reached AUUC 2.48, so a single run proves little.
+
+## Bug found while checking figures (needs a Kaggle rerun)
+`rank(method="first")` broke ties in feature values by row position. The dataset file is stored in blocks whose treated share runs from 0% to 100% (figure 7), so cells of features with many repeated values mixed file order into the groups. Symptoms: treated share per decile off by up to 71 points (figure 8), a visit effect of -36 points in f11 quartile 1 (figure 19), nan slope and nan rank correlations (figures 59 and 64), flat partial dependence for f5 and f11. Fix: `qbin` in `src/uplift.py` splits ties at random, empty segments are skipped and printed, partial dependence uses the full range of each feature, and the plots use `tight_layout`. Figures 8, 19, 20, 21, 59, 64 and verdict H6 in `reports/` come from the old code; captions in `captions.json` carry that warning. Executed notebook outputs keep the old caption text until the rerun. Not rerun on the Mac.
+
+## Run time (Kaggle CPU)
+Data 52 s, notebook 0 17 s, notebook 1 49 s, notebook 2 224 s, notebook 3 339 s, report 6 s. Notebooks 2 and 3 are far above the 60 s target; cut `CRITEO_TUNE_N`, `CRITEO_BOOT` or the learner grid if a faster rerun is wanted.
