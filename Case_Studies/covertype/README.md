@@ -45,4 +45,4 @@ COVER_SAMPLE=1 python -m pytest -q tests
 ./smoke.sh                         # all four notebooks on the sample, output in /tmp/covertype_smoke
 python get_data.py                 # full file (11 MB download)
 ```
-Heavy sizes sit behind environment variables: `COVER_TUNE_ROWS` (default 50,000), `COVER_FIT_ROWS` (200,000), `COVER_BOOT` (200), `COVER_SHAP` (2,000).
+Heavy sizes sit behind environment variables: `COVER_TUNE_ROWS` (default 25,000), `COVER_FIT_ROWS` (200,000), `COVER_BOOT` (200), `COVER_SHAP` (2,000).

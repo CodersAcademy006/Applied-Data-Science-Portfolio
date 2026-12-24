@@ -194,7 +194,7 @@ for g in GROUPS:
     t = oof_run(lgb(), Xt, yt, cv, drop_group(RAW_FEATS, g))[1]; rows[g] = (base_t.macro_f1 - t.macro_f1).mean() * 100
 ab = pd.Series(rows).sort_values()
 fig, ax = plt.subplots(figsize=(8.5, 4)); ax.barh(ab.index, ab.values, color="#e45756"); ax.set_xlabel("macro F1 lost when the group is removed (points)"); ax.axvline(0, c="k", lw=1)
-rep.fig(fig, "drop_a_group", f"Removing '{ab.index[-1]}' costs {ab.iloc[-1]:.1f} macro-F1 points, the most of any group. Removing '{ab.index[0]}' changes it by {-ab.iloc[0]:+.1f}. Columns that repeat each other cover for each other, so a small loss means 'replaceable', not 'useless'.", "5. Feature work")
+rep.fig(fig, "drop_a_group", f"Removing '{ab.index[-1]}' costs {ab.iloc[-1]:.1f} macro-F1 points, the most of any group. Removing '{ab.index[0]}' changes it by {-ab.iloc[0]:+.1f}. Columns that repeat each other cover for each other, so a small loss means the group can be replaced by other columns.", "5. Feature work")
 rep.result("most costly group to remove", ab.index[-1])
 
 # %% [markdown]
@@ -207,7 +207,7 @@ rep.result("most costly group to remove", ab.index[-1])
 P, tb, _ = oof_run(lgb(), Xt, yt, cv, feats_final)
 pred = P.argmax(1)
 cmn = confusion(yt, pred, normalize=True); cmc = confusion(yt, pred)
-fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Share of each true type given each answer (rows add to 1)")
+fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Where each true type was sent (rows add to 1)")
 heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[1].set_yticks([]); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
 off = cmc.copy(); np.fill_diagonal(off, 0); pairs = pd.Series({(i, j): off[i, j] + off[j, i] for i in range(7) for j in range(i + 1, 7)}).sort_values(ascending=False)
 err = int(off.sum())

@@ -15,7 +15,7 @@ Four notebooks pass, 60 figures, report.html and report.pdf build from the smoke
 
 ## Risks
 * Notebook 02 does many fits (model zoo, ablations, 8 tuning settings, merge ladder with refits, learning curve). On Kaggle CPU with 50,000 tuning cells it may run well past the 60 second target. Lower `COVER_TUNE_ROWS` (for example 25000) if it runs long.
-* Notebook 03 trains LightGBM on 200,000 cells with the tuned settings (up to 255 leaves, 350 trees). Fitted models are cached in `data/cache/final_models.joblib` inside the run, not saved to out.
+* Notebook 03 trains LightGBM on 200,000 cells with the tuned settings (up to 255 leaves, 350 trees). Fitted models are cached in `data/cache/final_models.joblib` inside the run and are left out of the saved output.
 * kNN and random forest on 200,000 cells in notebook 03 take memory and time. `COVER_FIT_ROWS` lowers both.
 * The exam split uses blocks made from features, so it is optimistic about other forests (stated in notebook 03).
 * The only real-data check on the Mac was a 20,000-row random sample of the full file (all seven classes present). The full file was not loaded on the Mac.

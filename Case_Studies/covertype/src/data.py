@@ -32,7 +32,7 @@ def load_raw(path=RAW):
 
 
 def tidy(raw):
-    """Readable version: y = 0..6, wilderness = 1..4, soil = 1..40 (one number instead of 4 and 40 flags)."""
+    """Readable version: y = 0..6, wilderness = 1..4, soil = 1..40 (one number that replaces 4 and 40 flags)."""
     df = raw[["row"] + NUM].copy()
     df["wilderness"] = raw[WILD].values.argmax(1) + 1
     df["soil"] = raw[SOIL].values.argmax(1) + 1

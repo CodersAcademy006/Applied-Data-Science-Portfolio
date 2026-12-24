@@ -68,7 +68,7 @@
  "hillshade_pairs": {
   "n": 12,
   "file": "12_hillshade_pairs.png",
-  "takeaway": "Hillshade 9am against 3pm has rank correlation -0.82. Noon hillshade against slope has -0.42. The cloud is a curve because brightness depends on the angle between sun and slope, not on slope alone.",
+  "takeaway": "Hillshade 9am against 3pm has rank correlation -0.82. Noon hillshade against slope has -0.42. The cloud is a curve because brightness depends on both the angle of the sun and the slope.",
   "section": "3. Slope, aspect and light"
  },
  "slope_by_class": {
@@ -152,7 +152,7 @@
  "accuracy_vs_time": {
   "n": 26,
   "file": "26_accuracy_vs_time.png",
-  "takeaway": "The fastest model is k nearest neighbours (1.8 s) with 68.5% accuracy. The most accurate is Extra trees (5.5 s) with 75.4%. Timings come from this machine and shift on others, but the order of magnitude holds.",
+  "takeaway": "The fastest model is k nearest neighbours (2.0 s) with 68.5% accuracy. The most accurate is Extra trees (5.5 s) with 75.4%. Timings come from this machine and shift on others, but the order of magnitude holds.",
   "section": "3. Model families"
  },
  "per_type_f1_by_model": {
@@ -170,13 +170,13 @@
  "feature_families": {
   "n": 29,
   "file": "29_feature_families.png",
-  "takeaway": "Best set: '+ road/fire sums and gaps' at 76.3% accuracy (+1.36 points, better in 3 of 3 folds). Water columns -2.08, road/fire +1.36, aspect -0.15. Fold-to-fold spread of the baseline is 1.97 points.",
+  "takeaway": "Best set: '+ road/fire sums and gaps' at 76.3% accuracy (+1.36 points, better in 3 of 3 folds). Water columns -1.78, road/fire +1.36, aspect -0.15. Fold-to-fold spread of the baseline is 1.97 points.",
   "section": "5. Feature work"
  },
  "drop_a_group": {
   "n": 30,
   "file": "30_drop_a_group.png",
-  "takeaway": "Removing 'Elevation' costs 8.7 macro-F1 points, the most of any group. Removing 'Hillshade (9am, noon, 3pm)' changes it by +0.2. Columns that repeat each other cover for each other, so a small loss means 'replaceable', not 'useless'.",
+  "takeaway": "Removing 'Elevation' costs 8.7 macro-F1 points, the most of any group. Removing 'Hillshade (9am, noon, 3pm)' changes it by +0.2. Columns that repeat each other cover for each other, so a small loss means the group can be replaced by other columns.",
   "section": "5. Feature work"
  },
  "cv_confusion": {

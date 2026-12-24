@@ -143,7 +143,7 @@ rns = s[["Hillshade_Noon", "Slope"]].corr(method="spearman").iloc[0, 1]
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
 ax[0].hexbin(s.Hillshade_9am, s.Hillshade_3pm, gridsize=40, cmap="viridis", mincnt=1, bins="log"); ax[0].set_xlabel("hillshade 9am"); ax[0].set_ylabel("hillshade 3pm")
 ax[1].hexbin(s.Slope, s.Hillshade_Noon, gridsize=40, cmap="viridis", mincnt=1, bins="log"); ax[1].set_xlabel("slope (degrees)"); ax[1].set_ylabel("hillshade noon")
-rep.fig(fig, "hillshade_pairs", f"Hillshade 9am against 3pm has rank correlation {r69:+.2f}. Noon hillshade against slope has {rns:+.2f}. The cloud is a curve because brightness depends on the angle between sun and slope, not on slope alone.", "3. Slope, aspect and light")
+rep.fig(fig, "hillshade_pairs", f"Hillshade 9am against 3pm has rank correlation {r69:+.2f}. Noon hillshade against slope has {rns:+.2f}. The cloud is a curve because brightness depends on both the angle of the sun and the slope.", "3. Slope, aspect and light")
 vd("H6", "9am and 3pm hillshade move in opposite directions (below -0.3).", r69 < -0.3, f"Rank correlation is {r69:+.2f}.")
 
 # %%

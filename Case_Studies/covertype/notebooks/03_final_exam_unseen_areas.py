@@ -132,7 +132,7 @@ rep.fig(fig, "cv_vs_exam", f"Block-fold estimate from notebook 02: accuracy {cvA
 
 # %%
 cmc, cmn = confusion(ye, pred), confusion(ye, pred, normalize=True)
-fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Share of each true type given each answer"); heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[1].set_yticks([]); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
+fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Where each true type was sent (rows add to 1)"); heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[1].set_yticks([]); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
 off = cmc.copy(); np.fill_diagonal(off, 0); pairs = pd.Series({(i, j): off[i, j] + off[j, i] for i in range(7) for j in range(i + 1, 7)}).sort_values(ascending=False); nerr = int(off.sum())
 rec = np.diag(cmn)
 rep.fig(fig, "exam_confusion", f"{nerr:,} of {len(ye):,} exam cells are wrong. The biggest confusion pair is {CLASSES[pairs.index[0][0]]} with {CLASSES[pairs.index[0][1]]} ({pairs.iloc[0]/nerr*100:.0f}% of mistakes), then {CLASSES[pairs.index[1][0]]} with {CLASSES[pairs.index[1][1]]} ({pairs.iloc[1]/nerr*100:.0f}%). Recall runs from {rec.min()*100:.0f}% ({CLASSES[int(rec.argmin())]}) to {rec.max()*100:.0f}% ({CLASSES[int(rec.argmax())]}).", "11. Mistakes and per-type views")
@@ -299,7 +299,7 @@ perm_rank = pi["drop"].rank(); shap_rank = glob.rank(); common = [c for c in fea
 rho = pd.Series(perm_rank[common]).corr(pd.Series(shap_rank[common]), method="spearman")
 fig, ax = plt.subplots(figsize=(6.4, 5.4)); ax.scatter(shap_rank[common], perm_rank[common], s=22, c="#4c78a8")
 # the five strongest columns sit on top of each other, so their names are stacked in a column to the right with thin lines
-for i_, c in enumerate(glob.tail(5).sort_values(ascending=False).index): ax.annotate(c.replace("Horizontal_Distance_To_", "H_").replace("Vertical_Distance_To_", "V_"), (shap_rank[c], perm_rank[c]), fontsize=7, xytext=(18, 6 - 12 * i_), textcoords="offset points", ha="left", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))
+for i_, c in enumerate(glob.tail(5).sort_values(ascending=False).index): ax.annotate(c.replace("Horizontal_Distance_To_", "H_").replace("Vertical_Distance_To_", "V_"), (shap_rank[c], perm_rank[c]), fontsize=7, xytext=(float(shap_rank[common].max()) + 4, float(perm_rank[common].max()) + 2 - 3.5 * i_), textcoords="data", ha="left", va="center", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))
 ax.set_xlim(right=float(shap_rank[common].max()) + 20); ax.set_ylim(top=float(perm_rank[common].max()) + 5)
 ax.set_xlabel("rank by SHAP (high = strong)"); ax.set_ylabel("rank by permutation importance (high = strong)")
 t5s, t5p = set(glob.tail(5).index), set(pi.tail(5).index)
