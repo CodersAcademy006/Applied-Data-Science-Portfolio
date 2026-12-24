@@ -47,3 +47,6 @@ Sizes (sample share for model comparison, tuning share, bootstrap redraws, SHAP 
 
 ## Limits
 Data from 1994 and 1995 describes those years. The label is total person income cut at 50k and says nothing about hours or household income. Flagging individuals from census answers is an exercise here; see the last section of part 3.
+
+## Where this was last run
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.

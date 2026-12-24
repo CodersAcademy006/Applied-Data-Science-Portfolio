@@ -41,5 +41,5 @@ Seconds per notebook from the write times of the executed notebooks: 00 under ab
 
 ## Figure problems
 * `62_calibration_three_views`: the axes are now linear and zoomed, the top of the curve reads well, but the equal-size panels have only 4 bins and the low end is crowded below 0.1. Still open (cosmetic).
-* `39_complexity_vs_auc`: dot labels were cut at 22 characters and two labels overlapped. Code fixed (full names, alternating placement), awaiting rerun.
-* `79_partial_dependence`: grey individual lines on the age panel still ran up to 100%, so the average curve looked flat. Code fixed (axis limited to four times the average peak, with a note on the panel), awaiting rerun.
+* `39_complexity_vs_auc`: dot labels were cut at 22 characters and two labels overlapped. Fixed and checked in the local rerun: full names show. One small overlap is left, the points-rule label runs into the depth-6 dot.
+* `79_partial_dependence`: grey individual lines on the age panel still ran up to 100%, so the average curve looked flat. Fixed and checked in the local rerun: the axis is limited and a note on the panel says lines above it are cut off.

@@ -254,7 +254,7 @@
  "target_encoding_leak": {
   "n": 43,
   "file": "43_target_encoding_leak.png",
-  "takeaway": "Computing the encoding on all rows gives AUC 0.9019 against 0.8966 when it is computed inside each fold, an inflation of +0.0053. The number is visible here because the seven columns have 33 to 52 answers each, so each answer has many people behind it; with columns that have thousands of answers the same mistake grows.",
+  "takeaway": "Computing the encoding on all rows gives AUC 0.9019 against 0.8958 when it is computed inside each fold, an inflation of +0.0061. The number is visible here because the seven columns have 33 to 52 answers each, so each answer has many people behind it; with columns that have thousands of answers the same mistake grows.",
   "section": "6. Encoding columns with many answers"
  },
  "weights_and_dedupe_experiment": {
@@ -458,7 +458,7 @@
  "permutation_vs_shap": {
   "n": 77,
   "file": "77_permutation_vs_shap.png",
-  "takeaway": "The two rankings agree with a rank correlation of 0.80. 4 of the top five columns appear in both lists (age, weeks worked, occupation code, tax filer status).",
+  "takeaway": "The two rankings agree with a rank correlation of 0.80. 4 of the top five columns appear in both lists (weeks worked, occupation code, tax filer status, age).",
   "section": "13. Why the model answers as it does"
  },
  "shap_dependence": {
