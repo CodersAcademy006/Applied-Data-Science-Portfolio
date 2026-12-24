@@ -44,3 +44,6 @@ Checked in the latest rerun: figure 8 stays within 1.44 points of 85.0% (small r
 
 ## Run time (Kaggle CPU, latest run)
 Data 39 s, notebook 0 13 s, notebook 1 36 s, notebook 2 173 s, notebook 3 220 s, report 4 s, whole run 619 s including the smoke pass. Notebooks 0 and 1 meet the 60 s target. Notebooks 2 and 3 are speed-up candidates: cut `CRITEO_TUNE_N`, `CRITEO_BOOT` or the learner grid if a faster rerun is wanted (notebook 2 fits five learners over tuning, out-of-fold, ablation, stability and placebo runs; notebook 3 runs the 200-redraw bootstrap, the money sweeps and SHAP).
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figure 10 (y label cut at the top edge) and figure 15 (right panel's y label cut). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
