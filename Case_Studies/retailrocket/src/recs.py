@@ -3,12 +3,12 @@
 Every model answers one question: given what a visitor looked at recently (a row of the history matrix H, items weighted by
 action and recency), which items should come next? Models are fitted on events before a cutoff time only.
 """
-import pickle
+import copy
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from sklearn.decomposition import TruncatedSVD
-from data import WEIGHTS, DATA, SMOKE
+from data import WEIGHTS
 
 N_LAST, DECAY = 20, 0.9           # history = the visitor's last 20 distinct items, each older item counts 0.9x the next newer one
 
@@ -227,9 +227,19 @@ class CoVisit(LinearItemRec):
         self.B_nsess = np.asarray(B.sum(0)).ravel()                     # sessions containing each item
         C = (B.T @ B).tocsr(); C.setdiag(0); C.eliminate_zeros()
         self.C = C                                                      # raw counts, kept for explanations
-        D = C.multiply(1.0 / np.maximum(self.B_nsess, 1) ** self.alpha) if self.alpha else C
-        self.M = prune_topn(sp.csr_matrix(D, dtype=np.float32), self.topn)
+        self.M = self._make_M()
         return self
+
+    def _make_M(self):
+        D = self.C.multiply(1.0 / np.maximum(self.B_nsess, 1) ** self.alpha) if self.alpha else self.C
+        return prune_topn(sp.csr_matrix(D, dtype=np.float32), self.topn)
+
+    def with_alpha(self, alpha):
+        """Same counts, different popularity dampening (no refit needed)."""
+        m = copy.copy(self); m.alpha = alpha
+        m.name = "Co-visit (also viewed)" + (f" a={alpha}" if alpha else "")
+        m.M = m._make_M()
+        return m
 
 
 class ItemCosine(LinearItemRec):
@@ -244,11 +254,20 @@ class ItemCosine(LinearItemRec):
         norm = np.sqrt(np.asarray(X.multiply(X).sum(0)).ravel())
         D = (X.T @ X).tocoo()
         m = D.row != D.col
-        r, c = D.row[m], D.col[m]
-        val = D.data[m] / (norm[r] * norm[c] + self.shrink)
-        self.dot = sp.csr_matrix((D.data[m], (r, c)), shape=D.shape)    # raw dot products, kept for explanations
-        self.M = prune_topn(sp.csr_matrix((val.astype(np.float32), (r, c)), shape=D.shape), self.topn)
+        self.r, self.c, self.d0, self.norm, self.shape = D.row[m], D.col[m], D.data[m], norm, D.shape
+        self.dot = sp.csr_matrix((self.d0, (self.r, self.c)), shape=D.shape)   # raw dot products, kept for explanations
+        self.M = self._make_M()
         return self
+
+    def _make_M(self):
+        val = self.d0 / (self.norm[self.r] * self.norm[self.c] + self.shrink)
+        return prune_topn(sp.csr_matrix((val.astype(np.float32), (self.r, self.c)), shape=self.shape), self.topn)
+
+    def with_shrink(self, shrink):
+        """Same dot products, different shrinkage (no refit needed)."""
+        m = copy.copy(self); m.shrink = shrink
+        m.M = m._make_M()
+        return m
 
 
 class SVDRec(Rec):
@@ -301,15 +320,3 @@ def contributions(model, h_row, j):
     idx, w = h.indices, h.data
     col = model.M[:, j].toarray().ravel()
     return {int(i): float(x * col[i]) for i, x in zip(idx, w) if col[i] != 0}
-
-
-def cached(name, fn):
-    """Pickle cache in data/cache so a model fitted in one notebook is reused by the next."""
-    d = DATA / "cache"
-    d.mkdir(parents=True, exist_ok=True)
-    p = d / (("smoke_" if SMOKE else "") + name + ".pkl")
-    if p.exists():
-        return pickle.loads(p.read_bytes())
-    obj = fn()
-    p.write_bytes(pickle.dumps(obj, protocol=4))
-    return obj

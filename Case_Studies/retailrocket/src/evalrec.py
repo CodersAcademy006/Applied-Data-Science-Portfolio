@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from data import EVAL_USERS, BOOT
-from recs import histories, to_csr
+from recs import histories, to_csr, N_LAST, DECAY
 
 KS = (5, 10, 20)
 KIND = {"view": 0, "cart": 1, "buy": 2}
@@ -30,7 +30,7 @@ def relevance(window_ev, kind, vocab, key="user"):
     return pairs[j >= 0].assign(j=j[j >= 0]), st
 
 
-def build_eval(ctx, window_ev, kind, exclude_seen=True, max_users=EVAL_USERS, seed=0, key="user", hist_ev=None):
+def build_eval(ctx, window_ev, kind, exclude_seen=True, max_users=EVAL_USERS, seed=0, key="user", hist_ev=None, n_last=N_LAST, decay=DECAY):
     """Everyone who did `kind` in the window gets asked for recommendations, using only events before the cutoff.
     hist_ev defaults to the training events of ctx. key='sess' builds the within-session version."""
     pairs, st = relevance(window_ev, kind, ctx.vocab, key)
@@ -39,7 +39,7 @@ def build_eval(ctx, window_ev, kind, exclude_seen=True, max_users=EVAL_USERS, se
     if len(keys) > max_users:
         keys = np.sort(np.random.default_rng(seed).choice(keys, max_users, replace=False))
         st["users_sampled_to"] = max_users
-    H, Seen = histories(ctx.ev if hist_ev is None else hist_ev, keys, ctx.vocab, key=key)
+    H, Seen = histories(ctx.ev if hist_ev is None else hist_ev, keys, ctx.vocab, key=key, n_last=n_last, decay=decay)
     p = pairs[pairs[key].isin(keys)]
     R = to_csr(p.assign(k=p[key], w=1.0, rank=0), keys, ctx.n_items)
     R.data[:] = 1

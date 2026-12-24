@@ -43,11 +43,19 @@ def audit(df):
 def user_stats(df):
     """One row per visitor: how many events of each kind, distinct items, active days and the typical pause between events."""
     d = df.sort_values(["user", "ts"], kind="stable")
-    gap = d.groupby("user").ts.diff().dt.total_seconds()
-    g = d.assign(gap=gap).groupby("user")
-    s = pd.DataFrame({"n": g.size(), "views": g.ev.apply(lambda x: int((x == 0).sum())), "carts": g.ev.apply(lambda x: int((x == 1).sum())),
-                      "buys": g.ev.apply(lambda x: int((x == 2).sum())), "items": g.item.nunique(),
-                      "days": g.ts.apply(lambda x: x.dt.normalize().nunique()), "median_gap_s": g.gap.median()})
+    d = d.assign(gap=d.groupby("user").ts.diff().dt.total_seconds(), v=(d.ev == 0), c=(d.ev == 1), b=(d.ev == 2), day=d.ts.dt.normalize())
+    s = d.groupby("user").agg(n=("ev", "size"), views=("v", "sum"), carts=("c", "sum"), buys=("b", "sum"), items=("item", "nunique"),
+                              median_gap_s=("gap", "median"), first=("ts", "min"), last=("ts", "max"))
+    s["days"] = d.drop_duplicates(["user", "day"]).groupby("user").size()
+    return s
+
+
+def session_stats(df):
+    """One row per session (df needs the `sess` column)."""
+    g = df.assign(v=(df.ev == 0), c=(df.ev == 1), b=(df.ev == 2)).groupby("sess")
+    s = g.agg(user=("user", "first"), n=("ev", "size"), items=("item", "nunique"), start=("ts", "min"), end=("ts", "max"),
+              views=("v", "sum"), carts=("c", "sum"), buys=("b", "sum"))
+    s["minutes"] = (s.end - s.start).dt.total_seconds() / 60
     return s
 
 
