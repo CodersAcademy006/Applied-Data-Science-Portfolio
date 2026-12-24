@@ -188,25 +188,25 @@
  "models_hit_at_k": {
   "n": 32,
   "file": "32_models_hit_at_k.png",
-  "takeaway": "On 1,404 warm visitors the best model at k = 10 is 'Co-visit (also viewed)' (hit@10 0.050); the runner-up is 'Item-item cosine' (0.044). Their 95% ranges overlap, so the order may be luck. The best simple baseline scores 0.007.",
+  "takeaway": "On 1,404 warm visitors the best model at k = 10 is 'Co-visit (also viewed)' (hit@10 0.051); the runner-up is 'Item-item cosine' (0.044). Their 95% ranges overlap, so the order may be luck. The best simple baseline scores 0.007.",
   "section": "10. Model comparison"
  },
  "models_recall_mrr": {
   "n": 33,
   "file": "33_models_recall_mrr.png",
-  "takeaway": "Best recall@10 is 'Co-visit (also viewed)' at 0.035, best MRR is 'Co-visit (also viewed)' at 0.027. Both metrics crown the same model. MRR is averaged over every visitor, including those with no hit in the top 20 (they score 0), so a value like 0.027 is small mainly because most visitors have no hit.",
+  "takeaway": "Best recall@10 is 'Co-visit (also viewed)' at 0.036, best MRR is 'Co-visit (also viewed)' at 0.027. Both metrics crown the same model. MRR is averaged over every visitor, including those with no hit in the top 20 (they score 0), so a value like 0.027 is small mainly because most visitors have no hit.",
   "section": "10. Model comparison"
  },
  "coverage_and_popularity_bias": {
   "n": 34,
   "file": "34_coverage_and_popularity_bias.png",
-  "takeaway": "'Item-item cosine' reaches the widest coverage among the non-random models (4.56% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so this scale hardly separates them; coverage tells them apart better. The most accurate model, 'Co-visit (also viewed)', covers 3.46% of the catalogue (average popularity percentile 1.00).",
+  "takeaway": "'Item-item cosine' reaches the widest coverage among the non-random models (4.56% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so this scale hardly separates them; coverage tells them apart better. The most accurate model, 'Co-visit (also viewed)', covers 3.45% of the catalogue (average popularity percentile 1.00).",
   "section": "10. Model comparison"
  },
  "views_vs_buys": {
   "n": 35,
   "file": "35_views_vs_buys.png",
-  "takeaway": "The winner on views is 'Co-visit (also viewed)' and the winner on purchases is 'Co-visit (also viewed)' (hit@10 0.091 on 197 buying visitors). It is the same model. The rank correlation between the two model orderings is 0.99. Purchases give much wider ranges because few visitors buy, so a purchase gap needs the bootstrap range before it is believed.",
+  "takeaway": "The winner on views is 'Co-visit (also viewed)' and the winner on purchases is 'Co-visit (also viewed)' (hit@10 0.096 on 197 buying visitors). It is the same model. The rank correlation between the two model orderings is 1.00. Purchases give much wider ranges because few visitors buy, so a purchase gap needs the bootstrap range before it is believed.",
   "section": "8. What counts as a hit"
  },
  "seen_allowed": {
@@ -218,19 +218,19 @@
  "tune_covisit_alpha": {
   "n": 37,
   "file": "37_tune_covisit_alpha.png",
-  "takeaway": "Best value 0.0 gives hit@10 0.049; the worst gives 0.028. The gap of 0.021 is larger than a typical 95% half-width (0.018), so the default is also the best. Coverage ranges 1.23% to 1.35%.",
+  "takeaway": "Best value 0.0 gives hit@10 0.052; the worst gives 0.028. The gap of 0.023 is larger than a typical 95% half-width (0.018), so the default is also the best. Coverage ranges 1.23% to 1.35%.",
   "section": "11. Tuning"
  },
  "tune_cosine_shrink": {
   "n": 38,
   "file": "38_tune_cosine_shrink.png",
-  "takeaway": "Best value 50 gives hit@10 0.046; the worst gives 0.021. The gap of 0.026 is larger than a typical 95% half-width (0.018), so I switch to 50. Coverage ranges 1.46% to 1.51%.",
+  "takeaway": "Best value 50 gives hit@10 0.046; the worst gives 0.026. The gap of 0.021 is larger than a typical 95% half-width (0.019), so I switch to 50. Coverage ranges 1.46% to 1.51%.",
   "section": "11. Tuning"
  },
  "tune_svd_factors": {
   "n": 39,
   "file": "39_tune_svd_factors.png",
-  "takeaway": "Best value 32 gives hit@10 0.018; the worst gives 0.008. The gap of 0.010 is smaller than a typical 95% half-width (0.010), so the default stays. Coverage ranges 0.05% to 0.27%.",
+  "takeaway": "Best value 32 gives hit@10 0.018; the worst gives 0.008. The gap of 0.010 is smaller than a typical 95% half-width (0.010), so the default stays. Coverage ranges 0.06% to 0.27%.",
   "section": "11. Tuning"
  },
  "tune_history_length": {
@@ -254,13 +254,13 @@
  "ablation_session_gap": {
   "n": 43,
   "file": "43_ablation_session_gap.png",
-  "takeaway": "Changing the session pause between 10 and 60 minutes moves hit@10 by at most 0.003 (Co-visit), against a typical 95% half-width of 0.019. The session rule does not matter beyond noise, so 30 minutes stays.",
+  "takeaway": "Changing the session pause between 10 and 60 minutes moves hit@10 by at most 0.003 (Co-visit), against a typical 95% half-width of 0.020. The session rule does not matter beyond noise, so 30 minutes stays.",
   "section": "12. Ablations"
  },
  "ablation_abnormal_visitors": {
   "n": 44,
   "file": "44_ablation_abnormal_visitors.png",
-  "takeaway": "Scored on ordinary visitors, removing the abnormal visitors from training changes hit@10 by -0.009 to +0.006 depending on the model (typical 95% half-width 0.017). The rule does not move the score beyond noise; I keep it because it removes visitors who are not shoppers.",
+  "takeaway": "Scored on ordinary visitors, removing the abnormal visitors from training changes hit@10 by -0.006 to +0.006 depending on the model (typical 95% half-width 0.018). The rule does not move the score beyond noise; I keep it because it removes visitors who are not shoppers.",
   "section": "12. Ablations"
  },
  "learning_curve": {
@@ -272,19 +272,19 @@
  "rolling_folds": {
   "n": 46,
   "file": "46_rolling_folds.png",
-  "takeaway": "Over 3 time-ordered folds the top model is 'Co-visit' (mean hit@10 0.053, spread 0.005). The same model wins in every fold.",
+  "takeaway": "Over 3 time-ordered folds the top model is 'Co-visit' (mean hit@10 0.055, spread 0.009). The same model wins in every fold.",
   "section": "12. Ablations"
  },
  "fit_time": {
   "n": 47,
   "file": "47_fit_time.png",
-  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (33.0 s in total) and the quickest 'Random items' (0.00 s). All fits together took 138 s on this machine.",
+  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (9.4 s in total) and the quickest 'Own recent items' (0.00 s). All fits together took 36 s on this machine.",
   "section": "12. Ablations"
  },
  "exam_hit_at_k": {
   "n": 48,
   "file": "48_exam_hit_at_k.png",
-  "takeaway": "On 1,566 warm exam visitors the best model at k = 10 is 'Item-item cosine (1/1/1)' (hit@10 0.052, range 0.040 to 0.063); runner-up 'Co-visit (also viewed)' 0.050. The model picked on validation was 'Co-visit (also viewed)' (0.050), second on the exam; the two 95% ranges overlap so the order may be luck.",
+  "takeaway": "On 1,566 warm exam visitors the best model at k = 10 is 'Co-visit (also viewed)' (hit@10 0.052, range 0.042 to 0.061); runner-up 'Item-item cosine (1/1/1)' 0.052. The model picked on validation was 'Co-visit (also viewed)' (0.052), the same as the exam winner.",
   "section": "13. Final exam"
  },
  "exam_recall_mrr": {
@@ -296,31 +296,31 @@
  "exam_hit_curve": {
   "n": 50,
   "file": "50_exam_hit_curve.png",
-  "takeaway": "Doubling the list from 10 to 20 raises 'Item-item cosine (1/1/1)' from 0.052 to 0.068. Random items reach 0.000 at k = 20, which marks the floor.",
+  "takeaway": "Doubling the list from 10 to 20 raises 'Co-visit (also viewed)' from 0.052 to 0.071. Random items reach 0.000 at k = 20, which marks the floor.",
   "section": "13. Final exam"
  },
  "exam_paired_gaps": {
   "n": 51,
   "file": "51_exam_paired_gaps.png",
-  "takeaway": "'Item-item cosine (1/1/1)' is clearly ahead (range above zero) of 4 of 5 models; it is not clearly ahead of Co-visit (also viewed).",
+  "takeaway": "'Co-visit (also viewed)' is clearly ahead (range above zero) of 4 of 5 models; it is not clearly ahead of Item-item cosine (1/1/1).",
   "section": "13. Final exam"
  },
  "validation_vs_exam": {
   "n": 52,
   "file": "52_validation_vs_exam.png",
-  "takeaway": "Exam minus validation hit@10 ranges from -0.005 to +0.003 across models (mean -0.000). Exam models saw 21 more days of training and validation used the default settings and a sample of visitors, so small shifts are expected.",
+  "takeaway": "Exam minus validation hit@10 ranges from -0.006 to +0.003 across models (mean -0.001). Exam models saw 21 more days of training and validation used the default settings and a sample of visitors, so small shifts are expected.",
   "section": "13. Final exam"
  },
  "exam_views_carts_buys": {
   "n": 53,
   "file": "53_exam_views_carts_buys.png",
-  "takeaway": "Winners at hit@10: view: 'Item-item cosine (1/1/1)' (0.052), cart: 'Co-visit (also viewed)' (0.077), buy: 'Co-visit (also viewed)' (0.041). The rank correlation between the view and buy orderings is 0.90. Purchases have a different winner than views; on purchases their ranges overlap, so the flip may be noise.",
+  "takeaway": "Winners at hit@10: view: 'Co-visit (also viewed)' (0.052), cart: 'Co-visit (also viewed)' (0.075), buy: 'Co-visit (also viewed)' (0.035). The rank correlation between the view and buy orderings is 0.94. The same model wins views and purchases.",
   "section": "14. What counts as a hit"
  },
  "exam_seen_allowed": {
   "n": 54,
   "file": "54_exam_seen_allowed.png",
-  "takeaway": "With already-seen items allowed, 'own recent items' scores 0.193 on views, 0.281 on buys against Co-visit (also viewed) at 0.071, 0.095. A plain reminder beats the headline model, so how repeats are treated decides the scoreboard.",
+  "takeaway": "With already-seen items allowed, 'own recent items' scores 0.193 on views, 0.281 on buys against Co-visit (also viewed) at 0.071, 0.100. A plain reminder beats the headline model, so how repeats are treated decides the scoreboard.",
   "section": "14. What counts as a hit"
  },
  "exam_cold_vs_warm": {
@@ -332,37 +332,37 @@
  "exam_session_task": {
   "n": 56,
   "file": "56_exam_session_task.png",
-  "takeaway": "On 10,974 exam sessions with 3 or more items, the best model is 'Co-visit (also viewed)' (hit@10 0.411). The session-based next-item model scores 0.328. The ranking differs from the visitor-level test (winner there: Item-item cosine (1/1/1)).",
+  "takeaway": "On 10,974 exam sessions with 3 or more items, the best model is 'Co-visit (also viewed)' (hit@10 0.411). The session-based next-item model scores 0.328. It is the same winner as in the visitor-level test.",
   "section": "15. Cold start and sessions"
  },
  "error_by_activity": {
   "n": 57,
   "file": "57_error_by_activity.png",
-  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.044 for the least active group (1 item) to 0.061 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise. The curve is not a straight climb (the groups in between do not rise in order). The last group is small (n=33), so its range is wide.",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.045 for the least active group (1 item) to 0.091 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise. The last group is small (n=33), so its range is wide.",
   "section": "16. Error analysis"
  },
  "error_by_item_popularity": {
   "n": 58,
   "file": "58_error_by_item_popularity.png",
-  "takeaway": "For 'Co-visit (also viewed)' the share of wanted pairs found is 0.006 for tail (bottom 50%) items and 0.097 for top 1% items. The model finds popular items far more easily than unpopular ones, the usual popularity bias. Pairs are treated as independent in the ranges.",
+  "takeaway": "For 'Co-visit (also viewed)' the share of wanted pairs found is 0.009 for tail (bottom 50%) items and 0.099 for top 1% items. The model finds popular items far more easily than unpopular ones, the usual popularity bias. Pairs are treated as independent in the ranges.",
   "section": "16. Error analysis"
  },
  "error_by_category": {
   "n": 59,
   "file": "59_error_by_category.png",
-  "takeaway": "Across the 10 biggest top-level categories the share of wanted items found ranges from 0.000 (category 791) to 0.074 (category 1490); the spread is wider than a typical 95% half-width (0.022).",
+  "takeaway": "Across the 10 biggest top-level categories the share of wanted items found ranges from 0.011 (category 1532) to 0.074 (category 1490); the spread is wider than a typical 95% half-width (0.027).",
   "section": "16. Error analysis"
  },
  "response_recency": {
   "n": 60,
   "file": "60_response_recency.png",
-  "takeaway": "For 'Co-visit (also viewed)' hit@10 is 0.176 when the last event was <1 day ago and 0.028 when it was 14+ ago. Fresher history works better.",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 is 0.176 when the last event was <1 day ago and 0.031 when it was 14+ ago. Fresher history works better.",
   "section": "16. Error analysis"
  },
  "exam_coverage_popularity": {
   "n": 61,
   "file": "61_exam_coverage_popularity.png",
-  "takeaway": "'Item-item cosine (1/1/1)' has the widest coverage among non-random models (4.49%), and every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so that scale hardly separates them. The exam winner 'Item-item cosine (1/1/1)' covers 4.49% of the catalogue.",
+  "takeaway": "'Item-item cosine (1/1/1)' has the widest coverage among non-random models (4.50%), and every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so that scale hardly separates them. The exam winner 'Co-visit (also viewed)' covers 3.54% of the catalogue.",
   "section": "16. Error analysis"
  },
  "interpretation_two_methods": {
@@ -392,7 +392,7 @@
  "exam_scoreboard": {
   "n": 66,
   "file": "66_exam_scoreboard.png",
-  "takeaway": "Exam scoreboard on 1,566 warm visitors. Best hit@10 0.052 ('Item-item cosine (1/1/1)') against 0.010 for the best simple baseline ('Popular last 1 day'); the paired gap is +0.042 (95% range +0.030 to +0.054), which is clearly above zero.",
+  "takeaway": "Exam scoreboard on 1,566 warm visitors. Best hit@10 0.052 ('Co-visit (also viewed)') against 0.010 for the best simple baseline ('Popular last 1 day'); the paired gap is +0.042 (95% range +0.030 to +0.053), which is clearly above zero.",
   "section": "13. Final exam"
  }
 }

@@ -5,12 +5,12 @@ Findings come from the full Kaggle run (`reports/results.json`, `reports/caption
 ## Findings
 - Data: 2,756,101 raw events, 2,662,581 after cleaning; 1,752,870 sessions; 87% of shoppers have one session. Train 95 days, validation 21, exam 21.
 - Funnel: 1,404,104 viewers, 37,655 added to cart, 11,659 bought. Top 1% of items take 23% of views (guess was 25%: the one failed hypothesis, 9 of 10 held).
-- Abnormal shoppers: 75 shoppers with 500+ events own 3.4% of events and 21% of purchase rows. Removing them moves validation hit@10 by -0.009 to +0.006, inside the noise.
-- Validation (1,404 warm viewers): Co-visit 0.050, cosine 0.044, next-item 0.041, SVD 0.019, popular last 7 days 0.007, most popular 0.004, random 0.000. Ranges overlap between the top three.
-- Exam (1,566 warm viewers, 18,178 cold): cosine 0.052 (0.040 to 0.063), Co-visit 0.050, next-item 0.036, SVD 0.020, best simple rule 0.010. Cosine versus Co-visit is not a clear win (paired range crosses zero). Cosine versus the best simple rule is +0.042 (+0.030 to +0.054).
+- Abnormal shoppers: 75 shoppers with 500+ events own 3.4% of events and 21% of purchase rows. Removing them moves validation hit@10 by -0.006 to +0.006, inside the noise.
+- Validation (1,404 warm viewers): Co-visit 0.051, cosine 0.044, next-item 0.042, SVD 0.019, popular last 7 days 0.007, most popular 0.004, random 0.000. Ranges overlap between the top three.
+- Exam (1,566 warm viewers, 18,178 cold): Co-visit 0.052 (0.042 to 0.061), cosine 0.052, next-item 0.036, SVD 0.020, best simple rule 0.010. Co-visit and cosine are level, so there is no clear winner. Co-visit versus the best simple rule is +0.042 (+0.030 to +0.053).
 - A fancy method losing: SVD and the session next-item model score below the two co-counting models. SVD is only about twice the best popularity rule. The headline model was picked on validation (Co-visit) and ties the exam winner.
-- Few buyers: 197 warm buyers in validation and 171 in the exam, so purchase gaps are not trustworthy. Co-visit leads on carts (0.077) and buys (0.041) but ranges overlap.
-- Coverage: best models reach about 4.5% of the catalogue; every model sits at popularity percentile 0.99 to 1.00. Co-visit finds 0.097 of wanted top-1% pairs and 0.006 of bottom-half pairs.
+- Few buyers: 197 warm buyers in validation and 171 in the exam, so purchase gaps are not trustworthy. Co-visit leads on carts (0.075) and buys (0.035) but ranges overlap.
+- Coverage: the widest reach is cosine at 4.5% of the catalogue; the exam winner Co-visit reaches 3.5%; every model sits at popularity percentile 0.99 to 1.00. Co-visit finds 0.099 of wanted top-1% pairs and 0.009 of bottom-half pairs.
 - Activity: hit@10 for Co-visit goes 0.044 (1 item, n=889), 0.052, 0.076 (5-19 items), 0.061 (20+, n=33). Not a clean climb, ranges overlap at the ends.
 - Freshness: 0.176 when the last event was under a day ago, 0.028 at 14+ days.
 - Hit rule: allowing repeats lets a list of the shopper's own recent items score 0.193 (views), so headline numbers exclude seen items.
@@ -52,5 +52,5 @@ The details of failure 2 were not kept in this repo's history; only the runner c
 - Error bars are clipped at zero.
 - No external recommender library; no sklearn display helpers.
 
-## Known cosmetic defects (found by an edge-clipping scan of every figure)
-Axis labels run past the picture edge in: Figures 4, 19, 34 and 65 (long x labels cut at the right edge). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
+## Local rerun on the Mac (24 Dec)
+Reran all four notebooks locally on the full file (2,756,101 events; notebooks took 4, 16, 66 and 34 seconds), after merging the label-wrapping fix: no failed cells, 66 figures, no figure with cut-off labels (figures 4, 19, 34 and 65 are fixed). The Mac has a newer scikit-learn and a different order of tied scores, so a few numbers moved a little and the exam winner by hit@10 switched from cosine to Co-visit (0.0517 against 0.0524 before for cosine; they were level then and are level now). README and the exam lines above quote the Mac run. Older lines in this file that quote Kaggle seconds describe the Kaggle run.
