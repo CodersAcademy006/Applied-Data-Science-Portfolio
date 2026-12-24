@@ -29,7 +29,7 @@ def forest(ax, labels, est, lo, hi, color="#4c78a8", ref=None, xlabel=""):
 
 
 def decile_bars(ax, tab, title="", color="#4c78a8", unit=1.0, ylabel="measured uplift"):
-    err = np.vstack([np.clip(tab.diff - tab.lo, 0, None), np.clip(tab.hi - tab.diff, 0, None)]) * unit
+    err = np.vstack([np.clip(tab["diff"] - tab.lo, 0, None), np.clip(tab.hi - tab["diff"], 0, None)]) * unit
     ax.bar(tab.bin, tab["diff"] * unit, yerr=err, color=color, capsize=2)
     ax.axhline(0, color="k", lw=1)
     ax.set_xlabel("score decile (1 = highest predicted uplift)"); ax.set_ylabel(ylabel); ax.set_title(title)

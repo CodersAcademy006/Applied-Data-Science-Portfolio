@@ -237,3 +237,25 @@ def cached(path, fn):
     """Fit once, reuse on re-runs (path is in a gitignored folder)."""
     if path.exists(): return joblib.load(path)
     path.parent.mkdir(parents=True, exist_ok=True); obj = fn(); joblib.dump(obj, path); return obj
+
+
+class RandomScore:
+    """Baseline: a random number per user, i.e. random targeting."""
+    name = "Random"
+    def __init__(self, seed=0): self.seed = seed
+    def fit(self, X, y, t): return self
+    def predict(self, X): return np.random.default_rng(self.seed).random(len(X))
+
+
+class SingleFeature:
+    """Baseline: rank users by the one raw feature (and direction) that did best on the training rows."""
+    name = "Best single feature"
+    def __init__(self, names): self.names = names
+    def fit(self, X, y, t): self.f, self.s, _ = best_single_feature(X, np.asarray(y), np.asarray(t), self.names); self.j = self.names.index(self.f); return self
+    def predict(self, X): return self.s * X[:, self.j]
+
+
+def make_learners(gb):
+    """Name -> constructor, every boosted learner using the same tuned settings gb."""
+    return {"T-learner": lambda: TLearner(**gb), "S-learner": lambda: SLearner(**gb), "S-logistic": lambda: SLogit(),
+            "Class transform": lambda: ClassTransform(**gb), "X-learner": lambda: XLearner(**gb)}

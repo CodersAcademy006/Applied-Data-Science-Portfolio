@@ -176,7 +176,7 @@ nv, nc = need_n(ev["p0"], ev["diff"]), need_n(ec["p0"], ec["diff"])
 rep.fig(fig, "power_curve", f"With a {t.mean():.0%}/{1 - t.mean():.0%} split, spotting the observed lifts reliably (80% power) takes about {nv:,.0f} users for visits and {nc:,.0f} for conversions. Dots mark the observed lifts. Any subgroup smaller than that cannot be judged on conversions alone.", SEC)
 
 # %% [markdown]
-# ## 3. Exposure: assigned is not the same as seen
+# ## 3. Exposure: assigned and seen are two different things
 # Only some treated users actually saw an ad. Comparing treated against control (everyone assigned) is the clean comparison called **intention to treat**. Comparing only exposed users against control would mix the ad with whatever made those users reachable.
 
 # %%
@@ -184,7 +184,7 @@ e_t = df.exposure[t == 1].mean(); e_c = df.exposure[t == 0].mean()
 verdict("H9 control users are never exposed", f"exposure share in control = {e_c:.4%}", e_c == 0)
 m_ctrl, m_unexp, m_exp = y_v[t == 0].mean(), y_v[(t == 1) & (df.exposure == 0)].mean(), y_v[(t == 1) & (df.exposure == 1)].mean()
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
-ax[0].bar(["control", "treated, not exposed", "treated, exposed"], [m_ctrl * 100, m_unexp * 100, m_exp * 100], color=["#bab0ac", "#9ecae9", "#f58518"]); ax[0].set_ylabel("visit rate (%)"); ax[0].set_title("Visit rate by what happened to the user"); ax[0].tick_params(axis="x", labelsize=8)
+ax[0].bar(["control", "treated, unexposed", "treated, exposed"], [m_ctrl * 100, m_unexp * 100, m_exp * 100], color=["#bab0ac", "#9ecae9", "#f58518"]); ax[0].set_ylabel("visit rate (%)"); ax[0].set_title("Visit rate by what happened to the user"); ax[0].tick_params(axis="x", labelsize=8)
 cnt = [len(df), int(t.sum()), int(((t == 1) & (df.exposure == 1)).sum()), int(((t == 1) & (df.exposure == 1) & (y_v == 1)).sum()), int(((t == 1) & (df.exposure == 1) & (y_c == 1)).sum())]
 ax[1].barh(["all users", "assigned treated", "exposed", "exposed and visited", "exposed and converted"][::-1], cnt[::-1], color="#4c78a8"); ax[1].set_xscale("log"); ax[1].set_xlabel("users (log)"); ax[1].set_title("The funnel")
 rep.fig(fig, "exposure_funnel", f"Only {e_t:.1%} of treated users were exposed. Exposed users visit at {m_exp:.2%} and unexposed treated users at {m_unexp:.2%}, with control at {m_ctrl:.2%}; the gap between exposed and unexposed is a selection effect, so I never use it as the ad effect.", SEC)

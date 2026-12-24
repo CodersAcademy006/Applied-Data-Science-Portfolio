@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 notebooks/_tmp*.ipynb
+exam_opened.txt
