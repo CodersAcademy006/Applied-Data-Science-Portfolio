@@ -60,7 +60,7 @@ def rule_run(name, s):
     """Score a rule that needs no training on the same folds as the models."""
     rows = []
     for k, (a, b) in enumerate(splits):
-        rows.append({"fold": k, **score(dev.y.values[b], s[b] + 1e-6 * np.random.RandomState(0).rand(len(b))), **{f"w_{a_}": v for a_, v in score(dev.y.values[b], s[b] + 1e-6 * np.random.RandomState(0).rand(len(b)), w_all[b]).items()}})
+        rows.append({"fold": k, **score(dev.y.values[b], s[b]), **{f"w_{a_}": v for a_, v in score(dev.y.values[b], s[b], w_all[b]).items()}})
     RUNS[name] = (np.asarray(s, float), pd.DataFrame(rows), 0.0)
 
 # %% [markdown]
@@ -87,7 +87,7 @@ display(tab.round(4))
 # %%
 fig, ax = plt.subplots(figsize=(9, 4.6)); x = np.arange(len(ladder))
 ax.barh(x - .2, tab.AUC, .4, xerr=tab["AUC sd"], color="#4c78a8", label="one vote each", capsize=2); ax.barh(x + .2, tab["weighted AUC"], .4, color="#f0a03c", label="weighted to the population")
-ax.set_yticks(x); ax.set_yticklabels([l[:38] for l in ladder]); ax.invert_yaxis(); ax.set_xlim(.45, 1); ax.set_xlabel("AUC (3 grouped folds)"); ax.legend(frameon=False, loc="lower right"); ax.set_title("The ladder, rung by rung")
+ax.set_yticks(x); ax.set_yticklabels([l[:38] for l in ladder]); ax.invert_yaxis(); ax.set_xlim(.45, 1); ax.set_xlabel("AUC (3 grouped folds)"); ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(.5, -.16), ncol=2); ax.set_title("The ladder, rung by rung"); fig.tight_layout()      # legend sits under the axis, clear of the bars
 gain_rule = tab.loc["points rule (5 yes/no questions added)", "AUC"]; gb_ = tab.loc["boosted trees, full", "AUC"]; lg = tab.loc["logistic regression", "AUC"]
 rep.fig(fig, "ladder_auc", f"The coin-flip rung scores {tab.loc['nobody','AUC']:.3f}. One rule reaches {tab.loc['one rule: worked all 52 weeks','AUC']:.3f}, five added questions {gain_rule:.3f}, logistic regression {lg:.3f}, depth-3 tree {tab.loc['tree, depth 3','AUC']:.3f} and boosted trees {gb_:.3f}. The weighted bars sit within {100*(tab['weighted AUC']-tab.AUC).abs().max():.1f} AUC points of the one-vote bars. {'The hand-made points rule scores below the single 52-week rule, so those five extra questions did not help; the big jump comes with logistic regression.' if gain_rule < tab.loc['one rule: worked all 52 weeks','AUC'] else 'The points rule scores above the single 52-week rule.'}", SEC_A)
 rep.result("ladder AUC: points rule", float(gain_rule)); rep.result("ladder AUC: logistic", float(lg)); rep.result("ladder AUC: boosted (dev)", float(gb_))

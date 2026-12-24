@@ -98,8 +98,8 @@ def make(kind, enc="native", drop=(), n_trees=300, n_jobs=1, **kw):
 
 def score(y, p, w=None):
     """Ranking and probability scores. All take an optional weight so the same call gives the unweighted and the weighted view."""
-    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
-    return {"auc": roc_auc_score(y, p, sample_weight=w), "ap": average_precision_score(y, p, sample_weight=w),
+    p0 = np.asarray(p, float); p = np.clip(p0, 1e-6, 1 - 1e-6)      # clipping is only for the probability scores; rule scores such as 0..5 points must keep their order for AUC and AP
+    return {"auc": roc_auc_score(y, p0, sample_weight=w), "ap": average_precision_score(y, p0, sample_weight=w),
             "brier": brier_score_loss(y, p, sample_weight=w), "logloss": log_loss(y, p, sample_weight=w)}
 
 

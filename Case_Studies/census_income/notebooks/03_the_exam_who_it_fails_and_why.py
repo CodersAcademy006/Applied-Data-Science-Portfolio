@@ -64,7 +64,7 @@ with stage("exam", 900):
     pts = (test.full_year + (test.edu_rank >= 12) + ((test.has_gain + test.has_div) > 0) + test.age.between(35, 64) + (test.major_occupation == "Executive admin and managerial")).values.astype(float)
     LADDER = {"nobody": np.zeros(len(test)), "one rule: 52 weeks": test.full_year.values.astype(float), "points rule": pts, "tree, depth 3": tr3.predict_proba(test[ALL])[:, 1],
               "logistic regression": lg.predict_proba(test[ALL])[:, 1], "final boosted model": pe}
-    ex = pd.DataFrame({k: {**score(yt, v + 1e-9 * np.random.RandomState(0).rand(len(v))), **{f"w_{a}": b for a, b in score(yt, v + 1e-9 * np.random.RandomState(0).rand(len(v)), wt).items()}} for k, v in LADDER.items()}).T
+    ex = pd.DataFrame({k: {**score(yt, v), **{f"w_{a}": b for a, b in score(yt, v, wt).items()}} for k, v in LADDER.items()}).T
 display(ex.round(4))
 e_final = at_thr(yt, pe, THR); e_final_w = at_thr(yt, pe, THR, wt)
 for k in ("auc", "ap", "brier"): rep.result(f"EXAM {k} (final)", float(ex.loc["final boosted model", k]))
@@ -81,15 +81,15 @@ bs = {k: np.zeros(B) for k in cmp_}; bap = np.zeros(B)
 with stage("bootstrap", 900):
     for i in range(B):
         ix = rng.randint(0, N, N)
-        for k in cmp_: bs[k][i] = roc_auc_score(yt[ix], LADDER[k][ix] + 1e-9 * ix)
+        for k in cmp_: bs[k][i] = roc_auc_score(yt[ix], LADDER[k][ix])      # ties get half credit; the old row-number nudge broke ties by file order and pulled the range off the bar
         bap[i] = average_precision_score(yt[ix], pe[ix])
 ci = {k: np.percentile(v, [2.5, 97.5]) for k, v in bs.items()}; diff = bs["final boosted model"] - bs["logistic regression"]; dci = np.percentile(diff, [2.5, 97.5])
 fig, ax = plt.subplots(figsize=(9, 4.4)); names = list(LADDER); a_ = ex.auc.values
 ci_all = {k: ci[k] if k in ci else None for k in names}
-ax.barh(names, a_, color="#4c78a8"); ax.invert_yaxis(); ax.set_xlim(.45, 1)
+yy = np.arange(len(names)); ax.barh(yy, a_, color="#4c78a8"); ax.set_yticks(yy); ax.set_yticklabels(names); ax.invert_yaxis(); ax.set_xlim(.45, 1)
 for i, k in enumerate(names):
     if ci_all[k] is not None: ax.plot(ci_all[k], [i, i], c="k", lw=2)
-    ax.text(a_[i] + .003, i, f"{a_[i]:.3f}", va="center", fontsize=8)
+    ax.text(max(a_[i], ci_all[k][1] if ci_all[k] is not None else 0) + .005, i, f"{a_[i]:.3f}", va="center", fontsize=8)      # label sits right of the range line
 ax.set_xlabel("exam AUC (black line: 95% range from bootstrap)"); ax.set_title("The ladder again, on the official test file")
 rep.fig(fig, "exam_ladder", f"On the exam the final model scores AUC {ex.auc['final boosted model']:.4f} (95% range {ci['final boosted model'][0]:.4f} to {ci['final boosted model'][1]:.4f}); logistic regression {ex.auc['logistic regression']:.4f}, the points rule {ex.auc['points rule']:.4f}, the depth-3 tree {ex.auc['tree, depth 3']:.4f}. The points rule ({ex.auc['points rule']:.4f}) {'scores below' if ex.auc['points rule'] < ex.auc['one rule: 52 weeks'] else 'scores above'} the single 52-week rule ({ex.auc['one rule: 52 weeks']:.4f}).", SEC1)
 rep.result("EXAM AUC 95% range", [float(ci["final boosted model"][0]), float(ci["final boosted model"][1])])
@@ -157,7 +157,8 @@ fig, ax = plt.subplots(1, 3, figsize=(15, 4.4))
 mp, fy = calib(pe, yt); ax[0].plot(mp, fy, "o-", color="#4c78a8"); ax[0].plot([0, 1], [0, 1], "k--", lw=1); ax[0].set_title("Equal-size bins"); ax[0].set_xlabel("predicted"); ax[0].set_ylabel("observed")
 mp2, fy2 = calibration_curve(yt, pe, n_bins=10, strategy="uniform"); ax[1].plot(mp2, fy2, "s-", color="#f0a03c"); ax[1].plot([0, 1], [0, 1], "k--", lw=1); ax[1].set_title("Equal-width bins"); ax[1].set_xlabel("predicted")
 mpw, fyw = calib(pe, yt, wt); ax[2].plot(mp, fy, "o-", color="#4c78a8", label="one vote each", alpha=.6); ax[2].plot(mpw, fyw, "^-", color="#c0504d", label="weighted"); ax[2].plot([0, 1], [0, 1], "k--", lw=1); ax[2].legend(frameon=False); ax[2].set_title("Weighted to the population"); ax[2].set_xlabel("predicted")
-for a in ax: a.set_xscale("symlog", linthresh=.05); a.set_yscale("symlog", linthresh=.05)
+hi_ = float(max(np.max(mp), np.max(fy), np.max(mp2), np.max(fy2), np.max(mpw), np.max(fyw))) * 1.05
+for a in ax: a.set_xlim(0, hi_); a.set_ylim(0, hi_); a.set_aspect("equal", adjustable="box")      # plain axes, zoomed to where the points are; the dashed line is perfect calibration
 ece = float(np.average(np.abs(mp - fy))); br = ex.loc["final boosted model", "brier"]
 rep.fig(fig, "calibration_three_views", f"In the equal-size view the average gap between predicted and observed rate is {100*ece:.2f} points, and the Brier score (squared probability error) is {br:.4f} against {yt.mean()*(1-yt.mean()):.4f} for always predicting the base rate. The top bin predicts {100*mp[-1]:.0f}% and observes {100*fy[-1]:.0f}%; weighted it observes {100*fyw[-1]:.0f}%.", SEC2)
 rep.result("EXAM calibration gap (points)", 100 * ece)
@@ -186,7 +187,7 @@ def dots(ax, col, metric, order=None, p=pe, color="#4c78a8", offset=0.0, label=N
     if order: t = t.reindex([o for o in order if o in t.index])
     y_ = np.arange(len(t)) + offset
     ax.errorbar(100 * t.v, y_, xerr=[100 * (t.v - t.lo), 100 * (t.hi - t.v)], fmt="o", color=color, capsize=2, label=label); ax.scatter(100 * t.w, y_, marker="D", color=color, alpha=.45, s=22)
-    ax.set_yticks(np.arange(len(t))); ax.set_yticklabels([str(i)[:22] for i in t.index]); ax.invert_yaxis() if not ax.yaxis_inverted() else None
+    ax.set_yticks(np.arange(len(t))); ax.set_yticklabels([str(i)[:22] for i in t.index]); ax.set_ylim(len(t) - .4, -.6)          # same padding for 2 or 8 groups, top row first
     return t
 GR = [("sex", None), ("race", None), ("age_band", AGE_LABELS)]
 fig, ax = plt.subplots(1, 3, figsize=(15, 4.2)); sel_t = {}
@@ -197,7 +198,7 @@ ax[0].legend(frameon=False, fontsize=8)
 st = sel_t["sex"]; rep.fig(fig, "exam_selection_rate", f"Men are flagged {100*st.v['Male']:.1f}% of the time and women {100*st.v['Female']:.1f}% (weighted {100*st.w['Male']:.1f}% and {100*st.w['Female']:.1f}%). By race the flagged share runs from {100*sel_t['race'].v.min():.1f}% ({sel_t['race'].v.idxmin()}) to {100*sel_t['race'].v.max():.1f}% ({sel_t['race'].v.idxmax()}). The black ticks are the real high-earner rates.", SEC3)
 
 # %%
-fig, ax = plt.subplots(2, 3, figsize=(15, 7.5)); tp_t = {}
+fig, ax = plt.subplots(2, 3, figsize=(15, 8.5), constrained_layout=True); tp_t = {}   # constrained layout keeps titles clear of the x labels above
 for j, (col, order) in enumerate(GR):
     tp_t[col] = dots(ax[0, j], col, "tpr", order, color="#4c78a8"); ax[0, j].set_xlabel("true high earners found, TPR (%)"); ax[0, j].set_title(f"TPR by {col.replace('_', ' ')}")
     dots(ax[1, j], col, "fpr", order, color="#c0504d"); ax[1, j].set_xlabel("other people flagged by mistake, FPR (%)"); ax[1, j].set_title(f"FPR by {col.replace('_', ' ')}")
@@ -358,7 +359,7 @@ def pdp(model, X, col, grid):
     return np.array(out)
 Q = S[ALL].head(3000 if not SMOKE else 1000); pcols = ["age", "weeks_worked", "edu_rank", "dividends"]; fig, ax = plt.subplots(1, 4, figsize=(17, 3.8)); eff = {}
 for a, c in zip(ax, pcols):
-    g = np.unique(np.quantile(Q[c], np.linspace(.02, .98, 18))); y_ = pdp(mdl, Q, c, g); a.plot(g, 100 * y_, "o-", color="#4c78a8"); a.set_xlabel(c.replace("_", " ")); a.set_ylabel("average predicted chance (%)"); a.set_title("partial dependence"); eff[c] = (g[np.argmax(y_)], y_.max(), y_.min(), y_[0], y_[-1], g[0], g[-1])
+    g = np.unique(np.quantile(Q[c], np.linspace(.02, .98, 18))); y_ = pdp(mdl, Q, c, g); a.plot(g, 100 * y_, "o-", color="#4c78a8"); a.set_xlabel(c.replace("_", " ")); a.set_ylabel("average predicted chance (%)"); a.set_title(f"Average effect of {c.replace('_', ' ')}"); eff[c] = (g[np.argmax(y_)], y_.max(), y_.min(), y_[0], y_[-1], g[0], g[-1])
     if c == "age":
         sub = Q.sample(40, random_state=0)
         for _, r in sub.iterrows():

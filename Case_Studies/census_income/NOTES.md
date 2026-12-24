@@ -38,8 +38,9 @@ Written decisions and guards. Each result sentence was checked against its figur
 * Guess G1 (largest weight above 20 times the median) was wrong: it is 11.5 times, though the effective sample size (75% of rows) matches the second half of the guess. Guess G5 (the man-woman ratio shrinks when comparing like for like but stays above 1) held: 3.86 down to 2.41.
 
 ## Figure problems that need a rerun to fix
-* `55_exam_ladder`: the black 95% range line for one row sits at about 0.895, away from its bar end, because the categorical y axis and the line indexes are mixed up in notebook 03.
-* `35_ladder_auc`: the legend overlaps the last two bars.
-* `65_exam_tpr_fpr_by_group`: bottom-row titles collide with the top-row x labels, and the sex panels have a big empty gap between the two groups.
-* `79_partial_dependence`: the grey lines on the age panel run up to 100%, so the average curve looks flat; panel titles all read "partial dependence".
-* `62_calibration_three_views`: symlog axes make the low end hard to read.
+* Also found while fixing `55_exam_ladder` and notebook 02 `35_ladder_auc`: the points rule bar was too low (about 0.73 where the true value is about 0.90 on the smoke sample) because the scoring helper squashed the 0 to 5 points into one value before ranking. The helper now ranks on the raw scores. Every points rule number, its caption and the ladder verdict change after the rerun. Code fixed, awaiting Kaggle rerun.
+* `55_exam_ladder`: the black 95% range line for one row sits at about 0.895, away from its bar end, because the categorical y axis and the line indexes are mixed up in notebook 03. Code fixed, awaiting Kaggle rerun.
+* `35_ladder_auc`: the legend overlaps the last two bars. Code fixed, awaiting Kaggle rerun.
+* `65_exam_tpr_fpr_by_group`: bottom-row titles collide with the top-row x labels, and the sex panels have a big empty gap between the two groups. Code fixed, awaiting Kaggle rerun.
+* `79_partial_dependence`: the grey lines on the age panel run up to 100%, so the average curve looks flat; panel titles all read "partial dependence". Code fixed, awaiting Kaggle rerun.
+* `62_calibration_three_views`: symlog axes make the low end hard to read. Code fixed, awaiting Kaggle rerun.
