@@ -1,4 +1,5 @@
 """Models, scores and grouped cross-validation for the 7-way forest-type question."""
+import time
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
@@ -30,7 +31,7 @@ def score(y, proba):
     pred = np.argmax(proba, 1)
     p = np.clip(proba, 1e-7, 1); p = p / p.sum(1, keepdims=True)
     return {"accuracy": accuracy_score(y, pred), "balanced_acc": balanced_accuracy_score(y, pred),
-            "macro_f1": f1_score(y, pred, average="macro"), "log_loss": log_loss(y, p, labels=list(range(proba.shape[1])))}
+            "macro_f1": f1_score(y, pred, average="macro"), "weighted_f1": f1_score(y, pred, average="weighted"), "log_loss": log_loss(y, p, labels=list(range(proba.shape[1])))}
 
 
 def proba_full(model, X, k=7):
@@ -52,3 +53,14 @@ def cv_table(model, X, y, groups=None, n=3, cv=None):
         m = clone(model).fit(X.iloc[a], y[a])
         rows.append({"fold": i, "n_train": len(a), "n_test": len(b), **score(y[b], proba_full(m, X.iloc[b]))})
     return pd.DataFrame(rows)
+
+
+def oof_run(model, X, y, cv, cols=None):
+    """Fit on each training part, predict its test part. Returns (out-of-fold probabilities, score table per fold, seconds)."""
+    cols = list(X.columns) if cols is None else list(cols)
+    k = int(y.max()) + 1
+    P = np.zeros((len(y), k)); rows = []; t = time.time()
+    for a, b in cv:
+        m = clone(model).fit(X.iloc[a][cols], y[a])
+        P[b] = proba_full(m, X.iloc[b][cols], k); rows.append(score(y[b], P[b]))
+    return P, pd.DataFrame(rows), time.time() - t
