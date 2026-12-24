@@ -184,7 +184,7 @@ rep.result("best tuned model (dev)", bestn); rep.result("best tuned dev accuracy
 
 # %% [markdown]
 # ## 6. Ablation and learning curve (tuned SVM)
-# **Why (ablation):** which of the six feature groups matter? Single group alone, and everything except that group. **Why (learning curve):** will more recordings help? If accuracy keeps climbing as I add training clips, data is the limit, not the model.
+# **Why (ablation):** which of the six feature groups matter? Single group alone, and everything except that group. **Why (learning curve):** will more recordings help? If accuracy keeps climbing as I add training clips, data is the limit. If it flattens, the model or the features are.
 
 # %%
 SV = clone(Z_["SVM (RBF)"]).set_params(**tuned["SVM (RBF)"])

@@ -54,7 +54,7 @@ for k, sub, fig in gallery(meta, draw_mel, title="Log-mel spectrograms: time lef
 
 # %% [markdown]
 # ## 2. Hypotheses, written down first
-# I commit to these **before** running the checks. Every verdict below is computed, not typed.
+# I commit to these **before** running the checks. Every verdict below is computed by code.
 #
 # * **H1** Padding is common: more than 10% of clips are over a quarter digital silence.
 # * **H2** Clips cut from the same source recording sound closer to each other than two random clips of the same class from different recordings.

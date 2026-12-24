@@ -125,7 +125,7 @@ rep.fig(fig, "silence_by_class", f"Padding is a property of the class: {hi[0]}, 
 
 # %% [markdown]
 # ## 6. Who made these clips: one source can give many clips
-# **Why:** this is the big trap in audio. If two clips are cut from the same recording (same dog, same room, same microphone), a model can win by recognising the *recording* instead of the *sound*. The authors keep clips of one source in one fold. I count it instead of trusting it.
+# **Why:** this is the big trap in audio. If two clips are cut from the same recording (same dog, same room, same microphone), a model can win by recognising the *recording* itself, which says nothing about the *sound*. The authors keep clips of one source in one fold. I count it myself to check.
 
 # %%
 per_src = meta.groupby("src_file").size()
@@ -134,7 +134,7 @@ fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
 vc = per_src.value_counts().sort_index(); axs[0].bar(vc.index.astype(str), vc.values, color="#4c78a8"); axs[0].set_xlabel("clips cut from one source recording"); axs[0].set_ylabel("source recordings")
 vc2 = folds_per_src.value_counts().sort_index(); axs[1].bar(vc2.index.astype(str), vc2.values, color=["#54a24b"] + ["#e45756"] * (len(vc2) - 1)); axs[1].set_xlabel("folds a source recording appears in"); axs[1].set_ylabel("source recordings")
 multi = folds_per_src[folds_per_src > 1]; rows_multi = int(meta.src_file.isin(multi.index).sum())
-rep.fig(fig, "clips_per_source", f"{len(per_src)} source recordings give {len(meta)} clips ({pct((per_src==1).mean())} of sources give a single clip, the busiest gives {per_src.max()}). {'Every source stays inside one fold.' if len(multi)==0 else f'{len(multi)} sources appear in more than one fold ({rows_multi} clips): the folds are almost, not perfectly, source-clean, so I keep every error bar clustered by source.'}", "What is in the folder")
+rep.fig(fig, "clips_per_source", f"{len(per_src)} source recordings give {len(meta)} clips ({pct((per_src==1).mean())} of sources give a single clip, the busiest gives {per_src.max()}). {'Every source stays inside one fold.' if len(multi)==0 else f'{len(multi)} sources appear in more than one fold ({rows_multi} clips): the folds are close to source-clean with exceptions, so I keep every error bar clustered by source.'}", "What is in the folder")
 rep.result("source recordings", int(len(per_src))); rep.result("sources spanning more than one fold", int(len(multi))); rep.result("clips from sources spanning folds", rows_multi)
 
 # %%

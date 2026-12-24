@@ -107,7 +107,7 @@ rep.result("EXAM top-3 accuracy %", 100 * tk[fkey][2]); rep.result("EXAM top-5 a
 
 # %% [markdown]
 # ## 3. Which sounds get mixed up, and why?
-# **Why:** an accuracy number says how often, not where. The confusion matrix has the true class down the side and the predicted class across the top. Classes sit in the order of the dataset's five groups, so a block along the diagonal means "mistakes stay in the group".
+# **Why:** an accuracy number says how often and nothing about where. The confusion matrix has the true class down the side and the predicted class across the top. Classes sit in the order of the dataset's five groups, so a block along the diagonal means "mistakes stay in the group".
 
 # %%
 labs = list(ct.target); li = {c: i for i, c in enumerate(labs)}

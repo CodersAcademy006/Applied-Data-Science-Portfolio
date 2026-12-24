@@ -147,7 +147,7 @@ def names_for(x_example=None):
 
 
 def audit_stats(x_raw, sr, x22):
-    """Facts about one clip as shipped: used for the audit, not for modelling."""
+    """Facts about one clip as shipped: used for the audit only."""
     r = np.sqrt((frames(x22) ** 2).mean(1))
     return dict(sr=sr, n_samples=len(x_raw), peak=float(np.abs(x_raw).max()), rms=float(np.sqrt((x_raw ** 2).mean())),
                 dc=float(x_raw.mean()), clip_frac=float((np.abs(x_raw) >= 0.999).mean()),
