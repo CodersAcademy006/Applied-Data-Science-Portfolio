@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SMOKE = os.environ.get("AIRBNB_SAMPLE") == "1"          # small real-data sample (first rows of each file), for code checks only
 DATA = ROOT / "data" / ("sample" if SMOKE else "")
 CENTRE = (51.5074, -0.1278)                              # Charing Cross, used as "the centre of London"
+SMOKE_ROWS = 10_000
 LONDON_BOX = dict(lat=(51.28, 51.70), lon=(-0.52, 0.34))  # Greater London, with a little slack
 
 
@@ -19,7 +20,8 @@ def need(name):
 
 
 def load_table(name):
-    return pd.read_parquet(need(f"{name}.parquet"))
+    t = pd.read_parquet(need(f"{name}.parquet"))
+    return t.head(SMOKE_ROWS) if SMOKE and name == "listings" else t     # memory guard: smoke never uses more than 10,000 listings
 
 
 def load_geo():
@@ -108,7 +110,7 @@ def clean(d):
     out.loc[out["review_scores_rating"] == 0, [c for c in out if c.startswith("review_scores_")]] = np.nan   # a 0 on a 0-5 scale means 'no score'
     log.append(("review score of exactly 0 turned into empty (not a row drop)", 0))
     out["dist_centre_km"] = haversine_km(out["latitude"].to_numpy(), out["longitude"].to_numpy())
-    out["log_price"] = np.log(out["price"])
+    out["log_price"] = np.log(out["price"].astype(float))
     return out.reset_index(drop=True), log
 
 
