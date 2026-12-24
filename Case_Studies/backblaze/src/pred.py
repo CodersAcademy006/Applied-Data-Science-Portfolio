@@ -2,7 +2,8 @@
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, average_precision_score
-from data import maker, fold_of, smart_id
+from data import maker, fold_of, smart_id, MAKER_COLOR
+MAKER_ORDER = list(MAKER_COLOR)
 
 RULE_IDS = (5, 187, 188, 197, 198)          # the classic warning signs: reallocated, uncorrectable, command timeout, pending and offline sectors
 BASE_IDS = (1, 3, 4, 5, 7, 9, 10, 12, 187, 188, 189, 190, 192, 193, 194, 197, 198, 199, 240, 241, 242)
@@ -24,7 +25,7 @@ def add_features(df):
         d["age_years"] = d.get("smart_9_raw", pd.Series(np.nan, index=d.index)) / 24 / 365.25
     d["cap_tb"] = d.capacity_bytes / 1e12
     d["maker"] = d.model.astype(str).map(maker)
-    d["maker_code"] = d.maker.astype("category").cat.codes
+    d["maker_code"] = d.maker.map({m: i for i, m in enumerate(MAKER_ORDER)}).astype(float)
     rc = [f"smart_{i}_raw" for i in RULE_IDS if f"smart_{i}_raw" in d]
     d["rule_hits"] = (d[rc].fillna(0) > 0).sum(axis=1) if rc else 0
     d["rule_any"] = (d.rule_hits > 0).astype(int)
@@ -41,10 +42,13 @@ class LogReg:
         self.C = C
     def _prep(self, X):
         X = X.copy()
-        for c in X.columns:
+        for c in list(X.columns):
             if c.startswith("smart_"):
                 X[c + "_na"] = X[c].isna().astype(float)
                 X[c] = np.log1p(X[c].fillna(0).clip(lower=0))
+            elif c == "maker_code":
+                for i, m in enumerate(MAKER_ORDER): X["maker_" + m] = (X[c] == i).astype(float)
+                X = X.drop(columns=c)
             else:
                 X[c] = X[c].fillna(self.med.get(c, 0))
         return X
@@ -103,9 +107,11 @@ def alarm_stats(df, s, thr):
 
 
 def drive_alarms(df, s, thr):
-    """One row per drive: first alarm day, and for drives that fail, the lead time in days between first alarm and failure."""
+    """One row per drive. A drive 'fails' here if some evaluated row has y = 1 (it fails within the horizon of that row).
+    first_alarm = first day the score reached thr; lead = days between that first alarm and the failure."""
+    y = df.y.to_numpy() == 1
     t = pd.DataFrame({"serial_number": df.serial_number.to_numpy(), "date": df.date.to_numpy(), "weight": df.weight.to_numpy(),
-                      "fd": (df.date + pd.to_timedelta(df.days_to_fail, unit="D")).to_numpy(), "a": np.asarray(s) >= thr})
+                      "fd": (df.date + pd.to_timedelta(df.days_to_fail, unit="D")).where(y).to_numpy(), "a": np.asarray(s) >= thr})
     t["alarm_date"] = t.date.where(t.a)
     g = t.groupby("serial_number").agg(weight=("weight", "first"), fail_date=("fd", "min"), first_alarm=("alarm_date", "min"))
     g["fail"] = g.fail_date.notna()
@@ -210,3 +216,18 @@ def permutation_importance(model, X, y, w, cols, metric=w_ap, repeats=3, seed=0)
             drops.append(base - metric(y, model.predict_proba(Z), w))
         rows.append({"feature": c, "drop": float(np.mean(drops)), "sd": float(np.std(drops))})
     return pd.DataFrame(rows).sort_values("drop", ascending=False)
+
+
+def make_from_name(name):
+    """Rebuild a model from the name used in the notebook grids, for example 'LogReg C=0.3' or 'Boost leaves=15 trees=150 lr=0.08'."""
+    if name.startswith("LogReg"):
+        return LogReg(C=float(name.split("C=")[1]))
+    kv = dict(p.split("=") for p in name.split()[1:])
+    return Boost(num_leaves=int(kv["leaves"]), n_estimators=int(kv["trees"]), learning_rate=float(kv["lr"]))
+
+
+def wilson(k, n, z=1.96):
+    """95% range for a share k / n that stays inside 0..1 and works for k = 0 or k = n."""
+    if n == 0: return (np.nan, np.nan)
+    p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return ((c - h) / d, (c + h) / d)
