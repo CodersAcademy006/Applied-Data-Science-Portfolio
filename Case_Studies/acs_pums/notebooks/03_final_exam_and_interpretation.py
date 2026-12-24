@@ -72,7 +72,7 @@ pred = P["Boosting (final)"]; e = y - pred; ae = np.abs(e)
 fig, ax = plt.subplots(1, 2, figsize=(10.5, 4)); hb = ax[0].hexbin(pred, y, gridsize=40, cmap="Blues", mincnt=1); lim = [min(pred.min(), y.min()), max(pred.max(), y.max())]; ax[0].plot(lim, lim, "--", color="red"); ax[0].set_xlabel("predicted log wage"); ax[0].set_ylabel("actual log wage"); ax[0].set_title("Exam: predicted against actual"); ax[0].grid(False)
 ax[1].hist(e, bins=60, weights=wt, color="#72b7b2"); ax[1].axvline(0, color="black"); ax[1].set_xlabel("actual minus predicted"); ax[1].set_title("Exam residuals")
 within = np.average(ae < np.log(1.25), weights=wt) * 100
-rep.fig(fig, "exam_pred_vs_actual", f"{within:.0f}% of weighted workers are predicted within 25% of their actual hourly pay. The biggest misses are underpredictions of very high earners: the largest positive residual is {e.max():.2f} log points ({np.exp(e.max()):.1f} times the prediction).", SEC)
+rep.fig(fig, "exam_pred_vs_actual", f"{within:.0f}% of weighted workers are predicted within 25% of their actual hourly pay. Among the 1% of workers with the largest misses, {(e[ae >= np.quantile(ae, .99)] > 0).mean() * 100:.0f}% are under-predicted (actual above predicted). The largest positive residual is {e.max():.2f} log points and the largest negative is {e.min():.2f}.", SEC)
 rep.result("EXAM share within 25% of true hourly pay (%)", float(within))
 
 # %%
@@ -95,7 +95,7 @@ def slice_fig(label_col, name, title, order=None, min_n=40, figsize=(10.5, 3.6))
     return fig, a, b
 fig, a, b = slice_fig("sex", "sex", "Exam errors by sex", figsize=(10.5, 2.8))
 bm_ = {r["group"]: r for r in b}; am_ = {r["group"]: r for r in a}
-rep.fig(fig, "fairness_sex", f"Typical miss: men {am_['Men']['est']:.3f}, women {am_['Women']['est']:.3f}. Bias: men {bm_['Men']['est']:+.3f} (range {bm_['Men']['lo']:+.3f} to {bm_['Men']['hi']:+.3f}), women {bm_['Women']['est']:+.3f} (range {bm_['Women']['lo']:+.3f} to {bm_['Women']['hi']:+.3f}). {'Both bias ranges include zero.' if all(r['lo'] <= 0 <= r['hi'] for r in b) else 'At least one bias range excludes zero.'}", "Fairness")
+rep.fig(fig, "fairness_sex", f"Typical miss: men {am_['Men']['est']:.3f}, women {am_['Women']['est']:.3f}. Bias (negative means the model guesses too high): men {bm_['Men']['est']:+.3f} (range {bm_['Men']['lo']:+.3f} to {bm_['Men']['hi']:+.3f}), women {bm_['Women']['est']:+.3f} (range {bm_['Women']['lo']:+.3f} to {bm_['Women']['hi']:+.3f}). {'Both bias ranges include zero.' if all(r['lo'] <= 0 <= r['hi'] for r in b) else 'At least one bias range excludes zero.'}", "Fairness")
 # difference of bias between women and men, with a range
 isf = (ex.sex == "Women").to_numpy(); bw = (e @ (Wx * isf[:, None])) / (Wx * isf[:, None]).sum(0); bmn = (e @ (Wx * ~isf[:, None])) / (Wx * ~isf[:, None]).sum(0); dsum = S.summ(bw - bmn)
 rep.result("EXAM bias women minus men (log points)", float(dsum[0])); rep.result("EXAM bias women minus men, range low", float(dsum[2])); rep.result("EXAM bias women minus men, range high", float(dsum[3]))
@@ -116,7 +116,7 @@ if ref in set(ex.race_eth.astype(str)):
         bg = (e @ (Wx * mk[:, None])) / (Wx * mk[:, None]).sum(0); est, s_, lo, hi = S.summ(bg - bref); rows.append({"group": g, "est": est, "lo": lo, "hi": hi})
     fig, ax = plt.subplots(figsize=(6.5, 3)); errbar(ax, [r["group"] for r in rows], rows, color="#e45756"); ax.axvline(0, color="black", lw=.8); ax.set_xlabel("bias difference from White workers, 90% range"); ax.set_title("Bias gap against White workers")
     far = [r["group"] for r in rows if r["lo"] > 0 or r["hi"] < 0]
-    rep.fig(fig, "fairness_race_gap", "; ".join(f"{r['group']} {r['est']:+.3f} (range {r['lo']:+.3f} to {r['hi']:+.3f})" for r in rows) + f". Ranges excluding zero: {', '.join(far) if far else 'none'}.", "Fairness")
+    rep.fig(fig, "fairness_race_gap", ("; ".join(f"{r['group']} {r['est']:+.3f} (range {r['lo']:+.3f} to {r['hi']:+.3f})" for r in rows) if rows else "No other race group had 40 exam rows") + f". Ranges excluding zero: {', '.join(far) if far else 'none'}.", "Fairness")
     rep.result("EXAM groups with bias different from White workers", ", ".join(far) if far else "none")
 
 # %%
@@ -146,7 +146,7 @@ for col_, name, order in (("age_band", "age", ["25-34", "35-44", "45-54", "55-64
     rep.fig(fig, "errors_by_age", f"The typical miss is {min(r['est'] for r in a):.3f} to {max(r['est'] for r in a):.3f} across age bands. Bias ranges exclude zero for: {', '.join(r['group'] for r in b if r['lo'] > 0 or r['hi'] < 0) or 'none'}.", "Fairness")
 ex["educ_name"] = [EDUC_NAMES[int(i)] for i in ex.educ]
 fig, a, b = slice_fig("educ_name", "educ", "Exam errors by education", order=EDUC_NAMES, figsize=(11, 3.8))
-rep.fig(fig, "errors_by_education", f"The typical miss runs from {min(r['est'] for r in a):.3f} to {max(r['est'] for r in a):.3f} across education groups; the most positively biased (guesses too low) is {max(b, key=lambda r: r['est'])['group']} at {max(r['est'] for r in b):+.3f}.", "Fairness")
+rep.fig(fig, "errors_by_education", f"The typical miss runs from {min(r['est'] for r in a):.3f} to {max(r['est'] for r in a):.3f} across education groups; bias (actual minus predicted) runs from {min(r['est'] for r in b):+.3f} ({min(b, key=lambda r: r['est'])['group']}) to {max(r['est'] for r in b):+.3f} ({max(b, key=lambda r: r['est'])['group']}); negative means the model guesses too high.", "Fairness")
 fig, a, b = slice_fig("occ_group", "occ", "Exam errors by occupation group", figsize=(11, 6.5))
 rep.fig(fig, "errors_by_occupation", f"Hardest occupation group: {max(a, key=lambda r: r['est'])['group']} (miss {max(r['est'] for r in a):.3f}); easiest: {min(a, key=lambda r: r['est'])['group']} ({min(r['est'] for r in a):.3f}). {sum(r['lo'] > 0 or r['hi'] < 0 for r in b)} of {len(b)} groups have a bias range that excludes zero.", "Fairness")
 
@@ -208,7 +208,7 @@ for a_, g_, pp, t in ((ax[0], ga_, pa, "Age"), (ax[1], ge_, pe, "Education level
     for s, col in (("Men", "#4c78a8"), ("Women", "#e45756")): a_.plot(g_, np.exp(pp[s]), "o-", color=col, label=s)
     a_.set_xlabel(t); a_.set_ylabel("predicted hourly wage, $"); a_.legend()
 pk = ga_[np.argmax(pa["Men"] + pa["Women"])]
-rep.fig(fig, "partial_dependence", f"Predicted pay peaks near age {pk} (men ${np.exp(pa['Men']).max():.2f}, women ${np.exp(pa['Women']).max():.2f}). Each education step raises the prediction: from level 0 to level 6 men go from ${np.exp(pe['Men'][0]):.2f} to ${np.exp(pe['Men'][-1]):.2f} and women from ${np.exp(pe['Women'][0]):.2f} to ${np.exp(pe['Women'][-1]):.2f}. Hours 35 or more are paid {np.exp(ph['Men'][-1] - ph['Men'][0]) :.2f} times hours 10 for men.", "Interpretation")
+rep.fig(fig, "partial_dependence", f"Predicted pay peaks near age {pk} (men ${np.exp(pa['Men']).max():.2f}, women ${np.exp(pa['Women']).max():.2f}). Each education step raises the prediction: from level 0 to level 6 men go from ${np.exp(pe['Men'][0]):.2f} to ${np.exp(pe['Men'][-1]):.2f} and women from ${np.exp(pe['Women'][0]):.2f} to ${np.exp(pe['Women'][-1]):.2f}. A 40-hour week is predicted to pay {np.exp(ph['Men'][6] - ph['Men'][0]):.2f} times the hourly pay of a 10-hour week for men.", "Interpretation")
 fig, ax = plt.subplots(figsize=(7.5, 3.6)); gaps_ = (np.exp(pa["Men"]) - np.exp(pa["Women"])); ax.plot(ga_, gaps_, "o-", color="#b279a2"); ax.axhline(0, color="black", lw=.6); ax.set_xlabel("age"); ax.set_ylabel("predicted dollar gap, men minus women"); ax.set_title("Gap between the two partial-dependence lines for age")
 rep.fig(fig, "pdp_age_gap", f"With all other columns averaged within each sex, the predicted men-minus-women gap is ${gaps_[0]:.2f} at age {ga_[0]} and ${gaps_[-1]:.2f} at age {ga_[-1]}, peaking at ${gaps_.max():.2f} at age {ga_[gaps_.argmax()]}. This gap reflects the different job mix and hours of the two groups in the sample, which the model has learned.", "Interpretation")
 

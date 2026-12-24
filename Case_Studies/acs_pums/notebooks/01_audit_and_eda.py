@@ -65,14 +65,14 @@ lo_share = (w.hourly < 7.25).mean() * 100
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8)); xs = np.geomspace(2, 600, 70)
 ax[0].hist(dev_all.loc[m, "hourly"].clip(1, 600), bins=xs, color="#bab0ac"); ax[0].axvline(4, color="#e45756"); ax[0].axvline(400, color="#e45756"); ax[0].set_xscale("log"); ax[0].set_xlabel("hourly wage, $ (log axis)"); ax[0].set_title("Before the rule: red lines mark $4 and $400")
 ax[1].hist(w.hourly, bins=xs, weights=w.PWGTP, color="#4c78a8"); ax[1].set_xscale("log"); ax[1].set_xlabel("hourly wage, $ (log axis)"); ax[1].set_title("Wage workers, weighted")
-rep.fig(fig, "hourly_trim", f"After the rule, hourly pay runs from ${w.hourly.min():.2f} to ${w.hourly.max():.0f} with a weighted median of ${S.wquantile_v(w.hourly.to_numpy(), Ww, .5)[0]:.2f}. {lo_share:.1f}% of kept workers earn below $7.25 an hour; these are mostly tipped or part-year jobs where wages exclude tips, so I keep them and mention the limit.", "Audit")
+rep.fig(fig, "hourly_trim", f"After the rule, hourly pay runs from ${w.hourly.min():.2f} to ${w.hourly.max():.0f} with a weighted median of ${S.wquantile_v(w.hourly.to_numpy(), Ww, .5)[0]:.2f}. {lo_share:.1f}% of kept workers earn below $7.25 an hour; possible reasons are tips left out of wages and part-year work, so I keep them and mention the limit.", "Audit")
 
 # %%
 al = S.wmean_v((w.FWAGP == 1).astype(float).to_numpy(), Ww); e, s_, lo, hi = S.summ(al)
 by_al = S.group_stat(w.y, np.where(w.FWAGP == 1, "wage filled in by Census", "wage reported"), Ww, "quantile")
 fig, ax = plt.subplots(figsize=(7, 2.8)); errbar(ax, [r["group"] for r in by_al], by_al); ax.set_xlabel("weighted median of log hourly wage"); ax.set_title("Do filled-in wages look different?")
 gap_al = by_al[0]["est"] - by_al[-1]["est"] if len(by_al) == 2 else float("nan")
-rep.fig(fig, "allocated_wage", f"{e * 100:.1f}% of wage workers have a wage the Census filled in (90% range {lo * 100:.1f}% to {hi * 100:.1f}%). Medians of log pay differ by {abs(gap_al):.3f} between filled-in and reported wages; I keep both because the filled-in share is small.", "Audit")
+rep.fig(fig, "allocated_wage", f"{e * 100:.1f}% of wage workers have a wage the Census filled in (90% range {lo * 100:.1f}% to {hi * 100:.1f}%). Medians of log pay differ by {abs(gap_al):.3f} between filled-in and reported wages; I keep both and list the filled-in share as a limit.", "Audit")
 rep.result("share of wage workers with imputed wages (%)", e * 100)
 
 # %% [markdown]
@@ -139,7 +139,7 @@ for name, x, W_, kind in specs:
     ratios.append((name, S.se(S.wmean_v(x, W_)) / nv))
 rt = pd.DataFrame(ratios, columns=["stat", "ratio"]).sort_values("ratio")
 fig, ax = plt.subplots(figsize=(8.5, 3.8)); ax.barh(rt.stat, rt.ratio, color="#4c78a8"); ax.axvline(1, color="#e45756", ls="--"); ax.set_xlabel("replicate SE divided by textbook SE"); ax.set_title("Is the textbook error bar too narrow?")
-rep.fig(fig, "se_ratio_by_stat", f"The replicate error bar is wider than the textbook one for {int((rt.ratio > 1).sum())} of {len(rt)} numbers, up to {rt.ratio.max():.2f} times wider for '{rt.stat.iloc[-1]}' and as low as {rt.ratio.min():.2f} for '{rt.stat.iloc[0]}'. Groups of related people (households, areas) make the textbook bar too optimistic.", "Weights and error bars")
+rep.fig(fig, "se_ratio_by_stat", f"The replicate error bar is wider than the textbook one for {int((rt.ratio > 1).sum())} of {len(rt)} numbers, up to {rt.ratio.max():.2f} times wider for '{rt.stat.iloc[-1]}' and as low as {rt.ratio.min():.2f} for '{rt.stat.iloc[0]}'. {'Groups of related people (households, areas) make the textbook bar too optimistic.' if (rt.ratio > 1).mean() > .5 else 'For most numbers the two bars are close.'}", "Weights and error bars")
 
 # %% [markdown]
 # ## 4. H3 and H4: pay by sex
@@ -203,7 +203,7 @@ ax.bar(x - .2, [-e[0] * 100 for e in ex], .4, yerr=[np.clip(S.Z90 * e[1] * 100, 
 ax.bar(x + .2, [-u[0] * 100 for u in un], .4, yerr=[np.clip(S.Z90 * u[1] * 100, 0, None) for u in un], color="#e45756", label="left over", capsize=3)
 ax.axhline(-tot[0] * 100, color="black", ls="--", label="total gap"); ax.set_xticks(x); ax.set_xticklabels([labels[l] for l in (1, 2, 3)]); ax.set_ylabel("women's pay gap, log points x100"); ax.legend(); ax.set_title("Oaxaca-Blinder split of the sex pay gap")
 un3, un1 = S.summ(oax[3]["unexplained"]), S.summ(oax[1]["unexplained"])
-rep.fig(fig, "oaxaca_sex", f"The total gap is {-tot[0] * 100:.1f} log points (about {(1 - np.exp(tot[0])) * 100:.0f}% lower pay for women). With age and education only, {un1[0] / tot[0] * 100:.0f}% of it is left over; with hours, weeks, occupation and industry added the left-over part is {-un3[0] * 100:.1f} points (90% range {-un3[3] * 100:.1f} to {-un3[2] * 100:.1f}), {un3[0] / tot[0] * 100:.0f}% of the total.", "Pay by sex")
+rep.fig(fig, "oaxaca_sex", f"The total gap is {-tot[0] * 100:.1f} log points (about {(1 - np.exp(tot[0])) * 100:.0f}% lower pay for women). With age and education only, the left-over part is {-un1[0] * 100:.1f} points; with hours, weeks, occupation and industry added the left-over part is {-un3[0] * 100:.1f} points (90% range {-un3[3] * 100:.1f} to {-un3[2] * 100:.1f}), {un3[0] / tot[0] * 100:.0f}% of the total.", "Pay by sex")
 verdict("H4", (abs(un3[0]) < abs(tot[0])) and (un3[2] > 0 or un3[3] < 0), f"left-over gap {-un3[0] * 100:.1f} points with full controls against {-tot[0] * 100:.1f} raw; range {-un3[3] * 100:.1f} to {-un3[2] * 100:.1f}.")
 rep.result("sex pay gap, log points x100", -tot[0] * 100); rep.result("sex pay gap left over after controls, log points x100", -un3[0] * 100)
 
