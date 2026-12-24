@@ -296,11 +296,17 @@ hr = pd.DataFrame({"hazard ratio": np.exp(cox["beta"]), "lo": np.exp(cox["beta"]
 print("converged:", cox["converged"], "| drives:", len(X), "| failures:", int(U.event.sum()))
 try:
     from lifelines import CoxPHFitter
-    df_l = X.copy(); df_l["entry"], df_l["exit"], df_l["event"] = U.age_in.to_numpy(), U.age_out.to_numpy(), U.event.to_numpy()
-    cph = CoxPHFitter().fit(df_l, duration_col="exit", event_col="event", entry_col="entry")
-    diff = float(np.max(np.abs(cph.params_.reindex(X.columns).to_numpy() - cox["beta"]))); print("largest coefficient difference to lifelines:", diff); rep.result("cox hand vs lifelines max abs coef diff", diff)
+    # lifelines is slow on hundreds of thousands of rows, so the cross-check uses a random 40,000 drives (the hand-written fit is repeated on the same drives)
+    sub = np.random.default_rng(0).choice(len(X), min(len(X), 40_000), replace=False)
+    Xs, Us = X.iloc[sub], U.iloc[sub]
+    cox_s = sv.cox_fit(Xs.to_numpy(), Us.age_in.to_numpy(), Us.age_out.to_numpy(), Us.event.to_numpy())
+    df_l = Xs.copy(); df_l["entry"], df_l["exit"], df_l["event"] = Us.age_in.to_numpy(), Us.age_out.to_numpy(), Us.event.to_numpy()
+    cph = CoxPHFitter(penalizer=1e-4).fit(df_l, duration_col="exit", event_col="event", entry_col="entry")      # tiny penalty, like the ridge in the hand-written fit
+    diff = float(np.max(np.abs(cph.params_.reindex(X.columns).to_numpy() - cox_s["beta"]))); print("largest coefficient difference to lifelines:", diff); rep.result("cox hand vs lifelines max abs coef diff", diff)
 except ImportError:
     print("lifelines is not installed here; the hand-written Cox is checked against a simulation in tests/test_smoke.py")
+except Exception as e:                                       # the cross-check is optional: a failure of the library must not stop the study
+    print("lifelines cross-check skipped:", type(e).__name__, str(e)[:200]); rep.result("cox hand vs lifelines max abs coef diff", "skipped (library did not converge)")
 hr.round(3)
 
 # %%

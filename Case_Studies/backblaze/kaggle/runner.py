@@ -20,7 +20,7 @@ def run(name, cmd, timeout, cwd=None, env=None):
     t = time.time(); say(f"[{name}] start (timeout {min(timeout, left):.0f}s)")
     try:
         p = subprocess.run(cmd, cwd=cwd, env={**os.environ, **(env or {})}, timeout=min(timeout, left), capture_output=True, text=True)
-        say(p.stdout[-3000:]); say(p.stderr[-3000:])
+        say(p.stdout[-3000:]); say(p.stderr[-6000:])
         ok = p.returncode == 0
     except subprocess.TimeoutExpired:
         say(f"[{name}] TIMEOUT"); ok = False
@@ -42,18 +42,24 @@ try:
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm", "lifelines"], 600)
-    # smoke first: tiny made-up frame through every notebook (a failure costs minutes, not hours)
-    senv = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "BACKBLAZE_SAMPLE": "1"}
-    if not run("smoke data", [sys.executable, "get_data.py", "--synthetic"], 600, cwd=PROJ, env=senv): raise SystemExit("smoke data failed")
+    # 1. download the real files once (the full data stage reuses them)
+    qs = os.environ.get("BB_QUARTERS", "Q1_2025,Q2_2025")
+    if not run("download", [sys.executable, "get_data.py", "--download-only"], 3000, env={"BB_QUARTERS": qs}, cwd=PROJ): raise SystemExit("download failed")
+    # 2. smoke first on REAL data: every 8th daily file of the real zips, every notebook, all failures collected before stopping
+    senv = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "BACKBLAZE_SAMPLE": "1", "BB_QUARTERS": qs}
+    if not run("smoke data", [sys.executable, "get_data.py", "--real-sample"], 1500, cwd=PROJ, env=senv): raise SystemExit("smoke data failed")
+    bad = []
     for nb in NOTEBOOKS:
         t = f"_smoke_{nb}"
         ok = run(f"smoke jupytext {nb}", [sys.executable, "-m", "jupytext", "--to", "ipynb", f"notebooks/{nb}.py", "-o", f"notebooks/{t}.ipynb"], 120, cwd=PROJ)
         ok = ok and run(f"smoke execute {nb}", [sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--output", f"/tmp/{t}_out.ipynb",
-                                               "--ExecutePreprocessor.kernel_name=python3", "--ExecutePreprocessor.timeout=600", f"{t}.ipynb"], 900, cwd=PROJ / "notebooks", env=senv)
+                                               "--ExecutePreprocessor.kernel_name=python3", "--ExecutePreprocessor.timeout=900", f"{t}.ipynb"], 1000, cwd=PROJ / "notebooks", env=senv)
         (PROJ / "notebooks" / f"{t}.ipynb").unlink(missing_ok=True)
-        if not ok: raise SystemExit(f"smoke of {nb} failed")
-    if not run("smoke report", [sys.executable, "build_report.py", "/tmp/backblaze_smoke"], 300, cwd=PROJ, env=senv): raise SystemExit("smoke report failed")
-    if not run("data", [sys.executable, "get_data.py"], 6000, cwd=PROJ, env={"BB_QUARTERS": os.environ.get("BB_QUARTERS", "Q1_2025,Q2_2025")}): raise SystemExit("data failed")
+        if not ok: bad.append(nb)
+    if not run("smoke report", [sys.executable, "build_report.py", "/tmp/backblaze_smoke"], 300, cwd=PROJ, env=senv): bad.append("build_report")
+    if bad: raise SystemExit(f"smoke failed for: {', '.join(bad)} (read the traceback of each above)")
+    # 3. the full run
+    if not run("data", [sys.executable, "get_data.py"], 6000, cwd=PROJ, env={"BB_QUARTERS": qs}): raise SystemExit("data failed")
     (OUT / "data_check.txt").write_text(subprocess.run(["ls", "-la", str(PROJ / "data")], capture_output=True, text=True).stdout)
     env = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg"}
     for nb in NOTEBOOKS:

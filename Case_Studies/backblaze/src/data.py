@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-SMOKE = os.environ.get("BACKBLAZE_SAMPLE") == "1" or "--synthetic" in sys.argv
+SMOKE = os.environ.get("BACKBLAZE_SAMPLE") == "1" or "--synthetic" in sys.argv or "--real-sample" in sys.argv
 DATA = Path("/tmp/backblaze_smoke/data") if SMOKE else ROOT / "data"
 OUT = Path("/tmp/backblaze_smoke") if SMOKE else ROOT        # where reports/ goes
 HORIZON = 30                                                 # "fails within the next 30 days"
