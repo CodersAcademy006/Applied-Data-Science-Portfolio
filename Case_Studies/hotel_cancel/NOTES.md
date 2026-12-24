@@ -34,3 +34,6 @@ Plain notes in the order I found things. The notebooks have the evidence; this i
 - Logistic regression has better Brier and log loss than LightGBM at about the same AUC.
 - I opened 5 of the 54 PNGs against captions (24, 33, 45, 47, 54). They matched.
 - Speed: notebook 02 took about 520 s. Planned cut: smaller grids, tune on a sample.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figure 47 (the net-value y label is cut at the top). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
