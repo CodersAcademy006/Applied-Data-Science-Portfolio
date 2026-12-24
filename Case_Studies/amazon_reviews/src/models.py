@@ -54,8 +54,16 @@ def tfidf(max_features=20000, ngram=(1, 2), min_df=3, **kw):
     return TfidfVectorizer(max_features=max_features, ngram_range=ngram, min_df=min_df, sublinear_tf=True, dtype=np.float32, **kw)
 
 
+class OneClass:
+    """Stand-in when a training slice holds a single class (small slices of the real file can): predicts that class's share."""
+    def __init__(self, y): self.share = float(np.mean(y))
+    def predict_proba(self, X):
+        n = X.shape[0]; return np.column_stack([np.full(n, 1 - self.share), np.full(n, self.share)])
+
+
 def fit_lr(tr_text, y, C=2.0, class_weight=None, **vkw):
     v = tfidf(**vkw); X = v.fit_transform(tr_text)
+    if len(set(np.asarray(y))) < 2: return v, OneClass(y)
     m = LogisticRegression(C=C, solver="liblinear", class_weight=class_weight).fit(X, y); return v, m
 
 
@@ -63,13 +71,15 @@ def p_lr(vm, text): return vm[1].predict_proba(vm[0].transform(text))[:, 1]
 
 
 def fit_nb(tr_text, y, alpha=.3, **vkw):
-    v = tfidf(**vkw); return v, MultinomialNB(alpha=alpha).fit(v.fit_transform(tr_text), y)
+    v = tfidf(**vkw); X = v.fit_transform(tr_text)
+    return v, (OneClass(y) if len(set(np.asarray(y))) < 2 else MultinomialNB(alpha=alpha).fit(X, y))
 
 
 def fit_char(tr_text, y, C=2.0, seed=SEED):
     r = np.random.default_rng(seed); i = r.choice(len(tr_text), min(CHAR_ROWS, len(tr_text)), replace=False)
     v = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), max_features=50000, min_df=5, sublinear_tf=True, dtype=np.float32)
-    X = v.fit_transform(tr_text.iloc[i].str.slice(0, CHAR_CHARS)); return v, LogisticRegression(C=C, solver="liblinear").fit(X, np.asarray(y)[i])
+    X = v.fit_transform(tr_text.iloc[i].str.slice(0, CHAR_CHARS)); yy = np.asarray(y)[i]
+    return v, (OneClass(yy) if len(set(yy)) < 2 else LogisticRegression(C=C, solver="liblinear").fit(X, yy))
 
 
 def p_char(vm, text): return vm[1].predict_proba(vm[0].transform(text.str.slice(0, CHAR_CHARS)))[:, 1]
