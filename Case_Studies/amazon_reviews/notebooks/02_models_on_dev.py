@@ -54,7 +54,7 @@ def sd(x): return float(np.std(x, ddof=1)) if len(x) > 1 else 0.0
 
 # %% [markdown]
 # ## 1. Does the way I split the data change the score?
-# **Guess written first:** a random split scores highest because the same user (and often the same text) lands on both sides. Cutting by user, by product or by time should each lower the score, and the strictest cut (later reviews from new users) should be lowest.
+# **Guess written first:** a random split scores highest because the same user (and often the same text) lands on both sides. Cutting by user, by product or by time should each lower the score, and the cut that combines time and new users (strict) should be lowest.
 #
 # All six settings use the same model (tf-idf + logistic regression), the same number of training rows and the same number of test rows, so only the cut differs.
 # * **random with copies**: random cut, repeat copies of one review under several products kept in.
@@ -77,13 +77,15 @@ fig, axs = plt.subplots(1, 2, figsize=(11, 3.8)); cs = [RED] + [BLUE] * (len(S) 
 axs[0].bar(S.index, S.accuracy * 100, color=cs); axs[0].scatter(range(len(S)), S["positive share in test"] * 100, color="k", marker="_", s=400, label="always-positive baseline", zorder=3)
 axs[0].set_ylim(min(S.accuracy.min(), S['positive share in test'].min()) * 100 - 6, 100); axs[0].set_ylabel("accuracy %"); axs[0].legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -.4)); axs[0].set_title("Accuracy by split")
 axs[1].bar(S.index, S.auc * 100, color=cs); axs[1].set_ylim(S.auc.min() * 100 - 8, 100); axs[1].set_ylabel("AUC %"); axs[1].set_title("AUC by split")
-for ax in axs: ax.tick_params(axis="x", rotation=30)
+for ax in axs:
+    ax.set_xticks(range(len(S))); ax.set_xticklabels([n.replace("random with copies", "random,\nwith copies") for n in S.index], rotation=0, fontsize=8)
 lo = S.auc.idxmin(); gap = (S.auc["random with copies"] - S.auc[lo]) * 100
-rep.fig(fig, "split_gaps", f"With {n_tr:,} training and {n_te:,} test reviews in every setting, AUC is {S.auc['random with copies']*100:.1f}% for a random split with copies and {S.auc[lo]*100:.1f}% for '{lo}', a gap of {gap:.1f} points; "
-        f"the lowest accuracy is {S.accuracy.min()*100:.1f}% ('{S.accuracy.idxmin()}') and the always-positive baseline sits between {S['positive share in test'].min()*100:.0f}% and {S['positive share in test'].max()*100:.0f}% depending on the test mix.", SEC["a"])
-rep.result("AUC random split with copies", round(S.auc["random with copies"], 4)); rep.result("AUC strictest split", round(S.auc[lo], 4)); rep.result("strictest split name", lo)
+gain = (S.accuracy - S["positive share in test"]) * 100; nc = S.drop("random with copies")
+rep.fig(fig, "split_gaps", f"With {n_tr:,} training and {n_te:,} test reviews in every setting, AUC is {S.auc['random with copies']*100:.1f}% for a random split that keeps repeat copies and {S.auc[lo]*100:.1f}% for the lowest-scoring cut ('{lo}'), a gap of {gap:.1f} points. The other cuts land between {nc.auc.min()*100:.1f}% and {nc.auc.max()*100:.1f}% AUC. "
+        f"Accuracy beats the always-positive line by {gain.min():.1f} to {gain.max():.1f} points across the settings; the line itself moves between {S['positive share in test'].min()*100:.0f}% and {S['positive share in test'].max()*100:.0f}% because each cut has a different test mix.", SEC["a"])
+rep.result("AUC random split with copies", round(S.auc["random with copies"], 4)); rep.result("AUC lowest-scoring split", round(S.auc[lo], 4)); rep.result("lowest-scoring split name", lo)
 verdict_split = "confirmed" if S.auc["random with copies"] >= S.auc.drop("random with copies").max() else "not confirmed"
-display(Markdown(f"**Guess (random with copies scores highest): {verdict_split}.** Highest AUC is '{S.auc.idxmax()}' at {S.auc.max()*100:.1f}%."))
+display(Markdown(f"**Guess (random with copies scores highest): {verdict_split}.** Highest AUC is '{S.auc.idxmax()}' at {S.auc.max()*100:.1f}%. **Guess (strict scores lowest): {'confirmed' if lo == 'strict' else 'not confirmed'}.** Lowest AUC is '{lo}' at {S.auc.min()*100:.1f}%, strict is {S.auc['strict']*100:.1f}%." if "strict" in S.index else f"**Guess (random with copies scores highest): {verdict_split}.**"))
 
 # %%
 L = S[["test texts seen in train", "test users seen in train", "test products seen in train"]] * 100
@@ -242,27 +244,40 @@ if len(test_years) >= 2:
         te_ = dv_[dv_.year == y]; te_ = te_.sample(min(len(te_), 5000), random_state=SEED); sc = scores(te_.y, p_lr(vm, te_.text)); dr.append({"year": y, "gap": y - y0, "accuracy": sc["accuracy"], "auc": sc["auc"], "majority": te_.y.mean(), "n": len(te_)})
     DR = pd.DataFrame(dr); display(DR.round(3)); rho = stats.spearmanr(DR.gap, DR.auc)[0] if len(DR) > 2 else np.nan
     fig, ax = plt.subplots(figsize=(8, 3.8)); ax.plot(DR.year, DR.auc * 100, marker="o", color=BLUE, label="AUC"); ax.plot(DR.year, DR.accuracy * 100, marker="s", color=GREEN, label="accuracy"); ax.plot(DR.year, DR.majority * 100, color="k", ls="--", label="always positive")
-    ax.set_xlabel(f"test year (model trained on {dv_.year.min()} to {y0})"); ax.set_ylabel("%"); ax.legend(fontsize=8); ax.set_title("Train on the early years, test on each later year")
-    rep.fig(fig, "drift_by_year", f"AUC is {DR.auc.iloc[0]*100:.1f}% one year after the training period and {DR.auc.iloc[-1]*100:.1f}% in {int(DR.year.iloc[-1])}; the rank correlation between distance in years and AUC is {rho:+.2f}, so the guess is {'supported' if rho < -.3 else 'not supported'} by these {len(DR)} test years.", SEC["d"])
+    ax.set_xticks(DR.year.astype(int)); ax.set_xlabel(f"test year (model trained on {dv_.year.min()} to {y0})"); ax.set_ylabel("%"); ax.legend(fontsize=8); ax.set_title("Train on the early years, test on each later year")
+    gn = (DR.accuracy - DR.majority) * 100
+    rep.fig(fig, "drift_by_year", f"AUC is {DR.auc.iloc[0]*100:.1f}% one year after the training period and {DR.auc.iloc[-1]*100:.1f}% in {int(DR.year.iloc[-1])}, so the ranking quality barely moves over these {len(DR)} test years (a rank correlation on {len(DR)} points, {rho:+.2f}, says little). "
+            f"Accuracy goes from {DR.accuracy.iloc[0]*100:.1f}% to {DR.accuracy.iloc[-1]*100:.1f}%, but the always-positive line goes from {DR.majority.iloc[0]*100:.1f}% to {DR.majority.iloc[-1]*100:.1f}%, so the lead over it is {gn.iloc[0]:+.1f} then {gn.iloc[-1]:+.1f} points: the guess of a growing loss is {'supported' if DR.auc.iloc[-1] < DR.auc.iloc[0] - .01 else 'not supported on AUC'}.", SEC["d"])
     rep.result("drift AUC first test year", round(DR.auc.iloc[0], 4)); rep.result("drift AUC last test year", round(DR.auc.iloc[-1], 4))
 else: print("not enough years with enough reviews for the drift figure on this table")
 
 # %%
 Ly = ok[-1] if ok else None
 if Ly is not None and len(ok) >= 4:
-    te_ = dv_[dv_.year == Ly]; te_ = te_.sample(min(len(te_), 5000), random_state=SEED); before = dv_[dv_.year < Ly]; ys = sorted(before.year.unique())
-    wins = {"all earlier years": before, "oldest 2 years": before[before.year.isin(ys[:2])], "latest 2 years before test": before[before.year.isin(ys[-2:])]}
-    n_eq = min(12000, min(len(v) for v in wins.values())); wr = {}
-    for k, v in wins.items():
-        r_ = []
-        for sd_ in range(3):
-            t_ = v.sample(n_eq, random_state=sd_); r_.append(scores(te_.y, p_lr(fit_lr(t_.text, t_.y, C=BEST_C), te_.text)))
-        wr[k] = pd.DataFrame(r_)
-    wm = pd.Series({k: v.auc.mean() for k, v in wr.items()}); ws = pd.Series({k: sd(v.auc) for k, v in wr.items()})
-    fig, ax = plt.subplots(figsize=(7.5, 3.4)); ax.bar(range(3), wm * 100, yerr=np.clip(ws * 100, 0, None), color=[GREY, RED, GREEN], capsize=4); ax.set_xticks(range(3)); ax.set_xticklabels(wm.index, fontsize=8)
-    ax.set_ylim(wm.min() * 100 - 4, 100); ax.set_ylabel("AUC % on the test year"); ax.set_title(f"Which past helps most for {Ly}? ({n_eq:,} training reviews each)")
-    rep.fig(fig, "train_window", f"For test year {Ly}, the oldest 2 years give AUC {wm['oldest 2 years']*100:.1f}% and the latest 2 years give {wm['latest 2 years before test']*100:.1f}% (draw-to-draw wobble {ws.max()*100:.2f}); "
-            f"so {'recent data helps' if wm['latest 2 years before test'] - wm['oldest 2 years'] > 2 * ws.max() else 'older data does about as well'} at equal training size.", SEC["d"])
+    te_ = dv_[dv_.year == Ly]; te_ = te_.sample(min(len(te_), 5000), random_state=SEED); before = dv_[dv_.year < Ly]; yb_ = before.groupby("year").size(); MINW = 300 if SMOKE else 3000
+    def take(order):
+        got, tot = [], 0
+        for y_ in order:
+            got.append(y_); tot += yb_[y_]
+            if tot >= MINW: break
+        return got if tot >= MINW else []
+    old_y, new_y = take(list(yb_.index)), take(list(yb_.index[::-1]))
+    if old_y and new_y and not set(old_y) & set(new_y):
+        lab_o, lab_n = f"oldest years ({min(old_y)}-{max(old_y)})", f"latest years before test ({min(new_y)}-{max(new_y)})"
+        wins = {"all earlier years": before, lab_o: before[before.year.isin(old_y)], lab_n: before[before.year.isin(new_y)]}
+        n_eq = min(12000, min(len(v) for v in wins.values())); wr = {}
+        for k, v in wins.items():
+            r_ = []
+            for sd_ in range(3):
+                t_ = v.sample(n_eq, random_state=sd_); r_.append(scores(te_.y, p_lr(fit_lr(t_.text, t_.y, C=BEST_C), te_.text)))
+            wr[k] = pd.DataFrame(r_)
+        wm = pd.Series({k: v.auc.mean() for k, v in wr.items()}); ws = pd.Series({k: sd(v.auc) for k, v in wr.items()})
+        fig, ax = plt.subplots(figsize=(8.5, 3.6)); ax.bar(range(3), wm * 100, yerr=np.clip(ws * 100, 0, None), color=[GREY, RED, GREEN], capsize=4); ax.set_xticks(range(3)); ax.set_xticklabels(wm.index, fontsize=8)
+        ax.set_ylim(wm.min() * 100 - 4, 100); ax.set_ylabel("AUC % on the test year"); ax.set_title(f"Which past helps most for {Ly}? ({n_eq:,} training reviews each)")
+        d_ = wm[lab_n] - wm[lab_o]
+        rep.fig(fig, "train_window", f"For test year {Ly}, with {n_eq:,} training reviews in each window, the oldest years give AUC {wm[lab_o]*100:.1f}% and the latest years give {wm[lab_n]*100:.1f}% (draw-to-draw wobble up to {ws.max()*100:.2f}); "
+                f"so {'recent data helps' if d_ > 2 * ws.max() else 'older data does about as well' if abs(d_) <= 2 * ws.max() else 'older data does better'} at equal training size.", SEC["d"])
+    else: print("no two separate year windows with enough reviews: training-window figure skipped")
 else: print("too few years for the training-window figure")
 
 # %% [markdown]
@@ -288,7 +303,8 @@ if len(hvd) >= 100:
     sb = hvd.groupby("score").helpful_share.agg(["mean", "size"]); axs[1].bar(sb.index.astype(str), sb["mean"] * 100, color=BLUE)
     for i, (m, n) in enumerate(zip(sb["mean"], sb["size"])): axs[1].text(i, m * 100, f"n={n:,}", ha="center", va="bottom", fontsize=8)
     axs[1].set_xlabel("stars"); axs[1].set_ylabel("average helpful share %"); axs[1].set_title("Helpful share by stars")
-    rep.fig(fig, "helpfulness_confound", f"Rank correlation of helpful share with length is {raw_rho:+.2f}; after removing the age trend it is {part_rho:+.2f}; with age itself it is {age_rho:+.2f}. The lowest average share is in the {int(sb['mean'].idxmin())}-star group ({sb['mean'].min()*100:.0f}%), the highest in the {int(sb['mean'].idxmax())}-star group ({sb['mean'].max()*100:.0f}%).", SEC["e"])
+    keeps = abs(part_rho) >= .5 * abs(raw_rho)
+    rep.fig(fig, "helpfulness_confound", f"Rank correlation of helpful share with length is {raw_rho:+.2f}; after removing the age trend it is {part_rho:+.2f} ({'age does not explain the length link' if keeps else 'age explains much of the length link'}); with age itself it is {age_rho:+.2f}. The lowest average share is in the {int(sb['mean'].idxmin())}-star group ({sb['mean'].min()*100:.0f}%), the highest in the {int(sb['mean'].idxmax())}-star group ({sb['mean'].max()*100:.0f}%), so stars also line up with helpfulness. Only age was removed here; other causes of the length link are not ruled out.", SEC["e"])
     rep.result("helpful share vs length (rank corr)", round(raw_rho, 3)); rep.result("helpful share vs length after age removed", round(part_rho, 3))
 
 # %%

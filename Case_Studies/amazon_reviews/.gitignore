@@ -1,5 +1,4 @@
 data/
 __pycache__/
 .ipynb_checkpoints/
-notebooks/*.ipynb
 .pytest_cache/

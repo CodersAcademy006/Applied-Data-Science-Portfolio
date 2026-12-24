@@ -79,7 +79,7 @@ lab = pd.cut(reuse, [1, 2, 3, 5, 10, 10**9], labels=["2 users", "3 users", "4-5 
 fig, ax = plt.subplots(figsize=(7, 3.4)); vc = lab.value_counts().reindex(["2 users", "3 users", "4-5 users", "6-10 users", "11+ users"])
 ax.bar(vc.index, vc.values.astype(float), color=GREEN); ax.set_ylabel("distinct texts"); ax.set_title("The same text written by different users")
 top_t = reuse.sort_values(ascending=False).head(1)
-rep.fig(fig, "same_text_many_users", f"{len(reuse):,} distinct texts appear under 2 or more different users; the most reused text has {int(top_t.iloc[0]) if len(top_t) else 0} users. {'Even after removing repeat copies, a random split can put the same words in train and test.' if len(reuse) else 'No text is shared across users in this table.'}", SEC["b"])
+rep.fig(fig, "same_text_many_users", f"{len(reuse):,} distinct texts appear under 2 or more different users; the most reused text has {int(top_t.iloc[0]) if len(top_t) else 0} users. Copies across different users are rare; the copies that matter are the same user posting one review under several products.", SEC["b"])
 rep.result("distinct texts used by 2+ users", len(reuse))
 
 # %% [markdown]

@@ -81,10 +81,11 @@ cvf = rep.dir / "ladder_cv.csv"
 if cvf.exists():
     C = pd.read_csv(cvf, index_col=0).reindex(LADDER); fig, ax = plt.subplots(figsize=(9.5, 4)); x = np.arange(len(LADDER)); w = .38
     ax.bar(x - w / 2, C.auc_mean * 100, w, yerr=np.clip(C.auc_std * 100, 0, None), color=GREY, label="dev, 3-fold CV by user", capsize=2); ax.bar(x + w / 2, E.auc * 100, w, color=BLUE, label="exam")
-    ax.set_xticks(x); ax.set_xticklabels([r.replace(" (", "\n(") for r in LADDER], fontsize=8); ax.set_ylim(40, 100); ax.set_ylabel("AUC %"); ax.legend(); ax.set_title("Dev cross-validation versus the exam")
+    ax.set_xticks(x); ax.set_xticklabels([r.replace(" (", "\n(").replace("Logistic regression", "Logistic\nregression").replace("Boosted trees", "Boosted\ntrees") for r in LADDER], fontsize=7); ax.set_ylim(40, 100); ax.set_ylabel("AUC %"); ax.legend(); ax.set_title("Dev cross-validation versus the exam")
     dl = (C.auc_mean - E.auc).drop(["Always positive"]) * 100; wd, gd = dl["Logistic regression (tf-idf)"], dl["Boosted trees (hand features)"]
     word_rungs = ["Naive Bayes (tf-idf)", "Logistic regression (tf-idf)", "Logistic regression (characters)"]
-    rep.fig(fig, "cv_vs_exam", f"Average AUC drop from dev CV to exam: {dl[word_rungs].mean():.1f} points for the three word models and {gd:.1f} for boosted trees on hand features; the largest drop is '{dl.idxmax()}' ({dl.max():.1f} points).", SEC["a"])
+    up = lambda v: f"{abs(v):.1f} points {'higher' if v < 0 else 'lower'}"
+    rep.fig(fig, "cv_vs_exam", f"Exam AUC compared with dev cross-validation (a positive number below means the exam scored lower): the three word models average {dl[word_rungs].mean():+.1f} points and boosted trees on hand features {gd:+.1f}, so the exam sits {up(dl[word_rungs].mean())} for the word models and {up(gd)} for the boosted trees. The biggest fall is '{dl.idxmax()}' ({dl.max():+.1f} points).", SEC["a"])
     display(Markdown(f"**Expectation (word models lose more than boosted trees on hand features): {'confirmed' if dl[word_rungs].mean() > gd else 'not confirmed'}.** word models lose {dl[word_rungs].mean():.1f} AUC points on average, boosted trees {gd:.1f}."))
     rep.result("AUC drop dev CV to exam, word models (points)", round(float(dl[word_rungs].mean()), 2)); rep.result("AUC drop dev CV to exam, boosted trees (points)", round(float(gd), 2))
 else: print("ladder_cv.csv from part 2 not found: skipped the CV-versus-exam figure")
@@ -122,7 +123,8 @@ fig, axs = plt.subplots(1, 2, figsize=(10.5, 3.9)); axs[0].plot([0, 1], [0, 1], 
 axs[0].set_xlabel("predicted probability of positive"); axs[0].set_ylabel("share actually positive"); axs[0].legend(fontsize=8); axs[0].set_title("Exam reliability curve")
 axs[1].hist(p_lr_ex[y == 1], bins=30, alpha=.6, color=BLUE, label="truly positive"); axs[1].hist(p_lr_ex[y == 0], bins=30, alpha=.6, color=RED, label="truly negative"); axs[1].set_yscale("log"); axs[1].set_xlabel("predicted probability"); axs[1].legend(); axs[1].set_title("Scores by true class")
 dev_ece = rep.res.get("dev ECE %", np.nan)
-rep.fig(fig, "calibration_exam", f"Calibration error is {ece0*100:.2f} points on the exam (dev out-of-fold: {dev_ece:.2f}); isotonic recalibration {'lowers it to' if ece1 < ece0 else 'does not help:'} {ece1*100:.2f}. {'Probabilities are ' + ('too high' if (mp0 - ra0)[-3:].mean() > 0 else 'too low') + ' in the top bins by ' + f'{abs((mp0 - ra0)[-3:].mean())*100:.1f} points.'}", SEC["b"])
+gp = (mp0 - ra0) * 100; wi = int(np.argmax(np.abs(gp)))
+rep.fig(fig, "calibration_exam", f"Calibration error is {ece0*100:.2f} points on the exam (dev out-of-fold: {dev_ece:.2f}); isotonic recalibration {'lowers it to' if ece1 < ece0 else 'does not help:'} {ece1*100:.2f}. The biggest gap is in the bin where the model says {mp0[wi]*100:.0f}% positive and {ra0[wi]*100:.0f}% are ({'too confident' if gp[wi] > 0 else 'too cautious'} by {abs(gp[wi]):.0f} points, {int(n0[wi]):,} reviews); the top bins are off by {abs(gp[-3:].mean()):.1f} points on average.", SEC["b"])
 rep.result("EXAM ECE raw %", round(ece0 * 100, 2)); rep.result("EXAM ECE isotonic %", round(ece1 * 100, 2))
 
 # %% [markdown]
@@ -226,10 +228,10 @@ for ax, c in zip(axs, f2):
     ax.scatter(Xs[c], sv[:, list(gbm[1]).index(c)], s=6, alpha=.35, color=BLUE); ax.axhline(0, color="k", lw=.8); ax.set_xlabel(c); ax.set_ylabel("SHAP value (log-odds)"); ax.set_title(f"SHAP dependence: {c}")
 rhos = [stats.spearmanr(Xs[c], sv[:, list(gbm[1]).index(c)])[0] for c in f2]
 rep.fig(fig, "shap_dependence", f"For '{f2[0]}' the SHAP value and the feature move together with rank correlation {rhos[0]:+.2f}; for '{f2[1]}' it is {rhos[1]:+.2f}, so {'both effects are mostly one-directional' if min(abs(r) for r in rhos) > .5 else 'at least one effect bends or varies by review'}.", SEC["e"])
-top3 = list(msh.index[:3]); fig, axs = plt.subplots(1, 3, figsize=(12, 3.5)); Xp = Xs[gbm[1]].iloc[:1000]; amp = []
+top3 = list(msh.index[:3]); fig, axs = plt.subplots(1, 3, figsize=(13.5, 3.6)); Xp = Xs[gbm[1]].iloc[:1000]; amp = []
 for ax, c in zip(axs, top3):
     grid = np.unique(np.percentile(Xs[c], np.linspace(5, 95, 15))); curve = pdp(lambda Z: gbm[0].predict_proba(Z)[:, 1], Xp, c, grid); amp.append(curve.max() - curve.min())
-    ax.plot(grid, curve, marker="o", color=GREEN); ax.set_xlabel(c); ax.set_ylabel("average P(positive)"); ax.set_title(f"Partial dependence: {c}")
+    ax.plot(grid, curve, marker="o", color=GREEN); ax.set_xlabel(c); ax.set_ylabel("average P(positive)"); ax.set_title(f"Partial dependence:\n{c}", fontsize=10)
 rep.fig(fig, "partial_dependence", f"Moving '{top3[0]}' across its 5th to 95th percentile shifts the average positive probability by {amp[0]*100:.1f} points; for '{top3[1]}' {amp[1]*100:.1f}; for '{top3[2]}' {amp[2]*100:.1f}.", SEC["e"])
 
 # %% [markdown]
@@ -254,7 +256,7 @@ if len(hd) >= 100 and len(he) >= 50:
     fig, ax = plt.subplots(figsize=(8, 3.6)); ax.errorbar(B.r2 * 100, yb, xerr=[np.clip((B.r2 - B.lo) * 100, 0, None), np.clip((B.hi - B.r2) * 100, 0, None)], fmt="o", color=BLUE, capsize=3); ax.axvline(0, color="k", lw=.8)
     ax.set_yticks(yb); ax.set_yticklabels(B.index, fontsize=8); ax.set_xlabel("R2 % on the exam, with 95% bootstrap range"); ax.set_title("Task B exam")
     bt = B.r2.drop("always the dev average").idxmax(); al = B.r2["age + length"]
-    rep.fig(fig, "helpfulness_exam", f"On {len(he):,} exam reviews, '{bt}' explains {B.r2[bt]*100:.1f}% of the spread (range {B.lo[bt]*100:.1f} to {B.hi[bt]*100:.1f}); 'age + length' explains {al*100:.1f}%, so text {'adds a measurable amount' if B.lo[bt] > B.hi['age + length'] else 'does not clearly add to'} age and length.", SEC["f"])
+    rep.fig(fig, "helpfulness_exam", f"On {len(he):,} exam reviews, '{bt}' explains {B.r2[bt]*100:.1f}% of the spread (range {B.lo[bt]*100:.1f} to {B.hi[bt]*100:.1f}); 'age + length' explains {al*100:.1f}%, so text {'adds a measurable amount on top of' if B.lo[bt] > B.hi['age + length'] else 'does not clearly add to'} age and length.", SEC["f"])
     rep.result("Task B EXAM best model", bt); rep.result("Task B EXAM best R2 %", round(B.r2[bt] * 100, 2)); rep.result("Task B EXAM rows", len(he))
     pbest = PB[bt]; q = pd.qcut(pd.Series(pbest).rank(method="first"), 8, labels=False); gq = pd.DataFrame({"p": pbest, "y": ye, "q": q}).groupby("q").mean()
     fig, ax = plt.subplots(figsize=(5.8, 4.2)); ax.plot([gq.p.min(), gq.p.max()], [gq.p.min(), gq.p.max()], color=GREY, ls="--"); ax.plot(gq.p, gq.y, marker="o", color=BLUE); ax.set_xlabel("predicted helpful share (8 equal groups)"); ax.set_ylabel("actual helpful share"); ax.set_title(f"Task B: {bt}")
@@ -267,9 +269,9 @@ else: print("Task B exam too small on this table: skipped")
 # %%
 R_ = rep.res; lines = [("Task A exam rows", f"{len(ex):,}"), ("always-positive accuracy", f"{maj*100:.1f}%"), ("best model", best), ("best model exam accuracy", f"{E.accuracy[best]*100:.1f}% ({E.accuracy_lo[best]*100:.1f} to {E.accuracy_hi[best]*100:.1f})"),
          ("best model exam balanced accuracy", f"{E.balanced_acc[best]*100:.1f}%"), ("exam AUC, tf-idf logistic regression", f"{E.auc['Logistic regression (tf-idf)']*100:.1f}%"), ("calibration error (raw / isotonic)", f"{ece0*100:.2f} / {ece1*100:.2f}"),
-         ("importance methods agree (rank correlation)", f"{rho:+.2f}"), ("Task B best exam R2", f"{R_.get('Task B EXAM best R2 %', 'n/a')}%"), ("random split with copies vs strictest split AUC (dev)", f"{R_.get('AUC random split with copies', np.nan)*100:.1f}% vs {R_.get('AUC strictest split', np.nan)*100:.1f}%")]
-fig, ax = plt.subplots(figsize=(9.5, .6 + .42 * len(lines))); ax.axis("off")
-for i, (a_, b_) in enumerate(lines): ax.text(0, 1 - i / len(lines), a_, va="top", fontweight="bold"); ax.text(.52, 1 - i / len(lines), b_, va="top")
+         ("importance methods agree (rank correlation)", f"{rho:+.2f}"), ("Task B best exam R2", f"{R_.get('Task B EXAM best R2 %', 'n/a')}%"), ("dev AUC: random split with copies vs lowest cut", f"{R_.get('AUC random split with copies', np.nan)*100:.1f}% vs {R_.get('AUC lowest-scoring split', np.nan)*100:.1f}%")]
+fig, ax = plt.subplots(figsize=(11, .6 + .42 * len(lines))); ax.axis("off")
+for i, (a_, b_) in enumerate(lines): ax.text(0, 1 - i / len(lines), a_, va="top", fontweight="bold"); ax.text(.62, 1 - i / len(lines), b_, va="top")
 ax.set_title("What to remember", loc="left")
-rep.fig(fig, "final_summary", f"Exam accuracy {E.accuracy[best]*100:.1f}% against a {maj*100:.1f}% baseline, exam AUC {E.auc.drop('Always positive').max()*100:.1f}% at best, and the careless split overstated dev AUC by {(R_.get('AUC random split with copies', np.nan) - R_.get('AUC strictest split', np.nan))*100:.1f} points.", SEC["g"])
+rep.fig(fig, "final_summary", f"Exam accuracy {E.accuracy[best]*100:.1f}% against a {maj*100:.1f}% baseline, exam AUC {E.auc.drop('Always positive').max()*100:.1f}% at best, and the keeping repeat copies in the split overstated dev AUC by {(R_.get('AUC random split with copies', np.nan) - R_.get('AUC lowest-scoring split', np.nan))*100:.1f} points against the lowest-scoring cut.", SEC["g"])
 print(f"figures: {rep.count()} | notebook seconds {time.time()-T0:.0f}")
