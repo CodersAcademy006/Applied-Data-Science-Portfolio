@@ -127,7 +127,7 @@ for j, (c, lab) in enumerate([("accuracy", "accuracy (%)"), ("macro_f1", "macro 
     ax[j].barh(order_m, [tabs[n][c].mean() * 100 for n in order_m], xerr=[tabs[n][c].std() * 100 for n in order_m], color=["#4c78a8" if "forest" in n or "trees" in n or "gradient" in n.lower() or "LightGBM" in n else "#9aa5b1" for n in order_m], capsize=3)
     ax[j].set_xlabel(lab); ax[j].invert_yaxis(); ax[j].set_xlim(left=max(0, min(tabs[n][c].mean() for n in order_m) * 100 - 15))
     for i, n in enumerate(order_m): ax[j].text(tabs[n][c].mean() * 100 + tabs[n][c].std() * 100 + .3, i, f"{tabs[n][c].mean()*100:.1f}", va="center", fontsize=8)
-rep.fig(fig, "model_comparison", f"On unseen blocks the order by accuracy is {', '.join(f'{n} {mt.loc[n,chr(97)+chr(99)+chr(99)+chr(117)+chr(114)+chr(97)+chr(99)+chr(121)]*100:.1f}' for n in order_m)}. Whiskers are the spread over three folds, so gaps smaller than the whisker length are not clear wins.", "3. Model families")
+rep.fig(fig, "model_comparison", f"On unseen blocks the order by accuracy is {', '.join(f'{n} {mt.accuracy[n]*100:.1f}' for n in order_m)}. Whiskers are the spread over three folds, so gaps smaller than the whisker length are not clear wins.", "3. Model families")
 bestm = order_m[0]
 trees = [n for n in order_m if any(k in n for k in ("forest", "trees", "gradient", "LightGBM"))]
 ok2 = max(mt.loc[trees, "accuracy"]) > mt.loc["k nearest neighbours", "accuracy"] > mt.loc["Logistic regression", "accuracy"]
