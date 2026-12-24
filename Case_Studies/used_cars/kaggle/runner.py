@@ -46,8 +46,8 @@ try:
     run("tests on real sample", [sys.executable, "-m", "pytest", "-q", "tests"], 600, cwd=PROJ, env={"USEDCARS_SAMPLE": "1"})
     base = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "NJOBS": "2"}
     # 1. smoke: the 15,000-row REAL sample, outputs in /tmp, every code path
-    for nb in NOTEBOOKS:
-        if not notebook(nb, {**base, "USEDCARS_SAMPLE": "1"}, "smoke"): collect(); raise SystemExit(f"smoke of {nb} failed")
+    smoke_failed = [nb for nb in NOTEBOOKS if not notebook(nb, {**base, "USEDCARS_SAMPLE": "1"}, "smoke")]  # run all, so one pass shows every failure
+    if smoke_failed: collect(); raise SystemExit(f"smoke failed: {smoke_failed}")
     shutil.copytree(SMOKE_DIR / "reports", OUT / "smoke_reports", dirs_exist_ok=True); shutil.rmtree(SMOKE_DIR, ignore_errors=True)
     for f in (PROJ / "notebooks").glob("[0-9]*.ipynb"): f.unlink()
     # 2. full run
