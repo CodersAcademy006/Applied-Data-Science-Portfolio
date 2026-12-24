@@ -11,7 +11,7 @@ Code complete, nothing run on the full data yet. Smoke (SPOTIFY_SAMPLE=1, 13,708
 5. Do not open a PR unless asked.
 
 ## Time and size expectations (not measured on full data)
-- Smoke on the Mac: 00 about 11 s, 01 about 42 s, 02 about 165 s, 03 about 100 s.
+- Smoke on the Mac: 00 about 5 s, 01 about 19 s, 02 about 133 s, 03 about 74 s (about 4 minutes in total).
 - Full run will be slower: notebook 02 uses 25% of artists for popularity experiments and 15% for genre (`FR`, `FRG` at the top of the notebook); notebook 03 fits the 114-class models on all dev rows (about 90,000). If 02 or 03 exceeds an hour on Kaggle, lower `FRG` or the tuning grids; per-stage timeouts will end the run and keep outputs.
 - Bootstrap draws: `SPOTIFY_BOOT` (default 200 full, 20 smoke).
 
