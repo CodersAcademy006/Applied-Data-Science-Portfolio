@@ -36,6 +36,9 @@ class Freq(BaseEstimator, TransformerMixin):
         self.maps_ = {c: X[c].fillna("?").value_counts(normalize=True).to_dict() for c in self.cat}
         return self
 
+    def get_feature_names_out(self, input_features=None):
+        return np.array(self.cat)
+
     def transform(self, X):
         return np.column_stack([X[c].fillna("?").map(self.maps_[c]).fillna(0).astype(float) for c in self.cat])
 

@@ -244,7 +244,7 @@ gg = pd.DataFrame([{"thr": t, "flagged gap": at_thr(yt[ms_], pe[ms_], t)["select
                    "F1": at_thr(yt, pe, t)["f1"]} for t in grid])
 fig, ax = plt.subplots(figsize=(8, 4.2)); ax.plot(gg.thr, 100 * gg["flagged gap"], label="flagged gap (men minus women)"); ax.plot(gg.thr, 100 * gg["TPR gap"], label="TPR gap"); ax.plot(gg.thr, 100 * gg.F1, label="F1 (all people)", c="k")
 ax.axvline(THR, ls="--", c="grey"); ax.set_xlabel("threshold"); ax.set_ylabel("points / %"); ax.legend(frameon=False, fontsize=8); ax.set_title("Sex gaps along the whole threshold range")
-rep.fig(fig, "fairness_vs_threshold", f"Moving the threshold changes the TPR gap between {100*gg['TPR gap'].min():.1f} and {100*gg['TPR gap'].max():.1f} points and the flagged gap between {100*gg['flagged gap'].min():.1f} and {100*gg['flagged gap'].max():.1f}. No threshold in the range closes both gaps while keeping F1 near its best of {100*gg.F1.max():.0f}%. This sweep is descriptive; the frozen threshold stays at {THR:.2f}.", SEC3)
+rep.fig(fig, "fairness_vs_threshold", f"Moving the threshold changes the TPR gap between {100*gg['TPR gap'].min():.1f} and {100*gg['TPR gap'].max():.1f} points and the flagged gap between {100*gg['flagged gap'].min():.1f} and {100*gg['flagged gap'].max():.1f}. The best F1 along the sweep is {100*gg.F1.max():.0f}%. This sweep is descriptive; the frozen threshold stays at {THR:.2f}.", SEC3)
 
 # %%
 def auc_by(col, order=None):
@@ -318,6 +318,8 @@ rep.fig(fig, "permutation_importance", f"Shuffling {pi.index[0].replace('_', ' '
 # %%
 import shap
 Xs = mdl[:-1].transform(S[ALL].head(CFG["shap_n"])); booster = mdl[-1].booster_
+if hasattr(Xs, "toarray"): Xs = Xs.toarray()          # one-hot encoding gives a sparse matrix
+if not isinstance(Xs, pd.DataFrame): Xs = pd.DataFrame(Xs, columns=[n.split("__", 1)[-1] for n in mdl[:-1].get_feature_names_out()])
 contrib = booster.predict(Xs, pred_contrib=True); sv, ev = contrib[:, :-1], contrib[:, -1].mean()
 codes = Xs.copy()
 for c in codes.columns:
@@ -356,12 +358,12 @@ def pdp(model, X, col, grid):
     return np.array(out)
 Q = S[ALL].head(3000 if not SMOKE else 1000); pcols = ["age", "weeks_worked", "edu_rank", "dividends"]; fig, ax = plt.subplots(1, 4, figsize=(17, 3.8)); eff = {}
 for a, c in zip(ax, pcols):
-    g = np.unique(np.quantile(Q[c], np.linspace(.02, .98, 18))); y_ = pdp(mdl, Q, c, g); a.plot(g, 100 * y_, "o-", color="#4c78a8"); a.set_xlabel(c.replace("_", " ")); a.set_ylabel("average predicted chance (%)"); a.set_title("partial dependence"); eff[c] = (g[np.argmax(y_)], y_.max(), y_.min())
+    g = np.unique(np.quantile(Q[c], np.linspace(.02, .98, 18))); y_ = pdp(mdl, Q, c, g); a.plot(g, 100 * y_, "o-", color="#4c78a8"); a.set_xlabel(c.replace("_", " ")); a.set_ylabel("average predicted chance (%)"); a.set_title("partial dependence"); eff[c] = (g[np.argmax(y_)], y_.max(), y_.min(), y_[0], y_[-1], g[0], g[-1])
     if c == "age":
         sub = Q.sample(40, random_state=0)
         for _, r in sub.iterrows():
             Xp = pd.concat([r.to_frame().T] * len(g)).reset_index(drop=True).astype(Q.dtypes.to_dict()); Xp[c] = g; a.plot(g, 100 * mdl.predict_proba(Xp)[:, 1], c="grey", alpha=.15, lw=.8)
-rep.fig(fig, "partial_dependence", f"Setting everyone's age to a single value, the average predicted chance peaks at age {eff['age'][0]:.0f} ({100*eff['age'][1]:.1f}%) and is lowest at {100*eff['age'][2]:.1f}%. The grey lines on the age panel are 40 individual people, and they do not all share the average shape. Weeks worked and education also raise the chance as they increase; the right panel is dividends.", SEC5)
+rep.fig(fig, "partial_dependence", f"Setting everyone's age to a single value, the average predicted chance peaks at age {eff['age'][0]:.0f} ({100*eff['age'][1]:.1f}%) and is lowest at {100*eff['age'][2]:.1f}%. The grey lines on the age panel are 40 individual people, and they do not all share the average shape. Over the sweep, weeks worked moves the average chance from {100*eff['weeks_worked'][3]:.1f}% to {100*eff['weeks_worked'][4]:.1f}%, education rank from {100*eff['edu_rank'][3]:.1f}% to {100*eff['edu_rank'][4]:.1f}% and dividends from {100*eff['dividends'][3]:.1f}% to {100*eff['dividends'][4]:.1f}%.", SEC5)
 
 # %%
 wm = models["with"]; ages = S.age_band.values; Xm, Xf = S[ALL].copy(), S[ALL].copy(); Xm["sex"], Xf["sex"] = "Male", "Female"

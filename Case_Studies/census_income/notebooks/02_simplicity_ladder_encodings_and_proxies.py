@@ -354,7 +354,7 @@ rep.fig(fig, "mean_score_by_sex", f"The average predicted probability is {ms.loc
 drop_final = bool(d_auc < 0.003)
 enc_final = "native" if et.AUC["native"] >= et.AUC[:5].max() - 0.001 else bestenc
 FINAL = {"encoding": enc_final, "drop_sensitive": drop_final, "params": BEST, "threshold_with": thr_w, "threshold_without": thr_n}
-cfg["final settings"] = FINAL
+rep.result("final settings", FINAL)
 say(f"* **Encoding:** `{enc_final}` ({'native is within 0.001 AUC of the best, and it is the simplest' if enc_final == 'native' and bestenc != 'native' else 'the best AUC'}).\n"
     f"* **Sex, race and Hispanic origin:** {'dropped from the final model, since dropping costs only ' + format(d_auc, '.4f') + ' AUC' if drop_final else 'kept, since dropping costs ' + format(d_auc, '.4f') + ' AUC'}. Both variants are scored on the exam in part 3 so the choice can be checked.\n"
     f"* **Settings:** {BEST}. **Thresholds** (best F1 on out-of-fold scores): {thr_w:.3f} with the columns, {thr_n:.3f} without.")
