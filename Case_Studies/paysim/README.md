@@ -59,3 +59,6 @@ PAYSIM_SAMPLE=1 python -m pytest -q tests     # synthetic stand-in, writes only 
 - Synthetic data: no real fraudster behaviour, no drift beyond the simulator's rules. Do not quote a score as a promise for real traffic.
 - The fraud label is the simulator's, and several columns follow from how the simulator writes balances. That is why post-event columns are separated out.
 - One month only, so the exam is 143 hours of one simulated period.
+
+## Where this was last run
+Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.

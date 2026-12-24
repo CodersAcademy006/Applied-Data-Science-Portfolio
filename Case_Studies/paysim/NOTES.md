@@ -48,10 +48,11 @@ Kaggle seconds from the rerun `status.json`: notebook 00 took 39.3 s, 01 took 28
 - Figure 49 (calibration): still only 2 score groups with enough rows, now computed in the caption (typical gap a factor of 1.6) and the caption says scores are for ranking only. Verdict unchanged.
 - Captions for figures 22, 35, 38, 43 to 47, 49, 50, 53 and 61 are now computed by the code. Figures 35, 50 and 58 captions now compute the window gap (within fold noise), the share of missed frauds with zero amount (100%) and the tied-column count (9 of 13). The hand edits are gone.
 
-## Figure problems still open (fixed in code, awaiting rerun)
-- Figure 46 (confusion counts): the 2 by 2 grid was transposed. It showed 8 in "alerted, normal" and 0 in "not alerted, fraud", while the caption says 1,592 alerts all fraud and 8 missed frauds. The matrix is now built as alerted row [fraud, normal] and not-alerted row [fraud, normal].
-- Figure 59 (partial dependence): the first panel's x axis shows -0.05 to 1.05 for a yes/no column; the code now puts ticks only at 0 and 1.
-- Figure 58 (importance agreement): labels of the nine tied columns overprinted each other; the code now prints them once in a corner note.
+## Fixed and checked in the second Kaggle rerun
+- Figure 46 (confusion counts): the grid now reads 1,592 alerted fraud, 0 alerted normal, 8 missed fraud and 42,360 normal not alerted, matching the caption.
+- Figure 59 (partial dependence): the yes/no column has ticks only at 0 and 1.
+- Figure 58 (importance agreement): the tied column names print once in a corner note. The note sits on top of the lowest tied dot (cosmetic).
+- Every number in `results.json` is the same as the first rerun.
 
 ## Figure problems still open (not fixed)
 - Figures 32 and 35: bars all sit at 1.00 on a zero-to-one axis, which hides the differences. Captions say so; a zoomed axis is a possible later change.
