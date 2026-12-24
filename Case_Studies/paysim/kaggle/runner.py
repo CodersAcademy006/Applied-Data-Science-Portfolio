@@ -45,8 +45,8 @@ try:
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "pyarrow"], 600)
     # 1. smoke every notebook on the synthetic stand-in (writes only under /tmp/paysim_smoke)
     smoke_env = {"PAYSIM_SAMPLE": "1"}
-    for n in NOTEBOOKS:
-        if not nb(n, tmp_out="/tmp/smoke_nb", env=smoke_env, timeout=600): raise SystemExit(f"SMOKE failed at {n}: real run skipped")
+    smoke_failed = [n for n in NOTEBOOKS if not nb(n, tmp_out="/tmp/smoke_nb", env=smoke_env, timeout=600)]  # run all, so one pass shows every failure
+    if smoke_failed: raise SystemExit(f"SMOKE failed at {smoke_failed}: real run skipped")
     shutil.rmtree("/tmp/paysim_smoke/reports", ignore_errors=True)
     # 2. real data: needs the attached dataset (find_csv looks under /kaggle/input)
     say(subprocess.run("find /kaggle/input -name '*.csv' | head", shell=True, capture_output=True, text=True).stdout)
