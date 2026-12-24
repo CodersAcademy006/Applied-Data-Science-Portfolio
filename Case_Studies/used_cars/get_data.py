@@ -14,7 +14,7 @@ DATA = Path(__file__).resolve().parent / "data"
 SLUG = "austinreese/craigslist-carstrucks-data"
 SEARCH = [Path("/kaggle/input/craigslist-carstrucks-data/vehicles.csv"), DATA / "vehicles.csv"]
 DROP = ["url", "region_url", "image_url", "description"]   # kept only as: description length, has image
-EXPECT_ROWS = 400_000                                       # the real file has 426,880; anything far below means a broken read
+EXPECT_ROWS = 250_000                                       # the older public copy has 426,880 rows, the copy attached on Kaggle had 295,451; anything far below means a broken read
 
 
 def parse_dates(s):
