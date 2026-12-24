@@ -1,0 +1,476 @@
+{
+ "raw_rows": {
+  "n": 1,
+  "file": "01_raw_rows.png",
+  "takeaway": "Ten raw rows, five per label. The file has 11,430 rows and 89 columns; the first column is the web address itself, which later lets me group rows by website.",
+  "section": "0. What we have"
+ },
+ "class_balance": {
+  "n": 2,
+  "file": "02_class_balance.png",
+  "takeaway": "The file is 50.0% phishing. Real traffic has far fewer phishing pages than safe ones, so precision numbers from this file look kinder than they would in the wild. A later figure re-weights to realistic shares.",
+  "section": "0. What we have"
+ },
+ "distinct_values": {
+  "n": 3,
+  "file": "03_distinct_values.png",
+  "takeaway": "37 of the 87 columns are yes/no flags and 50 have 10 or fewer distinct values; the most varied column has 4,744. Counts and flags dominate, so tree models and rank-based checks suit this table.",
+  "section": "0. What we have"
+ },
+ "zero_shares": {
+  "n": 4,
+  "file": "04_zero_shares.png",
+  "takeaway": "Most columns are zero for most pages: 36 columns are zero in over 90% of rows and 21 are zero in over 99%. A zero here often means 'the check found nothing', which is a real signal and also a thin one.",
+  "section": "0. What we have"
+ },
+ "negative_values": {
+  "n": 5,
+  "file": "05_negative_values.png",
+  "takeaway": "Only 2 columns hold negative numbers (domain_registration_length, domain_age), up to 16.1% of rows. A negative age or length is impossible, so these are placeholder codes. Separately, 3 'ratio' columns go above 1 (ratio_extRedirection, ratio_intMedia, ratio_extMedia).",
+  "section": "0. What we have"
+ },
+ "family_sizes": {
+  "n": 6,
+  "file": "06_family_sizes.png",
+  "takeaway": "The 87 columns split into four families: URL text 36, Host name 18, Page content 25, Outside lookups 8. Only the first two can be computed from the address alone, which is 54 columns.",
+  "section": "0. What we have"
+ },
+ "url_length_first_look": {
+  "n": 7,
+  "file": "07_url_length_first_look.png",
+  "takeaway": "Median URL length is 55 characters for phishing and 41 for legitimate pages. The two shapes overlap a lot, so length alone will not settle it.",
+  "section": "0. What we have"
+ },
+ "scheme_share": {
+  "n": 8,
+  "file": "08_scheme_share.png",
+  "takeaway": "https appears on 33% of phishing pages and 44% of legitimate ones. The gap is 11 points, so the padlock alone is a weak clue.",
+  "section": "0. What we have"
+ },
+ "repeat_ladder": {
+  "n": 9,
+  "file": "09_repeat_ladder.png",
+  "takeaway": "The looser the match, the more repeats: 1 exact, 360 after tidying, 3,189 by host and 4,816 by registered domain (42% of rows). Rows are far from independent.",
+  "section": "1. Clones and leaks"
+ },
+ "rows_per_domain": {
+  "n": 10,
+  "file": "10_rows_per_domain.png",
+  "takeaway": "84% of the 6,614 domains appear once, and the 75 domains with 10 or more rows hold 26% of all rows. A few websites carry a big share of the data.",
+  "section": "1. Clones and leaks"
+ },
+ "top_domains": {
+  "n": 11,
+  "file": "11_top_domains.png",
+  "takeaway": "The 15 biggest registered domains hold 1,920 rows (17%). The bar colours show the label mix: both kinds repeat, so grouping by domain protects the test set from both.",
+  "section": "1. Clones and leaks"
+ },
+ "mixed_domains": {
+  "n": 12,
+  "file": "12_mixed_domains.png",
+  "takeaway": "Only 30 of 6,614 domains carry both labels. The largest of them are blogspot.com, google.com, tumblr.com. A registered domain can hold unrelated owners on shared hosting, so the domain key is a rough grouping for such sites.",
+  "section": "1. Clones and leaks"
+ },
+ "domain_overlap": {
+  "n": 13,
+  "file": "13_domain_overlap.png",
+  "takeaway": "A random split leaves 49% of test rows with a domain the model has already seen; a grouped split leaves 0%. Every score from here on uses grouped splits.",
+  "section": "1. Clones and leaks"
+ },
+ "lookup_baseline": {
+  "n": 14,
+  "file": "14_lookup_baseline.png",
+  "takeaway": "Looking up the training label of the same domain gets 96% accuracy on the rows it can cover, with a spread of 0.6 points over five random splits. The dashed line is a coin flip. Any model score near this level on a random split may be memory.",
+  "section": "1. Clones and leaks"
+ },
+ "nearest_copy_distance": {
+  "n": 15,
+  "file": "15_nearest_copy_distance.png",
+  "takeaway": "Random-split test rows have a median nearest-copy distance of 3.15, and grouped-split rows 4.32. ",
+  "section": "1. Clones and leaks"
+ },
+ "one_nn_accuracy": {
+  "n": 16,
+  "file": "16_one_nn_accuracy.png",
+  "takeaway": "Copying the label of the single closest training row is right 94.8% of the time on a random split and 91.2% on a grouped split. The 3.6-point gap is the share of the score that memory of related pages provides.",
+  "section": "1. Clones and leaks"
+ },
+ "single_column_auc": {
+  "n": 17,
+  "file": "17_single_column_auc.png",
+  "takeaway": "The best single column is google_index with a folded AUC of 0.865; 4 of the top 10 come from outside lookups. One column alone already separates the labels this well.",
+  "section": "1. Clones and leaks"
+ },
+ "family_strength": {
+  "n": 18,
+  "file": "18_family_strength.png",
+  "takeaway": "Best column per family: URL text 0.723, Host name 0.615, Page content 0.818, Outside lookups 0.865. The family with the highest best column is Outside lookups; the median column of each family sits between 0.54 and 0.64.",
+  "section": "1. Clones and leaks"
+ },
+ "lookup_distributions": {
+  "n": 19,
+  "file": "19_lookup_distributions.png",
+  "takeaway": "The four lookups by label (top 1% clipped). web_traffic is 0 for 63% of phishing pages and 15% of legitimate ones; page_rank medians are 1 (phishing) and 5 (legitimate).",
+  "section": "1. Clones and leaks"
+ },
+ "selection_bias": {
+  "n": 20,
+  "file": "20_selection_bias.png",
+  "takeaway": "Phishing share by page_rank (left) and domain-age bucket (right). Only 2.7% of legitimate rows are obscure, so the safe pages look like a popularity list. A filter trained on this will tend to flag any small, new, honest site.",
+  "section": "1. Clones and leaks"
+ },
+ "domain_age_codes": {
+  "n": 21,
+  "file": "21_domain_age_codes.png",
+  "takeaway": "Below zero there are 1837 rows with an impossible negative age (54% phishing). I keep them: tree models read the negative region as its own group, and the logistic model sees them through a signed log. No row is dropped for this.",
+  "section": "1. Clones and leaks"
+ },
+ "url_text_violins": {
+  "n": 22,
+  "file": "22_url_text_violins.png",
+  "takeaway": "Six address-text columns by label. The widest gap is in nb_www (AUC 0.28); nb_www is 0.23 per phishing URL against 0.67 per legitimate one.",
+  "section": "1. Clones and leaks"
+ },
+ "phish_hints": {
+  "n": 23,
+  "file": "23_phish_hints.png",
+  "takeaway": "Addresses with no scam word (login, secure, update ...) are 42% phishing and addresses with 4 or more are 100% (177 rows). Hints are rare: 18% of rows have any hint.",
+  "section": "1. Clones and leaks"
+ },
+ "host_flags": {
+  "n": 24,
+  "file": "24_host_flags.png",
+  "takeaway": "Host-name flags and how often each is on. The dashed line is the overall share (50%). The strongest flag is punycode at 100% phishing, and it is on for 0.0% of rows.",
+  "section": "1. Clones and leaks"
+ },
+ "subdomain_rate": {
+  "n": 25,
+  "file": "25_subdomain_rate.png",
+  "takeaway": "Phishing share by sub-domain count runs from 39% to 64%. The largest step is between 2 and 3 sub-domains.",
+  "section": "1. Clones and leaks"
+ },
+ "tld_rates": {
+  "n": 26,
+  "file": "26_tld_rates.png",
+  "takeaway": "Phishing share by top-level domain (those with at least 40 rows). The highest is .app at 100% and the lowest is .edu at 2%; .com (48%) carries 61% of the rows.",
+  "section": "1. Clones and leaks"
+ },
+ "page_flags": {
+  "n": 27,
+  "file": "27_page_flags.png",
+  "takeaway": "Page-content flags. empty_title is the most phishing-heavy at 77%, and domain_in_title is the most common (78% of rows). The median flag is on for 3% of rows, so each adds only a little.",
+  "section": "1. Clones and leaks"
+ },
+ "link_ratios": {
+  "n": 28,
+  "file": "28_link_ratios.png",
+  "takeaway": "Link and media ratios by label (clipped at 1.5). ratio_extRedirection separates best (AUC 0.34).",
+  "section": "1. Clones and leaks"
+ },
+ "corr_clustermap": {
+  "n": 29,
+  "file": "29_corr_clustermap.png",
+  "takeaway": "Rank correlation of the 30 strongest columns, grouped by similarity. 1 of all column pairs correlate above 0.95 and 6 above 0.80, so the table holds a lot of repeated information.",
+  "section": "1. Clones and leaks"
+ },
+ "mi_vs_auc": {
+  "n": 30,
+  "file": "30_mi_vs_auc.png",
+  "takeaway": "Rank correlation between the two ways of ranking columns (mutual information and single-column AUC) is -0.15. Highest mutual information: google_index, web_traffic, domain_age. A column far above the cloud has a link to the label that rises and falls, which AUC cannot see.",
+  "section": "1. Clones and leaks"
+ },
+ "effect_volcano": {
+  "n": 31,
+  "file": "31_effect_volcano.png",
+  "takeaway": "66 of 87 columns differ between the labels at the 5% level after a Bonferroni correction (dividing 0.05 by 87 tests). With 11,430 rows a p-value is cheap, so the AUC on the horizontal axis says how big the difference is.",
+  "section": "1. Clones and leaks"
+ },
+ "dumb_rule_costs": {
+  "n": 32,
+  "file": "32_dumb_rule_costs.png",
+  "takeaway": "Cost per 1,000 pages for the dumb answers. Flag nothing: 5005. Flag everything: 500. Best one-line rule: 'not indexed by the search engine' at 567. A model has to beat the cheapest of these.",
+  "section": "2. Pricing the mistakes"
+ },
+ "random_vs_grouped_cv": {
+  "n": 33,
+  "file": "33_random_vs_grouped_cv.png",
+  "takeaway": "Same model, same rows, different folds. Random folds give mean AUC 0.9938 and grouped folds 0.9891; cost 113 against 137 per 1,000. Each dot is one fold, the bar is the mean.",
+  "section": "2. Pricing the mistakes"
+ },
+ "model_lineup": {
+  "n": 34,
+  "file": "34_model_lineup.png",
+  "takeaway": "Five models on three domain-grouped folds (dots = folds, red = mean). Lowest mean cost: LightGBM at 127 per 1,000, against 500 for the cheapest dumb answer. Highest AUC: LightGBM (0.9894).",
+  "section": "3. Models and the cost curve"
+ },
+ "roc_isocost": {
+  "n": 35,
+  "file": "35_roc_isocost.png",
+  "takeaway": "ROC curves with equal-cost lines. With a miss costing 10 times a false alarm and 50% phishing, the equal-cost lines have slope 0.10: the best point on each curve is where it first touches the lowest such line. Black dots are the one-line rules.",
+  "section": "3. Models and the cost curve"
+ },
+ "cost_curves": {
+  "n": 36,
+  "file": "36_cost_curves.png",
+  "takeaway": "Cost against threshold for LightGBM out-of-fold scores. Best thresholds by miss cost: 1x 0.47, 3x 0.19, 10x 0.07, 30x 0.02, 100x 0.01. Dots mark each minimum.",
+  "section": "3. Models and the cost curve"
+ },
+ "threshold_flatness": {
+  "n": 37,
+  "file": "37_threshold_flatness.png",
+  "takeaway": "The chosen threshold is 0.07, with cost 127 per 1,000, which is 75% below the cheapest dumb answer. Any threshold in the shaded band (width 0.09) stays within 10% of the minimum.",
+  "section": "3. Models and the cost curve"
+ },
+ "operating_points": {
+  "n": 38,
+  "file": "38_operating_points.png",
+  "takeaway": "What each miss cost buys. Going from 1x to 100x moves recall from 95.4% to 99.9% and the false alarm rate from 4.1% to 42.5%.",
+  "section": "3. Models and the cost curve"
+ },
+ "confusion_dev": {
+  "n": 39,
+  "file": "39_confusion_dev.png",
+  "takeaway": "At threshold 0.07 on practice folds: 4,571 phishing pages caught, 44 missed, 733 safe pages flagged and 3,873 passed. Missed phish carry 440 of the 1,173 total cost units.",
+  "section": "3. Models and the cost curve"
+ },
+ "prevalence_shift": {
+  "n": 40,
+  "file": "40_prevalence_shift.png",
+  "takeaway": "At 1 phishing page in 100 the best threshold gives precision 40% (about 2.5 flags per real phish) against 86% on the file's 50% mix. The best threshold moves from 0.07 to 0.87.",
+  "section": "3. Models and the cost curve"
+ },
+ "cost_curves_by_prevalence": {
+  "n": 41,
+  "file": "41_cost_curves_by_prevalence.png",
+  "takeaway": "Cost curves for five phishing shares, each scaled to its own maximum so the minima can be compared. The minimum sits at 0.07 for 50% and at 0.87 for 1%.",
+  "section": "3. Models and the cost curve"
+ },
+ "family_ablation_cost": {
+  "n": 42,
+  "file": "42_family_ablation_cost.png",
+  "takeaway": "Cost per 1,000 with one family alone (left) and with one family removed (right). All columns: 137. The family whose removal raises cost most is Outside lookups (223); the best single family alone is URL text (295).",
+  "section": "4. Which columns carry it"
+ },
+ "family_ablation_auc": {
+  "n": 43,
+  "file": "43_family_ablation_auc.png",
+  "takeaway": "The same ablations in AUC. All columns: 0.9890. Lowest 'only' family: Host name at 0.8512; lowest 'without' family: Outside lookups at 0.9716.",
+  "section": "4. Which columns carry it"
+ },
+ "deployment_ladder": {
+  "n": 44,
+  "file": "44_deployment_ladder.png",
+  "takeaway": "Cost as information is added: address only 309, plus page content 223, plus outside lookups 137 per 1,000 (dashed: cheapest dumb answer 500).",
+  "section": "4. Which columns carry it"
+ },
+ "suspect_columns_removed": {
+  "n": 45,
+  "file": "45_suspect_columns_removed.png",
+  "takeaway": "Removing the four suspect lookup columns from part 1 moves cost from 137 to 175; removing all eight lookups gives 223.",
+  "section": "4. Which columns carry it"
+ },
+ "tuning_grid": {
+  "n": 46,
+  "file": "46_tuning_grid.png",
+  "takeaway": "Eight settings. Best by cost: 16 leaves, learning rate 0.1 at 128 per 1,000; the worst setting costs 150. The spread of 22 is sizeable next to the 371 saved against the dumb answer.",
+  "section": "5. Tuning and size"
+ },
+ "learning_curve": {
+  "n": 47,
+  "file": "47_learning_curve.png",
+  "takeaway": "With 10% of the training domains the cost is 201; with all of them 132. The last step (from 50% to 100%) changes it by 6. Each fold picks its own best threshold here, so these costs sit slightly below the pooled figures.",
+  "section": "5. Tuning and size"
+ },
+ "small_model_curve": {
+  "n": 48,
+  "file": "48_small_model_curve.png",
+  "takeaway": "Cost against the number of columns. With 8 columns the logistic model costs 203, the depth-3 tree 294 and LightGBM 197 per 1,000; with all 87 columns LightGBM costs 127.",
+  "section": "5. Tuning and size"
+ },
+ "tiny_model_weights": {
+  "n": 49,
+  "file": "49_tiny_model_weights.png",
+  "takeaway": "The 8 columns chosen by average gain rank are google_index, page_rank, nb_hyperlinks, domain_age, nb_www, web_traffic, length_words_raw, phish_hints. The largest weight is page_rank (-1.53 per standard deviation on a log scale).",
+  "section": "5. Tuning and size"
+ },
+ "tiny_tree": {
+  "n": 50,
+  "file": "50_tiny_tree.png",
+  "takeaway": "A depth-3 decision tree on the same 8 columns, small enough to read. It splits first on google_index at 0.50. In-sample accuracy 0.918.",
+  "section": "5. Tuning and size"
+ },
+ "latency_size_cost": {
+  "n": 51,
+  "file": "51_latency_size_cost.png",
+  "takeaway": "Speed, size and cost side by side. Scoring 1,000 pages takes 0.2 ms for the fastest model (Depth-3 tree (8 columns)) and 14 ms for the slowest (Random forest); sizes run from 2 KB to 8966 KB. Times depend on the machine and are for comparison only.",
+  "section": "5. Tuning and size"
+ },
+ "calibration_dev": {
+  "n": 52,
+  "file": "52_calibration_dev.png",
+  "takeaway": "On practice folds the average gap between predicted and observed phishing share is 0.010 across ten equal-size bins. The threshold depends on the scores being comparable across folds, so this check matters.",
+  "section": "5. Tuning and size"
+ },
+ "seed_variation": {
+  "n": 53,
+  "file": "53_seed_variation.png",
+  "takeaway": "Five seeds, same folds: cost ranges from 127 to 134 and the best threshold from 0.06 to 0.09. This is the part of the spread that comes from the training randomness alone.",
+  "section": "5. Tuning and size"
+ },
+ "exam_scores": {
+  "n": 54,
+  "file": "54_exam_scores.png",
+  "takeaway": "Exam results with 95% bootstrap ranges over domains. The main model scores AUC 0.9881 and costs 154 per 1,000 (range 110 to 202); address-only costs 320; the 8-column logistic 265. Flagging everything costs 502.",
+  "section": "6. The exam"
+ },
+ "bootstrap_saving": {
+  "n": 55,
+  "file": "55_bootstrap_saving.png",
+  "takeaway": "Across 200 re-draws of the exam domains the saving over flag-everything ranges from 283 to 411 per 1,000 (median 353); it is above zero in 100% of draws.",
+  "section": "6. The exam"
+ },
+ "exam_roc_pr": {
+  "n": 56,
+  "file": "56_exam_roc_pr.png",
+  "takeaway": "Exam ROC (left) and precision-recall (right). Dots show the stored threshold of each model. The main model catches 98.7% of phishing at a false alarm rate of 18.0%.",
+  "section": "6. The exam"
+ },
+ "exam_cost_curve": {
+  "n": 57,
+  "file": "57_exam_cost_curve.png",
+  "takeaway": "On the exam, the practice-chosen threshold 0.06 costs 154; the best possible threshold on exam rows (0.07, not usable in real life) would cost 147. The regret from choosing on practice folds is 6.8 per 1,000.",
+  "section": "6. The exam"
+ },
+ "exam_confusion_scores": {
+  "n": 58,
+  "file": "58_exam_confusion_scores.png",
+  "takeaway": "Exam at threshold 0.06: 1,086 phish caught, 14 missed, 200 safe pages flagged, 909 passed. The score histogram (log counts) shows how many pages sit in the grey zone near the dashed line.",
+  "section": "6. The exam"
+ },
+ "exam_precision_by_prevalence": {
+  "n": 59,
+  "file": "59_exam_precision_by_prevalence.png",
+  "takeaway": "Same exam recall (98.7%) and false alarm rate (18.0%), re-weighted to other phishing shares: precision falls from 85% at 50% to 5% at 1 in 100 and 1% at 1 in 1,000.",
+  "section": "6. The exam"
+ },
+ "exam_calibration": {
+  "n": 60,
+  "file": "60_exam_calibration.png",
+  "takeaway": "When the model says 100%, 100% of those exam pages are phishing; at 0% the share is 0%. Scores bunch at the two ends, so only 10 points could be drawn and the middle ones sit above the line (the model is a little cautious there). Brier score (average squared miss of the probability) is 0.0396; always guessing the base rate gives 0.2500.",
+  "section": "6. The exam"
+ },
+ "subgroup_recall": {
+  "n": 61,
+  "file": "61_subgroup_recall.png",
+  "takeaway": "Recall by group with 95% ranges (dashed: overall 98.7%). The weakest group is 'URL under 40 chars' at 96% on 253 phishing pages. Groups with fewer than 5 phishing pages are left out.",
+  "section": "7. Weak spots and mistakes"
+ },
+ "subgroup_fpr": {
+  "n": 62,
+  "file": "62_subgroup_fpr.png",
+  "takeaway": "False alarm rate by group (dashed: overall 18.0%). Highest: 'page_rank 0-1' at 56%. Safe sites that look obscure (page_rank 0-1) are flagged 56% of the time.",
+  "section": "7. Weak spots and mistakes"
+ },
+ "worst_mistakes": {
+  "n": 63,
+  "file": "63_worst_mistakes.png",
+  "takeaway": "The 6 lowest-scored missed phish and the 6 highest-scored false alarms, with their addresses. There are 14 missed phish and 200 false alarms in total on the exam.",
+  "section": "7. Weak spots and mistakes"
+ },
+ "missed_vs_caught_profile": {
+  "n": 64,
+  "file": "64_missed_vs_caught_profile.png",
+  "takeaway": "How missed phish differ from caught ones. The biggest gap is domain_in_title (-2.40 standard deviations); 1 of the 12 columns shown are lookups.",
+  "section": "7. Weak spots and mistakes"
+ },
+ "missed_by_domain": {
+  "n": 65,
+  "file": "65_missed_by_domain.png",
+  "takeaway": "Missed phish by registered domain: creatorlink.net alone accounts for 4 of 14 misses (29%); 11 domains share all the misses.",
+  "section": "7. Weak spots and mistakes"
+ },
+ "attack_single_column": {
+  "n": 66,
+  "file": "66_attack_single_column.png",
+  "takeaway": "Overwriting one cheap column at a time. The most damaging is nb_www, which takes recall from 98.7% to 96.9%; the median column costs 0.00 points.",
+  "section": "8. The attacker test"
+ },
+ "attack_greedy_curve": {
+  "n": 67,
+  "file": "67_attack_greedy_curve.png",
+  "takeaway": "An attacker who picks the most useful columns first. After 3 columns (nb_www, phish_hints, nb_slash) recall is 94.5%; after 23 columns 92.9%. This is the worst case, since the order was chosen with exam labels.",
+  "section": "8. The attacker test"
+ },
+ "attack_scenarios": {
+  "n": 68,
+  "file": "68_attack_scenarios.png",
+  "takeaway": "Recall under five attacks. The lookups are costly to fake, so the bars that overwrite them show what a well-resourced attacker could do: four lookup columns alone take recall to 87.4%.",
+  "section": "8. The attacker test"
+ },
+ "attack_by_model": {
+  "n": 69,
+  "file": "69_attack_by_model.png",
+  "takeaway": "The same cheap edits against three models. Recall falls from 98.7% to 92.9% (all columns), 99.3% to 89.2% (address only) and 96.9% to 89.7% (8-column logistic). Only cheap columns present in each model are changed.",
+  "section": "8. The attacker test"
+ },
+ "hardening_effect": {
+  "n": 70,
+  "file": "70_hardening_effect.png",
+  "takeaway": "Original against hardened model. Under attack, cost goes 444 to 80 and recall 92.9% to 100.0%. On clean pages cost goes 154 to 188. Read the hardened bars with care: the attack writes the same safe-page median into every edited column, so a model trained on attacked copies can learn that exact fingerprint. A perfect hardened recall shows the model spotted this particular attack. It says little about an attacker who edits with varied values.",
+  "section": "8. The attacker test"
+ },
+ "permutation_importance": {
+  "n": 71,
+  "file": "71_permutation_importance.png",
+  "takeaway": "Shuffling page_rank costs 0.0292 AUC, the most of any column; the next are google_index and nb_www. 11 columns cost more than 0.001 AUC when shuffled, so most columns carry little on their own (many copy each other, see part 1).",
+  "section": "9. Looking inside"
+ },
+ "family_permutation": {
+  "n": 72,
+  "file": "72_family_permutation.png",
+  "takeaway": "Shuffling a whole family at once: URL text 0.088, Host name 0.001, Page content 0.015, Outside lookups 0.171. This answers a different question from single columns, because correlated columns hide each other when shuffled one at a time.",
+  "section": "9. Looking inside"
+ },
+ "shap_bar": {
+  "n": 73,
+  "file": "73_shap_bar.png",
+  "takeaway": "On 2,000 exam pages the biggest average push comes from google_index (1.51), then page_rank (1.19) and nb_www (0.70). Units are log-odds, the scale the boosted model adds up on.",
+  "section": "9. Looking inside"
+ },
+ "shap_beeswarm": {
+  "n": 74,
+  "file": "74_shap_beeswarm.png",
+  "takeaway": "Each dot is one exam page; colour is the column's value (red high, blue low) and position is the push on the risk score. For google_index, high values push toward phishing (correlation +0.99).",
+  "section": "9. Looking inside"
+ },
+ "shap_dependence": {
+  "n": 75,
+  "file": "75_shap_dependence.png",
+  "takeaway": "SHAP push against value for the top three columns (google_index, page_rank, nb_www). A step shape means the model reads the column as a switch; a slope means it reads the size.",
+  "section": "9. Looking inside"
+ },
+ "perm_vs_shap_rank": {
+  "n": 76,
+  "file": "76_perm_vs_shap_rank.png",
+  "takeaway": "Ranks from the two methods have a rank correlation of +0.84 over all 87 columns. Points far from the dashed line are columns on which the methods disagree. Columns with near-copies in the table can rank differently under the two methods.",
+  "section": "9. Looking inside"
+ },
+ "partial_dependence": {
+  "n": 77,
+  "file": "77_partial_dependence.png",
+  "takeaway": "Average predicted risk as each of the top six columns (google_index, page_rank, nb_www, nb_hyperlinks, phish_hints, domain_age) moves across its range.",
+  "section": "9. Looking inside"
+ },
+ "ice_top_column": {
+  "n": 78,
+  "file": "78_ice_top_column.png",
+  "takeaway": "Grey lines: predicted risk for 60 individual pages as google_index changes. Red: their average. Lines that cross or fan out mean the column acts differently from page to page, which the average alone would hide.",
+  "section": "9. Looking inside"
+ },
+ "partial_dependence_pair": {
+  "n": 79,
+  "file": "79_partial_dependence_pair.png",
+  "takeaway": "Predicted risk over the two strongest columns together (google_index and page_rank). Colour shows the risk; where bands run diagonally the two columns act together.",
+  "section": "9. Looking inside"
+ }
+}

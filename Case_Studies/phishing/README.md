@@ -12,7 +12,7 @@ A case study on 11,430 web pages (about half phishing, half legitimate), each de
 
 ## What to open
 * `reports/report.html` and `reports/report.pdf`: every figure with its takeaway, built from computed numbers.
-* `notebooks/*.py`: jupytext sources of the four notebooks (executed copies come from the Kaggle run).
+* `notebooks/*.py`: jupytext sources of the four notebooks (executed copies are committed as `.ipynb` next to them).
 * `NOTES.md`: assumptions and decisions. `HANDOFF.md`: how the run was produced.
 
 ## Headline numbers
@@ -22,12 +22,12 @@ All values come from `reports/results.json` (full Kaggle run, 11,430 pages, abou
 |---|---|
 | Cost on practice folds: flag nothing / flag everything / best one-line rule (not indexed by the search engine) | 5,005 / 500 / 567 |
 | Cost on the sealed exam, flag everything | 502 |
-| Cost on the sealed exam, main model | 173 (95% range 102 to 230) |
-| Cost on the exam, address text only | 296 |
-| Exam AUC | 0.987 |
-| Exam recall and false alarm rate at the chosen threshold (0.06) | 97.9% and 13.7% |
+| Cost on the sealed exam, main model | 154 (95% range 110 to 202) |
+| Cost on the exam, address text only | 320 |
+| Exam AUC | 0.988 |
+| Exam recall and false alarm rate at the chosen threshold (0.06) | 98.7% and 18.0% |
 | Share of a random test set whose domain is in training | 49% |
-| Recall after cheap attacker edits, original model | 97.9% falls to 88.5% |
+| Recall after cheap attacker edits, original model | 98.7% falls to 92.9% (87.4% when four lookups are overwritten) |
 
 ## Assumptions to keep in mind
 * A missed phish costs 10 and a false alarm costs 1. This is an assumption of the study; part 2 shows other values.
@@ -36,11 +36,11 @@ All values come from `reports/results.json` (full Kaggle run, 11,430 pages, abou
 * The attacker test overwrites columns with typical safe values and leaves related columns alone, so it approximates a real edit.
 
 ## Caveats
-* On a realistic feed with 1 phish in 100 pages, the same threshold gives precision of only 7% on the exam. A threshold picked for that mix is about 0.91, and on practice folds it gives precision 39%. The headline cost depends on the mix, so quote it with the 50% share.
+* On a realistic feed with 1 phish in 100 pages, the same threshold gives precision of only 5% on the exam. A threshold picked for that mix is about 0.89, and on practice folds it gives precision 40%. The headline cost depends on the mix, so quote it with the 50% share.
 * A random split puts the same registered domain on both sides for 49% of test pages. Grouped by domain, the nearest-neighbour check drops from 94.8% to 91.2% accuracy, so I split by domain everywhere.
-* Weakest spots on the exam: safe pages that look obscure (page rank 0 to 1) are flagged 49% of the time, and google.com hosts 7 of the 23 missed phish.
-* The hardened model reaches 100% recall under my attack, but the attack writes the same safe median into every edited column, so the model can learn that fingerprint. Treat that figure as a sign it spotted this attack, and say nothing about a cleverer one.
-* The exam range is wide (102 to 230) because the exam holds only about 20% of the domains.
+* Weakest spots on the exam: safe pages that look obscure (page rank 0 to 1) are flagged 56% of the time. The weakest recall group is URLs under 40 characters at 96%.
+* The hardened model reaches 100% recall under my attack (clean cost rises from 154 to 188, attacked cost falls from 444 to 80), but the attack writes the same safe median into every edited column, so the model can learn that fingerprint. Treat that figure as a sign it spotted this attack, and say nothing about a cleverer one.
+* The exam range is wide (110 to 202) because the exam holds only about 20% of the domains.
 
 ## Run it
 ```
@@ -52,4 +52,4 @@ python -m pytest -q tests
 Full run: `kaggle/runner.py` (a private Kaggle script kernel) clones the branch, smoke-runs every notebook, runs them in full and builds the report.
 
 ## Where this was last run
-Where this study was last run and with which library versions was not recorded. `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
