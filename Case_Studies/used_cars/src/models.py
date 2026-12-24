@@ -1,7 +1,7 @@
 """Models, baselines and scoring. Everything predicts log(price); scores are in dollars and percent."""
 import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, RegressorMixin, clone
+from sklearn.base import BaseEstimator, RegressorMixin, TransformerMixin, clone
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.impute import SimpleImputer
@@ -16,6 +16,18 @@ SEED = 42
 NJOBS = int(os.environ.get("NJOBS", "2"))
 
 
+class FillEmpty(BaseEstimator, TransformerMixin):
+    """A column with no value at all in the training rows breaks gradient boosting in newer scikit-learn (the size column is empty in this scrape). Such columns become a constant zero, which carries no information and trains fine."""
+    def fit(self, X, y=None):
+        self.empty_ = np.isnan(np.asarray(X, dtype=float)).all(axis=0)
+        return self
+
+    def transform(self, X):
+        X = np.array(X, dtype=float, copy=True)
+        X[:, self.empty_] = 0.0
+        return X
+
+
 def _ord():
     return OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=np.nan, encoded_missing_value=np.nan)
 
@@ -25,7 +37,7 @@ def hgb(cats=CATS, nums=NUMS, native_cats=True, **kw):
     p = dict(max_iter=300, learning_rate=0.1, max_leaf_nodes=63, min_samples_leaf=40, early_stopping=False, random_state=SEED)
     p.update(kw)
     pre = ColumnTransformer([("c", _ord(), list(cats)), ("n", "passthrough", list(nums))], verbose_feature_names_out=False)
-    return make_pipeline(pre, HistGradientBoostingRegressor(categorical_features=list(range(len(cats))) if native_cats and cats else None, **p))
+    return make_pipeline(pre, FillEmpty(), HistGradientBoostingRegressor(categorical_features=list(range(len(cats))) if native_cats and cats else None, **p))
 
 
 def ridge(cats=CATS, nums=NUMS, alpha=3.0):

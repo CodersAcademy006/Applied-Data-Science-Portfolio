@@ -35,3 +35,13 @@ def test_pipeline():
         assert len(t) == 3 and np.isfinite(t.mae).all()
     base = cv(MedianRule(), X, y, dev.grp).r2log.mean()
     assert cv(hgb(max_iter=60), X, y, dev.grp).r2log.mean() > base
+
+
+def test_boosting_survives_an_empty_column():
+    """The size column has no value at all in this scrape; newer scikit-learn crashed on it when categories were read as numbers."""
+    rng = np.random.default_rng(0); n = 400
+    X = pd.DataFrame({c: rng.integers(0, 5, n).astype(float) for c in CATS + NUMS}); X[CATS[0]] = np.nan
+    y = rng.normal(size=n)
+    for native in (True, False):
+        m = hgb(native_cats=native, max_iter=5).fit(X, y)
+        assert np.isfinite(m.predict(X)).all()

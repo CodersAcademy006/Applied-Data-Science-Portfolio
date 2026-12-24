@@ -167,7 +167,7 @@ def two(g, name, section, xlabel, horizontal=True):
     return fig
 gb = by("manufacturer", top=14)
 rep.fig(two(gb, "brand", "", "brand"), "error_by_brand", f"Among the {len(gb)} biggest brands the typical miss runs from {100*gb.miss.min():.1f}% ('{gb.miss.idxmin()}') to {100*gb.miss.max():.1f}% ('{gb.miss.idxmax()}'). Bias runs from {100*gb.bias.min():+.1f}% to {100*gb.bias.max():+.1f}%.", "7. Where the model is weaker")
-ga = by("aband", order=list(E.aband.cat.categories)); ga.index = [f"{int(i.left)+1}-{int(i.right)} yrs" for i in ga.index]
+ga = by("aband", order=list(E.aband.cat.categories)); ga.index = [f"{a} yrs" for a in ga.index]
 rep.fig(two(ga, "age", "", "age band"), "error_by_age_band", f"The typical miss is {100*ga.miss.iloc[0]:.1f}% for the youngest band and {100*ga.miss.iloc[-1]:.1f}% for the oldest. The hardest band is '{ga.miss.idxmax()}' at {100*ga.miss.max():.1f}%.", "7. Where the model is weaker")
 gp2 = by("pband", order=list(E.pband.cat.categories)); gp2.index = [f"${int(i.left):,}-{int(i.right):,}" for i in gp2.index]
 rep.fig(two(gp2, "price", "", "asking price band"), "error_by_price_band", f"Typical miss by price band runs from {100*gp2.miss.min():.1f}% to {100*gp2.miss.max():.1f}%. In '{gp2.index[0]}' the bias is {100*gp2.bias.iloc[0]:+.0f}% and in '{gp2.index[-1]}' {100*gp2.bias.iloc[-1]:+.0f}%.", "7. Where the model is weaker")
