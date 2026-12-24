@@ -126,19 +126,21 @@ def cox_fit(X, entry, exit_, event, iters=30, ridge=1e-4):
     sumx_ev = np.zeros((len(ev), p))
     np.add.at(sumx_ev, cnt_ev, X[ev_rows])
     beta = np.zeros(p)
+    XXb = (X[:, :, None] * X[:, None, :]).reshape(n, -1)
+    def tail(order, idx, arr):
+        c = np.cumsum(arr[order][::-1], axis=0)[::-1]                              # sum over sorted positions >= i
+        c = np.concatenate([c, np.zeros((1,) + c.shape[1:])]); return c[idx]
+    def s0(b):
+        w = np.exp(np.clip(X @ b, -30, 30)); return tail(ex_ord, ix, w) - tail(en_ord, ie, w)
     def parts(b):
         w = np.exp(np.clip(X @ b, -30, 30))
-        def tail(order, idx, arr):
-            c = np.cumsum(arr[order][::-1], axis=0)[::-1]                          # sum over sorted positions >= i
-            c = np.concatenate([c, np.zeros((1,) + c.shape[1:])]); return c[idx]
         S0 = tail(ex_ord, ix, w) - tail(en_ord, ie, w)
         S1 = tail(ex_ord, ix, w[:, None] * X) - tail(en_ord, ie, w[:, None] * X)
-        XX = (w[:, None, None] * X[:, :, None] * X[:, None, :]).reshape(n, -1)
+        XX = w[:, None] * XXb
         S2 = (tail(ex_ord, ix, XX) - tail(en_ord, ie, XX)).reshape(-1, p, p)
         return S0, S1, S2
     def ll(b):
-        S0, _, _ = parts(b)
-        return float((sumx_ev.sum(0) @ b) - (d_t * np.log(np.maximum(S0, 1e-300))).sum())
+        return float((sumx_ev.sum(0) @ b) - (d_t * np.log(np.maximum(s0(b), 1e-300))).sum())
     cur, ok = ll(beta), False
     for _ in range(iters):
         S0, S1, S2 = parts(beta)

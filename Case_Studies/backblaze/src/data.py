@@ -129,3 +129,13 @@ def thin(df, frac, seed=0):
     out = df[keep].copy()
     out["weight"] = np.where(out.y == 1, out.weight, out.weight / frac)
     return out
+
+
+MAKER_COLOR = {"Seagate": "#d95f02", "HGST": "#1b9e77", "Western Digital": "#7570b3", "Toshiba": "#e7298a", "Other": "#8c8c8c"}
+
+
+def prepare():
+    """Everything the notebooks need: (drive table, clean daily rows, labelled daily rows with weights)."""
+    T = drive_table(load_drives())
+    days, log = clean_days(load_days())
+    return T, days, add_labels(days, T), log
