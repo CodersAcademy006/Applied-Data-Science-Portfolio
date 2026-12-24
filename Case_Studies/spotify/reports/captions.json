@@ -1,0 +1,488 @@
+{
+ "rows_per_genre": {
+  "n": 1,
+  "file": "01_rows_per_genre.png",
+  "takeaway": "Every one of the 114 genres has exactly 1,000 rows, so the file was sampled genre by genre. Guessing blindly scores 0.9%; that is the floor every genre model has to beat.",
+  "section": "1. What is in the file"
+ },
+ "same_song_many_rows": {
+  "n": 2,
+  "file": "02_same_song_many_rows.png",
+  "takeaway": "18.2% of track ids appear under 2 or more genres and 6.1% of title-plus-artist pairs exist under 2 or more ids. The 114,000 rows hold only 89,741 distinct track ids, so 21.3% of rows repeat an earlier row's track id.",
+  "section": "1. What is in the file"
+ },
+ "rows_per_artist": {
+  "n": 3,
+  "file": "03_rows_per_artist.png",
+  "takeaway": "There are 17,640 different main artists. The biggest, wolfgang amadeus mozart, has 354 rows; the 100 biggest artists hold 13.1% of all rows. The median artist has 2 rows, so most artists are tiny and a few are large.",
+  "section": "1. What is in the file"
+ },
+ "feature_histograms": {
+  "n": 4,
+  "file": "04_feature_histograms.png",
+  "takeaway": "Ten audio columns at a glance. Tempo has 157 rows at exactly 0 (a failed analysis), loudness runs from -49.5 to 4.5 decibels, and 70% of tracks have instrumentalness under 0.01, so that column is mostly 'has vocals'.",
+  "section": "1. What is in the file"
+ },
+ "popularity_distribution": {
+  "n": 5,
+  "file": "05_popularity_distribution.png",
+  "takeaway": "14.1% of rows have popularity exactly 0 and the middle half of the other rows sits between 23 and 53. The zero bar is 7.5 times as tall as the bar at 1, so zero is a separate group that sits apart from the smooth curve.",
+  "section": "1. What is in the file"
+ },
+ "audit_scoreboard": {
+  "n": 6,
+  "file": "06_audit_scoreboard.png",
+  "takeaway": "The check that flags most rows is 'rows beyond the first for a repeated track_id' (24,259 of 114,000, 21.3%). Placeholder zeros are rare: tempo 157, time signature 163; both are set to unknown (empty).",
+  "section": "2. Audit and the exam split"
+ },
+ "exam_vs_dev": {
+  "n": 7,
+  "file": "07_exam_vs_dev.png",
+  "takeaway": "The exam holds 19.0% of rows, taken by artist. Every genre's share in the exam differs from its dev share by at most 1.58% of all rows and the biggest audio gap is 0.039 (speechiness). The exam looks like a fair sample.",
+  "section": "2. Audit and the exam split"
+ },
+ "zero_by_genre": {
+  "n": 8,
+  "file": "08_zero_by_genre.png",
+  "takeaway": "Zero popularity ranges from 0.0% in comedy to 68.0% in jazz (overall 13.7%). A test of 'same zero rate in every genre' gives p below 0.0001.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "zero_is_artist_level": {
+  "n": 9,
+  "file": "09_zero_is_artist_level.png",
+  "takeaway": "Among 6,008 artists with 3 or more tracks, 2.5% have every track at zero; independent coin flips at the overall zero rate would give 0.03%. That is 101 times more, so zero follows the artist.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "popularity_by_n_genres": {
+  "n": 10,
+  "file": "10_popularity_by_n_genres.png",
+  "takeaway": "Mean popularity is 32.4 for tracks listed once, 19.2 for 5 or more genres, and highest (39.8) at 2 genre(s); rank correlation over all tracks +0.09.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "spearman_vs_popularity": {
+  "n": 11,
+  "file": "11_spearman_vs_popularity.png",
+  "takeaway": "The strongest single link is instrumentalness at -0.12; the weakest is tempo at +0.01. Every column sits inside the plus or minus 0.2 band.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "hexbin_popularity_vs_audio": {
+  "n": 12,
+  "file": "12_hexbin_popularity_vs_audio.png",
+  "takeaway": "The red averages stay within a narrow band as each column moves: the fitted line changes popularity by +1.3 per full energy step, +7.4 for danceability, +0.30 per decibel of loudness, -2.4 for acousticness. Inside a typical energy slice the middle 90% of tracks span 67 popularity points.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "mi_vs_correlation": {
+  "n": 13,
+  "file": "13_mi_vs_correlation.png",
+  "takeaway": "The two scores rank the columns quite differently (rank agreement 0.22, where 1 means the same order); the biggest disagreement is acousticness. The largest mutual information is 0.066 (instrumentalness); no column stands far above the rest.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "genre_vs_audio_explained": {
+  "n": 14,
+  "file": "14_genre_vs_audio_explained.png",
+  "takeaway": "Genre alone explains 25.9% of the popularity spread and genre family 2.8%; the best single audio column (instrumentalness) explains about 1.5%.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "popularity_by_genre": {
+  "n": 15,
+  "file": "15_popularity_by_genre.png",
+  "takeaway": "Genre averages run from 2.4 (iranian) to 59.9 (pop-film), a spread of 57.4 points, which is 2.6 standard deviations of popularity.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "popularity_by_family": {
+  "n": 16,
+  "file": "16_popularity_by_family.png",
+  "takeaway": "By family, median popularity is lowest in kids_fun (22) and highest in calm (45). The boxes overlap heavily, so a family says something about popularity but never settles it.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "explicit_effect_per_genre": {
+  "n": 17,
+  "file": "17_explicit_effect_per_genre.png",
+  "takeaway": "In 73% of the 70 genres with 20+ explicit and 20+ clean tracks the explicit ones are more popular; the typical gap is +2.3 points (sign test p 0.0002).",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "correlation_heatmap": {
+  "n": 18,
+  "file": "18_correlation_heatmap.png",
+  "takeaway": "The strongest link among the audio columns is energy with loudness at +0.75. Popularity's own row never goes beyond 0.08 in size. Loudness and energy: +0.75.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "popularity_by_key": {
+  "n": 19,
+  "file": "19_popularity_by_key.png",
+  "takeaway": "Mean popularity by key spans 32.5 to 34.4 (a 1.9 point range); major mode averages 33.0 and minor 33.8. Key and mode alone move popularity very little.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "duration_vs_popularity": {
+  "n": 20,
+  "file": "20_duration_vs_popularity.png",
+  "takeaway": "Average popularity peaks at 35.7 for tracks around 3.7 minutes; the shortest tenth has 10% zeros and the longest 6%.",
+  "section": "3. Popularity: guesses and tests"
+ },
+ "eta_squared_by_feature": {
+  "n": 21,
+  "file": "21_eta_squared_by_feature.png",
+  "takeaway": "acousticness separates genres most (eta squared 0.49 for genre, 0.30 for family); tempo separates least (0.08). The numbers are the share explained, so anything far below 1 means that column alone cannot name the genre.",
+  "section": "4. Genres and the map of sound"
+ },
+ "genre_distance_heatmap": {
+  "n": 22,
+  "file": "22_genre_distance_heatmap.png",
+  "takeaway": "Genres sorted by family: dark blocks along the diagonal mean family members sound alike. Average distance inside a family is 1.68 against 2.40 across families; shuffling the family labels 500 times reaches the inside value only 0.2% of the time.",
+  "section": "4. Genres and the map of sound"
+ },
+ "family_tightness": {
+  "n": 23,
+  "file": "23_family_tightness.png",
+  "takeaway": "The tightest family is roots (1.05) and the loosest is kids_fun (4.96); 2 of 12 families are looser than the cross-family average (their members sound no closer than outsiders).",
+  "section": "4. Genres and the map of sound"
+ },
+ "closest_genre_pairs": {
+  "n": 24,
+  "file": "24_closest_genre_pairs.png",
+  "takeaway": "The two genres with nearly the same sound are singer-songwriter and songwriter (distance 0.00). 9 of the 20 closest pairs cross a family line, so my families do not capture every neighbour.",
+  "section": "4. Genres and the map of sound"
+ },
+ "pca_scree_loadings": {
+  "n": 25,
+  "file": "25_pca_scree_loadings.png",
+  "takeaway": "Two axes keep 44% of the spread and three keep 57%; (ten columns, so the sound needs many axes). Axis 1 is driven by loudness (+0.52) and axis 2 by valence (+0.51).",
+  "section": "4. Genres and the map of sound"
+ },
+ "pca_map_families": {
+  "n": 26,
+  "file": "26_pca_map_families.png",
+  "takeaway": "8,000 tracks on the first two axes, coloured by family. A typical track sits 1.65 from its own family's centre and 1.83 from the overall centre, (ratio 0.90; 1.00 would mean the family tells nothing about position).",
+  "section": "4. Genres and the map of sound"
+ },
+ "tsne_map_families": {
+  "n": 27,
+  "file": "27_tsne_map_families.png",
+  "takeaway": "Among the 10 nearest tracks on this map, 25.7% are from the same family; picking neighbours at random would give 10.6%. Local structure exists.",
+  "section": "4. Genres and the map of sound"
+ },
+ "genre_centroid_map": {
+  "n": 28,
+  "file": "28_genre_centroid_map.png",
+  "takeaway": "Each dot is one genre's average sound. sleep sits furthest left and party furthest right on axis 1. 60 of 114 genres have their closest neighbour in a different family, which the confusion tables in notebook 03 revisit.",
+  "section": "4. Genres and the map of sound"
+ },
+ "family_sound_profile": {
+  "n": 29,
+  "file": "29_family_sound_profile.png",
+  "takeaway": "What each family sounds like. The most extreme cell is kids_fun on speechiness (+1.9 standard deviations from the overall average).",
+  "section": "4. Genres and the map of sound"
+ },
+ "unknown_tempo_by_genre": {
+  "n": 30,
+  "file": "30_unknown_tempo_by_genre.png",
+  "takeaway": "Unknown tempo concentrates in a few genres: sleep has 13.8% of its rows affected, the top 15 together cover 127 of the 127 unknown values.",
+  "section": "5. Duplicates and odd rows"
+ },
+ "copies_are_twins": {
+  "n": 31,
+  "file": "31_copies_are_twins.png",
+  "takeaway": "3,969 songs exist under two or more track ids. Their audio gap has median 0.000; two random tracks differ by 0.268. A model that has seen one copy has nearly seen the other.",
+  "section": "5. Duplicates and odd rows"
+ },
+ "popularity_gap_between_copies": {
+  "n": 32,
+  "file": "32_popularity_gap_between_copies.png",
+  "takeaway": "For 13,472 track ids with several rows, 99.9% have copies within 5 popularity points of each other; the largest gap is 44.",
+  "section": "5. Duplicates and odd rows"
+ },
+ "energy_vs_loudness": {
+  "n": 33,
+  "file": "33_energy_vs_loudness.png",
+  "takeaway": "Louder tracks are more energetic (rank correlation +0.75); the two columns overlap in what they tell a model, which affects how credit is split in notebook 03.",
+  "section": "5. Duplicates and odd rows"
+ },
+ "leak_gap": {
+  "n": 34,
+  "file": "34_leak_gap.png",
+  "takeaway": "The same models score R2 0.26 on random rows but 0.04 when whole artists are held out, and genre accuracy 24.9% against 13.5%. 35% of randomly chosen test rows have their song in training; with artist groups that falls to 0%. Holding out songs only (middle bar) removes part of the leak (0.07 and 21.1%).",
+  "section": "6. Leakage: random split against artist split"
+ },
+ "what_leaks": {
+  "n": 35,
+  "file": "35_what_leaks.png",
+  "takeaway": "With random rows 91% of test rows have a known artist in training. Holding out songs drops the same-song share to 0% but the same-artist share stays at 89%; only the artist split gets both to 0%.",
+  "section": "6. Leakage: random split against artist split"
+ },
+ "popularity_model_table": {
+  "n": 36,
+  "file": "36_popularity_model_table.png",
+  "takeaway": "Among audio-only models the smallest typical miss is 16.4 points (tree model, absolute miss, audio) and the best share explained is 0.047 (tree model, squared miss, audio). Always guessing the median misses by 17.8; the genre average, which uses a label, misses by 13.1. Audio alone moves the typical miss by 1.4 points from the median rule.",
+  "section": "7. Popularity models"
+ },
+ "hurdle_parts": {
+  "n": 37,
+  "file": "37_hurdle_parts.png",
+  "takeaway": "Step 1 separates zeros from non-zeros with AUC 0.63 (0.5 would be a coin flip). On non-zero tracks the step 2 model misses by 13.8 points against 14.2 for the plain tree. At a 0.5 cut-off it catches 3% of true zeros and keeps 99% of non-zeros.",
+  "section": "7. Popularity models"
+ },
+ "pred_vs_true_popularity": {
+  "n": 38,
+  "file": "38_pred_vs_true_popularity.png",
+  "takeaway": "Predictions from audio alone are bunched in a narrow band (spread 7.8 points for the plain tree, 8.6 for the absolute-miss tree, 7.9 for the two-step) while the true values spread over 21.1. Correlation between prediction and truth: 0.26 (plain tree), 0.26 (absolute-miss tree), 0.26 (two-step).",
+  "section": "7. Popularity models"
+ },
+ "ceiling_ladder": {
+  "n": 39,
+  "file": "39_ceiling_ladder.png",
+  "takeaway": "How much of popularity can be explained, rung by rung: audio only 0.05, adding family 0.11, adding genre 0.22. Knowing the artist's other tracks lifts a random split to 0.61, yet with whole artists held out the same trick gives 0.09: that rung only works when the artist is already known. Audio alone leaves 95% of the spread unexplained.",
+  "section": "7. Popularity models"
+ },
+ "feature_group_ablation": {
+  "n": 40,
+  "file": "40_feature_group_ablation.png",
+  "takeaway": "Removing the group 'sound' (loudness, acousticness, instrumentalness, liveness) costs 0.026 R2, the most of any group; removing 'voice' changes it by +0.004. Every change is tiny next to the whole-genre gain of 0.17.",
+  "section": "7. Popularity models"
+ },
+ "tuning_grid_popularity": {
+  "n": 41,
+  "file": "41_tuning_grid_popularity.png",
+  "takeaway": "All 12 settings land between R2 0.009 and 0.035; the best is 15 leaves, 100 rounds, 40 rows per leaf. Tuning moves the score by 0.026, a small amount next to the gap between audio-only and audio + genre in the ceiling figure.",
+  "section": "7. Popularity models"
+ },
+ "learning_curve_popularity": {
+  "n": 42,
+  "file": "42_learning_curve_popularity.png",
+  "takeaway": "Going from 6,260 to 12,521 training tracks moves audio-only R2 by +0.016 (to 0.047); with genre added the last step moves it +0.018. The curve is still rising, so more data would help a little.",
+  "section": "7. Popularity models"
+ },
+ "genre_model_comparison": {
+  "n": 43,
+  "file": "43_genre_model_comparison.png",
+  "takeaway": "Best top-1 accuracy is 14.3% (boosted trees, flat); blind guessing gets 0.9% and the nearest-average-sound rule gets 10.4%. Top-3 reaches 27.3% and top-5 35.1%. Flat against two-step boosted trees: 14.3% against 12.8% exact, 35.1% against 34.0% top-5.",
+  "section": "8. Genre models"
+ },
+ "topk_curves": {
+  "n": 44,
+  "file": "44_topk_curves.png",
+  "takeaway": "Allowing more guesses: the flat boosted model goes from 14.3% at k = 1 to 48.7% at k = 10 (blind guessing: 8.8%). Even ten guesses leave the true genre out for 51% of tracks.",
+  "section": "8. Genre models"
+ },
+ "family_accuracy_flat_vs_hier": {
+  "n": 45,
+  "file": "45_family_accuracy_flat_vs_hier.png",
+  "takeaway": "The family is predicted right for 36.2% of tracks by the flat model and 36.5% by the family-first model; the family-first model is ahead in 5 of 12 families. The hardest family is urban (11% flat).",
+  "section": "8. Genre models"
+ },
+ "errors_stay_in_family": {
+  "n": 46,
+  "file": "46_errors_stay_in_family.png",
+  "takeaway": "When the flat boosted model is wrong, 25% of the time the guess is still a genre of the true family; a random wrong guess would be 11%. The family-first model gives 27%.",
+  "section": "8. Genre models"
+ },
+ "family_confusion_cv": {
+  "n": 47,
+  "file": "47_family_confusion_cv.png",
+  "takeaway": "Out-of-fold family confusion for the flat model. The most common mix-up is true urban predicted as latin (20% of urban tracks); the best-recognised family is electronic (61%).",
+  "section": "8. Genre models"
+ },
+ "per_genre_f1_cv": {
+  "n": 48,
+  "file": "48_per_genre_f1_cv.png",
+  "takeaway": "The easiest genres to recognise are sleep, comedy, grindcore (F1 0.78 to 0.66); the hardest are alternative, anime, cantopop (F1 0.00 to 0.00). 69 of 114 genres score under 0.1.",
+  "section": "8. Genre models"
+ },
+ "tuning_grid_genre": {
+  "n": 49,
+  "file": "49_tuning_grid_genre.png",
+  "takeaway": "Across 4 settings each, flat scores 11.0% to 12.1% and family-first 9.8% to 11.8%. The best cell is flat, 7 leaves, 80 rounds (12.1%).",
+  "section": "8. Genre models"
+ },
+ "feature_group_ablation_genre": {
+  "n": 50,
+  "file": "50_feature_group_ablation_genre.png",
+  "takeaway": "For genre, removing 'sound' (loudness, acousticness, instrumentalness, liveness) costs 2.1% accuracy, the most of any group; removing 'voice' costs 0.9%. The full random forest scores 12.4%.",
+  "section": "8. Genre models"
+ },
+ "learning_curve_genre": {
+  "n": 51,
+  "file": "51_learning_curve_genre.png",
+  "takeaway": "Doubling the training rows from 4,523 to 9,046 moves top-1 accuracy from 10.1% to 14.4% (+4.3%). Still climbing: the final model trains on all dev artists for that reason.",
+  "section": "8. Genre models"
+ },
+ "training_time_genre": {
+  "n": 52,
+  "file": "52_training_time_genre.png",
+  "takeaway": "Cost matters too: nearest average sound takes 0 s and logistic regression takes 17 s for the three folds. The best model is boosted trees, flat at 14.3% top-1.",
+  "section": "8. Genre models"
+ },
+ "exam_popularity_scores": {
+  "n": 53,
+  "file": "53_exam_popularity_scores.png",
+  "takeaway": "On the exam artists the audio-only tree misses by 16.0 points (range 15.4 to 16.7) against 17.1 for the median rule, and explains 7.9% of the spread (range 5.9% to 10.1%). Adding genre brings the miss to 12.4 and the share explained to 30.2%.",
+  "section": "9. Final exam: popularity"
+ },
+ "two_step_vs_plain_bootstrap": {
+  "n": 54,
+  "file": "54_two_step_vs_plain_bootstrap.png",
+  "takeaway": "Two-step minus plain tree on the exam: share explained changes by +0.0021 (95% range -0.0014 to +0.0056) and the typical miss by -0.04 points (range -0.07 to -0.00). The share-explained range includes zero, so the two models cannot be told apart on this exam.",
+  "section": "9. Final exam: popularity"
+ },
+ "residuals_vs_predicted": {
+  "n": 55,
+  "file": "55_residuals_vs_predicted.png",
+  "takeaway": "Residuals (true minus predicted) for three models. The bottom edge is the zero-popularity tracks, which the two audio-only models overpredict: by 32.5 points on average for the plain tree and 32.5 for the two-step model. The audio-only models predict a narrow range (23 to 40 for the middle 90%) while true values spread over 0 to 67.",
+  "section": "9. Final exam: popularity"
+ },
+ "calibration_popularity": {
+  "n": 56,
+  "file": "56_calibration_popularity.png",
+  "takeaway": "Tracks sorted into tenths by predicted popularity. For the audio tree the lowest tenth averages 20.0 true popularity and the highest 40.1; the predictions themselves run from 22.7 to 40.4. The ordering is right; the gap between tenths is 20.1 true points against 17.7 predicted.",
+  "section": "9. Final exam: popularity"
+ },
+ "error_by_family": {
+  "n": 57,
+  "file": "57_error_by_family.png",
+  "takeaway": "Audio helps most in classical_jazz (miss 16.4 against 18.9 for the median rule) and least in asian_pop (14.6 against 14.9). The audio tree beats the median rule in 12 of 12 families.",
+  "section": "9. Final exam: popularity"
+ },
+ "error_zero_vs_nonzero": {
+  "n": 58,
+  "file": "58_error_zero_vs_nonzero.png",
+  "takeaway": "On true zeros (11.5% of exam tracks) the plain tree misses by 32.5 points and the two-step model by 32.5; on non-zero tracks it is 13.8 and 13.8. The two-step model gives nearly the same errors as the plain tree on both groups (within 0.2 points).",
+  "section": "9. Final exam: popularity"
+ },
+ "zero_classifier_exam": {
+  "n": 59,
+  "file": "59_zero_classifier_exam.png",
+  "takeaway": "Step 1 of the two-step model ranks non-zero tracks above zero tracks with AUC 0.688 (95% range 0.647 to 0.717; 0.5 is a coin flip). At a 0.5 cut-off it recognises 0% of true zeros and keeps 100% of non-zeros.",
+  "section": "9. Final exam: popularity"
+ },
+ "error_by_artist_size": {
+  "n": 60,
+  "file": "60_error_by_artist_size.png",
+  "takeaway": "Miss by how many exam tracks the artist has: from 13.8 (single-track artists) to 17.2 (11 or more). The median rule's miss runs 15.1 to 18.1, so prolific artists are harder for the audio model.",
+  "section": "9. Final exam: popularity"
+ },
+ "honest_ceiling": {
+  "n": 61,
+  "file": "61_honest_ceiling.png",
+  "takeaway": "Audio explains 7.9% of the popularity spread on unseen artists (range 5.9% to 10.1%). Genre adds 22.3% more. 69.8% stays unexplained; artist fame, playlists and release timing are candidates, and none of them is in this file.",
+  "section": "10. The honest ceiling"
+ },
+ "same_song_two_ids": {
+  "n": 62,
+  "file": "62_same_song_two_ids.png",
+  "takeaway": "For 3,969 dev songs that exist under two track ids, the two popularity values correlate at 0.41 and differ by 17.0 points on average. That is how much a song's own identity pins popularity down; the audio tree's typical miss of 16.0 points on new artists is close to that figure.",
+  "section": "10. The honest ceiling"
+ },
+ "importance_two_methods": {
+  "n": 63,
+  "file": "63_importance_two_methods.png",
+  "takeaway": "Permutation importance ranks instrumentalness first (shuffling it costs 0.36 points) and SHAP ranks instrumentalness first (average push 1.63 points); the two rankings agree (rank correlation 0.95). The top three by permutation are instrumentalness, acousticness, valence; by SHAP instrumentalness, valence, acousticness.",
+  "section": "11. Popularity: what the model uses"
+ },
+ "shap_beeswarm_popularity": {
+  "n": 64,
+  "file": "64_shap_beeswarm_popularity.png",
+  "takeaway": "Each dot is one exam track. Colour is the column's value (red high, blue low) and position is its push on predicted popularity. The widest spread is instrumentalness; for it high values push down (correlation of value with push -0.72).",
+  "section": "11. Popularity: what the model uses"
+ },
+ "shap_dependence_top4": {
+  "n": 65,
+  "file": "65_shap_dependence_top4.png",
+  "takeaway": "Push on predicted popularity against value for the four columns with the largest SHAP importance (instrumentalness, valence, acousticness, duration_min). The red curves swing by 6.07 points at most, a visible movement on a 0 to 100 scale.",
+  "section": "11. Popularity: what the model uses"
+ },
+ "partial_dependence_four": {
+  "n": 66,
+  "file": "66_partial_dependence_four.png",
+  "takeaway": "Moving one column across its range changes the average prediction by +3.3 points for danceability, -2.5 for energy, +1.9 for loudness and -1.7 for speechiness (2nd to 98th percentile). The largest swing of the four is danceability (4.2 points) on a 0 to 100 scale.",
+  "section": "11. Popularity: what the model uses"
+ },
+ "partial_dependence_by_family": {
+  "n": 67,
+  "file": "67_partial_dependence_by_family.png",
+  "takeaway": "The audio-plus-genre model, one line per family. The biggest within-family swing is urban on danceability (+2.1 points); the lines sit at different heights because genre sets the base level, and their slopes differ by family.",
+  "section": "11. Popularity: what the model uses"
+ },
+ "exam_genre_scores": {
+  "n": 68,
+  "file": "68_exam_genre_scores.png",
+  "takeaway": "On unseen artists the best top-1 accuracy is 20.7% (flat boosted trees) against 0.9% for a blind guess and 13.4% for the nearest-average-sound rule. Top-3 reaches 38.0% and top-5 47.0%.",
+  "section": "12. Final exam: genre"
+ },
+ "hier_vs_flat_exam": {
+  "n": 69,
+  "file": "69_hier_vs_flat_exam.png",
+  "takeaway": "Family-first minus flat on the exam: top-1 -0.015 (95% range -0.021 to -0.008) and top-5 -0.010 (range -0.021 to -0.000). The top-1 range excludes zero; training took 7 s for family-first and 34 s for flat.",
+  "section": "12. Final exam: genre"
+ },
+ "topk_curve_exam": {
+  "n": 70,
+  "file": "70_topk_curve_exam.png",
+  "takeaway": "With 5 guesses the model finds the true genre for 47.0% of exam tracks, with 10 guesses 61.0% and with 15 70.3% (blind guessing at 15: 13.2%). Shaded band is the 95% range over artist redraws.",
+  "section": "12. Final exam: genre"
+ },
+ "any_label_score": {
+  "n": 71,
+  "file": "71_any_label_score.png",
+  "takeaway": "Counting any listed genre as correct lifts top-1 from 20.7% to 26.7%. Exact accuracy is 25.7% for tracks listed under a single genre and 9.4% for tracks listed under 3 or more, where the row's label is only one of several right answers.",
+  "section": "12. Final exam: genre"
+ },
+ "per_genre_f1_exam": {
+  "n": 72,
+  "file": "72_per_genre_f1_exam.png",
+  "takeaway": "All 114 genres ranked. Best: sleep, comedy, study (F1 0.63 to 0.60). Worst: blues, electro, groove (F1 0.00 to 0.00). 28 genres score under 0.05 and 23 score above 0.3.",
+  "section": "12. Final exam: genre"
+ },
+ "family_confusion_exam": {
+  "n": 73,
+  "file": "73_family_confusion_exam.png",
+  "takeaway": "Family-level confusion on the exam. The family is right for 41.9% of tracks (a guess by family size alone gives 10.5%). Biggest mix-up: true urban called latin (16%); best recognised: electronic (68%).",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "genre_pair_confusions": {
+  "n": 74,
+  "file": "74_genre_pair_confusions.png",
+  "takeaway": "The most common single mix-up is techno called minimal-techno (38% of techno tracks). 15 of the 25 biggest mix-ups stay inside a family and 10 cross a family line.",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "confusion_vs_sound_distance": {
+  "n": 75,
+  "file": "75_confusion_vs_sound_distance.png",
+  "takeaway": "Genre pairs that sound close are mistaken for each other more often: rank correlation between sound distance and mix-up rate is -0.31 over 3,608 pairs with at least one mix-up. The map in notebook 01 foretells the mistakes.",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "isolation_vs_recall": {
+  "n": 76,
+  "file": "76_isolation_vs_recall.png",
+  "takeaway": "Genres with a close neighbour are harder to find: rank correlation between nearest-neighbour distance and top-5 recall is +0.61. The best top-5 recall is 96% (sleep); the worst is 2% (german).",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "genre_confidence_calibration": {
+  "n": 77,
+  "file": "77_genre_confidence_calibration.png",
+  "takeaway": "Tracks sorted into tenths by the model's confidence: the least confident tenth is right 5.0% of the time and the most confident 59.5%. The dotted line is perfect honesty; the model's stated chance runs above the real hit rate in 100% of tenths.",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "genre_accuracy_by_family_exam": {
+  "n": 78,
+  "file": "78_genre_accuracy_by_family_exam.png",
+  "takeaway": "Exact genre accuracy by true family: family-first is ahead in 3 of 12 families. Best family: calm (44%); worst: rock (6%).",
+  "section": "13. Genre: neighbours and mistakes"
+ },
+ "importance_genre_two_methods": {
+  "n": 79,
+  "file": "79_importance_genre_two_methods.png",
+  "takeaway": "For genre, shuffling acousticness costs the most (6.2% of accuracy) and SHAP on the family model ranks acousticness first; the two rankings agree (rank correlation 0.90). Shuffling the least useful column (key) costs -0.3%.",
+  "section": "14. Genre: what the model uses"
+ },
+ "shap_family_by_feature": {
+  "n": 80,
+  "file": "80_shap_family_by_feature.png",
+  "takeaway": "What identifies each family. The strongest single link is metal on acousticness (39% of that family's importance). The family leaning most on speechiness is roots (17% of its importance); the one leaning most on acousticness is metal (39%).",
+  "section": "14. Genre: what the model uses"
+ },
+ "partial_dependence_genre_families": {
+  "n": 81,
+  "file": "81_partial_dependence_genre_families.png",
+  "takeaway": "Average predicted chance of each family as one column moves. The biggest swing is rock on danceability (a spread of 0.17 in probability across the range). Speechiness moves 0.12 at most, danceability 0.17, energy 0.13, loudness 0.09.",
+  "section": "14. Genre: what the model uses"
+ }
+}

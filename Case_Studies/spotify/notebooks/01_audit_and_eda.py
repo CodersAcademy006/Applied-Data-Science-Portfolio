@@ -163,7 +163,7 @@ cmp_ = pd.DataFrame({"rank correlation (size)": rs.abs(), "mutual information": 
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
 axes[0].barh(cmp_.index, cmp_["rank correlation (size)"], color="#4c78a8"); axes[0].set_title("Straight-line strength"); axes[1].barh(cmp_.index, cmp_["mutual information"], color="#72b7b2"); axes[1].set_title("Any-shape strength (mutual information)")
 disagree = (cmp_["mutual information"].rank(ascending=False) - cmp_["rank correlation (size)"].rank(ascending=False)).abs().idxmax()
-rep.fig(fig, "mi_vs_correlation", f"The two scores rank the columns almost alike (rank agreement {stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0]:.2f}); the biggest disagreement is {disagree}. The largest mutual information is {mi.iloc[-1]:.3f} ({mi.index[-1]}); {'it is far above the rest, so a curved link exists there' if mi.iloc[-1] > 3 * mi.iloc[-2] else 'no column stands far above the rest'}.", SEC["p"])
+rep.fig(fig, "mi_vs_correlation", f"The two scores rank the columns {'almost alike' if stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0] > 0.7 else 'quite differently'} (rank agreement {stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0]:.2f}, where 1 means the same order); the biggest disagreement is {disagree}. The largest mutual information is {mi.iloc[-1]:.3f} ({mi.index[-1]}); {'it is far above the rest, so a curved link exists there' if mi.iloc[-1] > 3 * mi.iloc[-2] else 'no column stands far above the rest'}.", SEC["p"])
 
 # %%
 eta = lambda df, col, grp: float(((df.groupby(grp)[col].transform("mean") - df[col].mean()) ** 2).sum() / ((df[col] - df[col].mean()) ** 2).sum())
