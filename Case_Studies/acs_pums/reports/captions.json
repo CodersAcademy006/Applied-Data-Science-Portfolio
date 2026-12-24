@@ -1,0 +1,476 @@
+{
+ "household_size": {
+  "n": 1,
+  "file": "01_household_size.png",
+  "takeaway": "63,027 households hold 134,347 people, 2.13 people per household on average. 61% of households give more than one row, so rows are clustered and a plain row-by-row error bar would be too narrow.",
+  "section": "What we have"
+ },
+ "empty_cells": {
+  "n": 2,
+  "file": "02_empty_cells.png",
+  "takeaway": "ENG is empty in 92% of rows and 12 of the 40 kept columns are empty in more than 30%. Most gaps are 'question does not apply' (for example no job last week), so blanks are kept as blanks.",
+  "section": "What we have"
+ },
+ "age_weighted_vs_rows": {
+  "n": 3,
+  "file": "03_age_weighted_vs_rows.png",
+  "takeaway": "The biggest difference between rows and weighted people is in ages 65 to 69: 8.0% of rows against 6.3% of people. That is the weighting at work, undoing who happened to answer.",
+  "section": "What we have"
+ },
+ "weights": {
+  "n": 4,
+  "file": "04_weights.png",
+  "takeaway": "Weights run from 1 to 1978 with a median of 73. The heaviest 10% of rows carry 34% of the weight. The weights act like 63,407 equally weighted rows out of 134,347, so a weighted estimate has about 47% of the information a plain sample of that size would have.",
+  "section": "What we have"
+ },
+ "replicates_mean_age": {
+  "n": 5,
+  "file": "05_replicates_mean_age.png",
+  "takeaway": "The mean age is 41.37 years. The 80 replicate answers spread by a standard error of 0.021, giving a 90% range of 41.34 to 41.41. Any number in this study gets its error bar the same way.",
+  "section": "What we have"
+ },
+ "allocation_flags": {
+  "n": 6,
+  "file": "06_allocation_flags.png",
+  "takeaway": "The most guessed answer is commute time (JWMNP) at 21.0%; the least is schooling (SCHL) at 11.3%. 6 of 6 answers have more than 10% guessed cells, which I keep in the data and mention as a limit.",
+  "section": "What we have"
+ },
+ "wage_column": {
+  "n": 7,
+  "file": "07_wage_column.png",
+  "takeaway": "14% of rows have no wage question (children), 37% report zero and 49% report a positive wage, from $4 to $589,000. 632 rows sit within 1% of the top value, which is where the Census caps very high wages, so the right tail is trimmed by design.",
+  "section": "What we have"
+ },
+ "esr_vs_wage": {
+  "n": 8,
+  "file": "08_esr_vs_wage.png",
+  "takeaway": "95% of people employed and at work report a positive wage. Of the 2,920 employed people with zero wages, 100% report self-employment income instead. 10% of people outside the labour force still report wages earlier in the year. Employment status describes last week and the wage column describes the past 12 months, so I use both to define who is a wage worker.",
+  "section": "What we have"
+ },
+ "hours_weeks": {
+  "n": 9,
+  "file": "09_hours_weeks.png",
+  "takeaway": "45% of people who answered report exactly 40 usual hours and 78% worked 50 to 52 weeks. People round their answers to neat numbers, so hourly pay (wages divided by hours times weeks) inherits that rounding.",
+  "section": "What we have"
+ },
+ "commute_codes": {
+  "n": 10,
+  "file": "10_commute_codes.png",
+  "takeaway": "61,872 people answered the travel question. Code 1 (car, truck or van) holds 79% of them and the smallest code (ferry) has only 12 rows, so rare modes need merging before any model sees them.",
+  "section": "What we have"
+ },
+ "puma_rows_vs_people": {
+  "n": 11,
+  "file": "11_puma_rows_vs_people.png",
+  "takeaway": "95 PUMAs. People represented per row runs from 36 to 360 across areas (median 110), so some areas are sampled more densely than others and weights are needed even for area comparisons.",
+  "section": "What we have"
+ },
+ "funnel": {
+  "n": 12,
+  "file": "12_funnel.png",
+  "takeaway": "35,154 of 107,480 development rows (33%) are wage workers. The largest drop is the step 'aged 25 to 64', which removes 56,191 rows. The $4 to $400 hourly rule removes 466 rows (1.3% of those with pay).",
+  "section": "Audit"
+ },
+ "hourly_trim": {
+  "n": 13,
+  "file": "13_hourly_trim.png",
+  "takeaway": "After the rule, hourly pay runs from $4.01 to $397 with a weighted median of $28.31. 1.9% of kept workers earn below $7.25 an hour; possible reasons are tips left out of wages and part-year work, so I keep them and mention the limit.",
+  "section": "Audit"
+ },
+ "allocated_wage": {
+  "n": 14,
+  "file": "14_allocated_wage.png",
+  "takeaway": "21.2% of wage workers have a wage the Census filled in (90% range 20.5% to 21.8%). Medians of log pay differ by 0.182 between filled-in and reported wages; I keep both and list the filled-in share as a limit.",
+  "section": "Audit"
+ },
+ "weighted_vs_unweighted": {
+  "n": 15,
+  "file": "15_weighted_vs_unweighted.png",
+  "takeaway": "7 of 10 numbers move by more than sampling noise when weights are ignored. The largest shift is 'mean age of all people': plain 44.78 against weighted 41.31 (+8.4%, +53.7 standard errors).",
+  "section": "Weights and error bars"
+ },
+ "four_error_bars": {
+  "n": 16,
+  "file": "16_four_error_bars.png",
+  "takeaway": "For the mean log hourly wage the replicate-weight error is 0.469, the textbook weighted formula gives 0.506 and a household bootstrap gives 0.525. The replicate error is 0.93 times the textbook one (design effect 0.86).",
+  "section": "Weights and error bars"
+ },
+ "se_ratio_by_stat": {
+  "n": 17,
+  "file": "17_se_ratio_by_stat.png",
+  "takeaway": "The replicate error bar is wider than the textbook one for 4 of 9 numbers, up to 1.11 times wider for 'with a disability (%)' and as low as 0.60 for 'women among wage workers (%)'. For most numbers the two bars are close.",
+  "section": "Weights and error bars"
+ },
+ "pay_by_sex_distribution": {
+  "n": 18,
+  "file": "18_pay_by_sex_distribution.png",
+  "takeaway": "Weighted median hourly pay is $30.07 for men and $26.03 for women. Women's median is 86.6% of men's (90% range 83.5% to 89.6%).",
+  "section": "Pay by sex"
+ },
+ "pay_ratio_by_age": {
+  "n": 19,
+  "file": "19_pay_ratio_by_age.png",
+  "takeaway": "The women-to-men median ratio is 96% at ages 25-34 and 80% at ages 55-64. The ranges are apart, so the age pattern is larger than sampling noise.",
+  "section": "Pay by sex"
+ },
+ "pay_ratio_by_education": {
+  "n": 20,
+  "file": "20_pay_ratio_by_education.png",
+  "takeaway": "The ratio is lowest for 'High school or GED' (78%) and highest for 'Professional or doctorate' (93%). 7 of 7 education groups have a whole range below 100%.",
+  "section": "Pay by sex"
+ },
+ "oaxaca_sex": {
+  "n": 21,
+  "file": "21_oaxaca_sex.png",
+  "takeaway": "The total gap is 15.2 log points (about 14% lower pay for women). With age and education only, the left-over part is 21.5 points; with hours, weeks, occupation and industry added the left-over part is 12.2 points (90% range 11.2 to 13.2), 80% of the total.",
+  "section": "Pay by sex"
+ },
+ "women_share_by_occupation": {
+  "n": 22,
+  "file": "22_women_share_by_occupation.png",
+  "takeaway": "Women are 3% of 'Installation and repair' and 80% of 'Health support'. 10 of 22 occupation groups are majority women.",
+  "section": "Pay by sex"
+ },
+ "women_share_vs_pay": {
+  "n": 23,
+  "file": "23_women_share_vs_pay.png",
+  "takeaway": "Across 22 occupation groups the correlation between share of women and median pay is -0.09. The dissimilarity index is 0.39 (90% range 0.38 to 0.40): that share of women (or men) would have to change occupation group for both sexes to be spread the same way.",
+  "section": "Pay by sex"
+ },
+ "pay_by_race": {
+  "n": 24,
+  "file": "24_pay_by_race.png",
+  "takeaway": "Median hourly pay runs from $21.96 (Black) to $33.08 (Asian). The two ranges do not overlap.",
+  "section": "Pay by race"
+ },
+ "race_gaps": {
+  "n": 25,
+  "file": "25_race_gaps.png",
+  "takeaway": "Asian: raw +10.3, after controls -6.5 log points; Black: raw -27.0, after controls -11.1 log points; Hispanic: raw -25.7, after controls -4.4 log points; Other or multiple: raw -8.1, after controls -3.2 log points. Controls are age, education, hours, weeks, sex, occupation group and industry group.",
+  "section": "Pay by race"
+ },
+ "employment_by_sex_age": {
+  "n": 26,
+  "file": "26_employment_by_sex_age.png",
+  "takeaway": "ages 25-34: women 79.8% against men 84.5%; ages 35-44: women 78.2% against men 85.4%.",
+  "section": "Pay by race"
+ },
+ "pay_by_education": {
+  "n": 27,
+  "file": "27_pay_by_education.png",
+  "takeaway": "Median pay rises at 6 of 6 education steps, from $18.55 (Below high school) to $48.81 (Professional or doctorate). 6 steps are bigger than the sampling range.",
+  "section": "Education, age, occupation"
+ },
+ "age_pay_curve": {
+  "n": 28,
+  "file": "28_age_pay_curve.png",
+  "takeaway": "Median pay peaks around age 46 at $32.54 (90% range $31.07 to $34.01). At the first bin it is $21.87 and at the last bin $27.33.",
+  "section": "Education, age, occupation"
+ },
+ "pay_by_education_sex": {
+  "n": 29,
+  "file": "29_pay_by_education_sex.png",
+  "takeaway": "At the top education group men's median is $3.90 above women's; at the bottom group the difference is $2.60. More schooling lifts both lines, and the dollar gap between them is larger at the top.",
+  "section": "Education, age, occupation"
+ },
+ "variance_explained": {
+  "n": 30,
+  "file": "30_variance_explained.png",
+  "takeaway": "Occupation group alone accounts for 21.2% of the spread in log pay, against 4.2% for the sex-by-race cells. The top grouping is occupation (detailed) at 21.3%. Groupings with many cells (PUMA, detailed occupation) gain a little by chance because a group with few people always looks different from the average.",
+  "section": "Education, age, occupation"
+ },
+ "pay_by_occupation": {
+  "n": 31,
+  "file": "31_pay_by_occupation.png",
+  "takeaway": "Median pay runs from $15.62 (Food preparation and serving) to $43.93 (Architecture and engineering), a factor of 2.8. 3 of 21 neighbouring pairs are separated by more than sampling noise.",
+  "section": "Jobs"
+ },
+ "workers_by_occupation": {
+  "n": 32,
+  "file": "32_workers_by_occupation.png",
+  "takeaway": "The three biggest occupation groups (Management, Office and admin, Health practitioners) hold 32% of the 3.69 million weighted wage workers.",
+  "section": "Jobs"
+ },
+ "occupation_concentration": {
+  "n": 33,
+  "file": "33_occupation_concentration.png",
+  "takeaway": "The 10 biggest detailed occupations hold 20% of wage workers and the 30 biggest hold 40%, so a model can learn the common jobs well and only guesses for the long tail.",
+  "section": "Jobs"
+ },
+ "occupation_education_heatmap": {
+  "n": 34,
+  "file": "34_occupation_education_heatmap.png",
+  "takeaway": "The best-paid cell is Legal with Professional or doctorate at $66.38. 41 of 154 cells have fewer than 30 workers and stay blank.",
+  "section": "Jobs"
+ },
+ "pay_by_industry": {
+  "n": 35,
+  "file": "35_pay_by_industry.png",
+  "takeaway": "Industry medians run from $18.06 (Arts, food, lodging) to $39.05 (Utilities).",
+  "section": "Jobs"
+ },
+ "mode_shares": {
+  "n": 36,
+  "file": "36_mode_shares.png",
+  "takeaway": "76.4% of commuters drive (alone or in a carpool), 90% range 75.9% to 76.8%. The next biggest group is Work from home at 14.0%.",
+  "section": "Commute"
+ },
+ "transit_by_puma": {
+  "n": 37,
+  "file": "37_transit_by_puma.png",
+  "takeaway": "Transit share runs from 0.0% to 30.0% across 95 PUMAs. The spread between PUMAs is 19.1 times what sampling noise alone would create, so places really differ.",
+  "section": "Commute"
+ },
+ "commute_time_by_mode": {
+  "n": 38,
+  "file": "38_commute_time_by_mode.png",
+  "takeaway": "Median one-way time is 10 minutes for Walk or bike and 40 minutes for Public transit.",
+  "section": "Commute"
+ },
+ "commute_time_distribution": {
+  "n": 39,
+  "file": "39_commute_time_distribution.png",
+  "takeaway": "Share with 45 or more minutes one way: Drive alone 16.7% (range 16.2% to 17.1%); Public transit 45.1% (range 41.9% to 48.3%).",
+  "section": "Commute"
+ },
+ "commute_by_pay_fifth": {
+  "n": 40,
+  "file": "40_commute_by_pay_fifth.png",
+  "takeaway": "Mean commute is 25.3 minutes for the lowest-paid fifth and 32.8 minutes for the highest-paid fifth. The ranges are apart.",
+  "section": "Commute"
+ },
+ "wfh_by_education": {
+  "n": 41,
+  "file": "41_wfh_by_education.png",
+  "takeaway": "22.7% of bachelor-degree commuters work from home against 7.7% of high school ones. The ranges are apart.",
+  "section": "Commute"
+ },
+ "wfh_by_occupation": {
+  "n": 42,
+  "file": "42_wfh_by_occupation.png",
+  "takeaway": "Work from home runs from 3.7% (Food preparation and serving) to 41.2% (Computer and math).",
+  "section": "Commute"
+ },
+ "arrival_time": {
+  "n": 43,
+  "file": "43_arrival_time.png",
+  "takeaway": "The busiest half hour is 7:30, with 14.1% of commuters arriving then. This sits in the morning rush as expected, so the reading of the codes looks right.",
+  "section": "Commute"
+ },
+ "puma_transit_vs_commute": {
+  "n": 44,
+  "file": "44_puma_transit_vs_commute.png",
+  "takeaway": "Across 95 PUMAs the correlation between transit share and median commute time is +0.55.",
+  "section": "Commute"
+ },
+ "commute_by_sex": {
+  "n": 45,
+  "file": "45_commute_by_sex.png",
+  "takeaway": "Mean commute is 28.8 minutes for men and 25.2 for women; the ranges are apart.",
+  "section": "Commute"
+ },
+ "target": {
+  "n": 46,
+  "file": "46_target.png",
+  "takeaway": "Raw hourly pay is stretched to the right (skew 4.13); in logs the skew is 0.32. I model the log so a miss of fixed size means the same percentage at low and high pay.",
+  "section": "Model"
+ },
+ "baselines": {
+  "n": 47,
+  "file": "47_baselines.png",
+  "takeaway": "The best one-line rule is 'by education x occupation group' with 0.287 of the spread explained (folds from 0.272 to 0.300). Education alone gives 0.184.",
+  "section": "Model"
+ },
+ "model_comparison": {
+  "n": 48,
+  "file": "48_model_comparison.png",
+  "takeaway": "Boosting explains 0.418 of the spread (sd 0.011 over folds) with a typical miss of 0.371 log points, against 0.287 for the best one-line rule. The gap between the two models is 0.044, larger than the fold-to-fold spread.",
+  "section": "Model"
+ },
+ "weighted_training": {
+  "n": 49,
+  "file": "49_weighted_training.png",
+  "takeaway": "Training with weights gives 0.418 share explained and training without gives 0.431, a difference of -0.013 against a fold spread of 0.011. The difference is bigger than the fold spread.",
+  "section": "Model"
+ },
+ "tuning_grid": {
+  "n": 50,
+  "file": "50_tuning_grid.png",
+  "takeaway": "Best setting on the sample: 31 leaves and learning rate 0.03 with 0.364. The best and worst settings differ by 0.033, more than the fold spread of 0.025, so the setting matters.",
+  "section": "Model"
+ },
+ "ablation_blocks": {
+  "n": 51,
+  "file": "51_ablation_blocks.png",
+  "takeaway": "Removing 'education' costs 0.063, the most of any block. Removing 'place (PUMA)' changes the score by -0.022. 7 of 9 blocks cost less than a typical fold spread (0.018).",
+  "section": "Model"
+ },
+ "blind_vs_aware": {
+  "n": 52,
+  "file": "52_blind_vs_aware.png",
+  "takeaway": "Adding sex and race changes the score by +0.0102. The actual average gap is -15.2 log points; the blind model still predicts -6.3 (41% of it) through occupation, hours and industry, and the aware model predicts -13.5.",
+  "section": "Model"
+ },
+ "leak_canary": {
+  "n": 53,
+  "file": "53_leak_canary.png",
+  "takeaway": "Adding total earnings moves the score from 0.423 to 0.983 (+0.560). The real feature list has no earnings, income or poverty-ratio columns, and its score stays at 0.423.",
+  "section": "Model"
+ },
+ "geography_check": {
+  "n": 54,
+  "file": "54_geography_check.png",
+  "takeaway": "With whole PUMAs held out the score is 0.348 against 0.423 for new households in known areas, a drop of 0.074. The place column is worth keeping when the area has been seen.",
+  "section": "Model"
+ },
+ "learning_curve": {
+  "n": 55,
+  "file": "55_learning_curve.png",
+  "takeaway": "Going from 2,300 to 23,431 training workers moves the score from 0.350 to 0.436; the last step adds +0.005. The curve has flattened, so more rows of this kind add little.",
+  "section": "Model"
+ },
+ "calibration_residuals": {
+  "n": 56,
+  "file": "56_calibration_residuals.png",
+  "takeaway": "Predicted and actual averages stay within 0.046 log points in every decile, the biggest gap at the bottom. The residuals have skew 0.10; the misses are roughly balanced.",
+  "section": "Model"
+ },
+ "residual_vs_prediction": {
+  "n": 57,
+  "file": "57_residual_vs_prediction.png",
+  "takeaway": "Residual spread is 0.44 to 0.62 across prediction slices, and the mean residual runs from -0.02 to +0.04. Spread is larger at the high end.",
+  "section": "Model"
+ },
+ "error_by_occupation_cv": {
+  "n": 58,
+  "file": "58_error_by_occupation_cv.png",
+  "takeaway": "The hardest group is 'Sales' (miss 0.464, range 0.445 to 0.484) and the easiest is 'Architecture and engineering' (0.291). The overall miss is 0.369.",
+  "section": "Model"
+ },
+ "error_by_education_cv": {
+  "n": 59,
+  "file": "59_error_by_education_cv.png",
+  "takeaway": "The miss is 0.404 at education level 0 and 0.451 at level 6. The largest miss is at level 6.",
+  "section": "Model"
+ },
+ "exam_scores": {
+  "n": 60,
+  "file": "60_exam_scores.png",
+  "takeaway": "On the exam the final model explains 0.430 of the spread (90% range 0.408 to 0.452) with a typical miss of 0.362 log points, against 0.293 and 0.409 for 'by education x occupation group'. The ranges do not overlap.",
+  "section": "Final exam"
+ },
+ "exam_gain_bootstrap": {
+  "n": 61,
+  "file": "61_exam_gain_bootstrap.png",
+  "takeaway": "The gain over the one-line rule is 0.137. Household redraws give a 5th to 95th percentile of 0.121 to 0.156; the replicate-weight range is 0.119 to 0.155. The gain stays above zero in the bootstrap.",
+  "section": "Final exam"
+ },
+ "exam_pred_vs_actual": {
+  "n": 62,
+  "file": "62_exam_pred_vs_actual.png",
+  "takeaway": "42% of weighted workers are predicted within 25% of their actual hourly pay. Among the 1% of workers with the largest misses, 62% are under-predicted (actual above predicted). The largest positive residual is 2.69 log points and the largest negative is -2.46.",
+  "section": "Final exam"
+ },
+ "weighted_vs_unweighted_exam": {
+  "n": 63,
+  "file": "63_weighted_vs_unweighted_exam.png",
+  "takeaway": "The typical miss is 0.3622 when counting people as the survey weights say and 0.3554 when counting rows. The difference is 0.0068, against a weighted standard error of 0.0048.",
+  "section": "Final exam"
+ },
+ "fairness_sex": {
+  "n": 64,
+  "file": "64_fairness_sex.png",
+  "takeaway": "Typical miss: men 0.365, women 0.359. Bias (negative means the model guesses too high): men +0.067 (range +0.052 to +0.082), women -0.039 (range -0.058 to -0.020). At least one bias range excludes zero.",
+  "section": "Fairness"
+ },
+ "fairness_sex_gap": {
+  "n": 65,
+  "file": "65_fairness_sex_gap.png",
+  "takeaway": "The bias is -0.106 for women relative to men (range -0.130 to -0.081) and the typical miss differs by -0.006 (range -0.023 to +0.012). At least one range excludes zero, so there is a difference larger than sampling noise.",
+  "section": "Fairness"
+ },
+ "fairness_race": {
+  "n": 66,
+  "file": "66_fairness_race.png",
+  "takeaway": "Typical miss runs from 0.356 to 0.395 across 5 groups. Bias ranges exclude zero for: White. Asian +0.043; Black +0.005; Hispanic +0.004; Other or multiple -0.025; White +0.018.",
+  "section": "Fairness"
+ },
+ "fairness_race_gap": {
+  "n": 67,
+  "file": "67_fairness_race_gap.png",
+  "takeaway": "Asian +0.025 (range -0.029 to +0.079); Black -0.013 (range -0.073 to +0.046); Hispanic -0.014 (range -0.059 to +0.031); Other or multiple -0.043 (range -0.100 to +0.015). Ranges excluding zero: none.",
+  "section": "Fairness"
+ },
+ "fairness_intersection": {
+  "n": 68,
+  "file": "68_fairness_intersection.png",
+  "takeaway": "Across 10 sex-by-race cells with at least 40 exam workers, bias runs from -0.094 (Women | Hispanic) to +0.101 (Men | Hispanic). 4 cells have a range that excludes zero; with 10 cells, about 1.0 would do so by chance alone.",
+  "section": "Fairness"
+ },
+ "calibration_by_sex": {
+  "n": 69,
+  "file": "69_calibration_by_sex.png",
+  "takeaway": "The largest distance from the diagonal is 0.131 log points for men and 0.135 for women, so the model is about equally well calibrated for the two groups.",
+  "section": "Fairness"
+ },
+ "predicted_vs_actual_gap": {
+  "n": 70,
+  "file": "70_predicted_vs_actual_gap.png",
+  "takeaway": "On the exam the actual average gap is -20.8 log points and the model predicts -10.2, which is 49% of the actual gap. The model reproduces part of the gap.",
+  "section": "Fairness"
+ },
+ "errors_by_age": {
+  "n": 71,
+  "file": "71_errors_by_age.png",
+  "takeaway": "The typical miss is 0.336 to 0.377 across age bands. Bias ranges exclude zero for: 25-34.",
+  "section": "Fairness"
+ },
+ "errors_by_education": {
+  "n": 72,
+  "file": "72_errors_by_education.png",
+  "takeaway": "The typical miss runs from 0.339 to 0.435 across education groups; bias (actual minus predicted) runs from -0.010 (Bachelor) to +0.106 (Below high school); negative means the model guesses too high.",
+  "section": "Fairness"
+ },
+ "errors_by_occupation": {
+  "n": 73,
+  "file": "73_errors_by_occupation.png",
+  "takeaway": "Hardest occupation group: Sales (miss 0.502); easiest: Architecture and engineering (0.260). 5 of 21 groups have a bias range that excludes zero.",
+  "section": "Fairness"
+ },
+ "permutation_importance": {
+  "n": 74,
+  "file": "74_permutation_importance.png",
+  "takeaway": "Shuffling 'occupation' raises the typical miss by 0.106, the most of any block; 'education' is next at 0.053. The least important block is 'job type' at +0.005.",
+  "section": "Interpretation"
+ },
+ "shap_summary": {
+  "n": 75,
+  "file": "75_shap_summary.png",
+  "takeaway": "The column with the largest average push is 'occ_group' (0.157 log points on average). Each dot is one worker: colour shows the column value, position shows whether it pushes the prediction up or down.",
+  "section": "Interpretation"
+ },
+ "shap_blocks": {
+  "n": 76,
+  "file": "76_shap_blocks.png",
+  "takeaway": "SHAP ranks 'occupation' first and 'job type' last. The ranking of blocks agrees with permutation importance at Spearman correlation 0.98 over 8 blocks; the top block is the same in the two methods.",
+  "section": "Interpretation"
+ },
+ "shap_dependence": {
+  "n": 77,
+  "file": "77_shap_dependence.png",
+  "takeaway": "The age push is -0.140 on average for people 30 or younger and +0.044 for ages 45 to 55 (log points). Hours show a step near full-time: average push +0.015 at 35 or more hours against -0.106 below.",
+  "section": "Interpretation"
+ },
+ "partial_dependence": {
+  "n": 78,
+  "file": "78_partial_dependence.png",
+  "takeaway": "Predicted pay peaks near age 58 (men $34.20, women $29.77). Each education step raises the prediction: from level 0 to level 6 men go from $25.09 to $39.96 and women from $22.31 to $35.90. A 40-hour week is predicted to pay 0.98 times the hourly pay of a 10-hour week for men.",
+  "section": "Interpretation"
+ },
+ "pdp_age_gap": {
+  "n": 79,
+  "file": "79_pdp_age_gap.png",
+  "takeaway": "With all other columns averaged within each sex, the predicted men-minus-women gap is $2.36 at age 25 and $4.30 at age 64, peaking at $4.48 at age 49. This gap reflects the different job mix and hours of the two groups in the sample, which the model has learned.",
+  "section": "Interpretation"
+ }
+}
