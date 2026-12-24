@@ -1,0 +1,368 @@
+{
+ "volume_per_hour": {
+  "n": 1,
+  "file": "01_volume_per_hour.png",
+  "takeaway": "743 hours, 0 of them empty. The busiest hour is step 19 with 51,352 transactions and the quietest has 2. Grey lines mark day boundaries.",
+  "section": "0. What we have"
+ },
+ "rows_and_fraud_by_type": {
+  "n": 2,
+  "file": "02_rows_and_fraud_by_type.png",
+  "takeaway": "Fraud rows exist in 2 of 5 types (CASH_OUT, TRANSFER) and are exactly zero in PAYMENT, CASH_IN, DEBIT. Those two types hold 43.5% of all rows.",
+  "section": "0. What we have"
+ },
+ "amount_by_type": {
+  "n": 3,
+  "file": "03_amount_by_type.png",
+  "takeaway": "Median amount is 3,049 for DEBIT and 486,308 for TRANSFER, a 159x spread between types. The largest single amount in the file is 92,445,517.",
+  "section": "0. What we have"
+ },
+ "zero_balances_by_type": {
+  "n": 4,
+  "file": "04_zero_balances_by_type.png",
+  "takeaway": "For merchant receivers (PAYMENT, DEBIT rows) the receiver balance is 0 in 100% of rows, so the simulator keeps no merchant balances. For the rest it is a real number, with old_dest at zero in 13% of those rows.",
+  "section": "0. What we have"
+ },
+ "account_repeat_counts": {
+  "n": 5,
+  "file": "05_account_repeat_counts.png",
+  "takeaway": "6,353,307 sender accounts: only 0.15% appear more than once. 2,722,362 receiver accounts: 16.9% appear more than once, and the most active receiver shows up 113 times. A network view is possible on receivers only.",
+  "section": "0. What we have"
+ },
+ "flag_catch": {
+  "n": 6,
+  "file": "06_flag_catch.png",
+  "takeaway": "The flag marks 16 rows. 16 are fraud (precision 100%) but they are 0.19% of the 8,213 frauds, so it misses 99.81%. Among 409,110 transfers above 200,000, 0.004% are flagged, so the flag is not applied to most big transfers.",
+  "section": "0. What we have"
+ },
+ "benford_check": {
+  "n": 7,
+  "file": "07_benford_check.png",
+  "takeaway": "Real money amounts follow Benford's law (digit 1 about 30% of the time). Here digit 1 is 34%; the largest gap over the nine digits is 3.5 points. The pattern is close, so amounts alone do not give the simulation away.",
+  "section": "0. What we have"
+ },
+ "hour_of_day_volume_and_fraud": {
+  "n": 8,
+  "file": "08_hour_of_day_volume_and_fraud.png",
+  "takeaway": "Normal traffic swings a lot across the day (spread 0.85 of its mean, quietest hour 4, busiest 19). Fraud rows swing 0.07. Fraud is flatter than traffic, so its share is highest in the quiet hours.",
+  "section": "0. What we have"
+ },
+ "sample_weight_check": {
+  "n": 9,
+  "file": "09_sample_weight_check.png",
+  "takeaway": "Real in-scope fraud rate is 0.296%. The raw sample shows 5.63% (19.0x too high, because normals were thinned). With weights the sample gives 0.297%, a match to within 0.32%.",
+  "section": "0. What we have"
+ },
+ "scope_proof": {
+  "n": 10,
+  "file": "10_scope_proof.png",
+  "takeaway": "0 of 8,213 fraud rows sit outside TRANSFER, CASH_OUT, so limiting the study to those two types (only 43.5% of the rows) loses 0 frauds. Fraud rate is 0.77% in TRANSFER, 0.18% in CASH_OUT, and the spread is far from even (p=0).",
+  "section": "1. Audit and guesses"
+ },
+ "sender_emptied": {
+  "n": 11,
+  "file": "11_sender_emptied.png",
+  "takeaway": "In 97.6% of fraud rows the amount equals the sender's whole old balance; among normal rows that happens 0.00% of the time. Draining the account is the typical fraud move in this simulator.",
+  "section": "1. Audit and guesses"
+ },
+ "sender_books_gap": {
+  "n": 12,
+  "file": "12_sender_books_gap.png",
+  "takeaway": "Sender books add up in 9.5% of normal rows and 99.5% of fraud rows. Even normal rows often break the sender rule (cash-in rows and rows with a missing old balance explain part of it).",
+  "section": "1. Audit and guesses"
+ },
+ "receiver_books_gap": {
+  "n": 13,
+  "file": "13_receiver_books_gap.png",
+  "takeaway": "Receiver books add up in 77.4% of normal rows and 43.5% of fraud rows. Fraud receivers break the books far more often, a clean signal that a real bank would not have in the same form.",
+  "section": "1. Audit and guesses"
+ },
+ "balance_mismatch_scatter": {
+  "n": 14,
+  "file": "14_balance_mismatch_scatter.png",
+  "takeaway": "Rows where either ledger breaks: 92.4% of normal and 56.7% of fraud. In the picture the fraud points occupy their own corner.",
+  "section": "1. Audit and guesses"
+ },
+ "dest_zero_patterns": {
+  "n": 15,
+  "file": "15_dest_zero_patterns.png",
+  "takeaway": "Highest fraud rate is 97.5% for TRANSFER rows with receiver old=0 / new=0 (4,174 rows). The 'receiver stays at 0' pattern holds 5,782 rows, of which 70.5% are fraud, against 0.15% for the rest.",
+  "section": "1. Audit and guesses"
+ },
+ "fraud_rate_by_hour": {
+  "n": 16,
+  "file": "16_fraud_rate_by_hour.png",
+  "takeaway": "Fraud share is 7.11% in hours 0-5 and 0.18% in hours 8-19, a ratio of 39.4. The peak hour is 5 (57.91%) and the lowest is 19 (0.11%).",
+  "section": "1. Audit and guesses"
+ },
+ "fraud_vs_traffic_per_hour": {
+  "n": 17,
+  "file": "17_fraud_vs_traffic_per_hour.png",
+  "takeaway": "Hourly traffic and hourly fraud have rank correlation 0.18. Traffic varies by 1.63 of its mean, fraud by 0.45. Fraud is injected on its own schedule and does not scale with traffic.",
+  "section": "1. Audit and guesses"
+ },
+ "amount_fraud_vs_normal": {
+  "n": 18,
+  "file": "18_amount_fraud_vs_normal.png",
+  "takeaway": "Median fraud amount is 441,423 against 171,034 for normal rows (2.6x). 289 fraud rows sit within 0.1% of the largest value 10,000,000, a pile-up that looks like a cap in the simulator.",
+  "section": "1. Audit and guesses"
+ },
+ "fraud_rate_by_amount_band": {
+  "n": 19,
+  "file": "19_fraud_rate_by_amount_band.png",
+  "takeaway": "Fraud share is 0.54% in the smallest band and peaks at 6.5% in the >5M band. Every band from 10-100k upward contains fraud.",
+  "section": "1. Audit and guesses"
+ },
+ "receiver_history": {
+  "n": 20,
+  "file": "20_receiver_history.png",
+  "takeaway": "A receiver with no earlier activity appears in 63.3% of fraud rows and 15.1% of normal rows. Median earlier-transaction count is 0 for fraud and 5 for normal. Fraud money does not land on busier accounts; fraud receivers are mostly fresh.",
+  "section": "1. Audit and guesses"
+ },
+ "mule_concentration": {
+  "n": 21,
+  "file": "21_mule_concentration.png",
+  "takeaway": "8,169 receivers took the 8,213 fraud rows. 0.5% of them took more than one, the busiest took 2, and the top 10 receivers hold 0.2% of all fraud. Receivers are nearly one-time, so a mule network is weak here.",
+  "section": "1. Audit and guesses"
+ },
+ "past_fraud_lift": {
+  "n": 22,
+  "file": "22_past_fraud_lift.png",
+  "takeaway": "Rows whose receiver had no confirmed fraud 24+ hours earlier have fraud rate 0.30%; rows whose receiver did have one reach 0.2% (1x). Only 19,822 rows are in those groups, so the lift can only matter for a small set of rows.",
+  "section": "1. Audit and guesses"
+ },
+ "leak_hunt_single_column_auc": {
+  "n": 23,
+  "file": "23_leak_hunt_single_column_auc.png",
+  "takeaway": "3 columns score 0.90 or more on their own (old_orig, err_orig, amount_eq_old), and the best single column is amount_eq_old at 0.988. 1 of them are written after the transaction clears, so a model leaning on them would be answering with information that a live system does not have. Notebook 02 scores models with and without them.",
+  "section": "1. Audit and guesses"
+ },
+ "feature_correlation": {
+  "n": 24,
+  "file": "24_feature_correlation.png",
+  "takeaway": "The label correlates most with amount_eq_old (+0.99). 2 pairs among these 12 columns are above 0.9 in absolute value, for example dest_zero_both with dest_zero_new (+0.94); these carry the same information, so importance splits between them.",
+  "section": "1. Audit and guesses"
+ },
+ "hypothesis_scorecard": {
+  "n": 25,
+  "file": "25_hypothesis_scorecard.png",
+  "takeaway": "7 of 10 guesses were confirmed by the numbers and 3 were rejected (H3, H8, H9). Each line is computed in this notebook, see the printed evidence.",
+  "section": "1. Audit and guesses"
+ },
+ "forward_chaining_folds": {
+  "n": 26,
+  "file": "26_forward_chaining_folds.png",
+  "takeaway": "Each test window holds 1076, 1084 and 1052 frauds (training grows from 3401 to 5561). Every test window starts after its training data ends. The exam period starts at step 601 and is kept out of this notebook.",
+  "section": "2. Models on the development period"
+ },
+ "baseline_floor": {
+  "n": 27,
+  "file": "27_baseline_floor.png",
+  "takeaway": "Real fraud rate in these windows is 0.340%, which is what a coin flip scores (PR 0.003). The file's own flag reaches PR 0.005. The best rule that uses only pre-event columns is 'sender emptied (amount = old balance)' (PR 0.98, recall at budget 0.98); the best of all is 'sender emptied (amount = old balance)' (PR 0.98). Red bars use post-event columns.",
+  "section": "2. Models on the development period"
+ },
+ "careless_vs_time_split": {
+  "n": 28,
+  "file": "28_careless_vs_time_split.png",
+  "takeaway": "The shuffled split gives PR 0.996 and the forward-in-time split gives 0.999 (-0.004). Here the shuffle does not flatter the model much, but the time split stays the rule because it matches use.",
+  "section": "2. Models on the development period"
+ },
+ "feature_ladder": {
+  "n": 29,
+  "file": "29_feature_ladder.png",
+  "takeaway": "PR score goes 0.38 -> 0.96 -> 1.00 -> 1.00 as groups are added. The largest step is at '+ balances' (+0.58). The network group moves it by -0.000, which is within fold noise (0.001).",
+  "section": "2. Models on the development period"
+ },
+ "leak_ablation": {
+  "n": 30,
+  "file": "30_leak_ablation.png",
+  "takeaway": "Everything scores PR 0.999. With only pre-event columns it is 0.999 (-0.000), and with no balance column at all it is 0.468. Dropping post-event columns costs little, so the pre-event model is nearly as good as the full one.",
+  "section": "2. Models on the development period"
+ },
+ "drop_one_group": {
+  "n": 31,
+  "file": "31_drop_one_group.png",
+  "takeaway": "PR score lost by removing a group (positive means lost): 'consistency' +0.070 is the largest; the others are balances +0.001, network -0.000, hour -0.000. Groups that overlap (balances and consistency hold the same facts) hide each other's value, so a small loss does not mean a useless group.",
+  "section": "2. Models on the development period"
+ },
+ "model_comparison": {
+  "n": 32,
+  "file": "32_model_comparison.png",
+  "takeaway": "On pre-event columns the best family is Small tree (4 leaves) (PR 1.000); the four-leaf tree reaches 1.000 and boosted trees 0.999. Gaps of less than one spread (0.000) are within fold noise. Boosted trees do not win on development here; a simpler family does as well or better. All four sit within a few thousandths of each other, which the zero-to-one axis hides.",
+  "section": "2. Models on the development period"
+ },
+ "fold_stability": {
+  "n": 33,
+  "file": "33_fold_stability.png",
+  "takeaway": "The best model in each window is Small tree (4 leaves), Small tree (4 leaves), Small tree (4 leaves). The same family wins every window, so the choice is stable.",
+  "section": "2. Models on the development period"
+ },
+ "tuning_grid": {
+  "n": 34,
+  "file": "34_tuning_grid.png",
+  "takeaway": "Best cell: depth 3, learning rate 0.05, 60 rounds, PR 0.999. The spread across all 12 cells is 0.000, so the dials matter little here.",
+  "section": "2. Models on the development period"
+ },
+ "training_window": {
+  "n": 35,
+  "file": "35_training_window.png",
+  "takeaway": "Scores are all past hours 0.999, last 300 hours 1.000, last 150 hours 1.000. The three differ by about 0.001, so this does not show that recent data is better.",
+  "section": "2. Models on the development period"
+ },
+ "weighted_vs_unweighted": {
+  "n": 36,
+  "file": "36_weighted_vs_unweighted.png",
+  "takeaway": "Same predictions, two ways of counting: PR 1.000 unweighted against 0.999 weighted, and precision in the review slice 1.000 against 0.678. Ignoring weights makes the model look better than it is on real traffic, because normals are scarce in the sample.",
+  "section": "2. Models on the development period"
+ },
+ "normal_share_sensitivity": {
+  "n": 37,
+  "file": "37_normal_share_sensitivity.png",
+  "takeaway": "Training on 1.25%, 2.50% and 5.0% of normal rows gives PR 1.000, 0.999, 0.999 (range 0.000). The score barely moves, so a 5% sample is enough.",
+  "section": "2. Models on the development period"
+ },
+ "rule_list_size_curve": {
+  "n": 38,
+  "file": "38_rule_list_size_curve.png",
+  "takeaway": "A tree with 2 leaves reaches PR 0.980, which is 98% of the best small tree (1.000). Boosted trees reach 0.999, so the readable list gives up 0.020 PR to stay readable.",
+  "section": "2. Models on the development period"
+ },
+ "rule_list_table": {
+  "n": 39,
+  "file": "39_rule_list_table.png",
+  "takeaway": "The 2-leaf rule list on the development period. The sharpest rule ('amount_eq_old = yes') covers 6,476 real rows, of which 100% are fraud, and holds 98% of all fraud. These are in-sample counts for reading; the exam gives honest ones.",
+  "section": "2. Models on the development period"
+ },
+ "budget_curve": {
+  "n": 40,
+  "file": "40_budget_curve.png",
+  "takeaway": "At a 0.5% review budget the pre-event boosted model finds 100% of all fraud, the 2-leaf rule list 98%, and 'bigger amount = riskier' 4%. Rule lists give few distinct scores, so ties are broken at random.",
+  "section": "2. Models on the development period"
+ },
+ "exam_vs_dev_rates": {
+  "n": 41,
+  "file": "41_exam_vs_dev_rates.png",
+  "takeaway": "Fraud rate is 0.243% in development and 3.640% in the exam (14.96x). The exam holds 1,600 sample frauds. The rate moved a lot, so score gaps may partly be drift.",
+  "section": "3. Final exam and interpretation"
+ },
+ "exam_pr_curves": {
+  "n": 42,
+  "file": "42_exam_pr_curves.png",
+  "takeaway": "Exam PR score: Boosted trees, pre-event columns 1.000; Boosted trees, everything 1.000; Boosted trees, no balance column 0.674; Logistic regression, pre-event 0.995; 2-leaf rule list 0.965; file's own flag 0.041; bigger amount = riskier 0.245; sender emptied 0.968. The dotted line is the real fraud rate (3.640%), the score of a coin flip.",
+  "section": "3. Final exam and interpretation"
+ },
+ "exam_intervals": {
+  "n": 43,
+  "file": "43_exam_intervals.png",
+  "takeaway": "Headline model: PR 1.000 with 95% range 0.999 to 1.000; best simple baseline ('sender emptied') 0.968 (range 0.958 to 0.975). The model's lowest plausible score is above the baseline's highest, so the gain is not luck, but the gap is small because one plain rule already finds almost everything in this simulator.",
+  "section": "3. Final exam and interpretation"
+ },
+ "dev_vs_exam": {
+  "n": 44,
+  "file": "44_dev_vs_exam.png",
+  "takeaway": "Exam minus development PR: Boosted trees, pre-event columns +0.000; Boosted trees, everything +0.000; Boosted trees, no balance column +0.206; 2-leaf rule list -0.015. The headline model lands close to its development estimate. PR score depends on how common fraud is, and fraud is far more common in the exam, so gaps between the two periods are partly a change of fraud rate.",
+  "section": "3. Final exam and interpretation"
+ },
+ "exam_budget_curves": {
+  "n": 45,
+  "file": "45_exam_budget_curves.png",
+  "takeaway": "At 0.5% review, recall is 0.14 for the pre-event model, 0.14 with post-event columns added, and 0.14 with no balance column. PR scores: 1.000, 1.000, 0.674. Post-event columns add little on top of the pre-event ones. Fraud is 3.64% of real exam traffic and the budget is 0.5%, so no model can find more than 14% of fraud at this budget; equal recall means every reviewed row was fraud.",
+  "section": "3. Final exam and interpretation"
+ },
+ "confusion_real_scale": {
+  "n": 46,
+  "file": "46_confusion_real_scale.png",
+  "takeaway": "At the development threshold (0.285) the exam alerts on 3.62% of real in-scope rows (1,592 alerts): 1,592 are fraud (precision 100.0%) and 8 frauds are missed (recall 99.5%). Counts are sample rows times weights.",
+  "section": "3. Final exam and interpretation"
+ },
+ "alerts_by_hour": {
+  "n": 47,
+  "file": "47_alerts_by_hour.png",
+  "takeaway": "Average alerts per day: 267, of which 267.2 are real frauds (alerts rounded to whole numbers, frauds to one decimal). The busiest hour is 8:00 with 15 alerts a day. Alerts are spread fairly evenly over the day.",
+  "section": "3. Final exam and interpretation"
+ },
+ "score_separation": {
+  "n": 48,
+  "file": "48_score_separation.png",
+  "takeaway": "100% of exam frauds score above the alert line and 0% sit in the middle (0.2 to 0.8). Fraud scores pile up on the high side.",
+  "section": "3. Final exam and interpretation"
+ },
+ "calibration": {
+  "n": 49,
+  "file": "49_calibration.png",
+  "takeaway": "Across 2 score groups the typical gap between predicted and observed rates is a factor of 1.6 (points on the dashed line mean a perfect match; bubble size is the number of rows). Only 2 groups hold enough rows, because scores pile up at the two ends, so this figure cannot say how good the probabilities are. Use the scores for ranking only.",
+  "section": "3. Final exam and interpretation"
+ },
+ "missed_vs_caught": {
+  "n": 50,
+  "file": "50_missed_vs_caught.png",
+  "takeaway": "8 sample frauds are missed and 1592 caught. Median amount: caught 417,129, missed 0. Missed frauds have 'sender emptied' in 0% of cases against 97% for caught ones. At least half of the missed frauds have an amount of zero (the median missed amount is 0).",
+  "section": "3. Final exam and interpretation"
+ },
+ "false_alert_profile": {
+  "n": 51,
+  "file": "51_false_alert_profile.png",
+  "takeaway": "No sample normal row triggers an alert, so there is no false-alert profile to describe; the figure shows the normal rows only.",
+  "section": "3. Final exam and interpretation"
+ },
+ "exam_by_type": {
+  "n": 52,
+  "file": "52_exam_by_type.png",
+  "takeaway": "PR score by type: TRANSFER 1.000; CASH_OUT 0.998. The model is stronger on TRANSFER.",
+  "section": "3. Final exam and interpretation"
+ },
+ "money_vs_count": {
+  "n": 53,
+  "file": "53_money_vs_count.png",
+  "takeaway": "At a 0.5% budget the model finds 14% of fraud transactions and 18% of fraud money. The frauds ranked first are the bigger ones: they hold a larger share of the money than of the transactions. At this budget the count is limited by the budget itself (fraud is 3.64% of traffic), so judge the two lines by the gap between them.",
+  "section": "3. Final exam and interpretation"
+ },
+ "recall_by_exam_day": {
+  "n": 54,
+  "file": "54_recall_by_exam_day.png",
+  "takeaway": "Daily recall runs from 0.99 to 1.00; the fitted trend is -0.001 per day. There is no clear decay across these days.",
+  "section": "3. Final exam and interpretation"
+ },
+ "permutation_importance": {
+  "n": 55,
+  "file": "55_permutation_importance.png",
+  "takeaway": "Shuffling 'amount_eq_old' costs 0.941 PR, then 'old_orig' 0.028 and 'amount' 0.004. 2 of 13 columns cost more than 0.005. Columns that overlap (for example amount and old_orig) share credit, so each looks smaller than the pair really is.",
+  "section": "3. Final exam and interpretation"
+ },
+ "shap_importance": {
+  "n": 56,
+  "file": "56_shap_importance.png",
+  "takeaway": "On 2000 exam rows (up to 400 frauds plus normals, so frauds weigh more than in real traffic) the biggest average pushes come from 'amount_eq_old', 'old_orig' and 'amount'.",
+  "section": "3. Final exam and interpretation"
+ },
+ "shap_beeswarm": {
+  "n": 57,
+  "file": "57_shap_beeswarm.png",
+  "takeaway": "Each dot is an exam row. For 'amount_eq_old' high values push the score up (correlation of value and push +0.99).",
+  "section": "3. Final exam and interpretation"
+ },
+ "importance_agreement": {
+  "n": 58,
+  "file": "58_importance_agreement.png",
+  "takeaway": "Rank correlation between the two methods is 0.83. They share 4 of their top four columns (amount, amount_eq_old, hour, old_orig). 9 of 13 columns tie at the bottom of the permutation ranking (shuffling them costs nothing), so the middle of the plot compares ties. The two methods tell the same story at the top.",
+  "section": "3. Final exam and interpretation"
+ },
+ "partial_dependence": {
+  "n": 59,
+  "file": "59_partial_dependence.png",
+  "takeaway": "Average model score as one column varies, all else as observed: amount_eq_old: -2.94 at 0 to 6.11 at 1; old_orig: -2.54 at 0 to 3.91 at 5.18e+06; amount: -2.54 at 1.77e+04 to -2.53 at 5.57e+06. Flat stretches mean the model ignores that range.",
+  "section": "3. Final exam and interpretation"
+ },
+ "rule_list_exam": {
+  "n": 60,
+  "file": "60_rule_list_exam.png",
+  "takeaway": "Rules with at least 50% precision on the exam cover 96% of all fraud. The sharpest rule ('amount_eq_old = yes') is 100% fraud over 1,542 real rows. Rule list PR 0.965 against boosted trees 1.000.",
+  "section": "3. Final exam and interpretation"
+ },
+ "final_scoreboard": {
+  "n": 61,
+  "file": "61_final_scoreboard.png",
+  "takeaway": "Best exam PR score: Boosted trees, everything (1.000). Headline pre-event model: PR 1.000 (0.999 to 1.000), recall at the 0.5% budget 0.14. Simple baselines: file's own flag 0.041; bigger amount = riskier 0.245; sender emptied 0.968. The simple rule 'sender emptied' reaches 0.968, so the model's lead over the best plain rule is +0.032 PR.",
+  "section": "3. Final exam and interpretation"
+ }
+}

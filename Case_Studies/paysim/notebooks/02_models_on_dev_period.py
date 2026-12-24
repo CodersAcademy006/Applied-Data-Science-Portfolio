@@ -5,7 +5,7 @@
 #
 # **How the split works.** The month has 743 hours. Hours 1 to 600 are the **development period** used here. Hours 601 to 743 are a sealed **final exam**, opened once in notebook 03. Inside development I use three forward steps: train on hours 1-300, test on 301-400; train on 1-400, test on 401-500; train on 1-500, test on 501-600. The model never sees the future, as in real use.
 #
-# **How scores are counted.** The sample has every fraud and 5% of normal rows. Every score below is **weighted** (a kept normal row counts 20 times), so numbers describe real traffic, not the thinned sample. Two scores are used:
+# **How scores are counted.** The sample has every fraud and 5% of normal rows. Every score below is **weighted** (a kept normal row counts 20 times), so numbers describe real traffic and leave out the thinning of the sample. Two scores are used:
 # * **PR score** (average precision): how well the highest-scored rows are mostly fraud. Higher is better. A random ranking scores about the fraud rate (tiny).
 # * **Recall at budget**: if analysts can look at only the top 0.5% of real transactions, what share of all fraud is inside that slice?
 #
@@ -86,7 +86,7 @@ rep.fig(fig, "careless_vs_time_split", f"The shuffled split gives PR {careless['
 # ## 4. Idea ladder and the leak check
 # **Why (ladder).** Add one group of columns at a time and watch the PR score. A group that adds nothing can be dropped. The groups are `plain` (type, amount, hour), `balances` (the four balance columns), `consistency` (do the books add up, is the sender emptied, is the receiver zero) and `network` (what the receiver did in the past, built from earlier hours only).
 #
-# **Why (leak check).** Next to the ladder I score the same model on `post-event only` columns and on `pre-event only` columns. If the skill vanishes without post-event columns, the model was reading the answer, not predicting it.
+# **Why (leak check).** Next to the ladder I score the same model on `post-event only` columns and on `pre-event only` columns. If the skill vanishes without post-event columns, the model was reading the answer and predicting nothing.
 
 # %%
 with stage("ladder", 600):
@@ -130,7 +130,7 @@ for a, cs in zip(ax, ["pre-event", "everything"]):
     a.bar(mods, [zr[(m_, cs)].pr.mean() for m_ in mods], yerr=[zr[(m_, cs)].pr.std() for m_ in mods], color=BLUE, capsize=3); a.set_title(f"PR score, {cs} columns"); a.tick_params(axis="x", rotation=18); a.set_ylim(0, 1.02)
     for i, m_ in enumerate(mods): a.text(i, zr[(m_, cs)].pr.mean(), f"{zr[(m_, cs)].pr.mean():.2f}", ha="center", va="bottom", fontsize=8)
 bm = max(mods, key=lambda m_: zr[(m_, "pre-event")].pr.mean()); sm_ = zr[("Small tree (4 leaves)", "pre-event")].pr.mean()
-rep.fig(fig, "model_comparison", f"On pre-event columns the best family is {bm} (PR {zr[(bm, 'pre-event')].pr.mean():.3f}); the four-leaf tree reaches {sm_:.3f} and boosted trees {zr[('Boosted trees', 'pre-event')].pr.mean():.3f}. Gaps of less than one spread ({zr[(bm, 'pre-event')].pr.std():.3f}) are within fold noise.", SEC)
+rep.fig(fig, "model_comparison", f"On pre-event columns the best family is {bm} (PR {zr[(bm, 'pre-event')].pr.mean():.3f}); the four-leaf tree reaches {sm_:.3f} and boosted trees {zr[('Boosted trees', 'pre-event')].pr.mean():.3f}. Gaps of less than one spread ({zr[(bm, 'pre-event')].pr.std():.3f}) are within fold noise. " + pick(bm != "Boosted trees", "Boosted trees do not win on development here; a simpler family does as well or better.", "Boosted trees come out on top.") + " All four sit within a few thousandths of each other, which the zero-to-one axis hides.", SEC)
 fig, ax = plt.subplots(figsize=(8, 3.8)); x = [f"{a}-{b}" for a, b in FOLDS]
 for m_, c in zip(mods, [GREY, GREEN, BLUE, RED]): r = zr[(m_, "pre-event")]; ax.plot(r.fold, r.pr, marker="o", label=m_, color=c)
 ax.set_ylabel("PR score"); ax.set_xlabel("test window (steps)"); ax.legend(fontsize=8); ax.set_title("Same ranking of models in every window? (pre-event columns)")
@@ -164,7 +164,7 @@ with stage("window", 600):
     wn = {nm: mcv("Boosted trees", PRE, window=w) for nm, w in [("all past hours", None), ("last 300 hours", 300), ("last 150 hours", 150)]}
 fig, ax = plt.subplots(figsize=(7.5, 3.8)); ax.bar(list(wn), [r.pr.mean() for r in wn.values()], yerr=[r.pr.std() for r in wn.values()], color=BLUE, capsize=3); ax.set_ylabel("PR score"); ax.set_title("Training window")
 best_w = max(wn, key=lambda k: wn[k].pr.mean())
-rep.fig(fig, "training_window", f"Scores are " + ", ".join(f"{k} {r.pr.mean():.3f}" for k, r in wn.items()) + f". The best window is '{best_w}'. " + pick(best_w == "all past hours", "Older data helps (or at least does not hurt), so the exam model trains on everything before it.", "Recent data scores higher, so older rows add little here."), SEC)
+rep.fig(fig, "training_window", f"Scores are " + ", ".join(f"{k} {r.pr.mean():.3f}" for k, r in wn.items()) + f". The best window is '{best_w}'. " + pick(best_w == "all past hours", "Older data helps (or at least does not hurt), so the exam model trains on everything before it.", pick(max(r.pr.mean() for r in wn.values()) - wn["all past hours"].pr.mean() > 2 * max(r.pr.std() for r in wn.values()), "Recent data scores higher by more than the fold noise, so older rows add little here.", "The gap between windows is within the fold noise, so this does not show that recent data is better.")), SEC)
 rep.result("best training window", best_w)
 
 # %% [markdown]
@@ -194,7 +194,7 @@ with stage("rules", 600):
 mp = [rl[k].pr.mean() for k in leaves]; K = next(k for k in leaves if rl[k].pr.mean() >= .95 * max(mp)); bt_pr = mcv("Boosted trees", PRE).pr.mean()
 fig, ax = plt.subplots(figsize=(8, 3.8)); ax.errorbar(leaves, mp, yerr=[rl[k].pr.std() for k in leaves], marker="o", color=BLUE, capsize=3, label="small tree"); ax.axhline(bt_pr, color=RED, ls="--", label="boosted trees (pre-event)"); ax.axvline(K, color=GREY, ls=":")
 ax.set_xlabel("number of leaves (rules)"); ax.set_ylabel("PR score"); ax.legend(); ax.set_title("How small can the rule list be?")
-rep.fig(fig, "rule_list_size_curve", f"A tree with {K} leaves reaches PR {rl[K].pr.mean():.3f}, which is {pct(rl[K].pr.mean() / max(max(mp), 1e-9), 0)} of the best small tree ({max(mp):.3f}). Boosted trees reach {bt_pr:.3f}, so the readable list gives up {bt_pr - rl[K].pr.mean():+.3f} PR to stay readable.", SEC)
+rep.fig(fig, "rule_list_size_curve", f"A tree with {K} leaves reaches PR {rl[K].pr.mean():.3f}, which is {pct(rl[K].pr.mean() / max(max(mp), 1e-9), 0)} of the best small tree ({max(mp):.3f}). Boosted trees reach {bt_pr:.3f}, so the readable list gives up {abs(bt_pr - rl[K].pr.mean()):.3f} PR to stay readable.", SEC)
 rep.result("rule list leaves", K)
 tree = clone(DecisionTreeClassifier(max_leaf_nodes=K, min_samples_leaf=20, random_state=SEED)).fit(dev[READABLE], dev.is_fraud); rt = rule_table(tree, dev, READABLE); rt["precision"] = rt.precision.round(3); rt["share_of_all_fraud"] = rt.share_of_all_fraud.round(3); rt["real_rows"] = rt.real_rows.round(0).astype(int)
 print(rt.to_string(index=False))

@@ -186,7 +186,7 @@ for i, (r_, n) in enumerate(zip(lag.rate, lag.rows)): ax.text(i, r_ * 100, f"n={
 ax.set_title("Lift from the receiver's earlier confirmed frauds")
 base, lift = lag.rate.iloc[0], lag.rate.iloc[1:].max()
 log("H9", "a past fraud on the receiver lifts risk", f"fraud rate {pct(base, 2)} with no earlier fraud vs {pct(lift, 1)} with some ({ratio(lift, base):.0f}x), based on {n_(lag.rows.iloc[1:].sum())} rows", lift > 3 * base and lag.rows.iloc[1:].sum() >= 20)
-rep.fig(fig, "past_fraud_lift", f"Rows whose receiver had no confirmed fraud {D.LABEL_LAG}+ hours earlier have fraud rate {pct(base, 2)}; rows whose receiver did have one reach {pct(lift, 1)} ({ratio(lift, base):.0f}x). Only {n_(lag.rows.iloc[1:].sum())} rows are in those groups, so the lift helps a few cases.", SEC)
+rep.fig(fig, "past_fraud_lift", f"Rows whose receiver had no confirmed fraud {D.LABEL_LAG}+ hours earlier have fraud rate {pct(base, 2)}; rows whose receiver did have one reach {pct(lift, 1)} ({ratio(lift, base):.0f}x). Only {n_(lag.rows.iloc[1:].sum())} rows are in those groups, so the lift can only matter for a small set of rows.", SEC)
 
 # %% [markdown]
 # ## H10. The leak hunt
