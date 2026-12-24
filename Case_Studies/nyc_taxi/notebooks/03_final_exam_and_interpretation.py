@@ -142,7 +142,7 @@ fig, ax = plt.subplots(figsize=(7.5, 8.5))
 sm = Z.choropleth(ax, polys, z30.ae, cmap="YlOrRd", vmin=z30.ae.quantile(.05), vmax=z30.ae.quantile(.95)); fig.colorbar(sm, ax=ax, shrink=.6, label="average miss in minutes, by pickup zone"); ax.set_title("Where the duration model misses most (exam week)")
 wz = z30.ae.idxmax(); bz = z30.ae.idxmin()
 rep.result("worst pickup zone for duration error", zname[wz])
-rep.fig(fig, "map_error", f"Largest average miss: {zname[wz]} ({z30.ae.max():.1f} min over {int(z30.n[wz]):,} trips). Smallest: {zname[bz]} ({z30.ae.min():.1f} min). Zones with under 30 exam trips are grey ({int((zs.n < 30).sum())} of {len(zs)}).", S2)
+rep.fig(fig, "map_error", f"Largest average miss: {zname[wz]} ({z30.ae.max():.1f} min over {int(z30.n[wz]):,} trips). Smallest: {zname[bz]} ({z30.ae.min():.1f} min). Zones with under 30 exam trips are grey ({int((zs.n < 30).sum())} of {len(zs)}). The colour scale stops at the 95th percentile ({z30.ae.quantile(.95):.1f} min), so zones above it all show the darkest red.", S2)
 
 # %%
 fig, ax = plt.subplots(figsize=(7.5, 8.5)); lim = np.nanpercentile(np.abs(z30.sgn), 95)
@@ -215,7 +215,7 @@ ch = ex.groupby("hour").ok.mean(); axs[0].plot(ch.index, ch.values, "o-", color=
 cb = ex.groupby("pu_borough").agg(c=("ok", "mean"), n=("ok", "size")); cb = cb[cb.n >= 100]; se = np.clip(1.96 * np.sqrt(cb.c * (1 - cb.c) / cb.n), 0, None)
 axs[1].bar(cb.index, cb.c, yerr=se, color="#4472c4", capsize=4); axs[1].axhline(.8, color="k", lw=.8); axs[1].set_ylim(0, 1); axs[1].tick_params(axis="x", rotation=20); axs[1].set_title("Coverage by pickup borough")
 dq = pd.qcut(np.exp(EXAM["median model"]), 10, duplicates="drop"); cd = ex.groupby(dq, observed=True).agg(c=("ok", "mean"), w=("w", "mean")); axs[2].plot(range(len(cd)), cd.c, "o-", color="#4472c4"); axs[2].axhline(.8, color="k", lw=.8); axs[2].set_ylim(0, 1); axs[2].set_xlabel("predicted-length decile"); axs[2].set_title("Coverage by predicted length")
-rep.fig(fig, "exam_coverage", f"On the exam week the 10th-to-90th range covers {100*cov:.1f}% of trips (95% range {100*cov_ci[1]:.1f} to {100*cov_ci[2]:.1f}; target 80%) with a mean width of {wid:.1f} minutes. A one-size band would cover {100*covf:.1f}% with width {widf:.1f}. Coverage by hour runs from {100*ch.min():.0f}% to {100*ch.max():.0f}%.", S3)
+rep.fig(fig, "exam_coverage", f"On the exam week the 10th-to-90th range covers {100*cov:.1f}% of trips (95% range {100*cov_ci[1]:.1f} to {100*cov_ci[2]:.1f}; target 80%) with a mean width of {wid:.1f} minutes. A one-size band would cover {100*covf:.1f}% with width {widf:.1f}. Coverage by hour runs from {100*ch.min():.0f}% to {100*ch.max():.0f}%.{' The whole range sits below the 80% target, so the ranges are a little too narrow.' if cov_ci[2] < .8 else ''}", S3)
 
 # %%
 fig, ax = plt.subplots(figsize=(8, 4)); dw = ex.groupby(pd.qcut(ex.act_min, 10, duplicates="drop"), observed=True).agg(w=("w", "mean"), c=("ok", "mean"))
@@ -244,7 +244,7 @@ fig, axs = plt.subplots(1, 2, figsize=(11, 4))
 ks = list(rt); axs[0].bar(ks, [rt[k][0] for k in ks], yerr=[[np.clip(rt[k][0] - rt[k][1], 0, None) for k in ks], [np.clip(rt[k][2] - rt[k][0], 0, None) for k in ks]], color=["#999", "#c0504d", "#4472c4"], capsize=5); axs[0].set_ylabel("average miss in points (95% range)"); axs[0].set_title("Tip share, exam week")
 axs[1].bar(ks, [100 * w2s[k] for k in ks], color=["#999", "#c0504d", "#4472c4"]); axs[1].set_ylabel("% of trips within 2 points"); axs[1].set_title("Close calls")
 for a in axs: a.tick_params(axis="x", rotation=15, labelsize=8)
-rep.fig(fig, "exam_tip", f"Boosted trees miss card tip share by {rt['boosted trees'][0]:.2f} points ({rt['boosted trees'][1]:.2f} to {rt['boosted trees'][2]:.2f}) against {rt['same guess'][0]:.2f} for the same guess; the paired gap is {rd[0]:+.2f} points ({rd[1]:+.2f} to {rd[2]:+.2f}). Within 2 points: {100*w2s['boosted trees']:.0f}% against {100*w2s['same guess']:.0f}%. " + ("The paired range excludes zero." if rd[2] < 0 or rd[1] > 0 else "The paired range includes zero, so any gain over a flat guess is small compared with the noise."), S4)
+rep.fig(fig, "exam_tip", f"Boosted trees miss card tip share by {rt['boosted trees'][0]:.2f} points ({rt['boosted trees'][1]:.2f} to {rt['boosted trees'][2]:.2f}) against {rt['same guess'][0]:.2f} for the same guess; the paired gap is {rd[0]:+.2f} points ({rd[1]:+.2f} to {rd[2]:+.2f}). Within 2 points: {100*w2s['boosted trees']:.0f}% against {100*w2s['same guess']:.0f}%. " + (("The paired range excludes zero, yet the gain is only {:.1f}% of the flat guess, which is negligible in practice.".format(100 * abs(rd[0]) / rt['same guess'][0]) if abs(rd[0]) < .02 * rt['same guess'][0] else "The paired range excludes zero.") if rd[2] < 0 or rd[1] > 0 else "The paired range includes zero, so any gain over a flat guess is small compared with the noise."), S4)
 
 # %%
 bins = pd.qcut(pd.Series(ptip), 10, duplicates="drop"); cal = pd.DataFrame({"p": ptip, "y": yt_}).groupby(bins, observed=True).agg(p=("p", "mean"), y=("y", "mean"), ym=("y", "median"))
@@ -252,7 +252,7 @@ fig, axs = plt.subplots(1, 2, figsize=(11, 4)); lim = [min(cal.p.min(), cal.y.mi
 axs[0].plot(cal.p, cal.y, "o-", color="#4472c4", label="mean actual"); axs[0].plot(cal.p, cal.ym, "s--", color="#ed7d31", label="median actual"); axs[0].plot(lim, lim, "k:", lw=1); axs[0].set_xlabel("mean predicted tip share % (decile)"); axs[0].set_ylabel("actual tip share %"); axs[0].legend(); axs[0].set_title("Reliability of the tip model")
 tb_ = cex.assign(ae=np.abs(yt_ - ptip)).groupby("pu_borough").agg(ae=("ae", "mean"), n=("ae", "size")); tb_ = tb_[tb_.n >= 50]; axs[1].bar(tb_.index, tb_.ae, color="#7030a0"); axs[1].set_ylabel("average miss in points"); axs[1].tick_params(axis="x", rotation=20); axs[1].set_title("Tip miss by pickup borough")
 spread = cal.p.max() - cal.p.min()
-rep.fig(fig, "tip_reliability", (f"Predicted tip share across deciles spans only {spread:.1f} points (from {cal.p.min():.1f}% to {cal.p.max():.1f}%) while actual means span {cal.y.max()-cal.y.min():.1f} points. {'Predictions track the actual means' if abs(np.corrcoef(cal.p, cal.y)[0, 1]) > .7 else 'The deciles do not line up cleanly with actual means'} (correlation of the ten points {np.corrcoef(cal.p, cal.y)[0, 1]:+.2f})." + (" The predicted spread is small next to the real spread of tips (the screen buttons), so the model carries little signal about the next tip." if spread < 2 else "")), S4)
+rep.fig(fig, "tip_reliability", (f"Predicted tip share across deciles spans only {spread:.1f} points (from {cal.p.min():.1f}% to {cal.p.max():.1f}%) while actual means span {cal.y.max()-cal.y.min():.1f} points. {'Predictions track the actual means' if abs(np.corrcoef(cal.p, cal.y)[0, 1]) > .7 else 'The deciles do not line up cleanly with actual means'} (correlation of the ten points {np.corrcoef(cal.p, cal.y)[0, 1]:+.2f})." + (" The predicted spread is small next to the real spread of tips (the screen buttons), so the model carries little signal about the next tip." if spread < 2 else "") + f" Over all exam card trips it averages {np.mean(ptip):.1f}% against an actual mean of {np.mean(yt_):.1f}%: it aims at the typical tip near the 20% button, so it sits above the mean while the median points sit on the line."), S4)
 
 # %% [markdown]
 # ## 5. Exam: fares and what the model adds
@@ -314,7 +314,7 @@ display(pi)
 fig, ax = plt.subplots(figsize=(8, 3.8)); p2 = pi.iloc[::-1]
 ax.barh(p2.feature, p2.loss, xerr=np.clip(p2["std"], 0, None), color="#4472c4", capsize=3); ax.set_xlabel("minutes added to the average miss when the group is shuffled"); ax.set_title("Permutation importance (exam sample, 3 shuffles)")
 rep.result("permutation top group", pi.feature.iloc[0]); rep.result("permutation top group loss min", round(float(pi.loss.iloc[0]), 3))
-rep.fig(fig, "permutation_importance", f"Shuffling '{pi.feature.iloc[0]}' hurts most (+{pi.loss.iloc[0]:.2f} min on the average miss), then '{pi.feature.iloc[1]}' (+{pi.loss.iloc[1]:.2f}). The group with the smallest effect is '{pi.feature.iloc[-1]}' (+{pi.loss.iloc[-1]:.2f}).", S6)
+rep.fig(fig, "permutation_importance", f"Shuffling '{pi.feature.iloc[0]}' hurts most ({pi.loss.iloc[0]:+.2f} min on the average miss), then '{pi.feature.iloc[1]}' ({pi.loss.iloc[1]:+.2f}). The group with the smallest effect is '{pi.feature.iloc[-1]}' ({pi.loss.iloc[-1]:+.2f}).", S6)
 
 # %%
 sh = ex.sample(min(len(ex), 20000), random_state=1); Xh = F.as_model_frame(sh, F.BOOK)
@@ -393,12 +393,14 @@ R = rep.res
 rows = [
     ("Duration, at booking", f"trees {R['duration exam MAE trees at booking']:.2f} min against best simple rule {R['duration exam MAE best at-booking baseline']:.2f} min", "worked" if R["duration exam paired difference high"] < 0 else "unclear"),
     ("Duration, after the ride", f"trees with meter miles {R['duration exam MAE trees after the ride']:.2f} min", "better than booking, but unavailable at booking"),
-    ("Duration range", f"covers {100*R['duration range coverage exam (target 0.80)']:.1f}% of trips (target 80%)", "honest" if abs(R["duration range coverage exam (target 0.80)"] - .8) < .05 else "off target"),
-    ("Tip share (card)", f"trees {R['tip exam MAE points boosted trees']:.2f} points against same guess {R['tip exam MAE points same guess']:.2f}", "worked" if R["tip exam paired high"] < 0 else "little gain"),
-    ("Fare, formula against model", f"formula {R['fare exam MAE $ published meter formula']:.2f} dollars, formula plus trees {R['fare exam MAE $ formula plus trees on the leftover']:.2f}", "model adds value" if R["fare exam paired high"] < 0 else "formula is enough"),
+    ("Duration range", f"covers {100*R['duration range coverage exam (target 0.80)']:.1f}% of trips (target 80%)", ("a little too narrow" if R["duration range coverage exam high"] < .8 else "honest") if abs(R["duration range coverage exam (target 0.80)"] - .8) < .05 else "off target"),
+    ("Tip share (card)", f"trees {R['tip exam MAE points boosted trees']:.2f} points against same guess {R['tip exam MAE points same guess']:.2f}", ("worked" if abs(R["tip exam paired difference trees minus same guess"]) >= .03 * R["tip exam MAE points same guess"] else "gain too small to matter") if R["tip exam paired high"] < 0 else "little gain"),
+    ("Fare, formula against model", f"formula {R['fare exam MAE $ published meter formula']:.2f} dollars, refit line {R['fare exam MAE $ refitted line (base, mile, minute)']:.2f}, formula plus trees {R['fare exam MAE $ formula plus trees on the leftover']:.2f}", (f"model adds value; a refit line gets {100 * (R['fare exam MAE $ published meter formula'] - R['fare exam MAE $ refitted line (base, mile, minute)']) / (R['fare exam MAE $ published meter formula'] - R['fare exam MAE $ formula plus trees on the leftover']):.0f}% of that gain") if R["fare exam paired high"] < 0 else "formula is enough"),
 ]
 summ = pd.DataFrame(rows, columns=["target", "exam result", "verdict"]); display(summ)
-fig, ax = plt.subplots(figsize=(11, 3.2)); ax.axis("off")
-tab = ax.table(cellText=summ.values.tolist(), colLabels=list(summ.columns), loc="center", cellLoc="left", colWidths=[.2, .55, .25]); tab.auto_set_font_size(False); tab.set_fontsize(8.5); tab.scale(1, 2)
+fig, ax = plt.subplots(figsize=(11, 4.6)); ax.axis("off")
+import textwrap
+cells = [[textwrap.fill(str(c), w) for c, w in zip(r_, (22, 46, 30))] for r_ in summ.values.tolist()]
+tab = ax.table(cellText=cells, colLabels=list(summ.columns), loc="center", cellLoc="left", colWidths=[.2, .45, .35]); tab.auto_set_font_size(False); tab.set_fontsize(8.5); tab.scale(1, 3.4)
 rep.fig(fig, "summary_table", "Exam-week results in one table: " + "; ".join(f"{a}: {c}" for a, b, c in rows) + ".", S7)
 print("figures:", rep.count())

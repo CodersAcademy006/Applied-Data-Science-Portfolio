@@ -91,7 +91,7 @@ for i, v in enumerate(steps["removed here"][::-1]): ax.text(v, i, f" {v:,}", va=
 ax.set_xscale("symlog"); ax.set_xlabel("rows removed at this step (symlog scale)"); ax.set_title(f"Waterfall: {len(raw):,} rows in, {len(clean):,} out")
 rep.result("rows before cleaning", len(raw)); rep.result("rows after cleaning", len(clean)); rep.result("share removed %", round(100 * (1 - len(clean) / len(raw)), 2))
 first = steps.sort_values("removed here", ascending=False).iloc[0]
-rep.fig(fig, "waterfall", f"{100*(1-len(clean)/len(raw)):.1f}% of rows are removed ({len(raw)-len(clean):,} of {len(raw):,}). The largest single step is '{first.rule}' ({first['removed here']:,}). The rule 'total does not add up' is flagged but its rows stay, because only the money column is wrong and the trip is real.", SEC1)
+rep.fig(fig, "waterfall", f"{100*(1-len(clean)/len(raw)):.1f}% of rows are removed ({len(raw)-len(clean):,} of {len(raw):,}). The largest single step is '{first.rule}' ({first['removed here']:,}); steps are counted in order, so earlier steps already took the rows that also fail this rule, which would remove {int(log.loc[first.name, 'rows failing alone or overlapping']):,} rows on its own. The rule 'total does not add up' is flagged but its rows stay, because only the money column is wrong and the trip is real.", SEC1)
 
 # %%
 fig, axs = plt.subplots(1, 3, figsize=(14, 3.8))
@@ -113,7 +113,7 @@ axs[0].hist(np.log10(clean.dur_min), bins=np.linspace(-2, 3.2, 100), color="#447
 axs[0].set_xlabel("log10 of trip minutes (1 = 10 min, 2 = 100 min)"); axs[0].set_yscale("log"); axs[0].legend(); axs[0].set_title("Trip minutes")
 axs[1].hist(raw.fare_amount.clip(-20, 120), bins=140, color="#c0504d", alpha=.6, label="before"); axs[1].hist(clean.fare_amount.clip(-20, 120), bins=140, color="#4472c4", alpha=.7, label="after")
 axs[1].set_yscale("log"); axs[1].set_xlabel("fare dollars (clipped)"); axs[1].legend(); axs[1].set_title("Metered fare")
-rep.fig(fig, "before_after", f"After cleaning, trip minutes run from {clean.dur_min.min():.1f} to {clean.dur_min.max():.0f} and fares from ${clean.fare_amount.min():.2f} to ${clean.fare_amount.max():.0f}. The tails that remain are long but plausible (the 99th percentile is {clean.dur_min.quantile(.99):.0f} minutes).", SEC1)
+rep.fig(fig, "before_after", f"After cleaning, trip minutes run from {clean.dur_min.min():.1f} to {clean.dur_min.max():.0f} and fares from ${clean.fare_amount.min():.2f} to ${clean.fare_amount.max():.0f}. The tails that remain are long (the 99th percentile is {clean.dur_min.quantile(.99):.0f} minutes). The right panel clips fares at $120; {int((clean.fare_amount > 120).sum()):,} cleaned trips pay more than that and were kept because no rule calls a high fare impossible, so check them before using fares for money decisions.", SEC1)
 clean.to_parquet(D.CLEAN); print("saved", D.CLEAN.name, len(clean))
 
 # %% [markdown]
@@ -224,7 +224,7 @@ fig, ax = plt.subplots(figsize=(7.5, 8.5))
 sm = Z.choropleth(ax, polys, tz30, cmap="PuBu", vmin=tz30.quantile(.05), vmax=tz30.quantile(.95)); fig.colorbar(sm, ax=ax, shrink=.6, label="median tip share, card trips")
 ax.set_title("Median tip share by pickup zone (card payers)")
 hi_z, lo_z = tz30.idxmax(), tz30.idxmin()
-rep.fig(fig, "map_tip", f"Median card tip share runs from {100*tz30.min():.1f}% ({zname[lo_z]}) to {100*tz30.max():.1f}% ({zname[hi_z]}), a spread of {100*(tz30.max()-tz30.min()):.1f} percentage points across zones. {100*float((tz30.sub(.20).abs() < .01).mean()):.0f}% of zones have a median within one point of the 20% button.", SEC2)
+rep.fig(fig, "map_tip", f"Median card tip share runs from {100*tz30.min():.1f}% ({zname[lo_z]}) to {100*tz30.max():.1f}% ({zname[hi_z]}), a spread of {100*(tz30.max()-tz30.min()):.1f} percentage points across the {len(tz30)} zones with at least 30 card trips. The colour scale only covers the 5th to 95th percentile ({100*tz30.quantile(.05):.1f}% to {100*tz30.quantile(.95):.1f}%), so the map looks almost one colour: most riders press the 20% button in every zone. {100*float((tz30.sub(.20).abs() < .01).mean()):.0f}% of zones have a median within one point of the 20% button.", SEC2)
 
 # %%
 bo = [b for b in Z.BOROUGHS if (d.pu_borough == b).any()]
@@ -353,15 +353,15 @@ rep.fig(fig, "formula_residual", f"For metered city trips the published formula 
 # %%
 fig, axs = plt.subplots(1, 3, figsize=(14, 3.9))
 pp = d.groupby("pay").agg(any_tip=("tip_amount", lambda s: (s > 0).mean() * 100), n=("pay", "size")); pp = pp[pp.n >= 30].sort_values("n", ascending=False)
-axs[0].bar(pp.index, pp.any_tip, color="#7030a0"); axs[0].set_ylabel("% of trips with a tip above $0"); axs[0].set_title("Any tip, by payment type"); axs[0].tick_params(axis="x", rotation=30)
+axs[0].bar(pp.index, pp.any_tip, color="#7030a0"); [axs[0].text(i, v, f"{v:.0f}%", ha="center", va="bottom", fontsize=8) for i, v in enumerate(pp.any_tip)]; axs[0].set_ylabel("% of trips with a tip above $0"); axs[0].set_title("Any tip, by payment type"); axs[0].tick_params(axis="x", rotation=30)
 allm = d.dropna(subset=["tip_share"]); allm = allm[allm.tip_share < 1]
 naive, honest = allm.tip_share.mean() * 100, allm[allm.payment_type == 1].tip_share.mean() * 100
 axs[1].bar(["all payment types", "card payers only"], [naive, honest], color=["#c0504d", "#70ad47"]); axs[1].set_ylabel("mean tip share %"); axs[1].set_title("Mean tip share")
 for i, v in enumerate([naive, honest]): axs[1].text(i, v, f"{v:.1f}%", ha="center", va="bottom")
 bp = allm.groupby("pay").tip_share.mean() * 100
-axs[2].bar(bp.index, bp.values, color="#4472c4"); axs[2].tick_params(axis="x", rotation=30); axs[2].set_title("Mean tip share by payment type"); axs[2].set_ylabel("%")
+axs[2].bar(bp.index, bp.values, color="#4472c4"); [axs[2].text(i, v, f"{v:.1f}%", ha="center", va="bottom", fontsize=8) for i, v in enumerate(bp.values)]; axs[2].tick_params(axis="x", rotation=30); axs[2].set_title("Mean tip share by payment type"); axs[2].set_ylabel("%")
 rep.result("mean tip share all payers %", round(naive, 2)); rep.result("mean tip share card payers %", round(honest, 2))
-rep.fig(fig, "cash_trap", f"Averaging tips over every trip gives {naive:.1f}%; card payers alone give {honest:.1f}%. The gap of {honest-naive:.1f} points is the cash trap: the meter does not see cash tips, so cash rows show a tip of zero ({100*tc:.1f}% have any tip). The tip model uses card trips only.", SEC5)
+rep.fig(fig, "cash_trap", f"Averaging tips over every trip gives {naive:.2f}%; card payers alone give {honest:.2f}%. The gap of {honest-naive:.2f} points is the cash trap: the meter does not see cash tips, so cash rows show a tip of zero ({100*tc:.1f}% have any tip). The tip model uses card trips only.", SEC5)
 
 # %%
 fig, ax = plt.subplots(figsize=(10, 4))
