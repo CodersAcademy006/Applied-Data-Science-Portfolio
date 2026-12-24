@@ -143,3 +143,14 @@ def pdp(predict, X, col, grid):
     for v in grid:
         Z = X.copy(); Z[col] = v; out.append(float(np.mean(predict(Z))))
     return np.array(out)
+
+
+def ladder_cv(t, k=3):
+    """Every rung on k folds grouped by user. Returns (per-fold scores, out-of-fold probability per rung, folds)."""
+    t = t.reset_index(drop=True); folds = group_folds(t.user.to_numpy(), k); F = hand_features(t.text)
+    rows, oof = [], {r: np.zeros(len(t)) for r in LADDER}
+    for i, (a, b) in enumerate(folds):
+        tr, te = t.iloc[a], t.iloc[b]; out = run_ladder(tr, te, F.iloc[a], F.iloc[b])
+        for r, p in out.items():
+            oof[r][b] = p; rows.append({"fold": i, "rung": r, "majority": float(max(te.y.mean(), 1 - te.y.mean())), **scores(te.y, p)})
+    return pd.DataFrame(rows), oof, folds

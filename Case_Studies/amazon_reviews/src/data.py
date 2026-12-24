@@ -1,5 +1,6 @@
 """Load, audit, clean and split the Amazon Fine Food Reviews table. Every cleaning rule logs how many rows it touches."""
 import os
+from types import SimpleNamespace
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -42,7 +43,7 @@ def audit(df):
     }
 
 
-def clean(df, dedup=True):
+def clean(df, dedup=True, now=None):
     """Returns (cleaned table, log of rows touched). dedup=False keeps repeat copies (used to measure their leak)."""
     log = []
     d = add_dates(df) if "date" not in df else df.copy()
@@ -55,7 +56,7 @@ def clean(df, dedup=True):
     d["text"] = d.text.str.replace(r"<[^>]+>", " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
     log.append(("html tags replaced by a space", int(html.sum())))
     d["helpful_share"] = np.where(d.h_den >= MIN_VOTES, d.h_num / d.h_den, np.nan)
-    d["age_days"] = (d.date.max() - d.date).dt.days
+    d["age_days"] = ((now if now is not None else d.date.max()) - d.date).dt.days
     return d.reset_index(drop=True), pd.DataFrame(log, columns=["rule", "rows"])
 
 
@@ -72,9 +73,9 @@ def sentiment(df):
     return d.reset_index(drop=True)
 
 
-def dev_exam(df, months=12):
+def dev_exam(df, months=12, now=None):
     """Final exam = the last `months` of data, from users who never reviewed earlier. Dev = everything before."""
-    cut = df.date.max() - pd.DateOffset(months=months)
+    cut = (now if now is not None else df.date.max()) - pd.DateOffset(months=months)
     dev = df[df.date < cut]
     late = df[(df.date >= cut) & ~df.user.isin(set(dev.user))]
     return dev.reset_index(drop=True), late.reset_index(drop=True), cut
@@ -99,3 +100,18 @@ def make_splits(d, n_train=None, n_test=None, seed=42, test_frac=.2):
         if len(b) == 0 or len(a) == 0: print(f"split '{k_}' is empty on this table, skipped"); continue
         a = np.sort(r.choice(a, min(n_train, len(a)), replace=False)); b = np.sort(r.choice(b, min(n_test, len(b)), replace=False)); out[k_] = (a, b)
     return out
+
+
+TUNE_N = int(os.environ.get("AMAZON_TUNE_N", "24000"))     # rows used for model tuning (3-fold, grouped by user)
+
+
+def tables(raw):
+    """Every table the notebooks need, built the same way in notebooks 01-03. The exam tables exist here but notebook 02 never touches them."""
+    now = raw.date.max()
+    d, log = clean(pool(raw), now=now)
+    dev, exam, cut = dev_exam(d, now=now)
+    s_dev, s_exam = sentiment(dev), sentiment(exam)
+    tune = pool(s_dev, min(1.0, TUNE_N / max(len(s_dev), 1))).reset_index(drop=True)
+    hv, _ = clean(raw[raw.h_den >= MIN_VOTES], now=now); hv = hv[hv.helpful_share.notna()]
+    hv_dev, hv_exam, _ = dev_exam(hv, now=now)
+    return SimpleNamespace(now=now, d=d, log=log, dev=dev, exam=exam, cut=cut, s_dev=s_dev, s_exam=s_exam, tune=tune, hv_dev=hv_dev.reset_index(drop=True), hv_exam=hv_exam.reset_index(drop=True))

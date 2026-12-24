@@ -47,3 +47,14 @@ def test_tools():
     folds = group_folds(["u1", "u1", "u2", "u3", "u4", "u4"], 3)
     for tr, te in folds: assert not {["u1", "u1", "u2", "u3", "u4", "u4"][i] for i in tr} & {["u1", "u1", "u2", "u3", "u4", "u4"][i] for i in te}
     assert rule_p(pd.Series(["I love this great stuff", "terrible awful"]))[1].tolist() == [2, -2]
+
+
+def test_tables_and_ladder_cv():
+    from data import tables, add_dates
+    from models import ladder_cv
+    raw = add_dates(make(8000, seed=2)); t = tables(raw)
+    assert not set(t.dev.user) & set(t.exam.user) and t.dev.date.max() < t.cut and len(t.tune) > 500
+    assert t.hv_dev.helpful_share.between(0, 1).all()
+    res, oof, folds = ladder_cv(t.tune.head(2500))
+    assert res.fold.nunique() == 3 and set(res.rung) == set(oof)
+    assert res[res.rung == "Logistic regression (tf-idf)"].auc.mean() > .75
