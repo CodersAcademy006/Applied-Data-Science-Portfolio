@@ -18,6 +18,8 @@
 # * **Partial autocorrelation (PACF)**: the same, after removing what shorter lags already explain.
 # * **kWh**: kilowatt-hours, the energy a home uses; a day's total is what a bill counts.
 #
+# **Scope.** This part describes every measured day, including the last 180 that part 3 keeps sealed for the final exam. It only describes. No model setting, feature or threshold used later comes from these pictures; part 2 chooses everything on the development days alone.
+#
 # For the pictures that need an unbroken line (decomposition, autocorrelation) I fill the unknown days by straight-line interpolation. That filled copy is only used for those descriptive pictures. Tests and models use the real series with NaN left in.
 
 # %%
