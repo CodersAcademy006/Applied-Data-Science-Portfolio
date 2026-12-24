@@ -78,7 +78,7 @@ verdict("boosted trees clearly beat a plain logistic regression.", lgb_["PR-AUC"
 met = [("roc_auc", "ROC-AUC"), ("pr_auc", "PR-AUC"), ("recall_at_prec20", "recall at precision 0.20"), ("recall_top10", "recall in riskiest 10%")]
 fig, ax = plt.subplots(1, 4, figsize=(15, 3.8)); nm = [n for n in tab.index if n != "Guess the base rate"]
 for a, (c, t) in zip(ax, met):
-    v = [M(res[n], c) for n in nm]; a.bar(range(len(nm)), v, yerr=[S(res[n], c) for n in nm], color=C1, capsize=2); a.set_xticks(range(len(nm))); a.set_xticklabels([n.replace(" ", "\n", 1) for n in nm], fontsize=7); a.set_title(t, fontsize=10)
+    v = [M(res[n], c) for n in nm]; a.bar(range(len(nm)), v, yerr=[S(res[n], c) for n in nm], color=C1, capsize=2); a.set_xticks(range(len(nm))); a.set_xticklabels(nm, fontsize=7, rotation=35, ha="right"); a.set_title(t, fontsize=10); a.set_ylim(0, max(v) * 1.25)
     for i, x in enumerate(v): a.text(i, x, f"{x:.2f}", ha="center", va="bottom", fontsize=8)
 rep.fig(fig, "metrics_panel", f"LightGBM: ROC-AUC {M(res['LightGBM'],'roc_auc'):.3f}, recall at precision 0.20 is {M(res['LightGBM'],'recall_at_prec20'):.3f}, recall in the riskiest 10% is {M(res['LightGBM'],'recall_top10'):.3f} (a random 10% would catch 0.100). The four views rank the models in {'the same order' if all(tab[c].idxmax()==tab['PR-AUC'].idxmax() for c in ['ROC-AUC','recall@prec 0.20','recall top 10%']) else 'a slightly different order'}.", "4. Split and baselines")
 rep.result("CV recall in riskiest 10%, LightGBM default", M(res["LightGBM"], "recall_top10"))
@@ -125,7 +125,7 @@ for a, c, t in zip(ax, ["pr_auc", "roc_auc"], ["PR-AUC", "ROC-AUC"]):
     for j, (n, dd) in enumerate(leak.items()):
         for h, (sp, r) in enumerate(dd.items()): a.bar(j + (h - .5) * w, M(r, c), w, yerr=S(r, c), color=[RED, C1][h], capsize=3, label=sp if j == 0 else None); a.text(j + (h - .5) * w, M(r, c) + S(r, c), f"{M(r, c):.3f}", ha="center", va="bottom", fontsize=8)
     a.set_xticks([0, 1]); a.set_xticklabels(list(leak)); a.set_title(t); a.set_ylim(0 if c == "pr_auc" else .5, None)
-ax[0].legend(fontsize=8)
+ax[0].set_ylim(0, ax[0].get_ylim()[1] * 1.25); ax[0].legend(fontsize=8, loc="upper center", ncol=2)
 fl = leak["flexible (63 leaves)"]; ca = leak["cautious (8 leaves)"]
 rep.fig(fig, "leak_row_vs_patient", f"Splitting by row, with no patient grouping, moves the PR-AUC of the flexible model from {M(fl['by patient']):.3f} to {M(fl['by row (leaky)']):.3f} ({M(fl['by row (leaky)'])-M(fl['by patient']):+.3f}) and the cautious one from {M(ca['by patient']):.3f} to {M(ca['by row (leaky)']):.3f} ({M(ca['by row (leaky)'])-M(ca['by patient']):+.3f}). Same data, same model; only the split changed.", "5. Experiments")
 verdict("a row split flatters the flexible model more than the cautious one.", (M(fl["by row (leaky)"]) - M(fl["by patient"])) > (M(ca["by row (leaky)"]) - M(ca["by patient"])), f"Inflation is {M(fl['by row (leaky)'])-M(fl['by patient']):+.4f} for flexible and {M(ca['by row (leaky)'])-M(ca['by patient']):+.4f} for cautious.")

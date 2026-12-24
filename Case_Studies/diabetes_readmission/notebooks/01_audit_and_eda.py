@@ -38,7 +38,7 @@ kind = np.where(raw.discharge_disposition_id.isin(EXPIRED), "died", np.where(raw
 tab = pd.crosstab(kind, raw.readmitted, normalize="index").mul(100).reindex(["died", "hospice", "everyone else"])[["<30", ">30", "NO"]]
 cnt = pd.Series(kind).value_counts()
 print(tab.round(1).assign(stays=cnt.reindex(tab.index)))
-fig, ax = plt.subplots(figsize=(8, 3.4)); tab.plot.barh(stacked=True, ax=ax, color=[RED, C1, C2]); ax.set_xlabel("% of stays"); ax.set_ylabel(""); ax.legend(title="readmitted", loc="lower right"); ax.invert_yaxis()
+fig, ax = plt.subplots(figsize=(8, 3.4)); tab.plot.barh(stacked=True, ax=ax, color=[RED, C1, C2]); ax.set_xlabel("% of stays"); ax.set_ylabel(""); ax.legend(title="readmitted", loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False); ax.invert_yaxis()
 died_ret = tab.loc["died", "<30"] + tab.loc["died", ">30"]; hos_30 = tab.loc["hospice", "<30"]
 rep.fig(fig, "ended_stays_labels", f"Among {cnt['died']:,} stays that ended in death, {tab.loc['died','NO']:.0f}% are labelled 'NO' and {tab.loc['died','<30']:.1f}% are labelled as returning within 30 days. Among {cnt['hospice']:,} hospice stays, {hos_30:.1f}% carry a '<30' label against {tab.loc['everyone else','<30']:.1f}% for everyone else.", "1. Cleaning and the target")
 verdict("a patient who died should never be labelled as a readmission.", died_ret < 1, f"{tab.loc['died','<30']:.1f}% of the stays that ended in death carry '<30' and {tab.loc['died','>30']:.1f}% carry '>30'. " + ("A dead patient cannot return, so these few labels are record errors and the rows have to go." if died_ret >= 1 else "The labels are consistent, yet the rows are still useless because death says nothing about care."))
@@ -220,7 +220,7 @@ rep.fig(fig, "n_drugs_rate", f"Return rate by how many of the 23 diabetes drugs 
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True); tg = rate_by(f, "gender"); tr = rate_by(f, "race").sort_values("rate", ascending=False)
-rate_bars(ax[0], tg, base, "gender"); rate_bars(ax[1], tr, base, "race (as recorded)"); ax[1].set_ylabel(""); plt.setp(ax[1].get_xticklabels(), rotation=15)
+rate_bars(ax[0], tg, base, "gender"); rate_bars(ax[1], tr, base, "race (as recorded)"); ax[1].set_ylabel(""); plt.setp(ax[1].get_xticklabels(), rotation=25, ha="right")
 rep.fig(fig, "gender_race_rate", f"Return rate by gender: {100*tg.rate.iloc[0]:.1f}% ({tg.index[0]}) vs {100*tg.rate.iloc[1]:.1f}% ({tg.index[1]}). By race it runs from {100*tr.rate.iloc[-1]:.1f}% ({tr.index[-1]}, n={tr.n.iloc[-1]:,}) to {100*tr.rate.iloc[0]:.1f}% ({tr.index[0]}, n={tr.n.iloc[0]:,}); the smaller groups have wide whiskers.", "2. What goes with a return")
 
 # %%
@@ -289,7 +289,7 @@ verdict("earlier inpatient stays stay important after adjusting for everything e
 # %%
 rule = (f.number_inpatient >= 1); prec = f.y[rule].mean(); rec = f.y[rule].sum() / f.y.sum(); share = rule.mean()
 fig, ax = plt.subplots(figsize=(7, 3.8)); bars = [100 * share, 100 * prec, 100 * rec, 100 * base]
-ax.bar(["share of stays\nflagged", "precision\n(flagged who return)", "recall\n(returners flagged)", "overall rate"], bars, color=[C2, RED, C1, "gray"]); ax.set_ylabel("%")
+ax.bar(["share of stays\nflagged", "precision\n(flagged who\nreturn)", "recall\n(returners\nflagged)", "overall rate"], bars, color=[C2, RED, C1, "gray"]); ax.set_ylabel("%")
 for i, v in enumerate(bars): ax.text(i, v, f"{v:.1f}%", ha="center", va="bottom")
 rep.fig(fig, "one_line_rule", f"The rule 'any inpatient stay last year' flags {100*share:.1f}% of stays, {100*prec:.1f}% of them return (the overall rate is {100*base:.1f}%, so {prec/base:.1f} times as many) and it catches {100*rec:.1f}% of all returners.", "3. Putting it together")
 rep.result("one-line rule precision (%)", 100 * prec); rep.result("one-line rule recall (%)", 100 * rec)

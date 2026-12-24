@@ -156,10 +156,10 @@ def subgroup(col, order=None, min_n=100):
     return pd.DataFrame(rows).set_index("group"), skipped
 def sub_fig(t, title):
     fig, ax = plt.subplots(1, 3, figsize=(14, 3.9)); x = np.arange(len(t)); w_ = .38
-    ax[0].bar(x - w_ / 2, 100 * t.obs, w_, color=C1, label="observed"); ax[0].bar(x + w_ / 2, 100 * t.pred, w_, color=RED, label="predicted (Platt)"); ax[0].set_ylabel("return rate (%)"); ax[0].legend(fontsize=8); ax[0].set_title("A. observed vs predicted", fontsize=10)
+    ax[0].bar(x - w_ / 2, 100 * t.obs, w_, color=C1, label="observed"); ax[0].bar(x + w_ / 2, 100 * t.pred, w_, color=RED, label="predicted (Platt)"); ax[0].set_ylabel("return rate (%)"); ax[0].set_ylim(0, ax[0].get_ylim()[1] * 1.25); ax[0].legend(fontsize=7, ncol=2, loc="upper center"); ax[0].set_title("A. observed vs predicted", fontsize=10)
     ax[1].errorbar(x - .1, t.pr, yerr=[t.pr - t.pr_lo, t.pr_hi - t.pr], fmt="o", c=RED, capsize=3, label="PR-AUC"); ax[1].errorbar(x + .1, t.roc, yerr=[t.roc - t.roc_lo, t.roc_hi - t.roc], fmt="s", c=C1, capsize=3, label="ROC-AUC"); ax[1].axhline(.5, c="gray", ls=":"); ax[1].set_title("B. ranking quality (95% range)", fontsize=10); ax[1].legend(fontsize=8)
     ax[2].bar(x - w_ / 2, 100 * t.flagged, w_, color=C2, label="share of group flagged"); ax[2].bar(x + w_ / 2, 100 * t.recall, w_, yerr=[100 * (t.recall - t.rec_lo), 100 * (t.rec_hi - t.recall)], color=RED, capsize=3, label="recall (returners caught)"); ax[2].set_ylabel("%"); ax[2].set_ylim(0, 135 * max(t.rec_hi.max(), t.flagged.max())); ax[2].legend(fontsize=8, loc="upper left"); ax[2].set_title("C. at the fixed threshold", fontsize=10)
-    for a in ax: a.set_xticks(x); a.set_xticklabels([f"{i}\n(n={n:,})" for i, n in zip(t.index, t.n)], fontsize=8)
+    for a in ax: a.set_xticks(x); a.set_xticklabels([f"{i}\n(n={n:,})" for i, n in zip(t.index, t.n)], fontsize=8, rotation=35, ha="right")  # long group names (race) overlapped when flat
     return fig
 ta, sa = subgroup("age_grp", ["under 40", "40-49", "50-59", "60-69", "70-79", "80+"]); ta.round(3)
 
@@ -181,7 +181,11 @@ verdict("the model catches returners about equally often for men and women.", ga
 # %%
 al = pd.concat([ta.assign(kind="age"), tr_.assign(kind="race"), tg.assign(kind="gender")]).reset_index().assign(lab=lambda d: d.kind + ": " + d.group.astype(str))
 fig, ax = plt.subplots(figsize=(8, 6.5)); sc = ax.scatter(100 * al.flagged, 100 * al.recall, s=np.clip(al.n / 15, 20, 500), c=al.kind.map({"age": C1, "race": RED, "gender": "#7a9e5b"}), alpha=.75, edgecolor="k")
-for _, r in al.iterrows(): ax.annotate(r.lab, (100 * r.flagged, 100 * r.recall), fontsize=7, xytext=(4, 3), textcoords="offset points")
+# most groups sit in one tight cluster, so only the groups furthest from the middle (plus the highest and lowest flag share) get a name; the colours say the kind
+far = (((al.flagged - al.flagged.median()) / al.flagged.std()) ** 2 + ((al.recall - al.recall.median()) / al.recall.std()) ** 2).nlargest(7).index.union([al.flagged.idxmax(), al.flagged.idxmin()])
+for j_, (k_, r) in enumerate(al.loc[far].iterrows()): ax.annotate(r.lab, (100 * r.flagged, 100 * r.recall), fontsize=8, xytext=(58, 96 - 5.5 * j_), textcoords="data", va="center", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))  # names in a column on the right, joined to their bubble by a thin line
+for kd, cl in {"age": C1, "race": RED, "gender": "#7a9e5b"}.items(): ax.scatter([], [], c=cl, label=kd, edgecolor="k", alpha=.75)
+ax.legend(loc="lower right", fontsize=8, title="kind of group")
 ax.plot([0, 100], [0, 100], "k--", lw=1); ax.set_xlabel("share of the group flagged (%)"); ax.set_ylabel("share of the group's returners caught (%)")
 rep.fig(fig, "subgroup_flag_vs_recall", f"Every group (bubble size is its test size) with the share flagged against the share of its returners caught. The dashed line is a random flag list. Overall {100*share_t:.1f}% are flagged and {100*rec_t:.1f}% of returners are caught. The highest flag share is {al.loc[al.flagged.idxmax(),'lab']} at {100*al.flagged.max():.1f}%, the lowest {al.loc[al.flagged.idxmin(),'lab']} at {100*al.flagged.min():.1f}%.", "8. Subgroups")
 
@@ -225,7 +229,7 @@ with stage("permutation", 1500):
             Xp = Xte.copy(); Xp[c] = Xp[c].values[rs.permutation(len(Xp))]; drops.append(base_pr - average_precision_score(yv, final.predict_proba(Xp)[:, 1]))
         imp[c] = (np.mean(drops), np.std(drops))
 imp = pd.DataFrame(imp, index=["mean", "sd"]).T.sort_values("mean", ascending=False); t = imp.head(18)[::-1]
-fig, ax = plt.subplots(figsize=(8, 6)); ax.barh(t.index, t["mean"], xerr=t["sd"], color=C1, capsize=2); ax.axvline(0, c="k", lw=1); ax.set_xlabel("drop in exam PR-AUC when the column is shuffled")
+fig, ax = plt.subplots(figsize=(8, 6)); ax.barh(t.index, t["mean"], xerr=t["sd"], color=C1, capsize=2); ax.axvline(0, c="k", lw=1); ax.set_xlabel(f"drop in exam PR-AUC when the column is shuffled (top {len(t)} of {len(imp)} columns shown)")
 nz = int((imp["mean"] > 2 * imp["sd"]).sum())
 rep.fig(fig, "perm_importance", f"Shuffling {imp.index[0]} costs {imp['mean'].iloc[0]:.4f} PR-AUC, the most of any column; {imp.index[1]} costs {imp['mean'].iloc[1]:.4f}. Only {nz} of {len(imp)} columns cost more than twice their own shuffle-to-shuffle sd. The columns are correlated, so a column can look unimportant because another one carries the same clue.", "10. Inside the model")
 rep.result("top permutation-importance column", imp.index[0])
@@ -268,6 +272,7 @@ rep.fig(fig, "shap_beeswarm", f"Each dot is one exam stay. Right of zero raises 
 nums = [c for c in msh.index if str(Xs[c].dtype) != "category"][:4]
 fig, ax = plt.subplots(1, 4, figsize=(15, 3.8))
 for a, c in zip(ax, nums): shap.dependence_plot(Xs.columns.get_loc(c), sv, Xp, ax=a, show=False, interaction_index=None); a.set_title(c, fontsize=10)
+fig.subplots_adjust(wspace=.5)  # the y labels sat on the next panel
 rep.fig(fig, "shap_dependence", f"SHAP value against column value for the four most important number columns: {', '.join(nums)}. The cloud of dots at one x value shows that the same value pushes different patients differently, which is the model using other columns together with this one.", "10. Inside the model")
 
 # %% [markdown]

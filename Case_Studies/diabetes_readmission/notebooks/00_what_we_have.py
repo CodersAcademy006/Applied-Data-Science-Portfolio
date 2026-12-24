@@ -109,7 +109,7 @@ rep.result("stays (raw)", len(raw)); rep.result("patients (raw)", int(len(per)))
 
 # %%
 ab = raw.age.value_counts().reindex(AGE_ORDER)
-fig, ax = plt.subplots(figsize=(8, 3.6)); ax.bar([a.strip("[)").replace("-", " to ") for a in AGE_ORDER], ab.values, color="#5c7c8a")
+fig, ax = plt.subplots(figsize=(8, 3.6)); ax.bar([a.strip("[)").replace("-", " to ") for a in AGE_ORDER], ab.values, color="#5c7c8a"); plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
 ax.set_xlabel("age band (the data gives only a ten-year band)"); ax.set_ylabel("stays"); ax.set_title("Age comes in ten-year bands")
 rep.fig(fig, "age_bands", f"Age is only given as ten-year bands, so a '70 to 80' patient could be 70 or 79. The most common band is {AGE_ORDER[int(ab.values.argmax())]} with {ab.max():,} stays and {100*(raw.age.isin(AGE_ORDER[6:])).mean():.0f}% of stays are for patients 60 and over.", "0. What we have")
 
