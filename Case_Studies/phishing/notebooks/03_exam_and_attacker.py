@@ -340,18 +340,34 @@ R["rank correlation, permutation vs SHAP"] = float(rho)
 
 # %%
 pd_cols = list(sa.index[:6])
-fig, ax = plt.subplots(figsize=(12, 6))
-PartialDependenceDisplay.from_estimator(final, Xe.astype(float).iloc[sub[:800]], pd_cols, kind="average", grid_resolution=20, ax=ax, n_cols=3, line_kw={"color": PHI})
+def grid_of(x, n=20):
+    """Grid of values for one column: its 2nd to 98th percentile, at most n distinct points."""
+    g = np.unique(np.quantile(x, np.linspace(.02, .98, n)))
+    return g if len(g) > 1 else np.array([x.min(), x.max() + 1e-9])
+
+def pdp_curve(model, X, col, g):
+    """Average predicted risk when every page in X has `col` set to each grid value (done by hand, so it works on any scikit-learn version)."""
+    return np.array([model.predict_proba(X.assign(**{col: v}))[:, 1].mean() for v in g])
+_Xp = Xe.astype(float).iloc[sub[:800]]
+fig, axs = plt.subplots(2, 3, figsize=(12, 6), sharey=True)
+for ax_, c_ in zip(axs.ravel(), pd_cols):
+    g_ = grid_of(_Xp[c_].values); ax_.plot(g_, pdp_curve(final, _Xp, c_, g_), color=PHI); ax_.set_xlabel(c_)
+axs[0, 0].set_ylabel("average predicted risk"); axs[1, 0].set_ylabel("average predicted risk")
 rep.fig(fig, "partial_dependence", f"Average predicted risk as each of the top six columns ({', '.join(pd_cols)}) moves across its range.", "9. Looking inside")
 
 # %%
 fig, ax = plt.subplots(figsize=(6, 4.2))
-PartialDependenceDisplay.from_estimator(final, Xe.astype(float).iloc[sub[:400]], [pd_cols[0]], kind="both", subsample=60, grid_resolution=20, ax=ax, random_state=0, ice_lines_kw={"color": "#9db4c0", "alpha": .4}, pd_line_kw={"color": PHI, "lw": 3})
+_Xi = Xe.astype(float).iloc[sub[:400]].reset_index(drop=True); _rs = np.random.RandomState(0)
+_rows = _rs.choice(len(_Xi), min(60, len(_Xi)), replace=False); _g = grid_of(_Xi[pd_cols[0]].values)
+ax.plot(_g, np.array([final.predict_proba(_Xi.iloc[_rows].assign(**{pd_cols[0]: v}))[:, 1] for v in _g]), color="#9db4c0", alpha=.4)
+ax.plot(_g, pdp_curve(final, _Xi, pd_cols[0], _g), color=PHI, lw=3); ax.set_xlabel(pd_cols[0]); ax.set_ylabel("predicted risk")
 rep.fig(fig, "ice_top_column", f"Grey lines: predicted risk for 60 individual pages as {pd_cols[0]} changes. Red: their average. Lines that cross or fan out mean the column acts differently from page to page, which the average alone would hide.", "9. Looking inside")
 
 # %%
 fig, ax = plt.subplots(figsize=(5.8, 4.6))
-PartialDependenceDisplay.from_estimator(final, Xe.astype(float).iloc[sub[:500]], [(pd_cols[0], pd_cols[1])], kind="average", grid_resolution=15, ax=ax)
+_Xq = Xe.astype(float).iloc[sub[:500]]; _g0, _g1 = grid_of(_Xq[pd_cols[0]].values, 15), grid_of(_Xq[pd_cols[1]].values, 15)
+_Z = np.array([[final.predict_proba(_Xq.assign(**{pd_cols[0]: a, pd_cols[1]: b}))[:, 1].mean() for a in _g0] for b in _g1])
+_im = ax.contourf(_g0, _g1, _Z, levels=12, cmap="viridis"); fig.colorbar(_im, ax=ax, label="average predicted risk"); ax.set_xlabel(pd_cols[0]); ax.set_ylabel(pd_cols[1])
 rep.fig(fig, "partial_dependence_pair", f"Predicted risk over the two strongest columns together ({pd_cols[0]} and {pd_cols[1]}). Colour shows the risk; where bands run diagonally the two columns act together.", "9. Looking inside")
 
 # %% [markdown]
