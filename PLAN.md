@@ -1,6 +1,6 @@
 # PLAN: rebuild repo notebooks as data-inspection case studies
 
-Goal: every kept notebook shows the author interrogating the data (audit, hypotheses, checks, corrections), not just producing charts and metrics.
+Goal: every kept notebook shows the author interrogating the data: audit, hypotheses, checks and corrections, followed by charts and metrics.
 
 ## Standard per notebook (sections, in order)
 0. Question, decision it supports, data source and licence
@@ -36,3 +36,12 @@ Notebook runs top to bottom on real data with saved outputs, >=30 PNGs exist, PD
 
 ## Tracking
 Umbrella: #6 (cleanup), #27 (rebuild), #7-#26 (new datasets 01-20).
+
+## HANDOFF (2026-12-23 night)
+Diamond (issue #28), branch chore/audit-cleanup. Last pushed commit: b8b37be (reportkit html gallery). Everything below is on disk and NOT committed yet.
+- Done: notebooks 00 and 01 executed and checked (23 figures), src/, tests/, NOTES.md, reportkit.
+- 02_features_and_models: a re-run (fair ladder with equal row counts, corrected log-vs-dollars text) was still executing. Check that its .ipynb has no error cells and that reports/captions.json matches the new text. If unsure, re-run: `cd "Featured Projects/Diamond_Price_Prediction/notebooks"`, then `../../../../.venv/bin/jupytext --to ipynb 02_features_and_models.py -o 02_features_and_models.ipynb`, then `../../../../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=adsp --ExecutePreprocessor.timeout=3000 02_features_and_models.ipynb` (about 12 min).
+- 03_evaluation_and_interpretation.py is written and not run. Run it after 02 finishes, one notebook at a time, because they share reports/captions.json. It builds reports/report.html and reports/report.pdf.
+- Then: open the real PNGs, check each takeaway against its picture, rewrite the Diamond README.md (the old one still has the unverified results table), commit, push.
+- Four case-study agents (hospital readmission, hotel cancellations #12, retail segments #11, card fraud #16) work in ../worktrees/<name> on branches case/<name> and leave HANDOFF.md in their project folder. Heavy runs go to Kaggle as private kernels.
+- Disk: the Mac data volume is 100% full (1.8 GB free). Trash already holds about 10 GB. Nothing was deleted. Moving files to Trash frees no space; emptying Trash or deleting does.
