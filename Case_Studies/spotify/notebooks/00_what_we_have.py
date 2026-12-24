@@ -65,7 +65,7 @@ rep.fig(fig, "rows_per_genre", msg, "1. What is in the file")
 rep.result("genres", int(raw.track_genre.nunique())); rep.result("blind guess accuracy for genre", chance)
 
 # %% [markdown]
-# **Note 4.** Equal sizes mean the sample is built per genre. Genre results are about telling genres apart, not about how many songs each genre has.
+# **Note 4.** Equal sizes mean the sample is built per genre. Genre results measure how well genres are told apart; they say nothing about how many songs each genre has.
 
 # %% [markdown]
 # ## 3. The same song, many rows
@@ -110,7 +110,7 @@ rep.result("distinct main artists", int(n_art)); rep.result("rows share of 100 b
 
 # %% [markdown]
 # ## 5. Junk codes and impossible values
-# **Why check:** audio analysis sometimes fails and writes a placeholder (0) instead of a number. A zero tempo is not a real tempo.
+# **Why check:** audio analysis sometimes fails and writes a placeholder (0) instead of a number. No real song has a tempo of zero.
 
 # %%
 a = audit(raw)
@@ -128,7 +128,7 @@ rep.fig(fig, "feature_histograms", f"Ten audio columns at a glance. Tempo has {z
 rep.result("tempo exactly 0", zero_tempo)
 
 # %% [markdown]
-# **Note 6.** `tempo == 0` and `time_signature == 0` are placeholders. I treat them as unknown values (empty), not as real numbers.
+# **Note 6.** `tempo == 0` and `time_signature == 0` are placeholders. I treat them as unknown values (empty).
 #
 # **Note 7.** Some tracks are under 30 seconds and some over 20 minutes (white noise, sleep tracks, DJ mixes). They are real, so I keep them. Duration is skewed, which does not bother tree models.
 
@@ -143,7 +143,7 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 3.8))
 axes[0].hist(pop, bins=np.arange(-.5, 101.5, 1), color="#4c78a8"); axes[0].set_xlabel("popularity"); axes[0].set_ylabel("rows"); axes[0].set_title("Popularity, every value")
 axes[1].hist(pop[pop > 0], bins=np.arange(.5, 101.5, 1), color="#72b7b2"); axes[1].set_xlabel("popularity (zeros left out)"); axes[1].set_title("Without the zeros")
 ratio = (pop == 0).sum() / max(1, (pop == 1).sum())
-verdict = f"The zero bar is {ratio:.1f} times as tall as the bar at 1, so zero is a separate group, not the low end of a smooth curve." if ratio > 3 else f"The zero bar is only {ratio:.1f} times the bar at 1, so zero looks like part of the curve."
+verdict = f"The zero bar is {ratio:.1f} times as tall as the bar at 1, so zero is a separate group that sits apart from the smooth curve." if ratio > 3 else f"The zero bar is only {ratio:.1f} times the bar at 1, so zero looks like part of the curve."
 rep.fig(fig, "popularity_distribution", f"{zero_share:.1%} of rows have popularity exactly 0 and the middle half of the other rows sits between {pop[pop>0].quantile(.25):.0f} and {pop[pop>0].quantile(.75):.0f}. " + verdict, "1. What is in the file")
 rep.result("share of rows with popularity 0", zero_share)
 

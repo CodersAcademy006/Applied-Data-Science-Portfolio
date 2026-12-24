@@ -89,8 +89,9 @@ def full_proba(model, X, labels):
 
 
 def gclf(**kw):
-    p = dict(n_estimators=60, learning_rate=.12, num_leaves=15, min_child_samples=15, colsample_bytree=.8, subsample=.8,
-             subsample_freq=1, n_jobs=JOBS, random_state=42, verbose=-1)
+    # learning rate .12 made the 114-class model diverge (accuracy below blind guessing); small leaves, strong shrinkage and 63 bins keep it stable
+    p = dict(n_estimators=60, learning_rate=.1, num_leaves=7, min_child_samples=8, reg_lambda=10, max_bin=63, colsample_bytree=.8,
+             subsample=.8, subsample_freq=1, n_jobs=JOBS, random_state=42, verbose=-1)
     return lgb.LGBMClassifier(**{**p, **kw})
 
 

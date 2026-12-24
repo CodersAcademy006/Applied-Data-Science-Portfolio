@@ -71,7 +71,7 @@ ax.barh(s.index, s.values, color="#4c78a8"); ax.set_xscale("symlog"); ax.set_xla
 for i, v in enumerate(s.values): ax.text(v, i, f" {v:,}", va="center", fontsize=8)
 big = s.index[-1]
 rep.fig(fig, "audit_scoreboard", f"The check that flags most rows is '{big}' ({s.iloc[-1]:,} of {a['rows']:,}, {s.iloc[-1]/a['rows']:.1%}). "
-        f"Placeholder zeros are rare: tempo {a['tempo exactly 0']}, time signature {a['time_signature exactly 0']}; both are set to unknown instead of kept as numbers.", SEC["a"])
+        f"Placeholder zeros are rare: tempo {a['tempo exactly 0']}, time signature {a['time_signature exactly 0']}; both are set to unknown (empty).", SEC["a"])
 
 # %% [markdown]
 # ## 3. Is the exam a fair sample?
