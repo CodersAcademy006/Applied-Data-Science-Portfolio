@@ -6,26 +6,55 @@ Srijan Upadhyay. Data science case studies: EDA, modelling and evaluation on pub
 
 ## Status
 
-Work in progress. This repo is being rebuilt from notebooks into full case studies. Each finished case study will ship with a notebook (outputs saved), a figure set, a results table against a baseline, and a PDF report. Progress is tracked in [issue #6](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/issues/6).
+This repo is being rebuilt from notebooks into full case studies. Each case study has four notebooks with saved outputs, 45 or more figures that each carry a caption computed from the numbers, an HTML gallery and a PDF report. Hypotheses are written before they are tested, and a final exam set is opened once at the end. Progress is tracked in [issue #6](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/issues/6).
 
-Legend: **Ready** = runs top to bottom with saved outputs. **Draft** = runs but light on analysis. **Broken** = has execution errors. **Rebuild** = queued for a full case-study rewrite.
+Legend: **Ready** = runs top to bottom with saved outputs. **Draft** = runs but light on analysis, or a case study whose final rerun is still in progress. **Broken** = has execution errors. **Rebuild** = queued for a full case-study rewrite.
 
 ## Layout
 
 ```
-Featured Projects/      3 projects queued for full case-study rebuild
+Featured Projects/      Diamond Price Prediction (rebuilt) and 2 projects queued for rebuild
+Case_Studies/           Full case studies, one folder each (arrive with the case-study pull requests below)
+reportkit/              Shared helper: saves each figure with its caption and builds the HTML and PDF report
 Domain_Projects/        Healthcare, Finance, Retail, Energy, Education, Consumer tech
 Core_ML_Projects/       EDA, Regression, NLP, Recommender, general analysis
 Learning_Projects/      Small exercises and raw datasets
 Archived/               Old experiments and tutorials (not maintained)
+tests/                  Smoke tests for the shared helper
 ```
+
+## Case studies
+
+Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/` (figures, captions, results, HTML, PDF), a README and plain-words NOTES. Each one is a pull request that is reviewed before it is merged. Draft means the final rerun on the full data is still in progress.
+
+| Case study | Task | Pull request | Status |
+|---|---|---|---|
+| [Diamond price prediction](Featured%20Projects/Diamond_Price_Prediction/) | Regression | [#30](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/30) | Ready |
+| Credit card fraud | Rare-event classification | [#33](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/33) | Ready, in review |
+| Hotel booking cancellations | Classification | [#34](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/34) | Ready, in review |
+| Household power consumption | Time series | [#35](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/35) | Ready, in review |
+| Phishing websites | Classification | [#36](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/36) | Ready, in review |
+| Online retail customers | Repeat purchase | [#31](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/31) | Draft |
+| Hospital readmission | Classification | [#32](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/32) | Draft |
+| Forest cover type | Multiclass | [#37](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/37) | Draft |
+| Census income | Classification, fairness | [#38](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/38) | Draft |
+| US flight delays | Classification | [#39](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/39) | Draft |
+| Spotify tracks | Popularity and genre | [#40](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/40) | Draft |
+| NYC taxi trips | Duration and tips | [#41](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/41) | Draft |
+| Amazon reviews | Text classification | [#42](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/42) | Draft |
+| PaySim mobile money | Fraud detection | [#43](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/43) | Draft |
+| Retailrocket | Recommendation | [#44](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/44) | Draft |
+| Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Draft |
+| Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Draft |
+| Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Draft |
+
+More datasets are planned and tracked as open issues.
 
 ## Projects
 
-### Featured (Rebuild)
+### Featured
 | Project | Task | Status |
 |---|---|---|
-| [Diamond Price Prediction](Featured%20Projects/Diamond_Price_Prediction/) | Regression | Rebuild. README metrics (R2 ~0.98) not yet backed by saved outputs |
 | [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuild. Only ~2 months of 2018 data |
 | [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuild. README accuracy (85%) not yet backed by saved outputs |
 
