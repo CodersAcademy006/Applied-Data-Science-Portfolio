@@ -280,6 +280,7 @@ dflt = tn[tn["default"]].iloc[0]
 rep.fig(fig, "tuning_search", f"Default settings score {dflt.macro_f1:.1f}% macro F1 ({dflt.accuracy:.1f}% accuracy). The best of {len(tn)} settings scores {best.macro_f1:.1f}% ({best.accuracy:.1f}%): {int(best.num_leaves)} leaves, learning rate {best.learning_rate}, {int(best.n_estimators)} trees. Tuning gained {best.macro_f1-dflt.macro_f1:+.2f} macro-F1 points on a spread of {tn.macro_f1.std():.2f} across settings.", "7. Tuning and learning curve")
 params = {"num_leaves": int(best.num_leaves), "learning_rate": float(best.learning_rate), "n_estimators": int(best.n_estimators), "min_child_samples": int(best.min_child_samples), "colsample_bytree": float(best.colsample_bytree)}
 rep.result("tuned LightGBM settings", json.dumps(params)); rep.result("tuned macro F1 on block folds (%)", round(float(best.macro_f1), 2)); rep.result("tuned accuracy on block folds (%)", round(float(best.accuracy), 2))
+rep.result("tuning sample size", int(len(ti)))
 (CACHE / "best.json").write_text(json.dumps({"params": params, "features": feats_final, "class_weight": "balanced" if use_w else None}))
 tn.round(3)
 
