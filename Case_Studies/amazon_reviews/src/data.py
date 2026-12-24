@@ -113,5 +113,7 @@ def tables(raw):
     s_dev, s_exam = sentiment(dev), sentiment(exam)
     tune = pool(s_dev, min(1.0, TUNE_N / max(len(s_dev), 1))).reset_index(drop=True)
     hv, _ = clean(raw[raw.h_den >= MIN_VOTES], now=now); hv = hv[hv.helpful_share.notna()]
-    hv_dev, hv_exam, _ = dev_exam(hv, now=now)
+    # Task B: recent reviews have had little time to collect 5 votes, so its exam is a fifth of the USERS (all years) instead of the last 12 months
+    ex_users = pd.util.hash_pandas_object(hv.user, index=False).to_numpy() % 5 == 0
+    hv_dev, hv_exam = hv[~ex_users], hv[ex_users]
     return SimpleNamespace(now=now, d=d, log=log, dev=dev, exam=exam, cut=cut, s_dev=s_dev, s_exam=s_exam, tune=tune, hv_dev=hv_dev.reset_index(drop=True), hv_exam=hv_exam.reset_index(drop=True))

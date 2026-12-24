@@ -267,7 +267,7 @@ else: print("too few years for the training-window figure")
 
 # %% [markdown]
 # ## 5. Task B: is helpfulness just length and age?
-# Only reviews with at least 5 voters are used (below that, a share like 1 of 1 is a coin toss). The target is the helpful share, a number between 0 and 1.
+# Only reviews with at least 5 voters are used (below that, a share like 1 of 1 is a coin toss). All years and all users are used here, minus a fifth of the users kept back for the exam in part 3. The target is the helpful share, a number between 0 and 1.
 #
 # **Guess written first:** length and age explain most of what the models can explain, and the text adds little. This matters because a product team would not want a "helpfulness model" that only learns "old and long".
 
