@@ -73,7 +73,7 @@ rep.fig(fig, "audit_scoreboard", f"Out of {a['rows']:,} rows the largest count i
 
 # %% [markdown]
 # ## 3. Clean it, one logged rule at a time
-# **Why this design:** each rule says what it removes and how many purchases go with it, so a reader can disagree with one rule without redoing the whole job. Abnormal visitors are set aside, not deleted: part 2 trains with and without them.
+# **Why this design:** each rule says what it removes and how many purchases go with it, so a reader can disagree with one rule without redoing the whole job. Abnormal visitors are set aside in a separate table, and part 2 trains with and without them.
 
 # %%
 with stage("clean", 900): ev, bots, log = clean(raw)
@@ -302,7 +302,7 @@ rep.fig(fig, "root_categories", f"{len(cv):,} top-level categories cover the eve
 
 # %% [markdown]
 # ## Scoreboard of my guesses
-# **Why:** an honest tally. A wrong guess is information, not a failure.
+# **Why:** an honest tally. A wrong guess tells me something new about the data.
 
 # %%
 sc = pd.DataFrame(HYP, columns=["hypothesis", "confirmed"]); display(sc)
