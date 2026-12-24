@@ -67,4 +67,4 @@ Seconds per notebook, read from the write times of the executed notebooks: 00 no
 
 ## Figure problems
 - The six figures that had layout problems (17, 32, 33, 40, 51, 52) now read cleanly. Figure 17 keeps its long tail on purpose (it shows why part 1 takes logs).
-- Figure 37 (`training_window`): the saved caption says "More history helps" although the three choices differ by only 0.002 AUC, far below the fold-to-fold spread. The notebook now says there is no clear difference when the gap is under 0.005. Code fixed, awaiting rerun; until then the saved caption for figure 37 still carries the old sentence.
+- Figure 37 (`training_window`): the caption used to say "More history helps" although the three choices differ by only 0.002 AUC. The local rerun now says the choices differ by less than 0.005 AUC, so the length of history makes no clear difference. Checked in the saved captions.json.

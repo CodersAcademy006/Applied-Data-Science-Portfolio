@@ -39,3 +39,6 @@ For a quick code check on a small machine run `python get_data.py --sample` and 
 
 ## Limits
 One exam window (Sep to Dec 2011, includes the Christmas run-up); guest checkouts excluded; the CLV formula is crude; see `NOTES.md`.
+
+## Where this was last run
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
