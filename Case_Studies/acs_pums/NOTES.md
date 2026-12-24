@@ -29,3 +29,6 @@ Findings below were copied from `reports/results.json` after the full run (local
 * Groups with fewer than 30 or 40 rows are skipped with a printed note (`group_stat`, fairness slices).
 * Error sizes are clipped at zero before plotting.
 * The full local run had no failed notebook.
+
+## Figure review
+Opened 11 of 79 figures (a random sample plus the headline ones). One defect found and fixed: figure 12 printed the label "hourly wage between 4and400" because dollar signs start math text in matplotlib; the signs are escaped now. The other opened figures read correctly against their captions. The remaining figures were not opened.

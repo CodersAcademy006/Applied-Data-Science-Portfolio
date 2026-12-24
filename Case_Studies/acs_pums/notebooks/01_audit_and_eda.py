@@ -46,7 +46,7 @@ steps = [("people in development rows", np.ones(len(a), bool)), ("aged 25 to 64"
 m = np.ones(len(a), bool); funnel = []
 for name, mm in steps:
     m &= np.asarray(mm); funnel.append((name, int(m.sum())))
-cut_hourly = int((m & ~a.hourly.between(4, 400)).sum()); funnel.append(("hourly wage between $4 and $400", int((m & a.hourly.between(4, 400)).sum())))
+cut_hourly = int((m & ~a.hourly.between(4, 400)).sum()); funnel.append(("hourly wage between \\$4 and \\$400", int((m & a.hourly.between(4, 400)).sum())))
 funnel.append(("known occupation and industry group", len(w)))
 fig, ax = plt.subplots(figsize=(8, 3.8)); names, cnt = zip(*funnel)
 ax.barh(names[::-1], cnt[::-1], color="#4c78a8"); ax.set_xlabel("rows"); ax.set_title("From all people to wage workers")
