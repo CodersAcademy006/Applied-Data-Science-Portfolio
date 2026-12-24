@@ -34,21 +34,23 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | Hotel booking cancellations | Classification | [#34](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/34) | Ready, in review |
 | Household power consumption | Time series | [#35](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/35) | Ready, in review |
 | Phishing websites | Classification | [#36](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/36) | Ready, in review |
-| Online retail customers | Repeat purchase | [#31](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/31) | Draft |
-| Hospital readmission | Classification | [#32](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/32) | Draft |
-| Forest cover type | Multiclass | [#37](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/37) | Draft |
-| Census income | Classification, fairness | [#38](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/38) | Draft |
-| US flight delays | Classification | [#39](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/39) | Draft |
-| Spotify tracks | Popularity and genre | [#40](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/40) | Draft |
-| NYC taxi trips | Duration and tips | [#41](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/41) | Draft |
-| Amazon reviews | Text classification | [#42](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/42) | Draft |
-| PaySim mobile money | Fraud detection | [#43](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/43) | Draft |
-| Retailrocket | Recommendation | [#44](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/44) | Draft |
-| Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Draft |
-| Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Draft |
-| Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Draft |
+| Online retail customers | Repeat purchase | [#31](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/31) | Ready, in review |
+| Hospital readmission | Classification | [#32](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/32) | Ready, in review |
+| Forest cover type | Multiclass | [#37](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/37) | Ready, in review |
+| Census income | Classification, fairness | [#38](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/38) | Ready, in review |
+| US flight delays | Classification | [#39](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/39) | Ready, in review |
+| Spotify tracks | Popularity and genre | [#40](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/40) | Ready, in review |
+| NYC taxi trips | Duration and tips | [#41](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/41) | Ready, in review |
+| Amazon reviews | Text classification | [#42](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/42) | Ready, in review |
+| PaySim mobile money | Fraud detection | [#43](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/43) | Ready, in review |
+| Retailrocket | Recommendation | [#44](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/44) | Ready, in review |
+| Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Ready, in review |
+| Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Ready, in review |
+| Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Ready, in review |
+| ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Draft |
+| Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Draft |
 
-More datasets are planned and tracked as open issues.
+Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
 ## Projects
 
