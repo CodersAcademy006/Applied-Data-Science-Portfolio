@@ -11,3 +11,6 @@
 
 ## Open items
 TODO-after-run: list what did not work, surprising findings, and any figure whose caption needed a fix.
+
+## Kaggle failures and guards
+- First Kaggle smoke failed in notebook 03: scikit-learn's partial dependence helper hit "cannot reshape array of size 1 into shape (2)" on the newer version Kaggle ships. It passed on the Mac. Guard: partial dependence and the ICE plot are now computed by hand (set one column to each grid value and average the predictions), so the code does not depend on the library version.
