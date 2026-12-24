@@ -11,7 +11,7 @@ RAW = DATA / ("sample.parquet" if SMOKE else "covtype.parquet")
 SEED = 42
 NJOBS = int(os.environ.get("NJOBS", "1" if SMOKE else "-1"))
 # heavy sizes sit behind env vars, so a quick run and the full run use the same code
-TUNE_ROWS = int(os.environ.get("COVER_TUNE_ROWS", "4000" if SMOKE else "50000"))    # rows used for model search and tuning
+TUNE_ROWS = int(os.environ.get("COVER_TUNE_ROWS", "4000" if SMOKE else "25000"))    # rows used for model search and tuning
 FIT_ROWS = int(os.environ.get("COVER_FIT_ROWS", "12000" if SMOKE else "200000"))    # rows the final models are trained on
 N_BOOT = int(os.environ.get("COVER_BOOT", "30" if SMOKE else "200"))                # bootstrap redraws
 N_SHAP = int(os.environ.get("COVER_SHAP", "300" if SMOKE else "2000"))              # rows explained with SHAP
