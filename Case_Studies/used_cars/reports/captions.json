@@ -1,0 +1,392 @@
+{
+ "empty_fields": {
+  "n": 1,
+  "file": "01_empty_fields.png",
+  "takeaway": "5 of 39 columns are empty in more than half the listings. The emptiest is 'county' (100% empty); condition is empty in 46% and the car type in 5%.",
+  "section": "0. First look at the raw listings"
+ },
+ "raw_price_hist": {
+  "n": 2,
+  "file": "02_raw_price_hist.png",
+  "takeaway": "Real prices form one hump around $12,999, but the raw file also has 10,288 listings at $0 and prices as high as $999,999,999,999,999,983,222,784. A mean computed on this column would be meaningless (mean $3,384,656,038,098,516,480).",
+  "section": "0. First look at the raw listings"
+ },
+ "most_common_prices": {
+  "n": 3,
+  "file": "03_most_common_prices.png",
+  "takeaway": "The most common single price is $0 (10,288 listings, 3.5% of all). 1 of the 15 most common prices are placeholders such as $0.",
+  "section": "0. First look at the raw listings"
+ },
+ "raw_year_odometer_dates": {
+  "n": 4,
+  "file": "04_raw_year_odometer_dates.png",
+  "takeaway": "Most cars are from 2002 to 2023 (10th to 90th percentile), but years go back to 1900 and forward to 2027. The odometer tops out at 10,000,000 miles, and all listings fall between 2026-09-30 and 2026-11-03.",
+  "section": "0. First look at the raw listings"
+ },
+ "listings_by_state": {
+  "n": 5,
+  "file": "05_listings_by_state.png",
+  "takeaway": "'ca' has the most listings (60,110, 20% of all) and 'de' the fewest (182). The top 5 states hold 50% of listings, so small states will give noisy error estimates later.",
+  "section": "0. First look at the raw listings"
+ },
+ "listing_map": {
+  "n": 6,
+  "file": "06_listing_map.png",
+  "takeaway": "895 of 40,000 plotted listings (2.24%) have coordinates outside the lower 48 states, so their location fields are typos or wrong pins.",
+  "section": "0. First look at the raw listings"
+ },
+ "reposts": {
+  "n": 7,
+  "file": "07_reposts.png",
+  "takeaway": "86,134 rows (29.2%) repeat another row on price, year, make, model, miles, state, colour, gearbox and fuel. 29,996 VINs appear more than once, the most often 167 times.",
+  "section": "0. First look at the raw listings"
+ },
+ "model_name_mess": {
+  "n": 8,
+  "file": "08_model_name_mess.png",
+  "takeaway": "For 'ford', 3,906 typed model spellings shrink to 3,560 after removing case and punctuation and to 349 by keeping only the first word. Across the 12 biggest brands the typed names are 8.2 times as many as first words.",
+  "section": "0. First look at the raw listings"
+ },
+ "description_length": {
+  "n": 9,
+  "file": "09_description_length.png",
+  "takeaway": "Median price moves from $6,990 for the shortest descriptions to $23,069 for the longest, and the median length is 1,457 characters. Length moves price, but it may only stand for 'a more careful seller'.",
+  "section": "0. First look at the raw listings"
+ },
+ "junk_by_rule": {
+  "n": 10,
+  "file": "10_junk_by_rule.png",
+  "takeaway": "13,350 listings (4.5%) fail a price rule and 1,314 (0.4%) fail an odometer rule. The biggest price culprit is 'zero' with 10,288 listings.",
+  "section": "1. The junk hunt: counting the impossible"
+ },
+ "price_heaping": {
+  "n": 11,
+  "file": "11_price_heaping.png",
+  "takeaway": "17% of real-looking prices end in '995'. The share priced at an exact multiple of $500 is 44% in the cheapest band and 18% in the dearest band. Sellers round, so a typical miss of a few hundred dollars is part of the data.",
+  "section": "1. The junk hunt: counting the impossible"
+ },
+ "who_posts_junk_prices": {
+  "n": 12,
+  "file": "12_who_posts_junk_prices.png",
+  "takeaway": "Junk price rate: 4.3% without a VIN against 4.7% with one. By car age it peaks at '0-1' years (6.9%). Median description length is 2,901 (junk) against 1,406 characters (other).",
+  "section": "2. Guesses about who posts junk"
+ },
+ "odometer_heaping": {
+  "n": 13,
+  "file": "13_odometer_heaping.png",
+  "takeaway": "The last digit '0' appears in 39% of odometers where random digits would give 10%. The most common ending is '..000' with 25.9%. Mileage is rounded by sellers, so it is a rough number.",
+  "section": "2. Guesses about who posts junk"
+ },
+ "junk_pairs_and_reposts": {
+  "n": 14,
+  "file": "14_junk_pairs_and_reposts.png",
+  "takeaway": "A junk odometer goes with a junk price 15.8% of the time against 4.5% otherwise. The repost share is 30.8% for the cheapest band and 52.7% for the dearest.",
+  "section": "2. Guesses about who posts junk"
+ },
+ "junk_by_state": {
+  "n": 15,
+  "file": "15_junk_by_state.png",
+  "takeaway": "Junk-price share runs from 0.3% in 'wy' to 9.9% in 'hi' (dashed line: overall 4.5%). States with a high share need the junk removed before any price comparison.",
+  "section": "2. Guesses about who posts junk"
+ },
+ "cleaning_log": {
+  "n": 16,
+  "file": "16_cleaning_log.png",
+  "takeaway": "Cleaning keeps 170,690 of 295,451 listings (57.8%). The biggest cut is 'same car posted again...' with 69,059 rows.",
+  "section": "3. Cleaning and the locked exam"
+ },
+ "junk_effect_on_average": {
+  "n": 17,
+  "file": "17_junk_effect_on_average.png",
+  "takeaway": "The raw mean price is $3,384,656,038,098,516,480 against $14,192 after cleaning, a 238485991782977.3x swing. The median moves only from $12,500 to $10,900.",
+  "section": "3. Cleaning and the locked exam"
+ },
+ "clean_price_hist": {
+  "n": 18,
+  "file": "18_clean_price_hist.png",
+  "takeaway": "On a dollar scale the clean price leans right (skew 2.81), with a long tail past $36,991. On a log scale the skew is -0.34, so a model that predicts log price weighs misses in proportion to the price.",
+  "section": "4. What the clean listings look like"
+ },
+ "odometer_before_after": {
+  "n": 19,
+  "file": "19_odometer_before_after.png",
+  "takeaway": "After cleaning, the median odometer is 91,042 miles for 2018 and newer cars and 147,000 miles for 2005 and older.",
+  "section": "4. What the clean listings look like"
+ },
+ "rank_correlations": {
+  "n": 20,
+  "file": "20_rank_correlations.png",
+  "takeaway": "Price is most linked to 'age' (rank correlation -0.53). Age and odometer overlap (+0.39), so each tells the model part of the same story.",
+  "section": "4. What the clean listings look like"
+ },
+ "mutual_information": {
+  "n": 21,
+  "file": "21_mutual_information.png",
+  "takeaway": "The strongest single signals are 'age' (0.23) and 'odometer' (0.18); the weakest is 'size' (0.000). Mutual information catches curved links that rank correlation misses.",
+  "section": "4. What the clean listings look like"
+ },
+ "blank_means_price": {
+  "n": 22,
+  "file": "22_blank_means_price.png",
+  "takeaway": "Leaving 'type' blank goes with a median price 27% lower than filling it in; leaving 'size' blank goes with +nan%. Blanks carry price information, so the model sees a missing-field count and native empty values.",
+  "section": "4. What the clean listings look like"
+ },
+ "price_vs_age_hexbin": {
+  "n": 23,
+  "file": "23_price_vs_age_hexbin.png",
+  "takeaway": "A new car (age 0-1) has a median price of $21,753 and a 10-year-old car $6,990. The red line falls steadily and the cloud around it is wide: at the same age, prices span about 4.8x between the 10th and 90th percentile.",
+  "section": "1. Depreciation: the shape of the loss"
+ },
+ "depreciation_curve": {
+  "n": 24,
+  "file": "24_depreciation_curve.png",
+  "takeaway": "A single steady percentage fits ages 1 to 15 with a loss of 8.8% of the price per year (a price halves about every 7.5 years). The dots follow the line closely where the points are dense and drift away at the oldest ages.",
+  "section": "1. Depreciation: the shape of the loss"
+ },
+ "depreciation_by_body_type": {
+  "n": 25,
+  "file": "25_depreciation_by_body_type.png",
+  "takeaway": "Yearly loss runs from 1.5% for 'offroad' to 11.5% for 'mini-van'. Body types differ in where the curve starts as well, so the lines sit at different heights.",
+  "section": "1. Depreciation: the shape of the loss"
+ },
+ "same_age_same_miles_gaps": {
+  "n": 26,
+  "file": "26_same_age_same_miles_gaps.png",
+  "takeaway": "At the same age and mileage: title 'missing' is -63% and 'lien' is +23%; fuel 'gas' is -6% and 'diesel' is +168%; trans 'automatic' is -1% and 'manual' is +20%; drive 'fwd' is -25% and 'rwd' is +21%.",
+  "section": "1. Depreciation: the shape of the loss"
+ },
+ "depreciation_by_brand": {
+  "n": 27,
+  "file": "27_depreciation_by_brand.png",
+  "takeaway": "Yearly loss runs from 4.4% ('ram') to 10.5% ('subaru') among the 14 biggest brands. The right panel plots speed of loss against the price of young cars: the correlation is -0.35.",
+  "section": "2. Brand depreciation and the cost of miles"
+ },
+ "price_vs_odometer_hexbin": {
+  "n": 28,
+  "file": "28_price_vs_odometer_hexbin.png",
+  "takeaway": "Price falls as miles rise (rank correlation -0.50), and the cloud is fat: cars with 119k miles (the median) span $4,500 to $23,993 (10th to 90th percentile). Age explains part of that spread.",
+  "section": "2. Brand depreciation and the cost of miles"
+ },
+ "cost_of_10k_miles": {
+  "n": 29,
+  "file": "29_cost_of_10k_miles.png",
+  "takeaway": "Within the youngest age band (0-3) another 10,000 miles costs 4.4% of the price; within the oldest (13-20) it costs 5.0%. Inside a band, age is held roughly steady, so this is the cost of miles alone.",
+  "section": "2. Brand depreciation and the cost of miles"
+ },
+ "age_by_miles_heatmap": {
+  "n": 30,
+  "file": "30_age_by_miles_heatmap.png",
+  "takeaway": "Median price runs from $30,988 (young, few miles) to $4,000 (old, many miles). Reading across a row shows the cost of miles at one age, down a column the cost of age at one mileage.",
+  "section": "2. Brand depreciation and the cost of miles"
+ },
+ "baseline_rules": {
+  "n": 31,
+  "file": "31_baseline_rules.png",
+  "takeaway": "The one-number rule misses by a typical 50%. Adding brand, age band and model brings the typical miss to 31% (average miss $5,503). The best rule is 'D: brand + model + age band'. Whiskers are the spread over 3 folds.",
+  "section": "3. Dumb rules and honest testing"
+ },
+ "random_vs_car_grouped_split": {
+  "n": 32,
+  "file": "32_random_vs_car_grouped_split.png",
+  "takeaway": "The same model shows a typical miss of 17.7% with a random split and 17.9% when each car stays on one side (+0.3 points). The honest number is the higher one.",
+  "section": "3. Dumb rules and honest testing"
+ },
+ "plain_vs_robust_loss_with_junk": {
+  "n": 33,
+  "file": "33_plain_vs_robust_loss_with_junk.png",
+  "takeaway": "Adding 20,000 junk rows to training moves the typical miss by +11.5 points with plain loss. Switching to robust loss on the dirty data recovers +12.5 points of that. On clean data alone, plain loss gives 19.2% and robust loss 18.0%.",
+  "section": "4. Plain loss, robust loss and the cost of junk"
+ },
+ "loss_folds": {
+  "n": 34,
+  "file": "34_loss_folds.png",
+  "takeaway": "Each dot is one fold. The spread inside one setting is up to 1.0 points, so a gap between two settings smaller than that is within noise.",
+  "section": "4. Plain loss, robust loss and the cost of junk"
+ },
+ "model_families": {
+  "n": 35,
+  "file": "35_model_families.png",
+  "takeaway": "'Gradient boosting' has the lowest typical miss (18.0% against 31.7% for the best rule). It puts 54% of listings within 20% of the asking price. Fit time for 3 folds runs from 3.4 to 14.4 seconds.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "experiments": {
+  "n": 36,
+  "file": "36_experiments.png",
+  "takeaway": "Typical miss: baseline setup 18.0%, E1 dollar target 19.7%, E2 categories as numbers 18.5%, E3 no model name 18.5%. The biggest change from the baseline is 1.7 points, against a fold spread of 0.1.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "ablation": {
+  "n": 37,
+  "file": "37_ablation.png",
+  "takeaway": "Removing 'mileage' hurts most (+4.8 points). Removing 'location' changes the typical miss by +0.43 points, which is beyond the fold spread.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "tuning_search": {
+  "n": 38,
+  "file": "38_tuning_search.png",
+  "takeaway": "Across 8 random settings the typical miss runs from 17.2% to 18.2%. The best used learning rate 0.05, 127 leaves and at least 50 rows per leaf. The fold spread of the best is 0.1 points.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "learning_curve": {
+  "n": 39,
+  "file": "39_learning_curve.png",
+  "takeaway": "From 5,000 to 40,000 training rows the typical miss on unseen cars goes from 20.1% to 16.8%. The gap to the training score (11.3%) is 5.5 points.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "oof_predicted_vs_actual": {
+  "n": 40,
+  "file": "40_oof_predicted_vs_actual.png",
+  "takeaway": "On unseen cars (3-fold) the typical miss is 16.7% and 57% of listings land within 20%. The average miss is $3,295. The red line is a perfect prediction.",
+  "section": "5. Models, experiments and tuning"
+ },
+ "per_fold_model_vs_rule": {
+  "n": 41,
+  "file": "41_per_fold_model_vs_rule.png",
+  "takeaway": "In every fold the model's typical miss (16.6% to 16.7%) is below the best rule's (31.2% to 32.1%).",
+  "section": "5. Models, experiments and tuning"
+ },
+ "exam_predicted_vs_actual": {
+  "n": 42,
+  "file": "42_exam_predicted_vs_actual.png",
+  "takeaway": "On 25,604 exam listings the model's typical miss is 17.1% and its average miss is $3,250; 56% land within 20%. The best simple rule gets 32.0% typical miss and $5,670 average miss.",
+  "section": "6. The final exam"
+ },
+ "bootstrap_ranges": {
+  "n": 43,
+  "file": "43_bootstrap_ranges.png",
+  "takeaway": "Typical miss: model 17.1% (95% range 16.8 to 17.4), rule 32.0% (range 31.6 to 32.5). Average miss: model $3,253, rule $5,672. Whiskers are 95% ranges over 200 re-draws.",
+  "section": "6. The final exam"
+ },
+ "bootstrap_paired_gain": {
+  "n": 44,
+  "file": "44_bootstrap_paired_gain.png",
+  "takeaway": "The model beats the rule by 14.9 points of typical miss on average (95% range 14.5 to 15.4). The model is ahead in 100% of re-draws.",
+  "section": "6. The final exam"
+ },
+ "bias_by_price_age_miles": {
+  "n": 45,
+  "file": "45_bias_by_price_age_miles.png",
+  "takeaway": "The model runs +63% high for the cheapest tenth of asking prices and -25% for the dearest tenth (positive = model above the ask). By age the typical miss runs from -3% to +5%.",
+  "section": "7. Where the model is weaker"
+ },
+ "interval_calibration": {
+  "n": 46,
+  "file": "46_interval_calibration.png",
+  "takeaway": "Asked for 90%, the quantile range covers 82.5% and the conformal range 88.8%. Asked for 50%, the quantile range covers 44.3% and the conformal range 47.6%. A point on the dashed line is a range that keeps its promise.",
+  "section": "8. Price ranges and their coverage"
+ },
+ "coverage_by_price_and_age": {
+  "n": 47,
+  "file": "47_coverage_by_price_and_age.png",
+  "takeaway": "Coverage of the 90% range changes with the price band: quantile models run from 63% to 92% and conformal from 69% to 96%. The conformal range uses one width for everyone.",
+  "section": "8. Price ranges and their coverage"
+ },
+ "interval_width_and_examples": {
+  "n": 48,
+  "file": "48_interval_width_and_examples.png",
+  "takeaway": "The median 90% quantile range spans 173% of the price guess (conformal: 217%). In the right panel 88% of the 120 sampled asks (green) fall inside the band and the rest (red) fall outside.",
+  "section": "8. Price ranges and their coverage"
+ },
+ "error_by_brand": {
+  "n": 49,
+  "file": "49_error_by_brand.png",
+  "takeaway": "Among the 14 biggest brands the typical miss runs from 12.3% ('subaru') to 27.2% ('dodge'). Bias runs from -4.5% to +4.1%.",
+  "section": "7. Where the model is weaker"
+ },
+ "error_by_age_band": {
+  "n": 50,
+  "file": "50_error_by_age_band.png",
+  "takeaway": "The typical miss is 13.2% for the youngest band and 25.9% for the oldest. The hardest band is '13-40 yrs' at 25.9%.",
+  "section": "7. Where the model is weaker"
+ },
+ "error_by_price_band": {
+  "n": 51,
+  "file": "51_error_by_price_band.png",
+  "takeaway": "Typical miss by price band runs from 12.3% to 39.1%. In '$499-4,450' the bias is +38% and in '$22,500-150,000' -16%.",
+  "section": "7. Where the model is weaker"
+ },
+ "error_by_completeness": {
+  "n": 52,
+  "file": "52_error_by_completeness.png",
+  "takeaway": "Listings with 0-1 blank have a typical miss of 14.1% and with 6+ blank 27.1%. Sparse listings are harder.",
+  "section": "7. Where the model is weaker"
+ },
+ "map_state_bias": {
+  "n": 53,
+  "file": "53_map_state_bias.png",
+  "takeaway": "States run from -11.9% ('ar') to +8.5% ('dc') in median signed miss. Red states list cheaper than the model expects, blue states dearer.",
+  "section": "9. Maps and regions"
+ },
+ "map_state_miss": {
+  "n": 54,
+  "file": "54_map_state_miss.png",
+  "takeaway": "The typical miss by state runs from 12.8% ('id') to 23.3% ('ar'). Small states have few exam listings, so their dots are noisier.",
+  "section": "9. Maps and regions"
+ },
+ "error_by_state_bars": {
+  "n": 55,
+  "file": "55_error_by_state_bars.png",
+  "takeaway": "Among states with enough listings, the typical miss ranges from 12.8% to 23.3%. The bars show the 15 states with the most positive bias, for a closer read than the map.",
+  "section": "9. Maps and regions"
+ },
+ "region_over_under": {
+  "n": 56,
+  "file": "56_region_over_under.png",
+  "takeaway": "Across 134 regions with enough listings, average asks run from -16.2% ('rhode island') to +29.3% ('birmingham') of the model guess. Negative = asking below what the model expects. 51 regions have a 95% range that excludes zero.",
+  "section": "9. Maps and regions"
+ },
+ "region_spread_vs_luck": {
+  "n": 57,
+  "file": "57_region_spread_vs_luck.png",
+  "takeaway": "The real spread between region averages is 0.086 and shuffled regions give 0.049 on average (largest 0.059). The share of shuffles at least as large as the real one is 0.002, so regions differ by more than luck.",
+  "section": "9. Maps and regions"
+ },
+ "worst_misses": {
+  "n": 58,
+  "file": "58_worst_misses.png",
+  "takeaway": "14.0% of exam listings are missed by more than 50% and the share is highest in the '$499-4,450' band (41.5%). Points far below the red line are asks far under the guess. The worst 1% are dominated by asks under $2,000.",
+  "section": "10. Mistakes"
+ },
+ "permutation_importance": {
+  "n": 59,
+  "file": "59_permutation_importance.png",
+  "takeaway": "Shuffling 'age' hurts most (+0.233 in log error), then 'odometer' (+0.151) and 'manufacturer' (+0.076). 3 columns have an effect smaller than their own spread.",
+  "section": "11. What the model relies on"
+ },
+ "shap_summary": {
+  "n": 60,
+  "file": "60_shap_summary.png",
+  "takeaway": "Each dot is one exam listing. The top columns by average push are 'age' (0.300 log points), 'odometer' (0.212) and 'manufacturer' (0.099). Colour shows the column's value (red = high); category columns are coded as numbers, so colour on those is not meaningful.",
+  "section": "11. What the model relies on"
+ },
+ "shap_bar": {
+  "n": 61,
+  "file": "61_shap_bar.png",
+  "takeaway": "The top 3 columns carry 51% of all average push; the bottom 5 carry 0.5%.",
+  "section": "11. What the model relies on"
+ },
+ "shap_dependence_age_odometer": {
+  "n": 62,
+  "file": "62_shap_dependence_age_odometer.png",
+  "takeaway": "Age pushes the guess by +0.55 log points at the youngest age and -0.51 at 31 years, an average gap of 65% of price. The vertical spread at one age is other columns acting together.",
+  "section": "11. What the model relies on"
+ },
+ "importance_agreement": {
+  "n": 63,
+  "file": "63_importance_agreement.png",
+  "takeaway": "The two methods rank the 24 columns with a rank correlation of 0.99. The top column is 'age' by permutation and 'age' by SHAP.",
+  "section": "11. What the model relies on"
+ },
+ "partial_dependence_age_odometer": {
+  "n": 64,
+  "file": "64_partial_dependence_age_odometer.png",
+  "takeaway": "Averaged over 400 exam listings, the model's price falls from $18,730 at age 0 to $8,597 at age 10, and from $14,379 at 0 miles to $6,410 at 259k miles. Grey lines are single listings. They fan out, so the loss differs from car to car.",
+  "section": "12. The model's depreciation curve"
+ },
+ "model_vs_raw_depreciation": {
+  "n": 65,
+  "file": "65_model_vs_raw_depreciation.png",
+  "takeaway": "The model's own curve loses 6.3% a year (ages 1 to 15) against 8.8% for the raw medians in notebook 02. They agree within 3 points.",
+  "section": "12. The model's depreciation curve"
+ }
+}

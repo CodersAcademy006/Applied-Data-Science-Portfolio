@@ -9,9 +9,19 @@ DATA = ROOT / "data"
 SMOKE = os.environ.get("USEDCARS_SAMPLE") == "1"          # small sample, only to test the code
 RAW = DATA / ("sample.parquet" if SMOKE else "vehicles.parquet")
 CLEAN = DATA / ("clean_sample.parquet" if SMOKE else "clean.parquet")
-POST_YEAR = 2021                                           # every listing was posted in spring 2021
+
+
+def _post_year(path=RAW, default=2021):
+    """Year the listings were posted, read from the file's own posting dates (the median year), so car age and the year limits follow the data."""
+    try:
+        return int(pd.to_datetime(pd.read_parquet(path, columns=["posting_date"]).posting_date, errors="coerce").dt.year.median())
+    except Exception:
+        return default
+
+
+POST_YEAR = _post_year()
 PRICE_MIN, PRICE_MAX = 500, 150_000
-YEAR_MIN, YEAR_MAX = 1990, 2022
+YEAR_MIN, YEAR_MAX = 1990, POST_YEAR + 1                      # next model year is already on sale in autumn
 ODO_MAX = 500_000
 DUPKEY = ["price", "year", "manufacturer", "model", "odometer", "state", "paint_color", "transmission", "fuel"]
 LADDER = "01234567890123456789"
@@ -56,7 +66,7 @@ def audit(df):
     out.update({f"odometer: {k}": int(v) for k, v in odo_reason(df.odometer, df.year).value_counts().items() if k != "ok"})
     out["year: missing"] = int(df.year.isna().sum())
     out["year: before 1990"] = int((df.year < YEAR_MIN).sum())
-    out["year: after 2022"] = int((df.year > YEAR_MAX).sum())
+    out[f"year: after {YEAR_MAX}"] = int((df.year > YEAR_MAX).sum())
     out["same car listed again (same price, year, make, model, odometer, state, colour, gearbox, fuel)"] = int(df.duplicated(DUPKEY).sum())
     out["no posting date"] = int(df.posting_date.isna().sum())
     return out
@@ -72,7 +82,7 @@ def clean(df):
         return out[~mask.values] if hasattr(mask, "values") else out[~mask]
 
     out = drop("price is zero, 1 to 499, ladder or repeated digits, or above 150,000", price_reason(out.price) != "ok")
-    out = drop("year missing, before 1990 or after 2022", ~out.year.between(YEAR_MIN, YEAR_MAX))
+    out = drop(f"year missing, before 1990 or after {YEAR_MAX}", ~out.year.between(YEAR_MIN, YEAR_MAX))
     out = drop("odometer above 500,000, ladder digits, or 0 on an old car", odo_reason(out.odometer, out.year) != "ok")
     out = drop("no posting date", out.posting_date.isna())
     out = drop("same car posted again", out.duplicated(DUPKEY))

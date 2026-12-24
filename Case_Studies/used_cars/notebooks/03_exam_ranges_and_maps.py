@@ -30,7 +30,7 @@ from scipy.stats import spearmanr
 from sklearn.model_selection import GroupKFold
 from sklearn.inspection import permutation_importance
 from reportkit import Report, stage
-from data import SMOKE, CLEAN
+from data import SMOKE, CLEAN, POST_YEAR
 from features import add_features, fit_vocab, split_exam, CATS, NUMS
 from models import hgb, MedianRule, BandRule, SEED
 from nbutil import paths, say, verdict, usd, N
@@ -102,8 +102,8 @@ def curve(ax, x, label, bins=12):
     q = pd.qcut(x, bins, duplicates="drop"); g = E.groupby(q, observed=True).signed.agg(["median", lambda s: s.quantile(.25), lambda s: s.quantile(.75)]); c = E.groupby(q, observed=True)[label].median() if label in E else g.index.map(lambda i: i.mid)
     xs = [i.mid for i in g.index]; ax.plot(xs, 100 * g["median"], marker="o"); ax.fill_between(xs, 100 * g.iloc[:, 1], 100 * g.iloc[:, 2], alpha=.2); ax.axhline(0, c="k", lw=1); return g
 fig, ax = plt.subplots(1, 3, figsize=(15, 3.8)); g1 = curve(ax[0], E.price, "price"); ax[0].set_xscale("log"); ax[0].set_xlabel("asking price ($)"); ax[0].set_ylabel("median miss (%), band = middle half")
-g2 = curve(ax[1], E.age_y, "age_y", 10); ax[1].set_xlabel("car age (years)"); g3 = curve(ax[2], E.odometer.fillna(E.odometer.median()), "odometer"); ax[2].set_xlabel("odometer (miles)")
-rep.fig(fig, "bias_by_price_age_miles", f"The model runs {100*g1['median'].iloc[0]:+.0f}% high for the cheapest tenth of asking prices and {100*g1['median'].iloc[-1]:+.0f}% for the dearest tenth (positive = model above the ask). By age the typical miss runs from {100*g2['median'].min():+.0f}% to {100*g2['median'].max():+.0f}%.", "7. Where the model is weaker")
+g2 = curve(ax[1], E.age_y, "age_y", 10); ax[1].set_xlabel("car age (years)"); g3 = curve(ax[2], E.odometer.fillna(E.odometer.median()), "odometer"); ax[2].set_xlabel("odometer (miles)"); ax[2].xaxis.set_major_formatter(lambda v, _: f"{v/1000:.0f}k")
+rep.fig(fig, "bias_by_price_age_miles", f"The model runs {100*g1['median'].iloc[0]:+.0f}% high for the cheapest tenth of asking prices and {100*g1['median'].iloc[-1]:+.0f}% for the dearest tenth (positive = model above the ask). By age the median signed miss runs from {100*g2['median'].min():+.0f}% to {100*g2['median'].max():+.0f}%.", "7. Where the model is weaker")
 # %% [markdown]
 # **Note 3.1.** A model that predicts the middle of the price spread for a group leans high for cheap listings (the cheapest asks in a group are the ones the group guess is above) and low for dear listings. That pattern is a property of any such model. It is a reason to show a range with every guess.
 #
@@ -144,7 +144,7 @@ for a_, col, t in zip(ax, ["pband", "aband"], ["asking price band ($)", "car age
 gp = E.groupby("pband", observed=True)[["in_q", "in_c"]].mean() * 100
 rep.fig(fig, "coverage_by_price_and_age", f"Coverage of the 90% range changes with the price band: quantile models run from {gp.in_q.min():.0f}% to {gp.in_q.max():.0f}% and conformal from {gp.in_c.min():.0f}% to {gp.in_c.max():.0f}%. The conformal range uses one width for everyone.", "8. Price ranges and their coverage")
 fig, ax = plt.subplots(1, 2, figsize=(13, 4))
-ax[0].scatter(E.pred_price, 100 * E.wq, s=3, alpha=.25, label="quantile models"); ax[0].scatter(E.pred_price, 100 * E.wc, s=3, alpha=.25, label="split-conformal"); ax[0].set_xscale("log"); ax[0].set_xlabel("predicted price ($)"); ax[0].set_ylabel("range width as % of the price guess"); ax[0].legend(frameon=False, markerscale=4)
+ax[0].scatter(E.pred_price, 100 * E.wq, s=3, alpha=.25, label="quantile models"); ax[0].scatter(E.pred_price, 100 * E.wc, s=3, alpha=.25, label="split-conformal"); ax[0].set_xscale("log"); ax[0].set_ylim(0, 100 * np.quantile(np.r_[E.wq, E.wc], .995)); ax[0].set_xlabel("predicted price ($)"); ax[0].set_ylabel("range width as % of the price guess (top 0.5% cut off the axis)"); ax[0].legend(frameon=False, markerscale=4)
 smp = E.sample(min(120, len(E)), random_state=1).sort_values("pred_price"); lo_s, hi_s = np.exp(lo90[E.index.get_indexer(smp.index)]), np.exp(hi90[E.index.get_indexer(smp.index)])
 xx = np.arange(len(smp)); ax[1].fill_between(xx, lo_s, hi_s, alpha=.25, color="#4c78a8", label="90% quantile range"); ax[1].plot(xx, smp.pred_price, c="#4c78a8", lw=1); ax[1].scatter(xx, smp.price, c=np.where(smp.in_q, "#54a24b", "#c0504d"), s=14, zorder=3); ax[1].set_yscale("log"); ax[1].set_xlabel("120 random exam listings, cheapest guess to dearest"); ax[1].set_ylabel("price ($)")
 rep.fig(fig, "interval_width_and_examples", f"The median 90% quantile range spans {100*E.wq.median():.0f}% of the price guess (conformal: {100*E.wc.median():.0f}%). In the right panel {100*smp.in_q.mean():.0f}% of the 120 sampled asks (green) fall inside the band and the rest (red) fall outside.", "8. Price ranges and their coverage")
@@ -268,7 +268,7 @@ for r in ice_o[:60]: ax[1].plot(go_ / 1000, np.exp(r), c="gray", alpha=.15, lw=.
 ax[1].plot(go_ / 1000, np.exp(ice_o.mean(0)), c="#c0504d", lw=3); ax[1].set_yscale("log"); ax[1].set_xlabel("odometer (thousand miles)")
 rep.fig(fig, "partial_dependence_age_odometer", f"Averaged over 400 exam listings, the model's price falls from {usd(np.exp(ice_a.mean(0))[0])} at age 0 to {usd(np.exp(ice_a.mean(0))[10])} at age 10, and from {usd(np.exp(ice_o.mean(0))[0])} at 0 miles to {usd(np.exp(ice_o.mean(0))[-1])} at {go_[-1]/1000:.0f}k miles. Grey lines are single listings. " + ("They run roughly parallel, so the loss is close to the same percent for every car." if np.std(ice_a[:, 10] - ice_a[:, 0]) < .2 else "They fan out, so the loss differs from car to car."), "12. The model's depreciation curve")
 a1 = np.arange(1, 16); sl = np.polyfit(a1, ice_a.mean(0)[a1], 1)[0]; model_loss = 1 - np.exp(sl); raw_loss = cfg["yearly value loss (%, steady-percent fit, ages 1-15)"] / 100
-dm = dev.assign(age=(2021 - dev.year)).groupby("age").price.median()
+dm = dev.assign(age=(POST_YEAR - dev.year)).groupby("age").price.median()
 fig, ax = plt.subplots(figsize=(8, 4.5)); ax.plot(ga_, np.exp(ice_a.mean(0)), c="#c0504d", lw=2.5, label=f"model (partial dependence): {100*model_loss:.1f}% a year"); a2 = dm.index[dm.index <= 20]; ax.plot(a2, dm.loc[a2], "o", c="#4c78a8", label=f"raw median of dev listings: {100*raw_loss:.1f}% a year (fit)"); ax.set_yscale("log"); ax.set_xlabel("car age (years)"); ax.set_ylabel("price ($, log scale)"); ax.legend(frameon=False)
 rep.fig(fig, "model_vs_raw_depreciation", f"The model's own curve loses {100*model_loss:.1f}% a year (ages 1 to 15) against {100*raw_loss:.1f}% for the raw medians in notebook 02. " + ("They agree within 3 points." if abs(model_loss - raw_loss) < .03 else "They differ by more than 3 points; a likely reason is that raw medians mix brand and mileage into age while the model holds those fixed."), "12. The model's depreciation curve")
 rep.result("depreciation per year, model partial dependence (%)", round(100 * float(model_loss), 2))

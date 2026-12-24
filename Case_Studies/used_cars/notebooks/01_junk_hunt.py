@@ -39,7 +39,7 @@ aud = pd.Series(audit(raw)); print(n, "raw rows"); aud.to_frame("rows").T
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.2))
 pc = raw.p_reason[raw.junk_price].value_counts(); ax[0].barh(pc.index, pc.values, color="#c0504d"); ax[0].set_xlabel("listings"); ax[0].set_title("Price rules that fire"); ax[0].invert_yaxis()
-oc = raw.o_reason[raw.junk_odo].value_counts(); ax[1].barh(oc.index, oc.values, color="#f58518"); ax[1].set_xlabel("listings"); ax[1].set_title("Odometer rules that fire"); ax[1].invert_yaxis()
+oc = raw.o_reason[raw.junk_odo].value_counts(); ax[1].barh(oc.index, oc.values, color="#f58518"); ax[1].yaxis.tick_right(); ax[1].set_xlabel("listings"); ax[1].set_title("Odometer rules that fire"); ax[1].invert_yaxis()
 rep.fig(fig, "junk_by_rule", f"{raw.junk_price.sum():,} listings ({100*raw.junk_price.mean():.1f}%) fail a price rule and {raw.junk_odo.sum():,} ({100*raw.junk_odo.mean():.1f}%) fail an odometer rule. The biggest price culprit is '{pc.index[0]}' with {pc.iloc[0]:,} listings.", "1. The junk hunt: counting the impossible")
 
 # %% [markdown]
@@ -141,7 +141,7 @@ lg
 # %%
 stats = pd.DataFrame({"raw": [raw.price.mean(), raw.price.median()], "clean": [df.price.mean(), df.price.median()]}, index=["mean", "median"])
 fig, ax = plt.subplots(figsize=(7, 4)); x = np.arange(2); ax.bar(x - .2, stats.raw, .4, label="raw file"); ax.bar(x + .2, stats.clean, .4, label="after cleaning"); ax.set_xticks(x); ax.set_xticklabels(stats.index); ax.set_yscale("log"); ax.set_ylabel("price ($, log scale)"); ax.legend(frameon=False)
-rep.fig(fig, "junk_effect_on_average", f"The raw mean price is {usd(stats.raw['mean'])} against {usd(stats.clean['mean'])} after cleaning, a {stats.raw['mean']/stats.clean['mean']:.1f}x swing. The median moves only from {usd(stats.raw['median'])} to {usd(stats.clean['median'])}.", "3. Cleaning and the locked exam")
+rep.fig(fig, "junk_effect_on_average", f"The raw mean price is {usd(stats.raw['mean'])} against {usd(stats.clean['mean'])} after cleaning, a swing of about {stats.raw['mean']/stats.clean['mean']:.2g} times. The median moves only from {usd(stats.raw['median'])} to {usd(stats.clean['median'])}.", "3. Cleaning and the locked exam")
 
 # %%
 dev, exam, cut = split_exam(df)
@@ -189,7 +189,7 @@ rep.fig(fig, "mutual_information", f"The strongest single signals are '{mi.index
 
 # %%
 opt = ["condition", "cylinders", "drive", "size", "type", "paint_color", "fuel", "transmission", "title_status"]
-ratio = pd.Series({c: dev.loc[dev[c].isna(), "price"].median() / dev.loc[dev[c].notna(), "price"].median() for c in opt if dev[c].isna().sum() > 20}).sort_values()
+ratio = pd.Series({c: dev.loc[dev[c].isna(), "price"].median() / dev.loc[dev[c].notna(), "price"].median() for c in opt if dev[c].isna().sum() > 20 and dev[c].notna().sum() > 20}).dropna().sort_values()
 fig, ax = plt.subplots(figsize=(8, 4)); ax.barh(ratio.index, (ratio.values - 1) * 100, color=["#c0504d" if v < 1 else "#4c78a8" for v in ratio.values]); ax.axvline(0, c="k", lw=1); ax.set_xlabel("median price when the field is blank, % above (+) or below (-) listings that filled it in")
 rep.fig(fig, "blank_means_price", f"Leaving '{ratio.index[0]}' blank goes with a median price {100*(1-ratio.iloc[0]):.0f}% lower than filling it in; leaving '{ratio.index[-1]}' blank goes with {100*(ratio.iloc[-1]-1):+.0f}%. " + ("Blanks carry price information, so the model sees a missing-field count and native empty values." if max(abs(ratio - 1)) > .05 else "Blanks move price little, but the model still sees them.") + "", "4. What the clean listings look like")
 

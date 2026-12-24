@@ -3,7 +3,7 @@
 #
 # **The question.** People post used cars on Craigslist with a price, a year, a mileage and a few free-form fields. Can we predict a fair asking price from the listing, and then spot listings that look cheap or dear for what they are, in each state and region?
 #
-# **The data.** About 427,000 Craigslist car and truck listings posted in the US in spring 2021 (Kaggle dataset `austinreese/craigslist-carstrucks-data`, licence CC0). One row is one listing.
+# **The data.** Craigslist car and truck listings posted in the US (the public file has about 295,000 rows in the copy used here, posted over about five weeks in autumn 2026, see the dates in figure 4; Kaggle dataset `austinreese/craigslist-carstrucks-data`, licence CC0). One row is one listing.
 #
 # **Why start by reading.** Anybody can type a price into a listing, including `1` or `123456789`. If I read the raw rows first, every rule I write later has a reason I can point to. My findings are written as **Note** lines.
 #
@@ -58,8 +58,8 @@ rep.fig(fig, "empty_fields", f"{(miss > 50).sum()} of {len(miss)} columns are em
 # %%
 p = raw.price.dropna()
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
-ax[0].hist(np.log10(p + 1), bins=120, color="#4c78a8"); ax[0].set_xlabel("log10(price + 1)   (0 = $0, 3 = $1,000, 4 = $10,000, 9 = $1 billion)"); ax[0].set_ylabel("listings")
-ax[1].hist(p[p.between(1, 80000)], bins=160, color="#f58518"); ax[1].set_xlabel("price in dollars, $1 to $80,000 only"); ax[1].set_ylabel("listings")
+ax[0].hist(np.log10(p + 1), bins=120, color="#4c78a8"); ax[0].set_xlabel(r"log10(price + 1)   (0 = \$0, 3 = \$1,000, 4 = \$10,000, 9 = \$1 billion)"); ax[0].set_xlim(-.5, 10); ax[0].set_ylabel("listings")
+ax[1].hist(p[p.between(1, 80000)], bins=160, color="#f58518"); ax[1].set_xlabel(r"price in dollars, \$1 to \$80,000 only"); ax[1].set_ylabel("listings")
 rep.fig(fig, "raw_price_hist", f"Real prices form one hump around {usd(p[p.between(1000, 100000)].median())}, but the raw file also has {int((p == 0).sum()):,} listings at $0 and prices as high as {usd(p.max())}. A mean computed on this column would be meaningless (mean {usd(p.mean())}).", "0. First look at the raw listings")
 
 # %%
@@ -76,7 +76,7 @@ rep.fig(fig, "most_common_prices", f"The most common single price is ${int(top.i
 fig, ax = plt.subplots(1, 3, figsize=(15, 3.6))
 y = raw.year.dropna(); ax[0].hist(y[y > 1900], bins=60, color="#4c78a8"); ax[0].set_xlabel("model year (after 1900)")
 o = raw.odometer.dropna(); ax[1].hist(np.log10(o + 1), bins=100, color="#f58518"); ax[1].set_xlabel("log10(odometer + 1)   (5 = 100,000 miles, 7 = 10 million)")
-d = raw.posting_date.dt.floor("D").value_counts().sort_index(); ax[2].bar(d.index, d.values, width=.9, color="#54a24b"); ax[2].set_xlabel("posting day"); plt.setp(ax[2].get_xticklabels(), rotation=45, ha="right")
+d = raw.posting_date.dt.floor("D").value_counts().sort_index(); ax[2].bar(d.index, d.values, width=.9, color="#54a24b"); ax[2].set_xlabel("posting day"); ax[2].xaxis.set_major_locator(plt.matplotlib.dates.DayLocator(interval=7)); plt.setp(ax[2].get_xticklabels(), rotation=30, ha="right")
 rep.fig(fig, "raw_year_odometer_dates", f"Most cars are from {int(y.quantile(.1))} to {int(y.quantile(.9))} (10th to 90th percentile), but years go back to {int(y.min())} and forward to {int(y.max())}. The odometer tops out at {o.max():,.0f} miles, and all listings fall between {raw.posting_date.min().date()} and {raw.posting_date.max().date()}.", "0. First look at the raw listings")
 
 # %% [markdown]

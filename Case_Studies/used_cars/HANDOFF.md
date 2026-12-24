@@ -26,3 +26,6 @@ Smoke timings on the Mac (made-up table, 12,960 rows, 1 thread): notebook 00 abo
 * With more than one OpenMP thread, scikit-learn boosting hangs on this Mac. Tests and smoke set `OMP_NUM_THREADS=1`.
 * No `timeout` command. Smoke outputs go to `/tmp/usedcars_smoke`, never into the repo.
 * Smoke one notebook: `USEDCARS_SAMPLE=1 OMP_NUM_THREADS=1`, jupytext to a temp ipynb in `notebooks/`, `jupyter nbconvert --execute`, delete the temp file.
+
+## After the first full run (review)
+The run passed. The review found a wrong date assumption (spring 2021 against real autumn 2026); the fix is in code and the next step is one rerun on Kaggle, then refill the numbers in README.md and NOTES.md from the new `reports/results.json`. Details in NOTES.md under Defects found in review.

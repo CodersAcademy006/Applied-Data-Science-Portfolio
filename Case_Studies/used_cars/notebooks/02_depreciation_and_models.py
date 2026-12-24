@@ -50,8 +50,8 @@ d = D[D.odometer.notna() & (D.age <= 30)]
 fig, ax = plt.subplots(figsize=(9, 5))
 hb = ax.hexbin(d.age, d.y, gridsize=45, cmap="Blues", mincnt=1, bins="log"); plt.colorbar(hb, label="listings (log scale)")
 med = d.groupby("age").y.median(); ax.plot(med.index, med.values, c="#c0504d", lw=2, label="median per year of age")
-ax.set_xlabel("car age in years (2021 minus model year)"); ax.set_ylabel("log of asking price"); ax.legend(frameon=False)
-rep.fig(fig, "price_vs_age_hexbin", f"A new car (age 0-1) has a median price of {usd(np.exp(med.loc[[0, 1]].mean()))} and a 10-year-old car {usd(np.exp(med.get(10, np.nan)))}. The red line falls steadily and the cloud around it is wide: at the same age, prices span about {np.exp(d[d.age == d.age.median()].y.quantile(.9) - d[d.age == d.age.median()].y.quantile(.1)):.1f}x between the 10th and 90th percentile.", "1. Depreciation: the shape of the loss")
+ax.set_xlabel(f"car age in years ({POST_YEAR} minus model year)"); ax.set_ylabel("log of asking price"); ax.legend(frameon=False)
+rep.fig(fig, "price_vs_age_hexbin", f"A car 0 to 1 years old has a median price of {usd(np.exp(med.loc[[0, 1]].mean()))} and a 10-year-old car {usd(np.exp(med.get(10, np.nan)))}. The red line falls steadily and the cloud around it is wide: at the same age, prices span about {np.exp(d[d.age == d.age.median()].y.quantile(.9) - d[d.age == d.age.median()].y.quantile(.1)):.1f}x between the 10th and 90th percentile.", "1. Depreciation: the shape of the loss")
 
 # %%
 mp = d.groupby("age").price.median(); a = np.arange(1, min(15, int(mp.index.max())) + 1); a = a[np.isin(a, mp.index)]
@@ -195,7 +195,7 @@ ct = pd.DataFrame({f"{'plain' if l == 'squared_error' else 'robust'} loss, {'wit
 fig, ax = plt.subplots(figsize=(9, 4.2)); ax.bar(ct.index, 100 * ct.mdape, yerr=100 * ct.sd, capsize=5, color=["#4c78a8", "#c0504d", "#54a24b", "#f58518"]); ax.set_ylabel("typical miss on clean listings (%)"); plt.setp(ax.get_xticklabels(), rotation=15, ha="right")
 pc_, rc_ = ct.loc["plain loss, clean only", "mdape"], ct.loc["robust loss, clean only", "mdape"]
 hurt = ct.loc["plain loss, with junk", "mdape"] - ct.loc["plain loss, clean only", "mdape"]; saved = ct.loc["plain loss, with junk", "mdape"] - ct.loc["robust loss, with junk", "mdape"]
-rep.fig(fig, "plain_vs_robust_loss_with_junk", f"Adding {len(junk):,} junk rows to training moves the typical miss by {100*hurt:+.1f} points with plain loss. Switching to robust loss on the dirty data recovers {100*saved:+.1f} points of that. On clean data alone, plain loss gives {100*pc_:.1f}% and robust loss {100*rc_:.1f}%.", "4. Plain loss, robust loss and the cost of junk")
+rep.fig(fig, "plain_vs_robust_loss_with_junk", f"Adding {len(junk):,} junk rows to training moves the typical miss by {100*hurt:+.1f} points with plain loss. Switching to robust loss on the dirty data lowers the miss by {100*saved:.1f} points" + (" (more than the damage, because robust loss also does better than plain loss on clean data)" if saved > hurt else "") + f". On clean data alone, plain loss gives {100*pc_:.1f}% and robust loss {100*rc_:.1f}%.", "4. Plain loss, robust loss and the cost of junk")
 best_loss = "absolute_error" if ct.loc["robust loss, clean only", "mdape"] < ct.loc["plain loss, clean only", "mdape"] else "squared_error"
 say(f"**Decision.** On clean training data the better loss is **{best_loss.replace('_', ' ')}**. It goes into the final model. (The decision is the lower typical miss on clean rows; a gap smaller than the fold spread is a tie.)")
 rep.result("final loss", best_loss); ct.round(4)

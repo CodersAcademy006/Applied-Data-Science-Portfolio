@@ -1,8 +1,8 @@
 # Used cars: what is a fair asking price, and how sure can we be?
 
-About 427,000 Craigslist car and truck listings posted in the US in spring 2021 (Kaggle dataset `austinreese/craigslist-carstrucks-data`, CC0). The study predicts the asking price of a listing, gives a price range with a checked coverage, and looks at which states and regions list cheaper or dearer than the model expects.
+295,451 Craigslist car and truck listings posted in the US between 2026-09-30 and 2026-11-03 (the copy of the Kaggle dataset `austinreese/craigslist-carstrucks-data` attached to the run, CC0). The study predicts the asking price of a listing, gives a price range with a checked coverage, and looks at which states and regions list cheaper or dearer than the model expects.
 
-**Status: code written and tested on a small made-up table. The full run on Kaggle has not happened yet, so every result below is a placeholder.** Numbers get filled in from `reports/results.json` after the run.
+**Status: full Kaggle run passed every stage and the numbers below come from `reports/results.json`. One defect was found afterwards: the code assumed the listings were posted in spring 2021, but the file was posted in autumn 2026. Car age was counted from 2021 and model years after 2022 were thrown away, so every number below comes from that flawed setup. The code is fixed and waits for a rerun; the numbers will move, so read them as a first pass.** See NOTES.md.
 
 ## How this study is different from the others
 * **Junk hunt.** Fake prices ($0, $1, $123456789), impossible mileages and years are found by named rules, counted, and their effect is measured (notebook 01).
@@ -12,13 +12,13 @@ About 427,000 Craigslist car and truck listings posted in the US in spring 2021 
 * **Maps.** Error and over- or under-pricing by state and region, with a shuffle test for luck (notebook 03).
 
 ## Results in plain words
-- Raw listings: TODO-after-run. After removing junk and reposts: TODO-after-run.
-- Share of raw listings with a junk price: TODO-after-run. With a junk mileage: TODO-after-run.
-- A car loses about TODO-after-run % of its price per year (steady-percent fit).
-- Final exam (newest 15% of listings, cars unseen, opened once): typical miss TODO-after-run (95% range TODO-after-run) against TODO-after-run for the best simple rule.
-- 90% price range: quantile models cover TODO-after-run, split-conformal covers TODO-after-run.
-- Do regions differ by more than luck? p-value TODO-after-run.
-- What the model leans on (permutation importance and SHAP): TODO-after-run.
+- Raw listings: 295,451. After removing junk and reposts: 170,690 (29.15% of raw rows repeat another row).
+- Share of raw listings with a junk price: 4.52%. With a junk mileage: 0.44%. The raw average price is a meaningless 3.4e18 dollars; the clean median is $10,900.
+- A car loses about 8.79% of its price per year (steady-percent fit, ages 1 to 15; the model's own curve gives 6.34%). Age is counted from 2021 in this run, so treat this as a first pass.
+- Final exam (newest 15% of listings, cars unseen, opened once): typical miss 17.1% (95% range 16.8% to 17.4%) against 32.0% for the best simple rule (brand + model + age band). The average miss is $3,250 against $5,670. The exam holds 25,604 listings.
+- 90% price range: quantile models cover 82.5%, split-conformal covers 88.8% (both promised 90%).
+- Do regions differ by more than luck? p-value 0.002 (shuffle test), so yes.
+- What the model leans on (permutation importance and SHAP): both rank age first, then mileage, then brand; the two rankings agree at 0.986.
 
 ## Files
 | Path | What |
@@ -38,5 +38,5 @@ The newest 15% of cleaned listings by posting time are the exam. Any car that al
 
 ## Limits
 * Asking prices are what sellers typed. No sale price is in the file.
-* All listings fall in about one month, so the file says nothing about price changes over time.
+* All listings fall in about five weeks (2026-09-30 to 2026-11-03), so the file says nothing about price changes over time. The exam is the last few days of that window.
 * Region and state gaps describe listings. They do not prove a bargain.
