@@ -137,14 +137,14 @@ for k, v in (("EXAM coverage of 90% range, quantile models", cov_q[.9]), ("EXAM 
 # %%
 l9, h9 = conf(.9); inside_q = (yv >= lo90) & (yv <= hi90); inside_c = (yv >= l9) & (yv <= h9)
 E["in_q"], E["in_c"], E["wq"], E["wc"] = inside_q, inside_c, np.exp(hi90 - lo90) - 1, np.exp(h9 - l9) - 1
-E["pband"] = pd.qcut(E.price, 6, duplicates="drop"); E["aband"] = pd.cut(E.age_y, [-1, 2, 5, 8, 12, 40])
+E["pband"] = pd.qcut(E.price, 6, duplicates="drop"); E["aband"] = pd.cut(E.age_y, [-1, 2, 5, 8, 12, 40], labels=["0-2", "3-5", "6-8", "9-12", "13-40"])
 fig, ax = plt.subplots(1, 2, figsize=(13, 3.8))
 for a_, col, t in zip(ax, ["pband", "aband"], ["asking price band ($)", "car age band (years)"]):
-    g = E.groupby(col, observed=True)[["in_q", "in_c"]].mean() * 100; x = np.arange(len(g)); a_.bar(x - .2, g.in_q, .4, label="quantile models"); a_.bar(x + .2, g.in_c, .4, label="split-conformal"); a_.axhline(90, c="k", ls="--"); a_.set_xticks(x); a_.set_xticklabels([f"{int(i.left):,}-{int(i.right):,}" for i in g.index], rotation=25, ha="right", fontsize=8); a_.set_xlabel(t); a_.set_ylabel("% of listings inside the 90% range"); a_.legend(frameon=False)
+    g = E.groupby(col, observed=True)[["in_q", "in_c"]].mean() * 100; x = np.arange(len(g)); a_.bar(x - .2, g.in_q, .4, label="quantile models"); a_.bar(x + .2, g.in_c, .4, label="split-conformal"); a_.axhline(90, c="k", ls="--"); a_.set_xticks(x); a_.set_xticklabels([f"{int(i.left):,}-{int(i.right):,}" if hasattr(i, "left") else str(i) for i in g.index], rotation=25, ha="right", fontsize=8); a_.set_xlabel(t); a_.set_ylabel("% of listings inside the 90% range"); a_.set_ylim(0, 118); a_.legend(frameon=False, ncol=2, loc="upper center")
 gp = E.groupby("pband", observed=True)[["in_q", "in_c"]].mean() * 100
 rep.fig(fig, "coverage_by_price_and_age", f"Coverage of the 90% range changes with the price band: quantile models run from {gp.in_q.min():.0f}% to {gp.in_q.max():.0f}% and conformal from {gp.in_c.min():.0f}% to {gp.in_c.max():.0f}%. The conformal range uses one width for everyone.", "8. Price ranges and their coverage")
 fig, ax = plt.subplots(1, 2, figsize=(13, 4))
-ax[0].scatter(E.pred_price, 100 * E.wq, s=3, alpha=.25, label="quantile models"); ax[0].scatter(E.pred_price, 100 * E.wc, s=3, alpha=.25, label="split-conformal"); ax[0].set_xscale("log"); ax[0].set_ylim(0, 100 * np.quantile(np.r_[E.wq, E.wc], .995)); ax[0].set_xlabel("predicted price ($)"); ax[0].set_ylabel("range width as % of the price guess (top 0.5% cut off the axis)"); ax[0].legend(frameon=False, markerscale=4)
+ax[0].scatter(E.pred_price, 100 * E.wq, s=3, alpha=.25, label="quantile models"); ax[0].scatter(E.pred_price, 100 * E.wc, s=3, alpha=.25, label="split-conformal"); ax[0].set_xscale("log"); ax[0].set_ylim(0, 100 * np.quantile(np.r_[E.wq, E.wc], .995)); ax[0].set_xlabel("predicted price ($); axis cuts off the top 0.5% of widths"); ax[0].set_ylabel("range width, % of price guess"); ax[0].legend(frameon=False, markerscale=4)
 smp = E.sample(min(120, len(E)), random_state=1).sort_values("pred_price"); lo_s, hi_s = np.exp(lo90[E.index.get_indexer(smp.index)]), np.exp(hi90[E.index.get_indexer(smp.index)])
 xx = np.arange(len(smp)); ax[1].fill_between(xx, lo_s, hi_s, alpha=.25, color="#4c78a8", label="90% quantile range"); ax[1].plot(xx, smp.pred_price, c="#4c78a8", lw=1); ax[1].scatter(xx, smp.price, c=np.where(smp.in_q, "#54a24b", "#c0504d"), s=14, zorder=3); ax[1].set_yscale("log"); ax[1].set_xlabel("120 random exam listings, cheapest guess to dearest"); ax[1].set_ylabel("price ($)")
 rep.fig(fig, "interval_width_and_examples", f"The median 90% quantile range spans {100*E.wq.median():.0f}% of the price guess (conformal: {100*E.wc.median():.0f}%). In the right panel {100*smp.in_q.mean():.0f}% of the 120 sampled asks (green) fall inside the band and the rest (red) fall outside.", "8. Price ranges and their coverage")
@@ -180,9 +180,9 @@ rep.fig(two(gm_, "missing", "", "optional fields left blank"), "error_by_complet
 # One dot per state, placed at the median location of its exam listings. Colour shows the median signed miss (positive = the model guesses above the ask, so the state's listings look cheap for what they are). Size is the number of exam listings.
 
 # %%
-gs_ = E.groupby("state").agg(n=("ape", "size"), miss=("ape", "median"), bias=("signed", "median"), lat=("lat", "median"), lon=("long", "median")).dropna(); gs_ = gs_[gs_.n >= MIN]
-for col, t, cm_, name, cap in (("bias", "median signed miss (%)", "RdBu_r", "map_state_bias", f"States run from {100*gs_.bias.min():+.1f}% ('{gs_.bias.idxmin()}') to {100*gs_.bias.max():+.1f}% ('{gs_.bias.idxmax()}') in median signed miss. Red states list cheaper than the model expects, blue states dearer."),
-                              ("miss", "typical miss (%)", "viridis", "map_state_miss", f"The typical miss by state runs from {100*gs_.miss.min():.1f}% ('{gs_.miss.idxmin()}') to {100*gs_.miss.max():.1f}% ('{gs_.miss.idxmax()}'). Small states have few exam listings, so their dots are noisier.")):
+gs_ = E.groupby("state").agg(n=("ape", "size"), miss=("ape", "median"), bias=("signed", "median"), lat=("lat", "median"), lon=("long", "median")).dropna(); gs_ = gs_[gs_.n >= MIN]; gs_ = gs_.drop(index=[k for k in ("ak", "hi") if k in gs_.index])  # cleaning blanks their pins (outside the lower 48), so the few left sit in the wrong place
+for col, t, cm_, name, cap in (("bias", "median signed miss (%)", "RdBu_r", "map_state_bias", f"States run from {100*gs_.bias.min():+.1f}% ('{gs_.bias.idxmin()}') to {100*gs_.bias.max():+.1f}% ('{gs_.bias.idxmax()}') in median signed miss. Red states list cheaper than the model expects, blue states dearer. Alaska and Hawaii are left off because cleaning blanks their map pins."),
+                              ("miss", "typical miss (%)", "viridis", "map_state_miss", f"The typical miss by state runs from {100*gs_.miss.min():.1f}% ('{gs_.miss.idxmin()}') to {100*gs_.miss.max():.1f}% ('{gs_.miss.idxmax()}'). Small states have few exam listings, so their dots are noisier. Alaska and Hawaii are left off because cleaning blanks their map pins.")):
     fig, ax = plt.subplots(figsize=(11, 6)); v = 100 * gs_[col]; lim = np.abs(v).max() if col == "bias" else None
     sc_ = ax.scatter(gs_.lon, gs_.lat, s=40 + 700 * gs_.n / gs_.n.max(), c=v, cmap=cm_, vmin=-lim if lim else None, vmax=lim, edgecolor="k", lw=.5); plt.colorbar(sc_, label=t); [ax.annotate(s, (r.lon, r.lat), ha="center", va="center", fontsize=7) for s, r in gs_.iterrows()]
     ax.set_xlabel("longitude"); ax.set_ylabel("latitude"); ax.grid(False)
@@ -260,7 +260,7 @@ def pdp(col, grid):
     out = []
     for g in grid: out.append(model.predict(Xp.assign(**{col: g})))
     return np.array(out).T                       # rows = listings, columns = grid points (ICE)
-ga_ = np.arange(0, 21); ice_a = pdp("age", ga_); go_ = np.linspace(0, Xe.odometer.quantile(.98), 25); ice_o = pdp("odometer", go_)
+ga_ = np.arange(0, 21); ice_a = pdp("age", ga_); go_ = np.linspace(1000, Xe.odometer.quantile(.98), 25); ice_o = pdp("odometer", go_)
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.2))
 for r in ice_a[:60]: ax[0].plot(ga_, np.exp(r), c="gray", alpha=.15, lw=.8)
 ax[0].plot(ga_, np.exp(ice_a.mean(0)), c="#c0504d", lw=3); ax[0].set_yscale("log"); ax[0].set_xlabel("car age (years)"); ax[0].set_ylabel("model price ($, log scale)")
@@ -268,7 +268,7 @@ for r in ice_o[:60]: ax[1].plot(go_ / 1000, np.exp(r), c="gray", alpha=.15, lw=.
 ax[1].plot(go_ / 1000, np.exp(ice_o.mean(0)), c="#c0504d", lw=3); ax[1].set_yscale("log"); ax[1].set_xlabel("odometer (thousand miles)")
 rep.fig(fig, "partial_dependence_age_odometer", f"Averaged over 400 exam listings, the model's price falls from {usd(np.exp(ice_a.mean(0))[0])} at age 0 to {usd(np.exp(ice_a.mean(0))[10])} at age 10, and from {usd(np.exp(ice_o.mean(0))[0])} at 0 miles to {usd(np.exp(ice_o.mean(0))[-1])} at {go_[-1]/1000:.0f}k miles. Grey lines are single listings. " + ("They run roughly parallel, so the loss is close to the same percent for every car." if np.std(ice_a[:, 10] - ice_a[:, 0]) < .2 else "They fan out, so the loss differs from car to car."), "12. The model's depreciation curve")
 a1 = np.arange(1, 16); sl = np.polyfit(a1, ice_a.mean(0)[a1], 1)[0]; model_loss = 1 - np.exp(sl); raw_loss = cfg["yearly value loss (%, steady-percent fit, ages 1-15)"] / 100
-dm = dev.assign(age=(POST_YEAR - dev.year)).groupby("age").price.median()
+dm = dev.assign(age=(POST_YEAR - dev.year).clip(lower=0)).groupby("age").price.median()
 fig, ax = plt.subplots(figsize=(8, 4.5)); ax.plot(ga_, np.exp(ice_a.mean(0)), c="#c0504d", lw=2.5, label=f"model (partial dependence): {100*model_loss:.1f}% a year"); a2 = dm.index[dm.index <= 20]; ax.plot(a2, dm.loc[a2], "o", c="#4c78a8", label=f"raw median of dev listings: {100*raw_loss:.1f}% a year (fit)"); ax.set_yscale("log"); ax.set_xlabel("car age (years)"); ax.set_ylabel("price ($, log scale)"); ax.legend(frameon=False)
 rep.fig(fig, "model_vs_raw_depreciation", f"The model's own curve loses {100*model_loss:.1f}% a year (ages 1 to 15) against {100*raw_loss:.1f}% for the raw medians in notebook 02. " + ("They agree within 3 points." if abs(model_loss - raw_loss) < .03 else "They differ by more than 3 points; a likely reason is that raw medians mix brand and mileage into age while the model holds those fixed."), "12. The model's depreciation curve")
 rep.result("depreciation per year, model partial dependence (%)", round(100 * float(model_loss), 2))

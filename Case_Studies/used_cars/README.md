@@ -2,7 +2,7 @@
 
 295,451 Craigslist car and truck listings posted in the US between 2026-09-30 and 2026-11-03 (the copy of the Kaggle dataset `austinreese/craigslist-carstrucks-data` attached to the run, CC0). The study predicts the asking price of a listing, gives a price range with a checked coverage, and looks at which states and regions list cheaper or dearer than the model expects.
 
-**Status: full Kaggle run passed every stage and the numbers below come from `reports/results.json`. One defect was found afterwards: the code assumed the listings were posted in spring 2021, but the file was posted in autumn 2026. Car age was counted from 2021 and model years after 2022 were thrown away, so every number below comes from that flawed setup. The code is fixed and waits for a rerun; the numbers will move, so read them as a first pass.** See NOTES.md.
+**Status: the full Kaggle run passed every stage (1,004 seconds in total) on the corrected dates (cars aged from the posting year 2026, model years up to 2027). Every number below comes from `reports/results.json`. A few small plot fixes in the notebook source wait for one more run; see NOTES.md.**
 
 ## How this study is different from the others
 * **Junk hunt.** Fake prices ($0, $1, $123456789), impossible mileages and years are found by named rules, counted, and their effect is measured (notebook 01).
@@ -12,13 +12,14 @@
 * **Maps.** Error and over- or under-pricing by state and region, with a shuffle test for luck (notebook 03).
 
 ## Results in plain words
-- Raw listings: 295,451. After removing junk and reposts: 170,690 (29.15% of raw rows repeat another row).
-- Share of raw listings with a junk price: 4.52%. With a junk mileage: 0.44%. The raw average price is a meaningless 3.4e18 dollars; the clean median is $10,900.
-- A car loses about 8.79% of its price per year (steady-percent fit, ages 1 to 15; the model's own curve gives 6.34%). Age is counted from 2021 in this run, so treat this as a first pass.
-- Final exam (newest 15% of listings, cars unseen, opened once): typical miss 17.1% (95% range 16.8% to 17.4%) against 32.0% for the best simple rule (brand + model + age band). The average miss is $3,250 against $5,670. The exam holds 25,604 listings.
-- 90% price range: quantile models cover 82.5%, split-conformal covers 88.8% (both promised 90%).
+- Raw listings: 295,451. After removing junk and reposts: 190,376 (29.15% of raw rows repeat another row; reposts are the biggest single cut at 79,907 rows).
+- Share of raw listings with a junk price: 4.52%. With a junk mileage: 0.44%. The raw average price is a meaningless 3.4e18 dollars; the clean median is $11,999.
+- A car loses about 11.33% of its price per year (steady-percent fit, ages 1 to 15). The model's own curve, with brand and mileage held fixed, gives 6.73%.
+- Final exam (newest 15% of listings, cars unseen, opened once): typical miss 16.9% (95% range 16.6% to 17.1%) against 32.3% for the best simple rule (brand + model + age band). The average miss is $3,676 against $6,417. The exam holds 28,557 listings. 56.3% of exam listings land within 20% of the ask, against 33.6% for the rule. The paired gain over the rule is 14.9 to 16.0 points of typical miss.
+- Splitting at random gives a typical miss of 17.4% and keeping each car on one side gives 17.6%, so reposts flatter the model by only a small amount here.
+- 90% price range: quantile models cover 82.9%, split-conformal covers 88.1% (both promised 90%).
 - Do regions differ by more than luck? p-value 0.002 (shuffle test), so yes.
-- What the model leans on (permutation importance and SHAP): both rank age first, then mileage, then brand; the two rankings agree at 0.986.
+- What the model leans on: permutation importance ranks age, then mileage, then brand; SHAP ranks age, then mileage, then body type. The two rankings agree at 0.975.
 
 ## Files
 | Path | What |

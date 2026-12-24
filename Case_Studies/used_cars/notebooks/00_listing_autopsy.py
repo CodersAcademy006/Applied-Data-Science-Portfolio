@@ -75,7 +75,7 @@ rep.fig(fig, "most_common_prices", f"The most common single price is ${int(top.i
 # %%
 fig, ax = plt.subplots(1, 3, figsize=(15, 3.6))
 y = raw.year.dropna(); ax[0].hist(y[y > 1900], bins=60, color="#4c78a8"); ax[0].set_xlabel("model year (after 1900)")
-o = raw.odometer.dropna(); ax[1].hist(np.log10(o + 1), bins=100, color="#f58518"); ax[1].set_xlabel("log10(odometer + 1)   (5 = 100,000 miles, 7 = 10 million)")
+o = raw.odometer.dropna(); ax[1].hist(np.log10(o + 1), bins=100, color="#f58518"); ax[1].set_xlabel("log10(odometer + 1)  (5 = 100,000 mi)")
 d = raw.posting_date.dt.floor("D").value_counts().sort_index(); ax[2].bar(d.index, d.values, width=.9, color="#54a24b"); ax[2].set_xlabel("posting day"); ax[2].xaxis.set_major_locator(plt.matplotlib.dates.DayLocator(interval=7)); plt.setp(ax[2].get_xticklabels(), rotation=30, ha="right")
 rep.fig(fig, "raw_year_odometer_dates", f"Most cars are from {int(y.quantile(.1))} to {int(y.quantile(.9))} (10th to 90th percentile), but years go back to {int(y.min())} and forward to {int(y.max())}. The odometer tops out at {o.max():,.0f} miles, and all listings fall between {raw.posting_date.min().date()} and {raw.posting_date.max().date()}.", "0. First look at the raw listings")
 

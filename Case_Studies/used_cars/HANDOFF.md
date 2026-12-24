@@ -20,12 +20,12 @@ Smoke timings on the Mac (made-up table, 12,960 rows, 1 thread): notebook 00 abo
 * `dataset_sources` mounts the csv at `/kaggle/input/craigslist-carstrucks-data/vehicles.csv`. If the path differs, `get_data.py` falls back to `kaggle datasets download` (needs credentials in the kernel).
 * Boosting with 2 threads may differ in the last decimals between runs.
 * The robust-loss decision in notebook 02 is a pick by lowest typical miss; a gap inside the fold spread is a tie and the text says so.
-* Junk rules assume spring 2021 (`POST_YEAR`, price bounds 500 to 150,000, years 1990 to 2022). Collector cars and anything above $150,000 are dropped on purpose.
+* `POST_YEAR` is read from the median posting year in the file (2026 in the attached copy); the year limit is `POST_YEAR + 1`. Price bounds are 500 to 150,000. Collector cars and anything above $150,000 are dropped on purpose.
 
 ## Mac gotchas
 * With more than one OpenMP thread, scikit-learn boosting hangs on this Mac. Tests and smoke set `OMP_NUM_THREADS=1`.
 * No `timeout` command. Smoke outputs go to `/tmp/usedcars_smoke`, never into the repo.
 * Smoke one notebook: `USEDCARS_SAMPLE=1 OMP_NUM_THREADS=1`, jupytext to a temp ipynb in `notebooks/`, `jupyter nbconvert --execute`, delete the temp file.
 
-## After the first full run (review)
-The run passed. The review found a wrong date assumption (spring 2021 against real autumn 2026); the fix is in code and the next step is one rerun on Kaggle, then refill the numbers in README.md and NOTES.md from the new `reports/results.json`. Details in NOTES.md under Defects found in review.
+## After the rerun (review)
+The rerun on the corrected dates passed every stage and README.md and NOTES.md now hold its numbers from `reports/results.json`. Four small plot fixes are in the notebook source and wait for one more run (see NOTES.md).
