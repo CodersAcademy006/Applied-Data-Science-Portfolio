@@ -33,11 +33,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from reportkit import Report, stage
-from nbutil import SMOKE, paths, say, verdict, wilson, NJOBS
+from nbutil import SMOKE, paths, say, verdict, wilson, NJOBS, Results
 from data import load, FEATS, FAMILIES, FAMILY_OF, SEED
 from models import *
 PROJ, OUT = paths(HERE)
-rep = Report(OUT); R = rep.res
+rep = Report(OUT); R = Results(rep)
 LEG, PHI, FAMC = "#5c7c8a", "#c0504d", {"URL text": "#5c7c8a", "Host name": "#7fa6a0", "Page content": "#c9a45c", "Outside lookups": "#c0504d"}
 d = load()
 dev_i, exam_i = split_exam(d)
@@ -269,6 +269,10 @@ sns.heatmap(hm, annot=True, fmt=".0f", cmap="Blues_r", ax=axs[0], cbar=False); a
 sns.heatmap(hm_a, annot=True, fmt=".4f", cmap="Blues", ax=axs[1], cbar=False); axs[1].set_title("AUC", fontsize=10); axs[1].set_xlabel("learning rate"); axs[1].set_ylabel("")
 rep.fig(fig, "tuning_grid", f"Eight settings. Best by cost: {bk[0]} leaves, learning rate {bk[1]} at {bestc:.0f} per 1,000; the worst setting costs {worst:.0f}. The spread of {worst-bestc:.0f} is {'small' if (worst-bestc) < 0.1*bestc else 'sizeable'} next to the {BASE_COST-bestc:.0f} saved against the dumb answer.", "5. Tuning and size")
 R["tuned leaves"] = int(bk[0]); R["tuned learning rate"] = float(bk[1]); R["tuned trees"] = 300 if bk[1] < .05 else 120
+pt = tn_[bk]["p"]                                   # out-of-fold scores of the tuned model: the exam threshold is read from these
+R["final threshold, tuned model (miss costs 10x)"] = float(tn_[bk]["t"]); R["CV cost, tuned LightGBM"] = float(tn_[bk]["cost"]); R["CV AUC, tuned LightGBM"] = float(tn_[bk]["auc"])
+R["final threshold, tuned model, 1% phishing share"] = float(best_threshold(y, pt, c_fn=C_FN, prev=0.01)[0])
+R["address-only threshold (miss costs 10x)"] = float(lad["address text"]["t"])
 
 # %%
 sizes = [0.1, 0.25, 0.5, 1.0]; lc = []
@@ -373,7 +377,7 @@ R["seed spread of cost"] = float(sd.cost.max() - sd.cost.min())
 # %% [markdown]
 # ## What this part decided for the exam
 # * **Model:** LightGBM with the tuned settings stored in the results table; the 8-column logistic model and depth-3 tree ride along as the small, readable comparison.
-# * **Threshold:** chosen here, from practice folds only, at a miss cost of 10 (`chosen threshold (miss costs 10x)`). The exam will use that number without change.
+# * **Threshold:** chosen here, from practice folds only, from the tuned model's out-of-fold scores at a miss cost of 10 (`final threshold, tuned model (miss costs 10x)`). The exam will use that number without change.
 # * **Splits:** grouped by registered domain everywhere.
 # * The exam also gets the address-only model, because it is the one that can answer before a page loads.
 rep.result("nb02 figures cumulative", rep.count())

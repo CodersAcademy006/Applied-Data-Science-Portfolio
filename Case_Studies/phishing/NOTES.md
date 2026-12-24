@@ -1,0 +1,13 @@
+# Notes: phishing case study (issue #25)
+
+## Decisions
+* **Grouping key:** registered domain (last two labels, last three for short second labels such as co.uk). All validation and the exam split by this key. A few dozen domains carry both labels (shared hosting), which makes the key a rough one for those.
+* **Exam:** 20% of domains, fixed seed, opened once in notebook 03. Notebook 02 never reads those rows.
+* **Cost model:** false alarm 1, missed phish 10, per 1,000 pages. The flag threshold is chosen on out-of-fold scores of the tuned model, from practice data only.
+* **Negative codes** in `domain_age` and `domain_registration_length` are kept as they are (trees can use them as their own group).
+* **Feature families:** URL text 36, host name 18, page content 25, outside lookups 8. Listed in `src/data.py`.
+* **Cheap columns for the attacker test:** 23 columns an attacker controls at almost no cost (list `CHEAP` in `src/data.py`).
+* **Speed:** 3 folds, 100-tree models for ablations, an 8-setting grid, 200 bootstrap draws, SHAP on 2,000 rows. `PHISH_SAMPLE=1` shrinks everything to about 3,000 rows and writes to /tmp/phish_smoke.
+
+## Open items
+TODO-after-run: list what did not work, surprising findings, and any figure whose caption needed a fix.

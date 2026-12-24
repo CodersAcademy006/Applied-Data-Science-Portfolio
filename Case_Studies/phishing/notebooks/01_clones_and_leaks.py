@@ -20,17 +20,17 @@ HERE = pathlib.Path.cwd()
 PROJ = HERE.parent if HERE.name == "notebooks" else HERE
 sys.path[:0] = [str(PROJ / "src"), str(PROJ.parents[1])]
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns
-from scipy.stats import mannwhitneyu
+from scipy.stats import mannwhitneyu, spearmanr
 from sklearn.metrics import roc_auc_score
 from sklearn.feature_selection import mutual_info_classif
 from sklearn.model_selection import train_test_split, GroupShuffleSplit
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 from reportkit import Report, stage
-from nbutil import SMOKE, paths, say, verdict, wilson
+from nbutil import SMOKE, paths, say, verdict, wilson, Results
 from data import load, FEATS, FAMILIES, FAMILY_OF, SEED
 PROJ, OUT = paths(HERE)
-rep = Report(OUT); R = rep.res
+rep = Report(OUT); R = Results(rep)
 LEG, PHI, FAMC = "#5c7c8a", "#c0504d", {"URL text": "#5c7c8a", "Host name": "#7fa6a0", "Page content": "#c9a45c", "Outside lookups": "#c0504d"}
 d = load()
 n = len(d)
@@ -292,7 +292,7 @@ for f, c in FAMC.items():
     m_ = [FAMILY_OF[k] == f for k in FEATS]; ax.scatter(2 * (auc1[m_] - .5).abs() , mi[m_], color=c, s=22, label=f, alpha=.8)
 ax.set_xlabel("single-column separation, rescaled 0 to 1"); ax.set_ylabel("mutual information with the label"); ax.legend(fontsize=8)
 hi_mi = mi.sort_values(ascending=False).head(3).index.tolist()
-rep.fig(fig, "mi_vs_auc", f"Two ways to rank columns agree broadly. Highest mutual information: {', '.join(hi_mi)}. Points far above the cloud would be columns whose link to the label is not monotone, which the AUC cannot see.", "1. Clones and leaks")
+rep.fig(fig, "mi_vs_auc", f"Rank correlation between the two ways of ranking columns (mutual information and single-column AUC) is {spearmanr(mi, sep)[0]:+.2f}. Highest mutual information: {', '.join(hi_mi)}. A column far above the cloud has a link to the label that rises and falls, which AUC cannot see.", "1. Clones and leaks")
 
 # %%
 pv = pd.Series({c: mannwhitneyu(d.loc[d.y == 1, c], d.loc[d.y == 0, c]).pvalue for c in FEATS}).clip(lower=1e-300)
