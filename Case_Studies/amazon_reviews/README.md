@@ -25,7 +25,7 @@ Numbers come from `reports/results.json` and the captions. Full Kaggle run, 64 f
 
 **Task A, sentiment (final exam: 29,145 reviews from the last 12 months, from users who never reviewed earlier)**
 * Always saying positive is right 81.4% of the time, so that is the line to beat.
-* Tf-idf logistic regression is the best model: 93.2% accuracy (range 92.9 to 93.4), balanced accuracy 85.3%, AUC 97.0%. Naive Bayes scores 90.0% (89.7 to 90.3), so the ranges do not overlap and the champion is clearly ahead. The hand word list gets 85.2%, boosted trees on hand features 86.6%.
+* Tf-idf logistic regression is the best model: 93.2% accuracy (range 92.9 to 93.4), balanced accuracy 85.3%, AUC 97.0%. Naive Bayes and character-level logistic regression tie for second at 90.0% (89.7 to 90.3), so the ranges do not overlap and the champion is clearly ahead. The hand word list gets 85.2%, boosted trees on hand features 86.6%.
 * Moving the cutoff from 0.50 to the 0.825 chosen on dev finds 90% of the negative reviews against 73%, but flags 8.0% of positive reviews as negative (2.2% at 0.50). The F1 on negatives is the same either way (79.89% and 79.88%).
 * Calibration: error is 1.61 points on the exam. Isotonic recalibration makes it a little worse (2.14). The one visible gap is in the middle of the curve, where scores around 0.47 are right about 37% of the time.
 * Mistakes: error is 22.6% at 1 star, 37.2% at 2 stars, 5.8% at 4 and 1.4% at 5. The most confident mistakes are mostly mixed reviews ("but", "however") or praise words inside a low rating.
@@ -33,14 +33,14 @@ Numbers come from `reports/results.json` and the captions. Full Kaggle run, 64 f
 
 **Splits and time**
 * A random split that keeps repeat copies scores 97.9% AUC on dev. The lowest-scoring cut (by user) scores 96.5%, so the copies and the shared users add about 1.4 points. Only 27 texts are shared by different users; the copies that matter are one user posting one review under several products (174,562 rows, 30.7% of the file).
-* Trained on 1999 to 2007 and tested on 2008 to 2011, AUC stays at 92.7 to 92.8%. Accuracy falls from 91.3% to 87.9%, but the always-positive line falls faster (88.8% to 83.5%).
-* The training-window comparison (old years against recent years) came out with only 6 reviews per window, so it says nothing. The code is fixed and the figure needs a rerun.
+* Trained on 1999 to 2007 and tested on 2008 to 2011, AUC stays between 92.7% and 93.2% (92.7% in 2008, 92.8% in 2011). Accuracy falls from 91.3% to 87.9%, but the always-positive line falls faster (88.8% to 83.5%), so the lead over it grows from +2.5 to +4.3 points.
+* Training window, test year 2011, 5,072 training reviews in each window: the oldest years (1999 to 2007) give 92.8% AUC and the latest year before the test (2010) gives 93.6%. The gap is larger than twice the draw-to-draw wobble (0.29 points), so recent data helps a little at equal size.
 
 **Task B, helpfulness (reviews with 5 or more voters; exam is a fifth of the users)**
 * Age and length alone explain 5.5% of the ups and downs of the helpful share on the exam. Adding the hand-made text features and the star rating lifts that to 34.0% (range 32.0 to 35.4). The star rating is part of that jump, so it does not show that text alone does the work; on dev, text alone explained 26.4%.
 * Length and helpful share move together (rank correlation +0.17, +0.18 once the age trend is removed). Age does not explain that link, but other causes are not tested here.
 
-**Kaggle time:** notebook 02 took 787 s and notebook 03 took 204 s against the 60 second target; 00 took 69 s and 01 took 59 s. See NOTES.md for why.
+**Kaggle time (full run, 1,695 s in all):** notebook 00 took 93 s, 01 took 75 s, 02 took 1,010 s and 03 took 268 s against the 60 second target. See NOTES.md for why.
 
 ## Run
 `AMAZON_SAMPLE=1 python -m pytest tests` for the smoke tests. Full run: `kaggle/runner.py` on Kaggle.

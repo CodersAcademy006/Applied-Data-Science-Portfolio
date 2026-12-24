@@ -224,13 +224,13 @@
  "drift_by_year": {
   "n": 38,
   "file": "38_drift_by_year.png",
-  "takeaway": "AUC is 92.7% one year after the training period and 92.8% in 2011, so the ranking quality barely moves over these 4 test years (a rank correlation on 4 points, +0.80, says little). Accuracy goes from 91.3% to 87.9%, but the always-positive line goes from 88.8% to 83.5%, so the lead over it is +2.5 then +4.4 points: the guess of a growing loss is not supported on AUC.",
+  "takeaway": "AUC is 92.7% one year after the training period and 92.8% in 2011, so the ranking quality barely moves over these 4 test years (a rank correlation on 4 points, +0.80, says little). Accuracy goes from 91.3% to 87.9%, but the always-positive line goes from 88.8% to 83.5%, so the lead over it is +2.5 then +4.3 points: the guess of a growing loss is not supported on AUC.",
   "section": "4. Time drift"
  },
  "train_window": {
   "n": 39,
   "file": "39_train_window.png",
-  "takeaway": "For test year 2011 the three training windows hold only 6 reviews each, so every bar sits near 50% AUC (about 48 to 53) and this figure cannot tell old data from recent data. The code now picks windows of at least 3,000 reviews; the figure needs a rerun.",
+  "takeaway": "For test year 2011, with 5,072 training reviews in each window, the oldest years give AUC 92.8% and the latest years give 93.6% (draw-to-draw wobble up to 0.29); so recent data helps at equal training size.",
   "section": "4. Time drift"
  },
  "helpfulness_confound": {
@@ -284,7 +284,7 @@
  "calibration_exam": {
   "n": 48,
   "file": "48_calibration_exam.png",
-  "takeaway": "Calibration error is 1.61 points on the exam (dev out-of-fold: 4.03); isotonic recalibration does not help: 2.14. The visible gap sits in the middle of the curve: where the model says about 47% positive, about 37% are, so mid-range scores are too confident. Few reviews land there, so the overall error stays small; the top bins are off by 0.1 points on average.",
+  "takeaway": "Calibration error is 1.61 points on the exam (dev out-of-fold: 4.03); isotonic recalibration does not help: 2.14. The biggest gap is in the bin where the model says 47% positive and 37% are (too confident by 10 points, 2,914 reviews); the top bins are off by 0.1 points on average.",
   "section": "2. Calibration"
  },
  "accuracy_by_length": {
@@ -380,7 +380,7 @@
  "final_summary": {
   "n": 64,
   "file": "64_final_summary.png",
-  "takeaway": "Exam accuracy 93.2% against a 81.4% baseline, exam AUC 97.0% at best, and keeping repeat copies in the split overstated dev AUC by 1.4 points against the lowest-scoring cut.",
+  "takeaway": "Exam accuracy 93.2% against a 81.4% baseline, exam AUC 97.0% at best, and the keeping repeat copies in the split overstated dev AUC by 1.4 points against the lowest-scoring cut.",
   "section": "7. Summary"
  }
 }

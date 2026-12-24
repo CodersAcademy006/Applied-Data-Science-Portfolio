@@ -75,7 +75,7 @@ for name, t, (a, b) in [("random with copies", dev_nd, sp_nd["random"])] + [(k, 
 S = pd.DataFrame(rows).set_index("split"); display(S.round(3))
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.8)); cs = [RED] + [BLUE] * (len(S) - 1)
 axs[0].bar(S.index, S.accuracy * 100, color=cs); axs[0].scatter(range(len(S)), S["positive share in test"] * 100, color="k", marker="_", s=400, label="always-positive baseline", zorder=3)
-axs[0].set_ylim(min(S.accuracy.min(), S['positive share in test'].min()) * 100 - 6, 100); axs[0].set_ylabel("accuracy %"); axs[0].legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -.4)); axs[0].set_title("Accuracy by split")
+axs[0].set_ylim(min(S.accuracy.min(), S['positive share in test'].min()) * 100 - 6, 100); axs[0].set_ylabel("accuracy %"); axs[0].legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -.2)); axs[0].set_title("Accuracy by split")
 axs[1].bar(S.index, S.auc * 100, color=cs); axs[1].set_ylim(S.auc.min() * 100 - 8, 100); axs[1].set_ylabel("AUC %"); axs[1].set_title("AUC by split")
 for ax in axs:
     ax.set_xticks(range(len(S))); ax.set_xticklabels([n.replace("random with copies", "random,\nwith copies") for n in S.index], rotation=0, fontsize=8)
@@ -263,7 +263,8 @@ if Ly is not None and len(ok) >= 4:
         return got if tot >= MINW else []
     old_y, new_y = take(list(yb_.index)), take(list(yb_.index[::-1]))
     if old_y and new_y and not set(old_y) & set(new_y):
-        lab_o, lab_n = f"oldest years ({min(old_y)}-{max(old_y)})", f"latest years before test ({min(new_y)}-{max(new_y)})"
+        yr_ = lambda ys: str(min(ys)) if min(ys) == max(ys) else f"{min(ys)}-{max(ys)}"
+        lab_o, lab_n = f"oldest years ({yr_(old_y)})", f"latest years before test ({yr_(new_y)})"
         wins = {"all earlier years": before, lab_o: before[before.year.isin(old_y)], lab_n: before[before.year.isin(new_y)]}
         n_eq = min(12000, min(len(v) for v in wins.values())); wr = {}
         for k, v in wins.items():

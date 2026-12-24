@@ -85,7 +85,7 @@ if cvf.exists():
     dl = (C.auc_mean - E.auc).drop(["Always positive"]) * 100; wd, gd = dl["Logistic regression (tf-idf)"], dl["Boosted trees (hand features)"]
     word_rungs = ["Naive Bayes (tf-idf)", "Logistic regression (tf-idf)", "Logistic regression (characters)"]
     up = lambda v: f"{abs(v):.1f} points {'higher' if v < 0 else 'lower'}"
-    rep.fig(fig, "cv_vs_exam", f"Exam AUC compared with dev cross-validation (a positive number below means the exam scored lower): the three word models average {dl[word_rungs].mean():+.1f} points and boosted trees on hand features {gd:+.1f}, so the exam sits {up(dl[word_rungs].mean())} for the word models and {up(gd)} for the boosted trees. The biggest fall is '{dl.idxmax()}' ({dl.max():+.1f} points).", SEC["a"])
+    rep.fig(fig, "cv_vs_exam", f"Exam AUC compared with dev cross-validation. Dev score minus exam score (positive means the exam scored lower): the three word models average {dl[word_rungs].mean():+.1f} points and boosted trees on hand features {gd:+.1f}, so the exam sits {up(dl[word_rungs].mean())} for the word models and {up(gd)} for the boosted trees. The largest drop from dev to exam is '{dl.idxmax()}' ({dl.max():+.1f} points).", SEC["a"])
     display(Markdown(f"**Expectation (word models lose more than boosted trees on hand features): {'confirmed' if dl[word_rungs].mean() > gd else 'not confirmed'}.** word models lose {dl[word_rungs].mean():.1f} AUC points on average, boosted trees {gd:.1f}."))
     rep.result("AUC drop dev CV to exam, word models (points)", round(float(dl[word_rungs].mean()), 2)); rep.result("AUC drop dev CV to exam, boosted trees (points)", round(float(gd), 2))
 else: print("ladder_cv.csv from part 2 not found: skipped the CV-versus-exam figure")
@@ -218,7 +218,7 @@ fig, ax = plt.subplots(figsize=(7, 5)); ax.barh(top.index, np.clip(top.values, 0
 rep.fig(fig, "permutation_importance", f"Shuffling '{pi.index[0]}' costs {pi.iloc[0]*100:.1f} AUC points, '{pi.index[1]}' {pi.iloc[1]*100:.1f}; {int((pi<=0.0005).sum())} of {len(pi)} features cost under 0.05 points.", SEC["e"])
 rho = stats.spearmanr(msh.reindex(pi.index), pi)[0]
 fig, ax = plt.subplots(figsize=(6, 4.6)); ax.scatter(msh.reindex(pi.index), pi * 100, color=BLUE)
-for c in list(pi.index[:5]): ax.annotate(c, (msh[c], pi[c] * 100), fontsize=8, xytext=(4, 4), textcoords="offset points")
+for c in list(pi.index[:3]): ax.annotate(c, (msh[c], pi[c] * 100), fontsize=8, xytext=(4, 4), textcoords="offset points")
 ax.set_xlabel("average |SHAP|"); ax.set_ylabel("permutation importance (AUC points)"); ax.set_title("Do the two methods agree?")
 same_top = len(set(pi.index[:3]) & set(msh.index[:3]))
 rep.fig(fig, "importance_agreement", f"Rank correlation between SHAP size and permutation importance is {rho:+.2f}; {same_top} of the top 3 features are the same in both methods ({', '.join(pi.index[:3])} versus {', '.join(msh.index[:3])}).", SEC["e"])
@@ -273,5 +273,5 @@ R_ = rep.res; lines = [("Task A exam rows", f"{len(ex):,}"), ("always-positive a
 fig, ax = plt.subplots(figsize=(11, .6 + .42 * len(lines))); ax.axis("off")
 for i, (a_, b_) in enumerate(lines): ax.text(0, 1 - i / len(lines), a_, va="top", fontweight="bold"); ax.text(.62, 1 - i / len(lines), b_, va="top")
 ax.set_title("What to remember", loc="left")
-rep.fig(fig, "final_summary", f"Exam accuracy {E.accuracy[best]*100:.1f}% against a {maj*100:.1f}% baseline, exam AUC {E.auc.drop('Always positive').max()*100:.1f}% at best, and the keeping repeat copies in the split overstated dev AUC by {(R_.get('AUC random split with copies', np.nan) - R_.get('AUC lowest-scoring split', np.nan))*100:.1f} points against the lowest-scoring cut.", SEC["g"])
+rep.fig(fig, "final_summary", f"Exam accuracy {E.accuracy[best]*100:.1f}% against a {maj*100:.1f}% baseline, exam AUC {E.auc.drop('Always positive').max()*100:.1f}% at best, and keeping repeat copies in the split overstated dev AUC by {(R_.get('AUC random split with copies', np.nan) - R_.get('AUC lowest-scoring split', np.nan))*100:.1f} points against the lowest-scoring cut.", SEC["g"])
 print(f"figures: {rep.count()} | notebook seconds {time.time()-T0:.0f}")
