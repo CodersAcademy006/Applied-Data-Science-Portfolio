@@ -27,7 +27,7 @@ sys.path[:0] = [str(PROJ / "src"), str(PROJ.parents[1])]
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns, joblib
 from scipy import stats
 from IPython.display import display, Markdown
-from sklearn.metrics import roc_curve, precision_recall_curve
+from sklearn.metrics import roc_curve, precision_recall_curve, brier_score_loss
 from reportkit import Report, stage
 from data import SMOKE, SAMPLE, MODELS, HUBS, AIRPORTS_F, AIRLINES_F
 from features import prepare, FEATS, SCHEDULE, AIRPORT, CASCADE, GROUPS, CATS, rule_fit, rule_apply, rule_quantiles, rule_quantiles_apply, rule_scores
@@ -61,7 +61,9 @@ print(f"exam late rate (weighted): {100*m_model['base']:.1f}% | model AUC {m_mod
 
 # %%
 y_, w_ = ev.y15.to_numpy(), ev.w.to_numpy(); pm_, rr_ = np.asarray(p), np.asarray(pr_)
-def fn(i): return [wauc(y_[i], pm_[i], w_[i]), wauc(y_[i], rr_[i], w_[i]), score(y_[i], pm_[i], w_[i])["brier"], score(y_[i], rr_[i], w_[i])["brier"], score(y_[i], pm_[i], w_[i])["ap"]]
+def fn(i):
+    yi, wi = y_[i], w_[i]
+    return [wauc(yi, pm_[i], wi), wauc(yi, rr_[i], wi), brier_score_loss(yi, pm_[i], sample_weight=wi), brier_score_loss(yi, rr_[i], sample_weight=wi)]
 with stage("bootstrap", 1800): bs = day_bootstrap(ev.reset_index(drop=True), fn, B=B)
 lo, hi = np.percentile(bs, [2.5, 97.5], axis=0); diff = bs[:, 0] - bs[:, 1]; dlo, dhi = np.percentile(diff, [2.5, 97.5])
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.9))
