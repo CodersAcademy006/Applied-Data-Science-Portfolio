@@ -144,7 +144,7 @@ fig, ax = plt.subplots(figsize=(11, 3.8))
 sns.heatmap(100 * hd, ax=ax, cmap="rocket_r", cbar_kws={"label": "% late 15+"}, yticklabels=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
 ax.set_xlabel("scheduled departure hour"); ax.set_ylabel(""); ax.set_title("Late rate by weekday and hour")
 cell = hd.stack(); mx = cell.idxmax(); mn = cell.idxmin()
-rep.fig(fig, "dow_hour_heat", f"Worst cell: {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][mx[0]]} at {mx[1]}:00 with {100*cell.max():.0f}% late. Best cell: {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][mn[0]]} at {mn[1]}:00 with {100*cell.min():.0f}%. Best-to-worst gap across hours (averaged over days) is {100*(hd.mean().max()-hd.mean().min()):.0f} points, across days {100*(hd.mean(axis=1).max()-hd.mean(axis=1).min()):.0f} points, so {"the hour of day" if (hd.mean().max()-hd.mean().min()) > (hd.mean(axis=1).max()-hd.mean(axis=1).min()) else "the weekday"} moves the rate more.", "3. Time of day")
+rep.fig(fig, "dow_hour_heat", f"Worst cell: {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][mx[0]]} at {mx[1]}:00 with {100*cell.max():.0f}% late. Best cell: {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][mn[0]]} at {mn[1]}:00 with {100*cell.min():.0f}%. Best-to-worst gap across hours (averaged over days) is {100*(hd.mean().max()-hd.mean().min()):.0f} points, across days {100*(hd.mean(axis=1).max()-hd.mean(axis=1).min()):.0f} points, so {'the hour of day' if (hd.mean().max()-hd.mean().min()) > (hd.mean(axis=1).max()-hd.mean(axis=1).min()) else 'the weekday'} moves the rate more.", "3. Time of day")
 
 # %%
 pc = tv[(tv.hour >= 5)].groupby("hour").ARRIVAL_DELAY.quantile([.1, .5, .9]).unstack()
