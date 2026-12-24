@@ -1,115 +1,62 @@
-# Diamond Price Prediction
+# Diamond price prediction
 
-**Author:** Data Science Portfolio  
-**Date:** 2024  
-**Tags:** Regression, Machine Learning, Feature Engineering
+Can we guess what a diamond costs from its weight, grades and size? This case study answers that on 53,940 diamonds, and spends as much time checking the data as building the model.
 
-## Executive Summary
+## Three numbers to remember
 
-This project predicts diamond prices using machine learning regression models. Using a dataset of 53,940 diamonds with features including carat, cut, color, clarity, and physical dimensions, we developed and compared multiple regression models achieving an R² score of approximately 0.98.
+| | |
+|---|---|
+| **3.8%** | typical miss of the final model on 10,755 diamonds it never saw (about $251) |
+| **18%** | extra price of an Ideal cut over a Fair cut once weight, colour and clarity are held equal. Ideal looks cheaper on average because Ideal stones tend to be smaller |
+| **3.2x** | what the price does when weight doubles. Weight alone explains 93% of the ups and downs in log price |
 
-## Problem Statement
+## What is in here
 
-Diamond pricing is complex and depends on multiple factors traditionally known as the "4 Cs": Carat, Cut, Color, and Clarity. This project aims to build a predictive model that can accurately estimate diamond prices based on these characteristics, enabling:
-- Fair pricing assessment
-- Market value prediction
-- Investment decisions
+| Notebook | What it does |
+|---|---|
+| `00_what_we_have` | Reads the old notebook, re-runs its recipe, and looks at raw rows before any chart |
+| `01_audit_and_eda` | Counts every data problem, cleans with a logged reason per rule, then tests five written-down guesses (a wrong guess is reported as wrong) |
+| `02_features_and_models` | Baselines first, a 6-model race with 5-fold cross-validation, a log-vs-dollars test, which columns matter, a tuning grid, a learning curve |
+| `03_evaluation_and_interpretation` | The untouched 20% exam opened once, where the model goes wrong, price ranges, permutation importance, SHAP and partial dependence |
 
-## Dataset
+47 figures, each with a one-line takeaway computed from the data. `reports/report.html` is a gallery to browse and `reports/report.pdf` is the same material for printing. `NOTES.md` is the running lab log in the order things were found.
 
-- **Source:** Diamonds dataset
-- **Size:** 53,940 samples
-- **Features:** 10 columns
-  - **Numerical:** carat, depth, table, price, x, y, z
-  - **Categorical:** cut, color, clarity
-- **Target Variable:** price (in USD)
+## What the old README said, and what held up
 
-## Methodology
+The old notebook had 25 code cells and only 5 with a saved result. Re-running it:
 
-1. **Data Cleaning and Preprocessing**
-   - Removed dimensionless diamonds (x, y, z = 0)
-   - Handled outliers
-   - Feature engineering
+| Model | Old README | Re-run | Verdict |
+|---|---|---|---|
+| Random Forest | error $547, 0.981 | error $547, 0.981 | reproduces |
+| XGBoost | error $555, 0.980 | error $555, 0.980 | reproduces |
+| Linear, Decision Tree, KNN | as listed | off by up to $207 | do not reproduce, so they are not quoted here |
 
-2. **Exploratory Data Analysis**
-   - Distribution analysis
-   - Correlation studies
-   - Feature relationships visualization
+The old setup was already strong (4.3% typical miss on the exam). The new model reaches 3.8%. The gain comes from training on log price, which helps most on cheap stones (2.6% vs 4.8% miss on the cheapest fifth), and from a clean, honest test. Fixing the grade order and removing duplicates changed the score very little. Both are kept because they make the data truthful.
 
-3. **Feature Engineering**
-   - One-hot encoding for categorical variables
-   - Feature scaling using StandardScaler
-   - Dimensionality reduction consideration
+## Findings
 
-4. **Model Development**
-   - Linear Regression (baseline)
-   - Decision Tree Regressor
-   - Random Forest Regressor
-   - XGBoost Regressor
-   - K-Nearest Neighbors
+- **Data problems:** 168 of 53,940 rows removed (20 with a size of zero, 3 with an impossible size, 145 duplicates). In the duplicate test, 90 of the 10,755 quiz rows (0.8%) had an exact twin in the practice rows. Their miss was $150 against $284 for the rest, so duplicates flatter a score a little.
+- **Cut:** Ideal is the cheapest cut on average. With weight, colour and clarity held equal it costs about 18% more than Fair. The premium is clear for mid-size stones (1 to 3 carat).
+- **Round weights:** prices jump just under a round weight. The jump near 1 carat sits between 0.98 and 0.99 carat, and few stones sit at those two weights, so the exact spot is shaky. The round-weight flags did not improve the model.
+- **Price spread:** the spread of prices grows about 21 times from light to heavy stones. That is why log price is the working scale.
+- **Grades matter:** removing the clarity and colour grades hurts the score by 10.7 points. Removing size, depth or table columns changes almost nothing.
+- **Ranges:** the 80% price range holds 75% of real prices on the exam, so it is a little too narrow.
+- **Weak spots:** above $15,000 the miss is 4.8% and the model guesses 4.9% low on average. Treat those predictions as less certain.
 
-5. **Model Evaluation**
-   - Cross-validation
-   - RMSE comparison
-   - R² score analysis
-
-## Key Findings
-
-1. **Carat is the strongest predictor** of diamond price, showing strong positive correlation
-2. **Cut quality significantly impacts** price, with Ideal cuts commanding premium prices
-3. **Physical dimensions** (x, y, z) are highly correlated with carat and provide redundant information
-4. **Ensemble methods** (Random Forest, XGBoost) outperform linear models
-5. **Model achieves ~98% R²**, indicating excellent predictive power
-
-## Results Summary
-
-### Model Performance
-
-| Model | R² Score | RMSE | Notes |
-|-------|----------|------|-------|
-| Linear Regression | 0.91 | ~$1,200 | Good baseline |
-| Decision Tree | 0.95 | ~$900 | Prone to overfitting |
-| Random Forest | 0.98 | ~$550 | Best performance |
-| XGBoost | 0.98 | ~$560 | Comparable to RF |
-| KNN | 0.93 | ~$1,000 | Computationally expensive |
-
-*Note: Exact values may vary with random seeds*
-
-## Technical Stack
-
-- **Data Processing:** pandas, numpy
-- **Visualization:** matplotlib, seaborn, plotly
-- **Machine Learning:** scikit-learn, xgboost
-- **Feature Engineering:** StandardScaler, OneHotEncoder
-
-## Conclusions
-
-1. Machine learning models can accurately predict diamond prices with high precision
-2. Ensemble methods (Random Forest, XGBoost) provide the best performance
-3. The 4 Cs remain the most important features, with carat being dominant
-4. Model is production-ready for price estimation and valuation tasks
-
-## Future Work
-
-- Incorporate market trends and temporal data
-- Add more features (brand, certification source)
-- Develop price range predictions with confidence intervals
-- Deploy as web service for real-time predictions
-- A/B testing with actual market data
-
-## How to Run
+## Reproduce
 
 ```bash
-# Navigate to project directory
-cd "Featured Projects/Diamond_Price_Prediction"
-
-# Ensure data is in data/ subdirectory
-ls data/diamonds.csv
-
-# Run notebook
-jupyter notebook Diamond_Price_Prediction.ipynb
+pip install -r requirements.txt        # from the repo root
+cd "Featured Projects/Diamond_Price_Prediction/notebooks"
+jupytext --to ipynb 0*.py
+jupyter nbconvert --to notebook --execute --inplace 0*.ipynb   # about 25 minutes in total
 ```
 
-## Dependencies
+The raw data lives in `data/diamonds.csv`. The helper code is in `src/` and the figure and report builder is `reportkit/` at the repo root. `pytest tests/` runs a quick smoke test.
 
-See `requirements.txt` in repository root.
+## Limits
+
+- One dataset of one catalogue, so prices reflect that market at that time. Nothing here predicts future prices.
+- The cut grades are the seller's labels. No one re-graded the stones.
+- Tuning was a small grid on purpose. The best cell sat at the edge of the grid, so a wider search could find slightly better settings.
+- The old notebook is kept as `Diamond_Price_Prediction.ipynb` for comparison and is not part of the pipeline.
