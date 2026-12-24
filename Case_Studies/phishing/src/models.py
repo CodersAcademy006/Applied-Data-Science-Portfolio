@@ -93,14 +93,13 @@ def oof(model, X, y, fl):
     return p, np.array(aucs)
 
 
-def cv_cost(model, X, y, fl, c_fn=C_FN):
-    """Per fold: fit on the rest, pick the cost-best threshold on the training part's own out-of-fold-free scores is slow,
-    so the threshold here is chosen on the fold's training predictions made by a nested 2-fold split. ponytail: nested split is a single pass."""
-    out = []
-    for a, b in fl:
-        m = clone(model).fit(X.iloc[a], y.iloc[a]); p = m.predict_proba(X.iloc[b])[:, 1]
-        out.append({"auc": roc_auc_score(y.iloc[b], p), "cost": min(cost_per_1000(y.iloc[b], p, t, c_fn=c_fn) for t in np.linspace(0, 1, 51))})
-    return pd.DataFrame(out)
+def cv_eval(model, X, y, fl, ratio=C_FN, prev=None):
+    """Grouped CV in one go: out-of-fold probabilities, the cost-best threshold on all of them,
+    and per-fold AUC and cost at that one threshold. ponytail: the threshold is picked on the same out-of-fold scores it is judged on, a small optimism."""
+    p, aucs = oof(model, X, y, fl)
+    t, c = best_threshold(y, p, c_fn=ratio, prev=prev)
+    costs = np.array([cost_per_1000(y.iloc[b], p[b], t, c_fn=ratio, prev=prev) for _, b in fl])
+    return {"p": p, "t": t, "cost": c, "aucs": aucs, "costs": costs, "auc": roc_auc_score(y, p)}
 
 
 def latency(model, X, reps=3):
