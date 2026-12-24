@@ -120,7 +120,8 @@ multi = cl.groupby("user").score.agg(["size", "nunique", "mean"]); m3 = multi[mu
 same = (m3["nunique"] == 1).mean() if len(m3) else np.nan
 fig, ax = plt.subplots(figsize=(6.5, 3.6)); ax.hist(m3["mean"], bins=40, color=BLUE); ax.set_xlabel("a user's average stars (users with 3+ reviews)"); ax.set_ylabel("users")
 ax.set_title("Users have habits")
-rep.fig(fig, "user_star_habit", f"Of users with 3 or more reviews, {same*100:.1f}% always give the same star rating. {'Users have strong habits, so a user seen in training can make that same user\'s test reviews easier.' if same > .2 else 'Such rigid habits are rare, but milder habits still show in the average-star spread.'}", SEC["b"])
+habit_txt = ("Users have strong habits, so a user seen in training can make that same user's test reviews easier." if same > .2 else "Such rigid habits are rare, but milder habits still show in the average-star spread.")
+rep.fig(fig, "user_star_habit", f"Of users with 3 or more reviews, {same*100:.1f}% always give the same star rating. {habit_txt}", SEC["b"])
 rep.result("share of users with 3+ reviews who always give the same stars %", round(same * 100, 2))
 bucket = pd.cut(cl.groupby("user").score.transform("size"), [0, 1, 4, 9, 10**9], labels=["1 review", "2-4", "5-9", "10+"])
 sb = cl.assign(b=bucket).groupby("b", observed=True).score.agg(["mean", "size"]); pb = cl[cl.score != 3].assign(b=bucket).groupby("b", observed=True).score.apply(lambda x: (x >= 4).mean())
