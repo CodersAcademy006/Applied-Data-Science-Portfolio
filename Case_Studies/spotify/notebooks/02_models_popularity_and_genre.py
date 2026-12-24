@@ -91,7 +91,7 @@ rep.result("leak: popularity R2 random rows", L.r2.iloc[0]); rep.result("leak: p
 # %%
 fig, ax = plt.subplots(figsize=(7, 3.6)); w = .38; xx = np.arange(3)
 ax.bar(xx - w/2, L.twin, w, label="same song in training", color="#e45756"); ax.bar(xx + w/2, L.same_artist, w, label="same artist in training", color="#4c78a8")
-ax.set_xticks(xx); ax.set_xticklabels([n.replace(" ", "\n", 1) for n in L.index], fontsize=8); ax.set_ylabel("share of test rows"); ax.legend()
+ax.set_xticks(xx); ax.set_xticklabels([n.replace(" ", "\n", 1) for n in L.index], fontsize=8); ax.set_ylabel("share of test rows"); ax.set_ylim(0, 1.25); ax.legend(loc="upper center", ncol=2)
 rep.fig(fig, "what_leaks", f"With random rows {L.same_artist.iloc[0]:.0%} of test rows have a known artist in training. Holding out songs drops the same-song share to {L.twin.iloc[1]:.0%} but the same-artist share stays at {L.same_artist.iloc[1]:.0%}; only the artist split gets both to {L.same_artist.iloc[2]:.0%}.", SEC["l"])
 
 # %% [markdown]
@@ -328,7 +328,7 @@ rep.fig(fig, "topk_curves", f"Allowing more guesses: the flat boosted model goes
 # %%
 fa = lambda nm: pd.Series({f: float(np.mean([(fam_of_idx[GOOF[nm][b].argmax(1)] == fam_of_idx[yg[b]])[fam_of_idx[yg[b]] == f].mean() for _, b in GF if (fam_of_idx[yg[b]] == f).any()])) for f in FAMILIES})
 fl, hi = fa("boosted trees, flat"), fa("boosted trees, family then genre")
-fig, ax = plt.subplots(figsize=(10, 3.8)); xx = np.arange(len(fl)); ax.bar(xx - .2, fl.values, .4, label="flat", color="#4c78a8"); ax.bar(xx + .2, hi.values, .4, label="family then genre", color="#e45756"); ax.set_xticks(xx); ax.set_xticklabels(fl.index, rotation=30, ha="right"); ax.set_ylabel("share whose family is predicted right"); ax.legend()
+fig, ax = plt.subplots(figsize=(10, 3.8)); xx = np.arange(len(fl)); ax.bar(xx - .2, fl.values, .4, label="flat", color="#4c78a8"); ax.bar(xx + .2, hi.values, .4, label="family then genre", color="#e45756"); ax.set_xticks(xx); ax.set_xticklabels(fl.index, rotation=30, ha="right"); ax.set_ylabel("share whose family is predicted right"); ax.set_ylim(0, ax.get_ylim()[1] * 1.15); ax.legend(loc="upper center", ncol=2)
 better = int((hi > fl).sum())
 rep.fig(fig, "family_accuracy_flat_vs_hier", f"The family is predicted right for {GR.loc['boosted trees, flat','fam']:.1%} of tracks by the flat model and {GR.loc['boosted trees, family then genre','fam']:.1%} by the family-first model; the family-first model is ahead in {better} of {len(fl)} families. The hardest family is {fl.idxmin()} ({fl.min():.0%} flat).", SEC["g"])
 
@@ -340,7 +340,7 @@ def inside_family_share(nm):
     return float(np.mean(out))
 sh = {n: inside_family_share(n) for n in ("nearest average sound", "boosted trees, flat", "boosted trees, family then genre")}
 fam_sizes = pd.Series(fam_of_idx).value_counts(normalize=True); rand_in = float((fam_sizes ** 2).sum())
-fig, ax = plt.subplots(figsize=(7, 3.6)); ax.bar(["random wrong\nguess", *[n.replace(", ", ",\n").replace("nearest average sound", "nearest\naverage sound") for n in sh]], [rand_in, *sh.values()], color=["#bab0ac", "#bab0ac", "#4c78a8", "#e45756"]); ax.set_ylabel("share of wrong answers that stay inside the true family")
+fig, ax = plt.subplots(figsize=(7, 3.6)); ax.bar(["random wrong\nguess", *[n.replace(", ", ",\n").replace("nearest average sound", "nearest\naverage sound") for n in sh]], [rand_in, *sh.values()], color=["#bab0ac", "#bab0ac", "#4c78a8", "#e45756"]); ax.set_ylabel("share of wrong answers\nstaying inside the true family", fontsize=9)
 for i, v in enumerate([rand_in, *sh.values()]): ax.text(i, v, f"{v:.0%}", ha="center", va="bottom")
 rep.fig(fig, "errors_stay_in_family", f"When the flat boosted model is wrong, {sh['boosted trees, flat']:.0%} of the time the guess is still a genre of the true family; a random wrong guess would be {rand_in:.0%}. The family-first model gives {sh['boosted trees, family then genre']:.0%}.", SEC["g"])
 
@@ -382,7 +382,7 @@ with stage("genre tuning", 2400):
                 tune.append(dict(kind=kind, leaves=nl, rounds=ne, top1=np.mean(sc)))
 T = pd.DataFrame(tune); bt = T.loc[T.top1.idxmax()]
 fig, ax = plt.subplots(figsize=(8, 3.8)); lab = [f"{r.leaves} leaves, {r.rounds} rounds" for r in T[T.kind == "flat"].itertuples()]; xx = np.arange(len(lab))
-ax.bar(xx - .2, T[T.kind == "flat"].top1.values, .4, label="flat", color="#4c78a8"); ax.bar(xx + .2, T[T.kind == "family first"].top1.values, .4, label="family first", color="#e45756"); ax.set_xticks(xx); ax.set_xticklabels(lab, rotation=20, ha="right", fontsize=8); ax.set_ylabel("top-1 accuracy"); ax.legend()
+ax.bar(xx - .2, T[T.kind == "flat"].top1.values, .4, label="flat", color="#4c78a8"); ax.bar(xx + .2, T[T.kind == "family first"].top1.values, .4, label="family first", color="#e45756"); ax.set_xticks(xx); ax.set_xticklabels(lab, rotation=20, ha="right", fontsize=8); ax.set_ylabel("top-1 accuracy"); ax.set_ylim(0, ax.get_ylim()[1] * 1.15); ax.legend(loc="upper center", ncol=2)
 rep.fig(fig, "tuning_grid_genre", f"Across 4 settings each, flat scores {T[T.kind=='flat'].top1.min():.1%} to {T[T.kind=='flat'].top1.max():.1%} and family-first {T[T.kind=='family first'].top1.min():.1%} to {T[T.kind=='family first'].top1.max():.1%}. The best cell is {bt.kind}, {int(bt.leaves)} leaves, {int(bt.rounds)} rounds ({bt.top1:.1%}).", SEC["g"])
 chosen["genre_params"] = dict(num_leaves=int(bt.leaves), n_estimators=int(bt.rounds)); chosen["genre_best_kind"] = bt.kind
 

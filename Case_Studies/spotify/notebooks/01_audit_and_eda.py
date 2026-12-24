@@ -160,10 +160,19 @@ from sklearn.feature_selection import mutual_info_regression
 d = tr[AUDIO].fillna(tr[AUDIO].median()).sample(min(15000, len(tr)), random_state=0)
 mi = pd.Series(mutual_info_regression(d, tr.loc[d.index, "popularity"], random_state=0, n_neighbors=5), index=AUDIO).sort_values()
 cmp_ = pd.DataFrame({"rank correlation (size)": rs.abs(), "mutual information": mi}).loc[mi.index]
-fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
-axes[0].barh(cmp_.index, cmp_["rank correlation (size)"], color="#4c78a8"); axes[0].set_title("Straight-line strength"); axes[1].barh(cmp_.index, cmp_["mutual information"], color="#72b7b2"); axes[1].set_title("Any-shape strength (mutual information)")
+# each panel is sorted by its own score (largest at the top) so the two orders can be compared by eye
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+colors = ["#4c78a8", "#72b7b2"]; titles = ["Straight-line strength\n(rank correlation, size only)", "Any-shape strength\n(mutual information)"]
+for ax, col, color, ttl in zip(axes, cmp_.columns, colors, titles):
+    v = cmp_[col].sort_values()
+    ax.barh(v.index, v.values, color=color); ax.set_title(ttl, fontsize=10)
+    # a column with zero mutual information has no bar, so write every value next to its bar (0.000 means measured, nothing found)
+    for i, x in enumerate(v.values):
+        ax.text(x + .01 * v.max(), i, f"{x:.3f}", va="center", fontsize=8)
+    ax.set_xlim(0, v.max() * 1.18)
+fig.tight_layout()
 disagree = (cmp_["mutual information"].rank(ascending=False) - cmp_["rank correlation (size)"].rank(ascending=False)).abs().idxmax()
-rep.fig(fig, "mi_vs_correlation", f"The two scores rank the columns {'almost alike' if stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0] > 0.7 else 'quite differently'} (rank agreement {stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0]:.2f}, where 1 means the same order); the biggest disagreement is {disagree}. The largest mutual information is {mi.iloc[-1]:.3f} ({mi.index[-1]}); {'it is far above the rest, so a curved link exists there' if mi.iloc[-1] > 3 * mi.iloc[-2] else 'no column stands far above the rest'}.", SEC["p"])
+rep.fig(fig, "mi_vs_correlation", f"The two scores rank the columns {'almost alike' if stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0] > 0.7 else 'quite differently'} (rank agreement {stats.spearmanr(cmp_.iloc[:,0], cmp_.iloc[:,1])[0]:.2f}, where 1 means the same order); the biggest disagreement is {disagree}. The largest mutual information is {mi.iloc[-1]:.3f} ({mi.index[-1]}); {'it is far above the rest, so a curved link exists there' if mi.iloc[-1] > 3 * mi.iloc[-2] else 'no column stands far above the rest'}.{'' if not (mi <= 0).any() else ' Mutual information is exactly zero for ' + ', '.join(mi.index[mi <= 0]) + ', so no bar is drawn there (the printed 0.000 marks it).'}", SEC["p"])
 
 # %%
 eta = lambda df, col, grp: float(((df.groupby(grp)[col].transform("mean") - df[col].mean()) ** 2).sum() / ((df[col] - df[col].mean()) ** 2).sum())
@@ -279,6 +288,7 @@ pr = pd.DataFrame({"a": cent.index[iu[0]], "b": cent.index[iu[1]], "d": D[iu]}).
 pr["cross"] = [FAMILY_OF[x] != FAMILY_OF[y] for x, y in zip(pr.a, pr.b)]
 fig, ax = plt.subplots(figsize=(8.5, 5.5)); lab = (pr.a + "  /  " + pr.b)[::-1]
 ax.barh(lab, pr.d[::-1], color=["#e45756" if c else "#4c78a8" for c in pr.cross[::-1]]); ax.set_xlabel("distance between genre averages (red = crosses family lines)")
+for i, x in enumerate(pr.d[::-1]): ax.text(x + .003, i, f"{x:.2f}", va="center", fontsize=8)  # a zero distance has no bar, so print the number
 rep.fig(fig, "closest_genre_pairs", f"The two genres with nearly the same sound are {pr.iloc[0].a} and {pr.iloc[0].b} (distance {pr.iloc[0].d:.2f}). {int(pr.cross.sum())} of the 20 closest pairs cross a family line, so my families do not capture every neighbour.", SEC["g"])
 rep.result("closest genre pair", f"{pr.iloc[0].a} / {pr.iloc[0].b}"); rep.result("20 closest pairs crossing families", int(pr.cross.sum()))
 

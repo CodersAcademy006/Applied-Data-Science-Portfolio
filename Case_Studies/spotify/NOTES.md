@@ -31,5 +31,5 @@
 ## Figure problems and caption fixes
 - Caption 13 (`mi_vs_correlation`) said the two scores rank columns "almost alike" while the rank agreement was 0.22. Fixed in the source: the wording is now computed from the agreement.
 - Caption 58 (`error_zero_vs_nonzero`) said the two-step model "gives a different trade-off" while the errors were identical to one decimal. Fixed the same way.
-- In `13_mi_vs_correlation` the time_signature bar has no mutual information bar at all (the right panel shows no bar) while the left panel shows a bar of about 0.045. This needs a rerun to see whether mutual information was computed for that column.
+- Code fixed, awaiting Kaggle rerun. In `13_mi_vs_correlation` the time_signature bar had no mutual information bar. Mutual information was computed for that column and came out as zero, which draws no bar. Each bar now has its number printed (0.000 for a zero), each panel is sorted by its own score, and the caption names any column with exactly zero. The same pass fixed legends sitting on bars in figures 35, 45, 49 and 63, a clipped axis label in figure 46, the missing label on the zero-distance pair in figure 24, and the legend over the curves in figure 81.
 - `66_partial_dependence_four` and `77_genre_confidence_calibration` match their captions.

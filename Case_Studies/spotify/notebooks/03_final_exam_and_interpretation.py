@@ -179,7 +179,7 @@ shap_imp = pd.Series(np.abs(sv).mean(0), index=AUDIO)
 rho_pi = stats.spearmanr(pi_plain.reindex(AUDIO), shap_imp.reindex(AUDIO))[0]
 order_ = pi_plain.sort_values().index
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharey=True)
-axes[0].barh(order_, pi_plain[order_], color="#4c78a8", label="plain tree"); axes[0].barh(order_, pi_two[order_], color="#e45756", alpha=.5, label="two-step"); axes[0].set_xlabel("typical miss gets worse by this many points when the column is shuffled"); axes[0].legend(); axes[0].set_title("Permutation importance")
+axes[0].barh(order_, pi_plain[order_], color="#4c78a8", label="plain tree"); axes[0].barh(order_, pi_two[order_], color="#e45756", alpha=.5, label="two-step"); axes[0].set_xlabel("typical miss gets worse by this many points\nwhen the column is shuffled"); axes[0].legend(loc="lower right"); axes[0].set_title("Permutation importance")
 axes[1].barh(order_, shap_imp[order_], color="#54a24b"); axes[1].set_xlabel("average size of the column's push on a prediction (points)"); axes[1].set_title("SHAP importance (plain tree)")
 top_pi, top_sh = pi_plain.idxmax(), shap_imp.idxmax()
 rep.fig(fig, "importance_two_methods", f"Permutation importance ranks {top_pi} first (shuffling it costs {pi_plain.max():.2f} points) and SHAP ranks {top_sh} first (average push {shap_imp.max():.2f} points); the two rankings {'agree' if rho_pi > .6 else 'only partly agree'} (rank correlation {rho_pi:.2f}). "
@@ -409,7 +409,7 @@ for ax, c in zip(axes, feats):
     curves = np.array(curves)
     for k, f in enumerate(fam_idx): ax.plot(grid, curves[:, k], color=COLORS[f], lw=2, label=f); pk[(f, c)] = curves[:, k].max() - curves[:, k].min()
     ax.set_xlabel(c)
-axes[0].set_ylabel("average predicted chance of the family"); axes[0].legend(fontsize=6, ncol=2)
+axes[0].set_ylabel("average predicted chance of the family"); axes[0].legend(fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(2.1, -0.18), frameon=False)
 ps = pd.Series(pk); bg = ps.idxmax()
 rep.fig(fig, "partial_dependence_genre_families", f"Average predicted chance of each family as one column moves. The biggest swing is {bg[0]} on {bg[1]} (a spread of {ps[bg]:.2f} in probability across the range). Speechiness moves {max(ps[(f,'speechiness')] for f in fam_idx):.2f} at most, danceability {max(ps[(f,'danceability')] for f in fam_idx):.2f}, energy {max(ps[(f,'energy')] for f in fam_idx):.2f}, loudness {max(ps[(f,'loudness')] for f in fam_idx):.2f}.", SEC["j"])
 
