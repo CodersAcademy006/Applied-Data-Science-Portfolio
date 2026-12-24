@@ -46,7 +46,7 @@ try:
     # smoke first: every notebook on a 20,000-row sample (real categories of those items), results thrown away, so a code bug costs minutes
     if not run("sample", [sys.executable, "get_data.py", "--sample"], 900, cwd=PROJ): raise SystemExit("sample failed")
     senv = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "RR_SAMPLE": "1", "RR_BOOT": "50"}
-        bad = []                                                      # smoke every notebook, collect all failures, then stop once
+    bad = []                                                      # smoke every notebook, collect all failures, then stop once
     for nb in NOTEBOOKS:
         # the smoke notebook sits in notebooks/ itself so its working folder (and the import paths) match the full run
         ok = run(f"smoke jupytext {nb}", [sys.executable, "-m", "jupytext", "--to", "ipynb", f"notebooks/{nb}.py", "-o", f"notebooks/_smoke_{nb}.ipynb"], 120, cwd=PROJ)
