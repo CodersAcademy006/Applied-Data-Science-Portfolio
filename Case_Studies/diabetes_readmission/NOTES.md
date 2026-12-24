@@ -23,13 +23,13 @@ Short version of what I found, in the order I found it. The notebooks hold the e
 - Class weights did not help (PR-AUC -0.003 with full balancing) and wrecked the Brier score (0.096 to 0.223). Final weight is 1.
 - Tuning grid (leaves by trees) spans 0.013, about one fold sd. Chosen: 31 leaves, 300 trees, CV PR-AUC 0.224. More data would add about 0.003, so the limit is the clues.
 - Strongest single group of columns: prior hospital use (dropping it costs 0.045 PR-AUC).
-- Flag threshold 0.137 chosen on practice predictions (precision 0.20, recall 0.48, 27% flagged).
+- Flag threshold 0.135 chosen on practice predictions (precision 0.20, recall 0.495, 28.2% flagged).
 
 ## Exam and interpretation (notebook 03)
-- Exam PR-AUC 0.224 (0.206 to 0.246), practice estimate 0.224. Recall at the fixed threshold 0.491 with precision 0.202. Calibration is already good (ECE 0.004), so Platt scaling changes nothing.
-- Who gets missed: with no inpatient stay last year the model catches 23% of returners, with 3 or more it catches 99%.
-- Groups: gender recall 0.50 and 0.48. Age 0.46 (80+) to 0.60 (under 40). Race 0.25 (Unknown, n=449) to 0.50 (Caucasian, Asian); the small groups have wide ranges.
-- Permutation importance and SHAP agree on the order (rank correlation 0.77): number_inpatient, then discharge destination, then main diagnosis. SHAP values add up to the model output (error 1e-14). Partial dependence for number_inpatient climbs from 0.094 to 0.255.
+- Exam PR-AUC 0.224 (0.206 to 0.243), practice estimate 0.225. Recall at the fixed threshold 0.493 with precision 0.201. Calibration is already good (ECE 0.006), so Platt scaling changes nothing.
+- Who gets missed: with no inpatient stay last year the model catches 22.4% of returners, with 3 or more it catches 98.3%.
+- Groups: gender recall 0.50 and 0.48. Age 0.45 (50-59) to 0.53 (70-79). Race 0.35 to 0.53 (Unknown is lowest); the small groups have wide ranges.
+- Permutation importance and SHAP agree on the order (rank correlation 0.75): number_inpatient, then discharge destination, then main diagnosis. SHAP values add up to the model output (error 1e-14). Partial dependence for number_inpatient climbs from 0.094 to 0.255.
 
 ## Kaggle log
 - Run 1 (private CPU kernel, 1,660 s, all 12 steps ok): notebook 00 13 s, 01 29 s, 02 1,364 s, 03 189 s.
@@ -46,5 +46,6 @@ Most of the time is cross-validation of many LightGBM and random-forest fits. Wh
 
 ## Open items
 - Checked after the second Kaggle run (zero error cells, 1,885 s whole run, report.html and report.pdf present): the captions of figures 20 and 25 now carry the new wording in the executed notebooks too. Figures 4, 6, 14, 25, 26, 33, 48, 49, 50, 54 and 58 read cleanly. Every number in `results.json` is identical to the first run, so no verdict changed.
-- Code fixed, awaiting Kaggle rerun. (1) Figure 29 (metrics panel): the value labels sat on the whiskers (for example 0.22 and 0.23 in the PR-AUC and top-10% panels); labels now sit above the whisker. (2) Figures 9 to 21 and 22: the dashed overall-rate line ran through value labels (for example 10.5 and 3.2 in figure 20); labels now have a white patch behind them. (3) Figure 51 (groups bubble chart): the seven names were joined to their bubbles by long lines that crossed each other and ran under the text; the names now sit in the empty top-left corner, highest recall first, so the lines fan out without crossing. Notebooks 01, 02 and 03 change; nothing else does.
+- Checked in the local rerun on the Mac: figure 29 labels now sit above the whiskers, and the dashed-line labels in figures 9 to 22 are readable. Figure 51 names now sit in the top-left corner, but their connecting lines still cross a little and the bubbles bunch near the middle because both axes run to 100 (cosmetic, left as is).
+- The local rerun uses scikit-learn 1.9.1 (see reports/environment.json), so some numbers differ slightly from the earlier Kaggle run (for example exam ROC-AUC 0.671 against 0.666 before). README numbers now come from the local run.
 - Run times (Kaggle CPU, second run): notebook 00 12 s, 01 26 s, 02 1,324 s, 03 186 s. The goal is about 60 s each, so 02 (22 minutes) and 03 (3 minutes) are speed-up candidates; the cuts are listed in the Speed section above.

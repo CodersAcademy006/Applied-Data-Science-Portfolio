@@ -134,7 +134,7 @@
  "correlation_heatmap": {
   "n": 23,
   "file": "23_correlation_heatmap.png",
-  "takeaway": "The strongest pair is time_in_hospital with num_medications (rank correlation +0.46). The target's strongest partner is number_inpatient at +0.14, which is small (1.0 would be a perfect match).",
+  "takeaway": "The strongest pair is num_medications with time_in_hospital (rank correlation +0.46). The target's strongest partner is number_inpatient at +0.14, which is small (1.0 would be a perfect match).",
   "section": "3. Putting it together"
  },
  "mutual_information": {
@@ -158,181 +158,181 @@
  "split_check": {
   "n": 27,
   "file": "27_split_check.png",
-  "takeaway": "The split puts 56,036 patients (79,309 stays) into practice and 13,951 patients (20,031 stays) into the locked test. No patient is on both sides (checked in code). The readmission rate is 11.34% vs 11.58%, so the two parts are alike.",
+  "takeaway": "The split puts 56,036 patients (79,473 stays) into practice and 13,951 patients (19,867 stays) into the locked test. No patient is on both sides (checked in code). The readmission rate is 11.39% vs 11.39%, so the two parts are alike.",
   "section": "4. Split and baselines"
  },
  "model_race": {
   "n": 28,
   "file": "28_model_race.png",
-  "takeaway": "Best PR-AUC is LightGBM at 0.221. The floor is 0.113. The simple one-line rule scores 0.141. Logistic regression gets 0.207 and LightGBM 0.221, a gap of +0.014 where one fold sd is about 0.012.",
+  "takeaway": "Best PR-AUC is LightGBM at 0.221. The floor is 0.114. The simple one-line rule scores 0.142. Logistic regression gets 0.206 and LightGBM 0.221, a gap of +0.015 where one fold sd is about 0.013.",
   "section": "4. Split and baselines"
  },
  "metrics_panel": {
   "n": 29,
   "file": "29_metrics_panel.png",
-  "takeaway": "LightGBM: ROC-AUC 0.672, recall at precision 0.20 is 0.468, recall in the riskiest 10% is 0.229 (a random 10% would catch 0.100). The four views rank the models in a slightly different order.",
+  "takeaway": "LightGBM: ROC-AUC 0.671, recall at precision 0.20 is 0.479, recall in the riskiest 10% is 0.231 (a random 10% would catch 0.100). The four views rank the models in the same order.",
   "section": "4. Split and baselines"
  },
  "fold_spread": {
   "n": 30,
   "file": "30_fold_spread.png",
-  "takeaway": "One dot per fold, red line is the mean. The widest spread across folds is 0.028 (HistGradBoost) and the smallest 0.021 (Logistic regression). Differences between models smaller than about this are not worth reading into.",
+  "takeaway": "One dot per fold, red line is the mean. The widest spread across folds is 0.032 (Random forest) and the smallest 0.029 (Logistic regression). Differences between models smaller than about this are not worth reading into.",
   "section": "4. Split and baselines"
  },
  "pr_curves": {
   "n": 31,
   "file": "31_pr_curves.png",
-  "takeaway": "Out-of-fold precision-recall curves. At precision 0.20 the recall is 0.472 for LightGBM and 0.398 for logistic regression. The model curves start above the base rate and fall toward it as more patients are flagged.",
+  "takeaway": "Out-of-fold precision-recall curves. At precision 0.20 the recall is 0.475 for LightGBM and 0.384 for logistic regression. The model curves start above the base rate and fall toward it as more patients are flagged.",
   "section": "4. Split and baselines"
  },
  "paired_diff": {
   "n": 32,
   "file": "32_paired_diff.png",
-  "takeaway": "On the same folds LightGBM beats logistic regression in 5 of 5 folds, by +0.0136 on average (range +0.0105 to +0.0202).",
+  "takeaway": "On the same folds LightGBM beats logistic regression in 5 of 5 folds, by +0.0151 on average (range +0.0123 to +0.0175).",
   "section": "4. Split and baselines"
  },
  "leak_row_vs_patient": {
   "n": 33,
   "file": "33_leak_row_vs_patient.png",
-  "takeaway": "Splitting by row, with no patient grouping, moves the PR-AUC of the flexible model from 0.217 to 0.218 (+0.002) and the cautious one from 0.221 to 0.221 (-0.001). Same data, same model; only the split changed.",
+  "takeaway": "Splitting by row, with no patient grouping, moves the PR-AUC of the flexible model from 0.216 to 0.218 (+0.001) and the cautious one from 0.221 to 0.221 (-0.000). Same data, same model; only the split changed.",
   "section": "5. Experiments"
  },
  "ended_rows_experiment": {
   "n": 34,
   "file": "34_ended_rows_experiment.png",
-  "takeaway": "With the 719 died or hospice stays that belong to practice-set patients kept in (the other ended stays are not in this experiment), ROC-AUC on all rows is 0.670 vs 0.672 with them removed, and PR-AUC is 0.215 vs 0.221. On the normal rows only the PR-AUC is 0.219. The score on normal rows changes by -0.002 PR-AUC compared with the clean table. (Axes start above zero.)",
+  "takeaway": "With the 710 died or hospice stays that belong to practice-set patients kept in (the other ended stays are not in this experiment), ROC-AUC on all rows is 0.668 vs 0.671 with them removed, and PR-AUC is 0.215 vs 0.221. On the normal rows only the PR-AUC is 0.218. The score on normal rows changes by -0.003 PR-AUC compared with the clean table. (Axes start above zero.)",
   "section": "5. Experiments"
  },
  "ablation_drop_one": {
   "n": 35,
   "file": "35_ablation_drop_one.png",
-  "takeaway": "Removing prior hospital use costs 0.0446 PR-AUC, the most of any group. Removing this stay changes it by -0.0003. Full model: 0.2211. Losses smaller than about 0.012 (one fold sd) are within noise.",
+  "takeaway": "Removing prior hospital use costs 0.0426 PR-AUC, the most of any group. Removing this stay changes it by -0.0005. Full model: 0.2209. Losses smaller than about 0.013 (one fold sd) are within noise.",
   "section": "5. Experiments"
  },
  "ablation_only_one": {
   "n": 36,
   "file": "36_ablation_only_one.png",
-  "takeaway": "Alone, prior hospital use reaches PR-AUC 0.185 (67% of the way from the base rate 0.113 to the full model's 0.221). The weakest group alone is who (age, race, gender) at 0.121.",
+  "takeaway": "Alone, prior hospital use reaches PR-AUC 0.185 (66% of the way from the base rate 0.114 to the full model's 0.221). The weakest group alone is who (age, race, gender) at 0.124.",
   "section": "5. Experiments"
  },
  "class_weight": {
   "n": 37,
   "file": "37_class_weight.png",
-  "takeaway": "PR-AUC is 0.2211 with no weighting, 0.2197 with square-root weight and 0.2182 fully balanced. The Brier score goes from 0.0960 to 0.2226. (Axes start above zero.)",
+  "takeaway": "PR-AUC is 0.2209 with no weighting, 0.2205 with square-root weight and 0.2187 fully balanced. The Brier score goes from 0.0964 to 0.2229. (Axes start above zero.)",
   "section": "5. Experiments"
  },
  "tuning_grid": {
   "n": 38,
   "file": "38_tuning_grid.png",
-  "takeaway": "The best cell is 31 leaves with 300 trees at PR-AUC 0.2243; the worst is 0.2116. The whole grid spans 0.0127, against a fold sd of about 0.0116, so tuning matters little here.",
+  "takeaway": "The best cell is 31 leaves with 300 trees at PR-AUC 0.2251; the worst is 0.2115. The whole grid spans 0.0136, against a fold sd of about 0.0126, so tuning matters little here.",
   "section": "5. Experiments"
  },
  "learning_curve": {
   "n": 39,
   "file": "39_learning_curve.png",
-  "takeaway": "PR-AUC goes from 0.181 with 10% of the training patients to 0.224 with all of them. The last step (80% to 100%) adds +0.0033, against a spread of 0.0120.",
+  "takeaway": "PR-AUC goes from 0.183 with 10% of the training patients to 0.225 with all of them. The last step (80% to 100%) adds +0.0029, against a spread of 0.0121.",
   "section": "5. Experiments"
  },
  "seed_stability": {
   "n": 40,
   "file": "40_seed_stability.png",
-  "takeaway": "Four different patient cuts give CV PR-AUC from 0.2228 to 0.2239, a range of 0.0011. Differences between settings below this range are not reliable. (Axis starts above zero.)",
+  "takeaway": "Four different patient cuts give CV PR-AUC from 0.2229 to 0.2265, a range of 0.0037. Differences between settings below this range are not reliable. (Axis starts above zero.)",
   "section": "5. Experiments"
  },
  "threshold_choice": {
   "n": 41,
   "file": "41_threshold_choice.png",
-  "takeaway": "Flagging patients with predicted risk at or above 0.137 gives precision 0.200 and recall 0.482, and flags 27.4% of discharges. Asking for higher precision means a shorter list that catches fewer returners.",
+  "takeaway": "Flagging patients with predicted risk at or above 0.135 gives precision 0.200 and recall 0.495, and flags 28.2% of discharges. Asking for higher precision means a shorter list that catches fewer returners.",
   "section": "5. Experiments"
  },
  "exam_scores": {
   "n": 42,
   "file": "42_exam_scores.png",
-  "takeaway": "On 20,031 stays of 13,951 patients the model never saw: PR-AUC 0.224 (95% range 0.206 to 0.246) against the base rate 0.116; ROC-AUC 0.666; recall in the riskiest 10% is 0.234. Practice PR-AUC was 0.224.",
+  "takeaway": "On 19,867 stays of 13,951 patients the model never saw: PR-AUC 0.224 (95% range 0.206 to 0.243) against the base rate 0.114; ROC-AUC 0.671; recall in the riskiest 10% is 0.236. Practice PR-AUC was 0.225.",
   "section": "6. Final exam"
  },
  "exam_vs_baselines": {
   "n": 43,
   "file": "43_exam_vs_baselines.png",
-  "takeaway": "On the exam, PR-AUC is 0.144 for the one-line rule, 0.206 for logistic regression and 0.224 for LightGBM. Recall in the riskiest 10%: 0.153, 0.208, 0.234. (The rule has only two distinct scores, so it has no 10% cut and its recall there is whatever the ties give.)",
+  "takeaway": "On the exam, PR-AUC is 0.142 for the one-line rule, 0.210 for logistic regression and 0.224 for LightGBM. Recall in the riskiest 10%: 0.149, 0.222, 0.236. (The rule has only two distinct scores, so it has no 10% cut and its recall there is whatever the ties give.)",
   "section": "6. Final exam"
  },
  "exam_pr_curve": {
   "n": 44,
   "file": "44_exam_pr_curve.png",
-  "takeaway": "The precision-recall curve on the exam. At the threshold fixed on practice data (0.137) the exam precision is 0.202 (target 0.20) and recall 0.491, flagging 28.2% of discharges. The one-line rule sits at precision 0.172, recall 0.508.",
+  "takeaway": "The precision-recall curve on the exam. At the threshold fixed on practice data (0.135) the exam precision is 0.201 (target 0.20) and recall 0.493, flagging 28.0% of discharges. The one-line rule sits at precision 0.170, recall 0.502.",
   "section": "6. Final exam"
  },
  "gain_curve": {
   "n": 45,
   "file": "45_gain_curve.png",
-  "takeaway": "Flagging the riskiest 10% of discharges catches 23.4% of all returners (random order: 10%, so a lift of 2.34). Flagging 30% catches 51.4%.",
+  "takeaway": "Flagging the riskiest 10% of discharges catches 23.6% of all returners (random order: 10%, so a lift of 2.36). Flagging 30% catches 51.8%.",
   "section": "6. Final exam"
  },
  "calibration": {
   "n": 46,
   "file": "46_calibration.png",
-  "takeaway": "Raw model: average predicted risk 0.115 vs observed rate 0.116. Calibration error (ECE, the average gap between predicted and observed per bin) is 0.004 raw, 0.004 after Platt and 0.006 after isotonic. Brier: 0.0977, 0.0977, 0.0979.",
+  "takeaway": "Raw model: average predicted risk 0.113 vs observed rate 0.114. Calibration error (ECE, the average gap between predicted and observed per bin) is 0.006 raw, 0.006 after Platt and 0.006 after isotonic. Brier: 0.0962, 0.0962, 0.0963.",
   "section": "7. Calibration"
  },
  "risk_distribution": {
   "n": 47,
   "file": "47_risk_distribution.png",
-  "takeaway": "Returners have a median predicted risk of 0.136 and non-returners 0.092. The two curves overlap heavily, which is why PR-AUC and ROC-AUC are modest. Dotted line: the flag threshold.",
+  "takeaway": "Returners have a median predicted risk of 0.134 and non-returners 0.092. The two curves overlap heavily, which is why PR-AUC and ROC-AUC are modest. Dotted line: the flag threshold.",
   "section": "7. Calibration"
  },
  "subgroup_age": {
   "n": 48,
   "file": "48_subgroup_age.png",
-  "takeaway": "By age group, observed return rate runs from 9.4% to 13.5% and the mean predicted rate from 10.3% to 12.6%. PR-AUC runs from 0.186 (80+) to 0.326 (under 40); recall at the threshold from 0.46 (80+) to 0.60 (under 40). Left out: none.",
+  "takeaway": "By age group, observed return rate runs from 8.1% to 12.9% and the mean predicted rate from 10.0% to 12.4%. PR-AUC runs from 0.193 (80+) to 0.277 (under 40); recall at the threshold from 0.45 (50-59) to 0.53 (70-79). Left out: none.",
   "section": "8. Subgroups"
  },
  "subgroup_race": {
   "n": 49,
   "file": "49_subgroup_race.png",
-  "takeaway": "By race (as recorded), observed rates run from 8.0% (Unknown) to 13.3% (Asian). PR-AUC runs from 0.123 (Unknown) to 0.364 (Asian); recall at the threshold from 0.25 to 0.50. Smaller groups have wide ranges. Left out: none.",
+  "takeaway": "By race (as recorded), observed rates run from 8.0% (Unknown) to 11.7% (Caucasian). PR-AUC runs from 0.172 (Unknown) to 0.289 (Hispanic); recall at the threshold from 0.35 to 0.53. Smaller groups have wide ranges. Left out: none.",
   "section": "8. Subgroups"
  },
  "subgroup_gender": {
   "n": 50,
   "file": "50_subgroup_gender.png",
-  "takeaway": "Gender: observed Female 11.7%, Male 11.4%; predicted Female 11.9%, Male 11.2%. PR-AUC Female 0.229, Male 0.218; recall at threshold Female 0.50, Male 0.48.",
+  "takeaway": "Gender: observed Female 11.5%, Male 11.3%; predicted Female 11.4%, Male 11.4%. PR-AUC Female 0.224, Male 0.226; recall at threshold Female 0.50, Male 0.48.",
   "section": "8. Subgroups"
  },
  "subgroup_flag_vs_recall": {
   "n": 51,
   "file": "51_subgroup_flag_vs_recall.png",
-  "takeaway": "Every group (bubble size is its test size) with the share flagged against the share of its returners caught. The dashed line is a random flag list. Overall 28.2% are flagged and 49.1% of returners are caught. The highest flag share is age: 80+ at 34.6%, the lowest race: Unknown at 18.5%.",
+  "takeaway": "Every group (bubble size is its test size) with the share flagged against the share of its returners caught. The dashed line is a random flag list. Overall 28.0% are flagged and 49.3% of returners are caught. The highest flag share is age: 80+ at 33.1%, the lowest race: Unknown at 13.8%.",
   "section": "8. Subgroups"
  },
  "missed_returners": {
   "n": 52,
   "file": "52_missed_returners.png",
-  "takeaway": "Share of returners the model flags, split by two clues. With no inpatient stay last year it catches 22.9% of returners, with 3 or more 99.0%. Overall it catches 49.1% (dashed). Returners without an earlier inpatient stay are the hardest to catch, since the model has little to go on.",
+  "takeaway": "Share of returners the model flags, split by two clues. With no inpatient stay last year it catches 22.4% of returners, with 3 or more 98.3%. Overall it catches 49.3% (dashed). Returners without an earlier inpatient stay are the hardest to catch, since the model has little to go on.",
   "section": "9. Errors"
  },
  "hits_vs_false_alarms": {
   "n": 53,
   "file": "53_hits_vs_false_alarms.png",
-  "takeaway": "Among the 1,002 stays in the top 5% of predicted risk, 320 really returned (true hits) and 682 did not (false alarms). The largest difference between them is number_inpatient (+0.25 sd) and every difference is below 0.26 sd, so the two groups look alike on these columns.",
+  "takeaway": "Among the 994 stays in the top 5% of predicted risk, 319 really returned (true hits) and 675 did not (false alarms). The largest difference between them is number_inpatient (+0.20 sd) and every difference is below 0.21 sd, so the two groups look alike on these columns.",
   "section": "9. Errors"
  },
  "perm_importance": {
   "n": 54,
   "file": "54_perm_importance.png",
-  "takeaway": "Shuffling number_inpatient costs 0.0583 PR-AUC, the most of any column; disp_group costs 0.0293. Only 19 of 35 columns cost more than twice their own shuffle-to-shuffle sd. The columns are correlated, so a column can look unimportant because another one carries the same clue.",
+  "takeaway": "Shuffling number_inpatient costs 0.0503 PR-AUC, the most of any column; disp_group costs 0.0324. Only 14 of 35 columns cost more than twice their own shuffle-to-shuffle sd. The columns are correlated, so a column can look unimportant because another one carries the same clue.",
   "section": "10. Inside the model"
  },
  "perm_importance_groups": {
   "n": 55,
   "file": "55_perm_importance_groups.png",
-  "takeaway": "Shuffling a whole group together costs 0.0759 for prior hospital use and 0.0287 for admission and discharge; the smallest cost is 0.0018 for diabetes care. Groups are shuffled as a block so correlated columns cannot hide each other.",
+  "takeaway": "Shuffling a whole group together costs 0.0755 for prior hospital use and 0.0346 for admission and discharge; the smallest cost is 0.0001 for drug-by-drug. Groups are shuffled as a block so correlated columns cannot hide each other.",
   "section": "10. Inside the model"
  },
  "shap_importance": {
   "n": 56,
   "file": "56_shap_importance.png",
-  "takeaway": "Mean absolute SHAP: number_inpatient 0.253, disp_group 0.208, dx1_group 0.094. The SHAP parts add up to the model's output to within 1.1e-14 on 3,000 rows (a check that the values are exact).",
+  "takeaway": "Mean absolute SHAP: number_inpatient 0.231, disp_group 0.217, dx1_group 0.088. The SHAP parts add up to the model's output to within 7.1e-15 on 3,000 rows (a check that the values are exact).",
   "section": "10. Inside the model"
  },
  "shap_beeswarm": {
@@ -344,19 +344,19 @@
  "shap_dependence": {
   "n": 58,
   "file": "58_shap_dependence.png",
-  "takeaway": "SHAP value against column value for the four most important number columns: number_inpatient, prior_visits, number_diagnoses, age_mid. The cloud of dots at one x value shows that the same value pushes different patients differently, which is the model using other columns together with this one.",
+  "takeaway": "SHAP value against column value for the four most important number columns: number_inpatient, prior_visits, age_mid, number_diagnoses. The cloud of dots at one x value shows that the same value pushes different patients differently, which is the model using other columns together with this one.",
   "section": "10. Inside the model"
  },
  "partial_dependence": {
   "n": 59,
   "file": "59_partial_dependence.png",
-  "takeaway": "Average predicted risk (red) as one column moves across its range; thin lines are single patients. For number_inpatient the average goes from 0.094 at 0 to 0.255 at 5. Share of single patients whose own curve moves the same direction as the average, first to last grid point: number_inpatient 100%, prior_visits 98%, number_diagnoses 86%, age_mid 48%, on_diabetes_med 90%, time_in_hospital 48%.",
+  "takeaway": "Average predicted risk (red) as one column moves across its range; thin lines are single patients. For number_inpatient the average goes from 0.094 at 0 to 0.198 at 4. Share of single patients whose own curve moves the same direction as the average, first to last grid point: number_inpatient 100%, prior_visits 99%, age_mid 46%, number_diagnoses 83%, on_diabetes_med 93%, meds_per_day 56%.",
   "section": "10. Inside the model"
  },
  "seed_exam_stability": {
   "n": 60,
   "file": "60_seed_exam_stability.png",
-  "takeaway": "Five fits with different internal seeds give exam PR-AUC from 0.2240 to 0.2253 (range 0.0013), against a bootstrap half-range of 0.0200. (Axis starts above zero.)",
+  "takeaway": "Five fits with different internal seeds give exam PR-AUC from 0.2243 to 0.2288 (range 0.0044), against a bootstrap half-range of 0.0185. (Axis starts above zero.)",
   "section": "11. Stability"
  }
 }
