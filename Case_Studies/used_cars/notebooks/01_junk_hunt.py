@@ -5,7 +5,7 @@
 #
 # **How this notebook works.** For each kind of junk I (1) write a rule with a plain reason, (2) count it, (3) write a guess about who posts it **before** I test the guess, (4) let the code give the verdict. The verdict text is built from the computed numbers, so it cannot drift from the data.
 #
-# **Rule of the exam.** The newest 15% of cleaned listings (by posting time) are locked away as the final exam. Everything after the cleaning step in this notebook looks at the older listings only. The junk counts themselves use all raw rows, because they describe the file, not the price model.
+# **Rule of the exam.** The newest 15% of cleaned listings (by posting time) are locked away as the final exam. Everything after the cleaning step in this notebook looks at the older listings only. The junk counts themselves use all raw rows, because they describe the file and involve no price model.
 #
 # **Words used here**
 # * **Placeholder price**: a number typed only to get past the form ($0, $1, $123456789).
@@ -56,7 +56,7 @@ ax[0].bar([f"..{i:03d}" for i in end.index], end.values, color="#4c78a8"); ax[0]
 bands = pd.cut(rp, [500, 2000, 5000, 10000, 20000, 40000, 150000], include_lowest=True)
 rnd = (rp % 500 == 0).groupby(bands, observed=True).mean() * 100
 ax[1].bar([str(i) for i in rnd.index], rnd.values, color="#f58518"); ax[1].set_ylabel("% priced at an exact multiple of $500"); plt.setp(ax[1].get_xticklabels(), rotation=30, ha="right"); ax[1].set_xlabel("price band")
-rep.fig(fig, "price_heaping", f"{end.iloc[0]:.0f}% of real-looking prices end in '{end.index[0]:03d}'. The share priced at an exact multiple of $500 is {rnd.iloc[0]:.0f}% in the cheapest band and {rnd.iloc[-1]:.0f}% in the dearest band. Sellers round, so a typical miss of a few hundred dollars is part of the data.", "1. The junk hunt: counting the impossible")
+rep.fig(fig, "price_heaping", f"{end.iloc[0]:.0f}% of real-looking prices end in '{end.index[0]:03d}'. The share priced at an exact multiple of $500 is {rnd.iloc[0]:.0f}% in the cheapest band and {rnd.iloc[-1]:.0f}% in the dearest band. " + ("Sellers round, so a typical miss of a few hundred dollars is part of the data." if rnd.max() > 10 else "Rounding is mild in these prices."), "1. The junk hunt: counting the impossible")
 
 # %% [markdown]
 # ## 3. Guesses about who posts junk (written before the tests)
@@ -97,7 +97,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 ax[0].bar(ending.index.astype(str), ending.values, color="#4c78a8"); ax[0].axhline(10, ls="--", c="k", lw=1, label="10% if digits were random"); ax[0].set_xlabel("last digit of the odometer"); ax[0].set_ylabel("% of listings"); ax[0].legend(frameon=False)
 last3 = (ev % 1000).value_counts(normalize=True).head(8) * 100
 ax[1].bar([f"..{i:03d}" for i in last3.index], last3.values, color="#f58518"); ax[1].set_ylabel("% of listings"); ax[1].set_xlabel("most common last three digits")
-rep.fig(fig, "odometer_heaping", f"The last digit '0' appears in {ending.get(0, 0):.0f}% of odometers where random digits would give 10%. The most common ending is '..{last3.index[0]:03d}' with {last3.iloc[0]:.1f}%. Mileage is rounded by sellers, so it is a rough number.", "2. Guesses about who posts junk")
+rep.fig(fig, "odometer_heaping", f"The last digit '0' appears in {ending.get(0, 0):.0f}% of odometers where random digits would give 10%. The most common ending is '..{last3.index[0]:03d}' with {last3.iloc[0]:.1f}%. " + ("Mileage is rounded by sellers, so it is a rough number." if ending.get(0, 0) > 15 else "Mileage endings look close to random."), "2. Guesses about who posts junk")
 
 # %%
 c = raw.groupby("junk_odo").junk_price.mean() * 100
@@ -161,15 +161,15 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 ax[0].hist(dev.price, bins=100, color="#4c78a8"); ax[0].set_xlabel("asking price ($), clean listings"); ax[0].set_ylabel("listings")
 ax[1].hist(dev.y, bins=100, color="#f58518"); ax[1].set_xlabel("log of asking price"); ax[1].set_title("Same prices on a log scale")
 from scipy.stats import skew
-rep.fig(fig, "clean_price_hist", f"On a dollar scale the clean price leans right (skew {skew(dev.price):.2f}), with a long tail past {usd(dev.price.quantile(.95))}. On a log scale the skew falls to {skew(dev.y):.2f}, so a model that predicts log price treats a $2,000 miss on a cheap car and a $20,000 miss on a dear car in proportion.", "4. What the clean listings look like")
+rep.fig(fig, "clean_price_hist", f"On a dollar scale the clean price leans right (skew {skew(dev.price):.2f}), with a long tail past {usd(dev.price.quantile(.95))}. On a log scale the skew is {skew(dev.y):.2f}, " + ("so a model that predicts log price weighs misses in proportion to the price." if abs(skew(dev.y)) < abs(skew(dev.price)) else "so the log scale does not even out the shape here."), "4. What the clean listings look like")
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
-r0 = raw.dropna(subset=["odometer", "year"]).sample(min(30000, len(raw)), random_state=0)
+r0 = raw.dropna(subset=["odometer", "year"]); r0 = r0.sample(min(30000, len(r0)), random_state=0)
 ax[0].scatter(r0.year.clip(1900), np.log10(r0.odometer + 1), s=2, alpha=.2, color="#c0504d"); ax[0].set_title("Raw file"); ax[0].set_xlabel("model year (clipped at 1900)"); ax[0].set_ylabel("log10(odometer + 1)")
-d0 = dev.dropna(subset=["odometer"]).sample(min(30000, len(dev)), random_state=0)
+d0 = dev.dropna(subset=["odometer"]); d0 = d0.sample(min(30000, len(d0)), random_state=0)
 ax[1].scatter(d0.year, np.log10(d0.odometer + 1), s=2, alpha=.2, color="#4c78a8"); ax[1].set_title("After cleaning"); ax[1].set_xlabel("model year")
-rep.fig(fig, "odometer_before_after", f"After cleaning, mileage rises smoothly with age: the median odometer is {dev[dev.year >= 2018].odometer.median():,.0f} miles for 2018 and newer cars and {dev[dev.year <= 2005].odometer.median():,.0f} miles for 2005 and older. The raw file has a band of impossible points that the rules remove.", "4. What the clean listings look like")
+rep.fig(fig, "odometer_before_after", f"After cleaning, the median odometer is {dev[dev.year >= 2018].odometer.median():,.0f} miles for 2018 and newer cars and {dev[dev.year <= 2005].odometer.median():,.0f} miles for 2005 and older.", "4. What the clean listings look like")
 
 # %%
 num = add_features(dev, vocab)[["age", "odometer", "cylinders_n", "cond_rank", "desc_len", "n_missing", "miles_per_year"]].assign(price=dev.price)
@@ -191,7 +191,7 @@ rep.fig(fig, "mutual_information", f"The strongest single signals are '{mi.index
 opt = ["condition", "cylinders", "drive", "size", "type", "paint_color", "fuel", "transmission", "title_status"]
 ratio = pd.Series({c: dev.loc[dev[c].isna(), "price"].median() / dev.loc[dev[c].notna(), "price"].median() for c in opt if dev[c].isna().sum() > 20}).sort_values()
 fig, ax = plt.subplots(figsize=(8, 4)); ax.barh(ratio.index, (ratio.values - 1) * 100, color=["#c0504d" if v < 1 else "#4c78a8" for v in ratio.values]); ax.axvline(0, c="k", lw=1); ax.set_xlabel("median price when the field is blank, % above (+) or below (-) listings that filled it in")
-rep.fig(fig, "blank_means_price", f"Leaving '{ratio.index[0]}' blank goes with a median price {100*(1-ratio.iloc[0]):.0f}% lower than filling it in; leaving '{ratio.index[-1]}' blank goes with {100*(ratio.iloc[-1]-1):+.0f}%. Blanks are informative, so the model sees a missing-field count and native empty values.", "4. What the clean listings look like")
+rep.fig(fig, "blank_means_price", f"Leaving '{ratio.index[0]}' blank goes with a median price {100*(1-ratio.iloc[0]):.0f}% lower than filling it in; leaving '{ratio.index[-1]}' blank goes with {100*(ratio.iloc[-1]-1):+.0f}%. " + ("Blanks carry price information, so the model sees a missing-field count and native empty values." if max(abs(ratio - 1)) > .05 else "Blanks move price little, but the model still sees them.") + "", "4. What the clean listings look like")
 
 # %% [markdown]
 # ## What I take into notebook 02
