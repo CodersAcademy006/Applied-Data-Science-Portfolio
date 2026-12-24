@@ -71,7 +71,7 @@ def rate_bars(ax, tab, base, xlabel="", horizontal=False, color="#5c7c8a"):
         for i, (v, n) in enumerate(zip(r, tab.n)): ax.text(hi[i], i, f" {v:.1f}%  (n={n:,})", va="center", fontsize=8)
     else:
         ax.bar(lab, r, yerr=err, color=color, capsize=2); ax.axhline(100 * base, ls="--", c="k", lw=1); ax.set_ylabel("30-day readmission rate (%)"); ax.set_xlabel(xlabel)
-        for i, v in enumerate(r): ax.text(i, hi[i], f"{v:.1f}", ha="center", va="bottom", fontsize=8)
+        for i, v in enumerate(r): ax.text(i, hi[i], f"{v:.1f}", ha="center", va="bottom", fontsize=8, bbox=dict(fc="white", ec="none", pad=.6, alpha=.85))  # white patch so the dashed overall line does not strike through the number
     ax.plot([], [], ls="--", c="k", lw=1, label=f"overall {100*base:.1f}%")
     if horizontal: ax.legend(loc="upper right", bbox_to_anchor=(1, -0.14), fontsize=8, frameon=False)  # under the axis, away from the value labels
     else: ax.set_ylim(0, max(ax.get_ylim()[1], max(hi.max(), 100 * base) * 1.22)); ax.legend(loc="upper right", fontsize=8, frameon=False)  # headroom so the legend cannot sit on a value label

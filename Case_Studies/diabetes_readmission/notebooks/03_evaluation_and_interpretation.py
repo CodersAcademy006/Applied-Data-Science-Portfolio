@@ -74,7 +74,7 @@ verdict("the exam PR-AUC is close to the practice (cross-validation) estimate.",
 
 # %% [markdown]
 # ## 2. The model against simpler ones, on the same exam
-# **Why:** a number alone says little. The comparison with a logistic regression and with the one-line rule from part 1 tells me whether the extra machinery earns its keep. These two were chosen before the exam, not after seeing it.
+# **Why:** a number alone says little. The comparison with a logistic regression and with the one-line rule from part 1 tells me whether the extra machinery earns its keep. These two were chosen before the exam was opened.
 
 # %%
 lrm = onehot_lr().fit(Xtr, ytr); plr = lrm.predict_proba(Xte)[:, 1]; prule = (fte.number_inpatient.values >= 1).astype(float)
@@ -183,7 +183,7 @@ al = pd.concat([ta.assign(kind="age"), tr_.assign(kind="race"), tg.assign(kind="
 fig, ax = plt.subplots(figsize=(8, 6.5)); sc = ax.scatter(100 * al.flagged, 100 * al.recall, s=np.clip(al.n / 15, 20, 500), c=al.kind.map({"age": C1, "race": RED, "gender": "#7a9e5b"}), alpha=.75, edgecolor="k")
 # most groups sit in one tight cluster, so only the groups furthest from the middle (plus the highest and lowest flag share) get a name; the colours say the kind
 far = (((al.flagged - al.flagged.median()) / al.flagged.std()) ** 2 + ((al.recall - al.recall.median()) / al.recall.std()) ** 2).nlargest(7).index.union([al.flagged.idxmax(), al.flagged.idxmin()])
-for j_, (k_, r) in enumerate(al.loc[far].iterrows()): ax.annotate(r.lab, (100 * r.flagged, 100 * r.recall), fontsize=8, xytext=(58, 96 - 5.5 * j_), textcoords="data", va="center", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))  # names in a column on the right, joined to their bubble by a thin line
+for j_, (k_, r) in enumerate(al.loc[far].sort_values("recall", ascending=False).iterrows()): ax.annotate(r.lab, (100 * r.flagged, 100 * r.recall), fontsize=8, xytext=(3, 96 - 5.5 * j_), textcoords="data", va="center", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))  # names in a column in the empty top-left corner, highest recall first so the thin lines do not cross, joined to their bubble by a thin line
 for kd, cl in {"age": C1, "race": RED, "gender": "#7a9e5b"}.items(): ax.scatter([], [], c=cl, label=kd, edgecolor="k", alpha=.75)
 ax.legend(loc="lower right", fontsize=8, title="kind of group")
 ax.plot([0, 100], [0, 100], "k--", lw=1); ax.set_xlabel("share of the group flagged (%)"); ax.set_ylabel("share of the group's returners caught (%)")

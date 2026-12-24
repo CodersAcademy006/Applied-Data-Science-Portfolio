@@ -36,4 +36,4 @@ Plain reading: the model ranks patients better than chance and better than the o
 
 ## Layout
 * `src/` data cleaning, features, models and helpers. `tests/` quick checks (`pytest tests`).
-* `kaggle/run_all.py` runs all four notebooks on a private Kaggle CPU kernel (about 28 minutes). `smoke.sh` runs one notebook on a 20,000-row sample for a quick code check.
+* `kaggle/run_all.py` runs all four notebooks on a private Kaggle CPU kernel (about 31 minutes, smoke pass included). `smoke.sh` runs one notebook on a 20,000-row sample for a quick code check.

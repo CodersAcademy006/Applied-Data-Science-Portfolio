@@ -116,7 +116,7 @@
  "n_drugs_rate": {
   "n": 20,
   "file": "20_n_drugs_rate.png",
-  "takeaway": "Return rate by how many of the 23 diabetes drugs were given: 9.9% with none, 3.2% with 5 or more (a tiny group, so its whisker is very wide). Most patients get 1 (the most common count).",
+  "takeaway": "Return rate by how many of the 23 diabetes drugs were given: 9.9% with none, 3.2% with 5 or more (only 63 stays, so its whisker is very wide). Most patients get 1 (the most common count).",
   "section": "2. What goes with a return"
  },
  "gender_race_rate": {
@@ -146,7 +146,7 @@
  "adjusted_odds_ratios": {
   "n": 25,
   "file": "25_adjusted_odds_ratios.png",
-  "takeaway": "After holding the others fixed, 22 of 35 terms have a 95% range that excludes 1. The largest point estimate is 'dx: Missing' at 2.10 (its range is very wide and includes 1); the largest effect with a range clear of 1 is 'to: Other_hospital_or_institution' at about 2.0. One standard step more earlier inpatient stays multiplies the odds by 1.40 (range 1.38 to 1.42).",
+  "takeaway": "After holding the others fixed, 22 of 35 terms have a 95% range that excludes 1. The largest point estimate is 'dx: Missing' at 2.10 (its range is very wide and includes 1); the largest effect with a range clear of 1 is 'to: Other_hospital_or_institution' at 2.03. One standard step more earlier inpatient stays multiplies the odds by 1.40 (range 1.38 to 1.42).",
   "section": "3. Putting it together"
  },
  "one_line_rule": {

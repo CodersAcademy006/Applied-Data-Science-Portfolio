@@ -78,8 +78,8 @@ verdict("boosted trees clearly beat a plain logistic regression.", lgb_["PR-AUC"
 met = [("roc_auc", "ROC-AUC"), ("pr_auc", "PR-AUC"), ("recall_at_prec20", "recall at precision 0.20"), ("recall_top10", "recall in riskiest 10%")]
 fig, ax = plt.subplots(1, 4, figsize=(15, 3.8)); nm = [n for n in tab.index if n != "Guess the base rate"]
 for a, (c, t) in zip(ax, met):
-    v = [M(res[n], c) for n in nm]; a.bar(range(len(nm)), v, yerr=[S(res[n], c) for n in nm], color=C1, capsize=2); a.set_xticks(range(len(nm))); a.set_xticklabels(nm, fontsize=7, rotation=35, ha="right"); a.set_title(t, fontsize=10); a.set_ylim(0, max(v) * 1.25)
-    for i, x in enumerate(v): a.text(i, x, f"{x:.2f}", ha="center", va="bottom", fontsize=8)
+    v = [M(res[n], c) for n in nm]; a.bar(range(len(nm)), v, yerr=[S(res[n], c) for n in nm], color=C1, capsize=2); a.set_xticks(range(len(nm))); a.set_xticklabels(nm, fontsize=7, rotation=35, ha="right"); a.set_title(t, fontsize=10); e = [S(res[n], c) for n in nm]; a.set_ylim(0, max(np.add(v, e)) * 1.15)
+    for i, x in enumerate(v): a.text(i, x + e[i], f"{x:.2f}", ha="center", va="bottom", fontsize=8)  # label sits above the whisker so the whisker cannot strike through it
 rep.fig(fig, "metrics_panel", f"LightGBM: ROC-AUC {M(res['LightGBM'],'roc_auc'):.3f}, recall at precision 0.20 is {M(res['LightGBM'],'recall_at_prec20'):.3f}, recall in the riskiest 10% is {M(res['LightGBM'],'recall_top10'):.3f} (a random 10% would catch 0.100). The four views rank the models in {'the same order' if all(tab[c].idxmax()==tab['PR-AUC'].idxmax() for c in ['ROC-AUC','recall@prec 0.20','recall top 10%']) else 'a slightly different order'}.", "4. Split and baselines")
 rep.result("CV recall in riskiest 10%, LightGBM default", M(res["LightGBM"], "recall_top10"))
 
