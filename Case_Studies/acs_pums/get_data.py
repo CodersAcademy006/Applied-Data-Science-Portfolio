@@ -1,6 +1,6 @@
 """Download one state of the ACS PUMS person file from the Census Bureau and cache the columns we use as parquet.
 
-  python get_data.py          full state file -> data/acs_<state>.parquet, plus data/sample.parquet (about 20,000 rows)
+  python get_data.py          full state file -> data/acs_<state>.parquet, plus data/sample.parquet (at most 10,000 rows)
   ACS_STATE=pa (default)      two-letter state code, ACS_YEAR=2024 (default)
 
 The 1-Year person file for Pennsylvania is a 23 MB zip (94 MB csv). Other states work too (California is 70 MB zipped).
@@ -54,8 +54,8 @@ def main():
         df.to_parquet(PQ)
         print(f"{STATE.upper()} {YEAR}: {len(df)} person rows, estimated population {df.PWGTP.sum():,.0f}, households {df.SERIALNO.nunique()}")
     full = pd.read_parquet(PQ)
-    # smoke sample: whole households (about 1 in 7), at most 20,000 rows
-    s = full[household_bucket(full.SERIALNO, 7) == 0].head(20_000)
+    # smoke sample: whole households (about 1 in 7), at most 10,000 rows
+    s = full[household_bucket(full.SERIALNO, 7) == 0].head(10_000)
     s.to_parquet(SAMPLE)
     print("sample rows:", len(s), "->", SAMPLE.name)
 

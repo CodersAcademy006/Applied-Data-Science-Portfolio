@@ -14,7 +14,7 @@ MODES = ["Drive alone", "Carpool", "Public transit", "Walk or bike", "Work from 
 
 FEATS_NUM = ["AGEP", "AGE2", "educ", "WKHP", "WKWN"]
 FEATS_CAT = ["occ_group", "occ_detail", "ind_group", "COW", "MAR", "NATIVITY", "DIS", "ENG", "PUMA"]
-FEATS_PROTECTED = ["SEX", "race_eth"]          # the sex and race columns, kept out of the "blind" model
+FEATS_PROTECTED = ["sex", "race_eth"]          # the sex and race columns, kept out of the "blind" model
 GROUPS = {"age": ["AGEP", "AGE2"], "education": ["educ"], "hours and weeks": ["WKHP", "WKWN"], "occupation": ["occ_group", "occ_detail"],
           "industry": ["ind_group"], "job type": ["COW"], "home and family": ["MAR", "NATIVITY", "DIS", "ENG"], "place (PUMA)": ["PUMA"],
           "sex and race": FEATS_PROTECTED}
@@ -57,7 +57,7 @@ def prepare(df):
 def wage_workers(d):
     """Employees aged 25-64 with positive wages, hours and weeks, and a believable hourly wage ($4 to $400)."""
     m = d.AGEP.between(25, 64) & d.ESR.isin([1, 2]) & d.COW.between(1, 5) & (d.WAGP > 0) & (d.WKHP > 0) & (d.WKWN > 0)
-    w = d[m & d.hourly.between(4, 400)].copy()
+    w = d[m & d.hourly.between(4, 400) & d.occ_group.notna() & d.ind_group.notna()].copy()
     w["y"] = np.log(w.hourly)
     w["ENG"] = w.ENG.fillna(0)
     for c in FEATS_CAT:

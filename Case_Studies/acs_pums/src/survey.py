@@ -102,3 +102,16 @@ def cluster_bootstrap_mean(x, w, hh, n_boot=200, seed=0):
     sx = np.bincount(codes, weights=w * x, minlength=k); sw = np.bincount(codes, weights=w, minlength=k)
     draws = rng.integers(0, k, size=(n_boot, k))
     return sx[draws].sum(1) / sw[draws].sum(1)
+
+
+def eta2_v(y, labels, W):
+    """Share of the weighted spread of y that sits between groups (0 = groups tell nothing, 1 = groups explain everything).
+    Returns an 81-vector (one value per weight column)."""
+    codes = np.unique(np.asarray(labels).astype(str), return_inverse=True)[1]
+    G = np.zeros((codes.max() + 1, len(y))); G[codes, np.arange(len(y))] = 1
+    Sw = G @ W; Swy = G @ (W * y[:, None])
+    gm = Swy / np.maximum(Sw, 1e-12)
+    tot = W.sum(0); mean = (W * y[:, None]).sum(0) / tot
+    between = (Sw * (gm - mean) ** 2).sum(0) / tot
+    var = (W * (y[:, None] - mean) ** 2).sum(0) / tot
+    return between / var
