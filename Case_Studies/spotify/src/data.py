@@ -95,3 +95,14 @@ def tracks_table(rows: pd.DataFrame) -> pd.DataFrame:
     t["popularity"] = g.popularity.mean()
     t["n_genres"] = g.track_genre.nunique()
     return t.reset_index()
+
+
+GEO = ["danceability", "energy", "loudness", "speechiness", "acousticness", "instrumentalness", "liveness", "valence", "tempo", "log_duration"]
+
+
+def prepare():
+    """Cleaned rows split into (all, log, dev, exam). Notebook 03 is the only one that may look at exam labels."""
+    rows, log = clean(load_raw())
+    rows["log_duration"] = np.log(rows.duration_min.clip(lower=.1))
+    ex = exam_mask(rows)
+    return rows, log, rows[~ex].reset_index(drop=True), rows[ex].reset_index(drop=True)

@@ -19,3 +19,4 @@ FAMILIES = {
 }
 FAMILY_OF = {g: f for f, gs in FAMILIES.items() for g in gs}
 assert len(FAMILY_OF) == sum(len(v) for v in FAMILIES.values()), "a genre sits in two families"
+COLORS = dict(zip(FAMILIES, ["#e45756", "#4d4d4d", "#4c78a8", "#f58518", "#b279a2", "#54a24b", "#9d7660", "#eeca3b", "#72b7b2", "#ff9da6", "#79706e", "#bab0ac"]))
