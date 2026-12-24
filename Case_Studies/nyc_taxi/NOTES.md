@@ -31,3 +31,6 @@
 - matplotlib boxplot `labels` keyword was renamed in new versions: tick labels are set after plotting.
 - Nested double quotes inside f-strings break on Python 3.11: use single quotes inside.
 - Python urllib SSL fails on some Macs: get_data.py uses curl.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figure 56 (the colour bar label is cut at the top). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
