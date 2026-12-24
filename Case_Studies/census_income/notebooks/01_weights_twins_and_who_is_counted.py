@@ -284,7 +284,8 @@ nn = [(d.sex == "Female").sum() for _, d in steps(train)]
 ax.set_xticks(range(4)); ax.set_xticklabels([f"{n}\n(women n={m:,})" for (n, _), m in zip(steps(train), nn)], fontsize=8); ax.set_ylabel("earn above 50k, weighted (%)")
 ax.legend(frameon=False); ax.set_title("The man-woman gap, for narrower and narrower groups")
 gp_ = [100 * (m - f) for m, f in zip(gaps["Male"], gaps["Female"])]
-rep.fig(fig, "sex_gap_like_for_like", f"The weighted man-woman gap is {gp_[0]:.1f} points for everyone, {gp_[1]:.1f} for ages 25-64, {gp_[2]:.1f} for those who also worked 52 weeks and {gp_[3]:.1f} among those who also hold a bachelors degree or higher. As a ratio of rates the steps read {', '.join(f"{m/f:.2f}" for m, f in zip(gaps['Male'], gaps['Female']))}.", SEC3)
+ratio_steps = ", ".join("%.2f" % (m / f) for m, f in zip(gaps["Male"], gaps["Female"]))
+rep.fig(fig, "sex_gap_like_for_like", f"The weighted man-woman gap is {gp_[0]:.1f} points for everyone, {gp_[1]:.1f} for ages 25-64, {gp_[2]:.1f} for those who also worked 52 weeks and {gp_[3]:.1f} among those who also hold a bachelors degree or higher. As a ratio of rates the steps read {ratio_steps}.", SEC3)
 rep.result("sex gap, everyone (points)", gp_[0]); rep.result("sex gap, 25-64 full-year bachelors+ (points)", gp_[3])
 rat = [m / f for m, f in zip(gaps["Male"], gaps["Female"])]
 verdict("G5: the ratio of man to woman rates shrinks as we compare like with like, yet stays above 1.", rat[3] < rat[0] and rat[3] > 1,
