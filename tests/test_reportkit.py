@@ -19,3 +19,10 @@ def test_html(tmp_path):
     r = Report(tmp_path); f, ax = plt.subplots(); ax.plot([1, 2])
     r.fig(f, "a", "t <b>", "S"); h = r.html("T").read_text()
     assert "Fig 1" in h and "&lt;b&gt;" in h
+
+
+def test_environment_is_recorded(tmp_path):
+    import json
+    Report(tmp_path)
+    env = json.loads((tmp_path / "reports" / "environment.json").read_text())
+    assert env["where"] in ("kaggle", "local") and env["python"] and "numpy" in env["libraries"]
