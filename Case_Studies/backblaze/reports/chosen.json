@@ -2,7 +2,7 @@
  "family": "logistic regression",
  "config": "LogReg C=0.03",
  "budget": 5.0,
- "threshold": 0.032070211734515526,
+ "threshold": 0.029753399279711722,
  "lr_config": "LogReg C=0.03",
  "boost_config": "Boost leaves=7 trees=100 lr=0.1",
  "features": [

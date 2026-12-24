@@ -52,10 +52,11 @@ print(pd.DataFrame(EX).T.round(4))
 
 # %%
 fig, ax = plt.subplots(figsize=(7.5, 4.4)); p0 = np.average(ye, weights=we)
+col = {}
 for n, s in scores.items():
-    p, r, _ = precision_recall_curve(ye, s, sample_weight=we); ax.plot(r, p, label=f"{n} (AP {EX[n]['AP']:.3f})", lw=1.8)
+    p, r, _ = precision_recall_curve(ye, s, sample_weight=we); col[n] = ax.plot(r, p, label=f"{n} (AP {EX[n]['AP']:.3f})", lw=1.8)[0].get_color()
 for n in thr:
-    a = alarm_stats(exam, scores[n], thr[n]); ax.scatter(a["row_recall"], a["precision"], s=60, zorder=4, edgecolor="k")
+    a = alarm_stats(exam, scores[n], thr[n]); ax.scatter(a["row_recall"], a["precision"], s=60, zorder=4, edgecolor="k", color=col[n])
 ax.axhline(p0, color="k", ls=":"); ax.set_yscale("log"); ax.set_xlabel("recall"); ax.set_ylabel("precision"); ax.set_title("Final exam: precision against recall (dots = the frozen alarm levels)"); ax.legend(fontsize=8)
 rep.fig(fig, "exam_pr_curves", f"Exam average precision: " + ", ".join(f"{n} {v['AP']:.3f}" for n, v in EX.items()) + f". No skill would score {p0:.4f}. " + (f"The other model family scored {'higher' if EX['other family']['AP'] > EX['champion']['AP'] else 'lower'} than the champion on the exam (gap {EX['other family']['AP'] - EX['champion']['AP']:+.3f}); the champion was frozen on development data and is not swapped after seeing the exam. " if 'other family' in EX else "") + "Dots mark each policy at its frozen alarm level (chosen on development data, never tuned on the exam).", "6. Final exam")
 rep.result("EXAM AP champion", float(EX["champion"]["AP"])); rep.result("EXAM AUC champion", float(EX["champion"]["AUC"])); rep.result("EXAM AP best baseline rule", float(max(EX["rule: number of counters above 0"]["AP"], EX["age only"]["AP"])))
@@ -84,7 +85,7 @@ real_alerts = alarm_stats(exam, scores["champion"], thr["champion"])["alerts_per
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
 ax[0].bar(["development folds\n(out-of-fold)", "final exam"], [dev_ap, EX["champion"]["AP"]], yerr=[[0, max(EX["champion"]["AP"] - lo, 0)], [0, max(hi - EX["champion"]["AP"], 0)]], color=["#4c78a8", "#c0392b"], capsize=4); ax[0].set_ylabel("average precision"); ax[0].set_title("Does the score survive new days and new drives?")
 ax[1].bar(["budget chosen\non development", "alerts rung\non the exam"], [CH["budget"], real_alerts], color=["#4c78a8", "#c0392b"]); ax[1].set_ylabel("alerts per 1,000 drive-days"); ax[1].set_title("Did the threshold keep its alert rate?")
-rep.fig(fig, "dev_vs_exam", f"Development AP {dev_ap:.3f} against exam AP {EX['champion']['AP']:.3f} (range {lo:.3f} to {hi:.3f}): the exam is {'inside' if lo <= dev_ap <= hi else 'outside'} the range around the development number. The frozen threshold was meant to ring {CH['budget']:g} alerts per 1,000 drive-days and rang {real_alerts:.1f} on the exam, a {'stable' if abs(real_alerts / CH['budget'] - 1) < .5 else 'shifted'} alert rate.", "6. Final exam")
+rep.fig(fig, "dev_vs_exam", f"Development AP {dev_ap:.3f} against exam AP {EX['champion']['AP']:.3f} (range {lo:.3f} to {hi:.3f}): the exam is {'inside' if lo <= dev_ap <= hi else 'outside'} the range around the development number. The frozen threshold was meant to ring {CH['budget']:g} alerts per 1,000 drive-days and rang {real_alerts:.1f} on the exam, a {'stable' if abs(real_alerts / CH['budget'] - 1) < .2 else 'shifted'} alert rate ({100*(real_alerts / CH['budget'] - 1):+.0f}% against the budget).", "6. Final exam")
 
 # %% [markdown]
 # ## 3. Lead time and timing
@@ -101,7 +102,7 @@ rep.fig(fig, "exam_lead_time", f"Of {len(f_)} failing exam drives, {100*f_.alarm
 h_end = exam.loc[exam.weight > 1, "date"].max()      # healthy drives have no rows after (last date - 30 days); later weeks hold failed drives only, so their weighted alert rate is meaningless
 ex2 = exam[exam.date <= h_end].assign(alarm=(scores["champion"] >= thr["champion"])[(exam.date <= h_end).to_numpy()], wk=lambda d: d.date.dt.to_period("W").dt.start_time)
 wk = ex2.groupby("wk").apply(lambda d: pd.Series({"alerts": 1000 * np.average(d.alarm, weights=d.weight), "fails": d.loc[d.y == 1, "serial_number"].nunique()}))
-fig, ax = plt.subplots(figsize=(9, 3.6)); ax.bar(wk.index, wk.alerts, width=5, color="#4c78a8"); ax.set_ylabel("alerts per 1,000 drive-days"); ax2 = ax.twinx(); ax2.plot(wk.index, wk.fails, "o-", color="#c0392b"); ax2.set_ylabel("drives with a failure within 30 days (exam drives)", color="#c0392b"); ax2.grid(False)
+fig, ax = plt.subplots(figsize=(9, 3.6)); ax.bar(wk.index, wk.alerts, width=5, color="#4c78a8"); ax.set_ylabel("alerts per 1,000 drive-days"); ax2 = ax.twinx(); ax2.plot(wk.index, wk.fails, "o-", color="#c0392b"); ax2.set_ylabel("drives with a failure ahead", color="#c0392b"); ax2.set_ylim(0, wk.fails.max() * 1.1); ax2.grid(False); fig.autofmt_xdate()
 rep.fig(fig, "exam_weekly_alerts", f"Weeks after {h_end.date()} are left out because healthy drives have no usable rows there. Weekly alert rate ranges from {wk.alerts.min():.1f} to {wk.alerts.max():.1f} per 1,000 drive-days (mean {wk.alerts.mean():.1f}). Correlation between weekly alerts and weekly drives about to fail: {np.corrcoef(wk.alerts, wk.fails)[0,1] if len(wk) > 2 else np.nan:.2f}. The bars show whether the alert rate stayed steady over the exam weeks.", "6. Final exam")
 
 # %%
@@ -250,9 +251,9 @@ c0, c1 = ms.index[0], ms.index[1]
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 for a_, c in zip(ax, [c0, c1]):
     x = Xs[c].fillna(Xs[c].median()).to_numpy(); a_.scatter(x, sv_all[:, FEATS.index(c)], s=6, alpha=.4, color="#c0392b"); a_.axhline(0, color="k", lw=.8); a_.set_xlabel(nm(c)); a_.set_ylabel("SHAP (push on log-odds)")
-    if np.nanmax(x) > 100 * max(np.nanmin(x), 1): a_.set_xscale("symlog")
+    if np.nanmax(x) > 100 * max(np.nanmin(x), 1): a_.set_xscale("symlog"); a_.set_xlim(left=-0.5)
 x0 = Xs[c0].fillna(0).to_numpy(); hi_ = sv_all[x0 > np.quantile(x0, .9), FEATS.index(c0)].mean(); lo_ = sv_all[x0 <= np.quantile(x0, .5), FEATS.index(c0)].mean()
-rep.fig(fig, "shap_dependence", f"For '{nm(c0)}', rows in the top 10% of values get an average push of {hi_:+.2f} log-odds and rows at or below the median get {lo_:+.2f}. For '{nm(c1)}' the spread of dots at one x value shows interactions with other columns.", "9. Interpretation")
+rep.fig(fig, "shap_dependence", f"For '{nm(c0)}', rows in the top 10% of values get an average push of {hi_:+.2f} log-odds and rows at or below the median get {lo_:+.2f}. {'Pushes this large mean the straight-line model is extrapolating far beyond the values it saw, so read the sign and order of the columns and not the size of the push. ' if abs(hi_) > 10 else ''}For '{nm(c1)}' the spread of dots at one x value shows interactions with other columns.", "9. Interpretation")
 
 # %%
 Xp = ex_t[FEATS]; wp = ex_t.weight; top4 = [c for c in PI.feature if c != "maker_code"][:4]; fig, ax = plt.subplots(1, len(top4), figsize=(4 * len(top4), 3.5)); ax = np.atleast_1d(ax); ends = {}

@@ -1,14 +1,14 @@
 # Handoff: Backblaze Drive Stats (issue #17, branch case/backblaze)
 
 ## State
-Full Kaggle run finished (2026-12-24): every stage ok, 3,698 s in total (data stage 2,601 s, notebooks 00 to 03 took 34, 70, 84 and 54 s, report 8 s), 57 figures. Real counts: 327,906 drives, 2,128 failures, 1,555,741 kept rows, 302 failing exam drives. Reports and executed notebooks are committed in `reports/` and `notebooks/*.ipynb`. README results are filled from `reports/results.json`.
+Full Kaggle rerun finished (2026-12-24): every stage ok, 3,827 s in total (data stage 2,857 s, notebooks 00 to 03 took 32, 67, 64 and 42 s, report 6 s), 57 figures. Real counts: 327,906 drives, 2,128 failures, 1,555,741 kept rows, 381 failing exam drives, 179,555 exam rows. Reports and executed notebooks are committed in `reports/` and `notebooks/*.ipynb`. README results are filled from `reports/results.json`.
 
-The committed figures and captions come from the run BEFORE the code fixes listed in NOTES.md ("Code fixed, awaiting rerun"). Seven tests pass in sample mode; the notebooks were not rerun after the fixes.
+The committed figures and captions come from the Kaggle rerun that included the first round of fixes. A second round of small plotting fixes (NOTES.md, "Plotting fixes made after reading the new figures") is in the notebook `.py` files only. Seven tests pass in sample mode; the notebooks were not rerun after the second round.
 
 ## Next steps for the lead
-1. Rerun on Kaggle with the current branch head (the data stage is 2,601 s again; set a stage timeout of at least 3,600 s for it). Watch for: weekly alert chart (figure 45) now ends at the last date with healthy rows; development dollar figures (figure 40) roughly 6.7 times lower than the old $149,595 per 1,000 drive-years; exam average precision for the any-of-five rule the same in figures 41 and 42.
-2. After the rerun the exam numbers, the chosen alert budget and the frozen threshold can all move. Refresh README Results and the NOTES numbers from the new `results.json`, then re-open at least 12 figures against `captions.json`.
-3. Read the Cox cross-check printout in notebook 01. If lifelines is the one that diverges, the hand fit stands; if the hand fit diverges, fix `cox_fit` before quoting hazard ratios.
+1. Rerun once more on Kaggle to refresh figures 35, 41, 43, 45, 56 and the notebook 01 Cox printout (plotting fixes listed in NOTES.md). The data stage is 2,857 s; keep a stage timeout of at least 3,600 s for it. Check: figure 41 dot colours match line colours; figure 45 right axis label is complete; the lifelines retry prints a converged fit.
+2. If the lifelines fit still diverges on the subset, the hand fit stands (it matches lifelines on made-up data to three decimals and matches the full-data hazard ratios); otherwise compare both log-likelihoods.
+3. Optional: log-scale the counters before the logistic regression so SHAP pushes stay in a readable range.
 4. Optional: more quarters give more exam failures and narrower ranges (`BB_QUARTERS`), at about 1 GB download and 20 minutes of data stage per quarter.
 
 ## Assumptions to keep in mind

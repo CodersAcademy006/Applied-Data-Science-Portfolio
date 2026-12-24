@@ -305,6 +305,10 @@ try:
     cox_s = sv.cox_fit(Xs.to_numpy(), Us.age_in.to_numpy(), Us.age_out.to_numpy(), Us.event.to_numpy())
     df_l = Xs.copy(); df_l["entry"], df_l["exit"], df_l["event"] = Us.age_in.to_numpy(), Us.age_out.to_numpy(), Us.event.to_numpy()
     cph = CoxPHFitter(penalizer=1e-4).fit(df_l, duration_col="exit", event_col="event", entry_col="entry")      # tiny penalty, like the ridge in the hand-written fit
+    if np.max(np.abs(cph.params_.reindex(X.columns).to_numpy() - cox_s["beta"])) > 1:                           # first try diverged: retry with smaller steps so we compare two converged fits
+        print("lifelines first fit looks diverged; retrying with step_size 0.2")
+        cph = CoxPHFitter(penalizer=1e-4).fit(df_l, duration_col="exit", event_col="event", entry_col="entry", fit_options={"step_size": 0.2, "max_steps": 200})
+    print("partial log-likelihood: hand fit", round(cox_s["loglik"], 2), "| lifelines", round(float(cph.log_likelihood_), 2), "(lifelines uses Efron ties, the hand fit Breslow, so a small gap is expected; a large gap means one fit did not converge)")
     diff = float(np.max(np.abs(cph.params_.reindex(X.columns).to_numpy() - cox_s["beta"]))); print("largest coefficient difference to lifelines:", diff); rep.result("cox hand vs lifelines max abs coef diff", diff)
     print(pd.DataFrame({"hand": cox_s["beta"], "lifelines": cph.params_.reindex(X.columns).to_numpy(), "failures in subset": [int(Us.event[Xs[c] > 0].sum()) if set(Xs[c].unique()) <= {0.0, 1.0} else -1 for c in X.columns]}, index=X.columns).round(3)); print("hand fit converged on the subset:", cox_s["converged"])
 except ImportError:
