@@ -266,7 +266,7 @@
  "cv_vs_exam": {
   "n": 45,
   "file": "45_cv_vs_exam.png",
-  "takeaway": "Exam AUC compared with dev cross-validation (a positive number below means the exam scored lower): the three word models average -0.6 points and boosted trees on hand features -1.5, so the exam sits 0.6 points higher for the word models and 1.5 points higher for the boosted trees. The biggest fall is 'Word rule (picked from train)' (+1.4 points).",
+  "takeaway": "Exam AUC compared with dev cross-validation. Dev score minus exam score (positive means the exam scored lower): the three word models average -0.6 points and boosted trees on hand features -1.5, so the exam sits 0.6 points higher for the word models and 1.5 points higher for the boosted trees. The largest drop from dev to exam is 'Word rule (picked from train)' (+1.4 points).",
   "section": "1. The exam"
  },
  "roc_pr_curves": {
@@ -380,7 +380,7 @@
  "final_summary": {
   "n": 64,
   "file": "64_final_summary.png",
-  "takeaway": "Exam accuracy 93.2% against a 81.4% baseline, exam AUC 97.0% at best, and the keeping repeat copies in the split overstated dev AUC by 1.4 points against the lowest-scoring cut.",
+  "takeaway": "Exam accuracy 93.2% against a 81.4% baseline, exam AUC 97.0% at best, and keeping repeat copies in the split overstated dev AUC by 1.4 points against the lowest-scoring cut.",
   "section": "7. Summary"
  }
 }

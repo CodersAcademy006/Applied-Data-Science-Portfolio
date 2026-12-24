@@ -31,11 +31,6 @@ Kaggle seconds from `status.json` (full run, 1,695 s in all): notebook 00 took 9
 
 ## Figure review of the rerun
 Checked and fixed in the rerun: 26 (split gaps), 38 (whole-year ticks), 39 (training window, real numbers now), 45 (names wrap), 57 (SHAP), 61 (partial dependence), 64 (summary).
-Small layout and wording fixes made in the notebook source after the rerun, awaiting the next run (the saved PNGs and captions still show the old version):
-* Figure 26: legend sat far below the plot; moved closer.
-* Figure 39: bar label read "(2010-2010)"; now "(2010)".
-* Figure 45: caption wording was muddled ("a positive number below"); rewritten to say dev minus exam and which way it points.
-* Figure 59: labels flip_phrases, neg_words and has_but overlapped; only the top 3 points are labelled now.
-* Figure 64: caption grammar ("and the keeping repeat copies"); fixed.
+Also fixed and checked in the second Kaggle rerun: 26 (legend closer), 39 (label now "2010"), 45 (caption says dev minus exam and which way it points), 59 (only the top 3 points labelled) and 64 (caption grammar). Every number in `results.json` is the same as the first rerun.
 Still open, minor: figure 29 "baseline" text touches the bottom axis; figure 52 cuts a long snippet at the right edge (snippets are cut on purpose).
 Captions for the rerun figures come from the code, not from hand edits.
