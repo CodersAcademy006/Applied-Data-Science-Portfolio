@@ -103,7 +103,8 @@ fig, axs = plt.subplots(3, 4, figsize=(14, 7))
 for ax, f in zip(axs.ravel(), FEATS):
     ax.hist(df[f], bins=60, color="#4c78a8"); ax.set_title(f"{f}  ({df[f].nunique()} distinct)", fontsize=9); ax.set_yscale("log")
 few = [f for f in FEATS if df[f].nunique() < 50]
-rep.fig(fig, "feature_histograms", f"Twelve features, counts on a log scale. {len(few)} {'feature has' if len(few) == 1 else 'features have'} fewer than 50 distinct values ({', '.join(few) if few else 'none'}) and behave like category codes; the rest are continuous.", SEC)
+fig.tight_layout()
+rep.fig(fig, "feature_histograms", f"Twelve features, counts on a log scale. {len(few)} {'feature has' if len(few) == 1 else 'features have'} fewer than 50 distinct values ({', '.join(few) if few else 'none'}) and {'behaves' if len(few) == 1 else 'behave'} like category codes; the rest are continuous.", SEC)
 
 # %%
 nu = df[FEATS].nunique()

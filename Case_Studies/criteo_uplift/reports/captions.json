@@ -14,7 +14,7 @@
  "feature_histograms": {
   "n": 3,
   "file": "03_feature_histograms.png",
-  "takeaway": "Twelve features, counts on a log scale. 1 feature has fewer than 50 distinct values (f1) and behaves like a category code; the rest are continuous.",
+  "takeaway": "Twelve features, counts on a log scale. 1 feature has fewer than 50 distinct values (f1) and behaves like category codes; the rest are continuous.",
   "section": "0. What we have"
  },
  "distinct_values": {
@@ -38,13 +38,13 @@
  "file_order_check": {
   "n": 7,
   "file": "07_file_order_check.png",
-  "takeaway": "Across 20 blocks in file order the visit rate moves between 2.20% and 8.91% (143% of its mean). With 37,482 rows per block and about 4.7% visits, pure chance would move it by roughly 5%, so the order carries a strong trend. Treated share per block runs from 0% to 100% too, so the rows are not in random order. The sample and the development/exam split are random, so models are not harmed, but no group may be cut by row position.",
+  "takeaway": "Across 20 blocks in file order the visit rate moves between 2.20% and 8.91% (143% of its mean). With 37,482 rows per block and about 4.7% visits, pure chance would move it by roughly 5%, so the order carries a strong trend. Treated share per block runs from 0% to 100% too, so the file is sorted in chunks. The sample and the dev/exam split are random, so models are not harmed, but no group may ever be cut by row position (see the tie rule in notebook 1).",
   "section": "0. What we have"
  },
  "treatment_share_by_feature_decile": {
   "n": 8,
   "file": "08_treatment_share_by_feature_decile.png",
-  "takeaway": "Treated share in every feature decile stays within 71.30 percentage points of the overall 85.0%; pure chance with 74,965 users per cell would typically move it by about 0.13 points (one standard deviation). That is far beyond chance, and the cause sits in how the cells were cut: ties inside a feature were split by row position and the file is in blocks with different treated shares. The balance table, the standardised differences and the propensity model (AUC 0.507) are the reliable balance evidence. Fixed in the code; the figure needs a rerun.",
+  "takeaway": "Treated share in every feature decile stays within 1.44 percentage points of the overall 85.0%; pure chance with 74,965 users per cell would typically move it by about 0.13 points (one standard deviation). That is above what chance alone gives. The cells are cut with random tie-breaks, so file order is not the cause; the gaps are real but small, and the standardised differences below say whether they matter.",
   "section": "1. Experiment audit and plain effects"
  },
  "balance_smd": {
@@ -56,7 +56,7 @@
  "balance_ks": {
   "n": 10,
   "file": "10_balance_ks.png",
-  "takeaway": "A distribution-wide check, which also catches differences in shape: 7 of 12 features cross the 5% chance line (0.0044); the largest gap is 0.0140 on f6. With 12 features, about 0.6 crossings are expected by luck alone. The count is above what luck gives, yet with 750,000 users even a gap of 0.014 is detectable, and the standardised differences stay below 0.05, so the gaps are tiny in size.",
+  "takeaway": "A distribution-wide check, which also catches differences in shape: 7 of 12 features cross the 5% chance line (0.0044); the largest gap is 0.0140 on f6. With 12 features, about 0.6 crossings are expected by luck alone. The count is above what luck gives; with this many users even a gap of 0.0140 is detectable, and the standardised differences above stay small, so the gaps are tiny in size.",
   "section": "1. Experiment audit and plain effects"
  },
  "propensity_check": {
@@ -110,19 +110,19 @@
  "effect_by_feature_quartile": {
   "n": 19,
   "file": "19_effect_by_feature_quartile.png",
-  "takeaway": "Visit effect by feature quartile (dashed = overall 1.07 points). The widest spread across quartiles is 39.18 points on f11; the flattest is 0.77 points on f10. A spread of tens of points against an overall effect near one point comes from the cell-cutting problem and says nothing about real differences between users (f11 quartile 1 at about -36 points, f5 quartile 1 at about -6; some quartiles are missing).",
+  "takeaway": "Visit effect by feature quartile (dashed = overall 1.07 points). The widest spread across quartiles is 3.28 points on f0; the flattest is 0.17 points on f11. ",
   "section": "1. Experiment audit and plain effects"
  },
  "heterogeneity_test": {
   "n": 20,
   "file": "20_heterogeneity_test.png",
-  "takeaway": "2 of 12 features show effect differences across their deciles beyond chance (f0, f6). Strongest: f6 with p = 2.2e-64. Note: in this Kaggle run the groups for this figure were cut with a tie rule that followed row position, so cells of features with many repeated values mix in the block order of the file. Fixed in the code; the figure needs a rerun. Treat the count of significant features and the p value as unreliable until then.",
+  "takeaway": "11 of 12 features show effect differences across their deciles beyond chance (f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10). Strongest: f6 with p = 1.5e-61.",
   "section": "1. Experiment audit and plain effects"
  },
  "baseline_vs_uplift": {
   "n": 21,
   "file": "21_baseline_vs_uplift.png",
-  "takeaway": "Across the 48 feature-quartile segments, the control visit rate and the treatment effect have rank correlation +0.48. Segments that visit more anyway also respond more to the ad, so a model of who visits cannot stand in for a model of who responds. Note: in this Kaggle run the groups for this figure were cut with a tie rule that followed row position, so cells of features with many repeated values mix in the block order of the file. Fixed in the code; the figure needs a rerun. The rank correlation therefore needs a rerun before it is quoted.",
+  "takeaway": "Across the 48 feature-quartile segments, the control visit rate and the treatment effect have rank correlation +0.79. Segments that visit more anyway also respond more to the ad, so a model of who visits cannot stand in for a model of who responds.",
   "section": "1. Experiment audit and plain effects"
  },
  "placebo_labels": {
@@ -248,7 +248,7 @@
  "placebo_models": {
   "n": 42,
   "file": "42_placebo_models.png",
-  "takeaway": "T-learner AUUC with the real label averages 2.87; with a shuffled label (true uplift zero) it averages -0.21 with a largest value of 2.48. The real label does not beat every shuffled run (one shuffled run reached the 2.48 above, higher than the lowest real run), though the middle of the real runs sits far above the middle of the shuffled ones. One shuffled run can look good by luck, which is why one run is never enough.",
+  "takeaway": "T-learner AUUC with the real label averages 2.87; with a shuffled label (true uplift zero) it averages -0.21 with a largest value of 2.48. The real label does not beat every shuffled run (its lowest value 1.98 is below the shuffled maximum 2.48), though the middle of the real runs sits far above the middle of the shuffled ones (2.91 against -0.50); one shuffled run can look good by luck.",
   "section": "2. Uplift models and validation"
  },
  "segment_tree": {
@@ -350,7 +350,7 @@
  "segment_calibration": {
   "n": 59,
   "file": "59_segment_calibration.png",
-  "takeaway": "Error analysis over the 12 features x 4 quartiles segments on the exam. The fitted slope came out as nan because some segments were empty, so no slope is quoted; the average gap is 1.49 points. Most segments sit close to the dashed line near zero, but predicted uplift only spans about 0 to 2 points, so the plot checks calibration over a narrow range. Two segments sit far below the line (measured about -35 and -6 points against predicted near +0.5); they come from the cell-cutting problem described under the balance figure and say nothing about the model. Fixed in the code (empty segments skipped and printed, ties split at random); the figure needs a rerun.",
+  "takeaway": "Error analysis over 48 segments (12 features x 4 quartiles, 0 skipped as empty) on the exam. Slope of measured on predicted uplift is 1.68 (1 = well calibrated) and the average gap is 0.38 points. Predicted uplift differences are smaller than the real ones.",
   "section": "3. Final exam and decisions"
  },
  "permutation_importance": {
@@ -380,7 +380,7 @@
  "partial_dependence": {
   "n": 64,
   "file": "64_partial_dependence.png",
-  "takeaway": "Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for f8, by 1.20 points across its range. Red dots are measured exam effects in 8 bins of each feature. For f6 the curve and the dots agree in direction (rank correlation +0.63, the only one of six above 0.5); for the other five no usable number came out, because f11 and f5 pile up on one value (flat or missing curve) and the dots at far left (about -33 for f11, -3 for f5) come from the cell-cutting problem. A rank correlation from eight noisy bins is only a rough guide. Fixed in the code (full-range grid, tied values split at random); the figure needs a rerun.",
+  "takeaway": "Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for f6, by 1.21 points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for 4 of 6 features (f6 +0.78, f2 +0.94, f8 +0.94, f9 +0.63, f11 n/a (too few distinct values for a curve), f5 n/a (too few distinct values for a curve)); a rank correlation from eight noisy bins is only a rough guide.",
   "section": "3. Final exam and decisions"
  }
 }

@@ -71,7 +71,7 @@ fig, ax = plt.subplots(figsize=(9, 4.6)); lim = max(.5, np.abs(dev_from_all.to_n
 im = ax.imshow(dev_from_all, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto"); ax.grid(False)
 ax.set_yticks(range(12)); ax.set_yticklabels(FEATS); ax.set_xticks(range(10)); ax.set_xticklabels(range(1, 11)); ax.set_xlabel("decile of the feature (1 = lowest)"); plt.colorbar(im, label="treated share minus overall (percentage points)")
 exp_sd = 100 * np.sqrt(t.mean() * (1 - t.mean()) / (len(df) / 10))
-rep.fig(fig, "treatment_share_by_feature_decile", f"Treated share in every feature decile stays within {np.abs(dev_from_all.to_numpy()).max():.2f} percentage points of the overall {t.mean():.1%}; pure chance with {len(df) // 10:,} users per cell would typically move it by about {exp_sd:.2f} points (one standard deviation). {'That is within a few standard deviations, as a clean experiment should give.' if np.abs(dev_from_all.to_numpy()).max() < 5 * exp_sd else 'That is far beyond chance: check how the cells were cut before trusting any group result.'}", SEC)
+rep.fig(fig, "treatment_share_by_feature_decile", f"Treated share in every feature decile stays within {np.abs(dev_from_all.to_numpy()).max():.2f} percentage points of the overall {t.mean():.1%}; pure chance with {len(df) // 10:,} users per cell would typically move it by about {exp_sd:.2f} points (one standard deviation). {'That is within a few standard deviations, as a clean experiment should give.' if np.abs(dev_from_all.to_numpy()).max() < 5 * exp_sd else 'That is above what chance alone gives. The cells are cut with random tie-breaks, so file order is not the cause; the gaps are real but small, and the standardised differences below say whether they matter.'}", SEC)
 
 # %%
 S = pd.Series({f: sdm(df.loc[t == 1, f], df.loc[t == 0, f]) for f in FEATS})
@@ -224,7 +224,7 @@ for f in FEATS:
     es = [effect(y_v[(dec[f] == b).to_numpy()], t[(dec[f] == b).to_numpy()]) for b in range(10)]
     d = np.array([e["diff"] for e in es]); w = 1 / np.array([e["se"] ** 2 for e in es]); dbar = (w * d).sum() / w.sum(); q = (w * (d - dbar) ** 2).sum(); Q[f] = (q, stats.chi2.sf(q, 9))
 Q = pd.DataFrame(Q, index=["Q", "p"]).T; thr = .05 / len(FEATS)
-fig, ax = plt.subplots(figsize=(8, 3.5)); ax.bar(Q.index, -np.log10(Q.p.clip(lower=1e-300)), color="#b279a2"); ax.axhline(-np.log10(thr), color="#e45756", ls="--", label="Bonferroni 5% line"); ax.set_ylabel("-log10 p value (higher = effect differs more)"); ax.legend()
+fig, ax = plt.subplots(figsize=(8, 3.5)); ax.bar(Q.index, -np.log10(Q.p.clip(lower=1e-300)), color="#b279a2"); ax.axhline(-np.log10(thr), color="#e45756", ls="--", label="Bonferroni 5% line"); ax.set_ylabel("-log10 p value\n(higher = effect differs more)"); ax.legend(); fig.tight_layout()
 nsig = int((Q.p < thr).sum())
 rep.fig(fig, "heterogeneity_test", f"{nsig} of {len(FEATS)} features show effect differences across their deciles beyond chance ({', '.join(Q.index[Q.p < thr]) if nsig else 'none'}). Strongest: {Q.p.idxmin()} with p = {Q.p.min():.2g}.", SEC)
 verdict("H6 the effect differs between user groups", f"{nsig} features pass the Bonferroni line; strongest {Q.p.idxmin()} (p = {Q.p.min():.2g})", nsig > 0)
@@ -232,7 +232,7 @@ rep.result("features with significant effect variation", nsig)
 
 # %%
 ok = seg.dropna(subset=["diff"]); r = stats.spearmanr(ok.ctrl_rate, ok["diff"])
-fig, ax = plt.subplots(figsize=(6.5, 4.4)); ax.scatter(ok.ctrl_rate * 100, ok["diff"] * 100, c=ok.quartile, cmap="viridis", s=45); ax.axhline(ev["diff"] * 100, color="#e45756", ls="--", lw=1)
+fig, ax = plt.subplots(figsize=(6.5, 4.4)); sc = ax.scatter(ok.ctrl_rate * 100, ok["diff"] * 100, c=ok.quartile, cmap="viridis", s=45); fig.colorbar(sc, label="quartile of the feature (colour)"); ax.axhline(ev["diff"] * 100, color="#e45756", ls="--", lw=1)
 ax.set_xlabel("visit rate in control for that segment (%)"); ax.set_ylabel("visit effect of treatment (points)"); ax.set_title("48 segments: 12 features x 4 quartiles")
 rep.fig(fig, "baseline_vs_uplift", f"Across the 48 feature-quartile segments, the control visit rate and the treatment effect have rank correlation {r[0]:+.2f}. {'Segments that visit more anyway also respond more to the ad' if r[0] > .3 else ('Segments that visit more anyway respond less, the pattern of sure things' if r[0] < -.3 else 'Baseline visiting and response to the ad are only weakly tied')}, so a model of who visits cannot stand in for a model of who responds.", SEC)
 rep.result("spearman baseline rate vs uplift (48 segments)", r[0])

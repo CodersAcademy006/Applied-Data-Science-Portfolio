@@ -18,8 +18,8 @@
  "ATE conversion hi": 0.0014194954088555154,
  "ATE conversion relative lift": 0.6000660991542381,
  "exposure share treated": 0.03588145484102289,
- "features with significant effect variation": 2,
- "spearman baseline rate vs uplift (48 segments)": 0.48252240469759805,
+ "features with significant effect variation": 11,
+ "spearman baseline rate vs uplift (48 segments)": 0.7856677524429968,
  "hypotheses confirmed": 9,
  "hypotheses rejected": 0,
  "AUUC per 1000 random": -0.3625424387242458,
@@ -72,7 +72,6 @@
  "measured visit effect, predicted negative": -0.026565464895635674,
  "SHAP surrogate rank correlation": 0.965350938877068,
  "permutation vs SHAP rank correlation": 0.5174825174825175,
- "PDP features agreeing with measured bins (of 6)": 1.0,
- "figures in whole study": 64,
- "figures needing rerun (cell-cutting fix)": "8, 19, 20, 21, 59, 64"
+ "PDP features agreeing with measured bins (of 6)": 4.0,
+ "figures in whole study": 64
 }

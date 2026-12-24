@@ -298,7 +298,7 @@ for ax, f in zip(axs.ravel(), top6):
     qb = qbin(Xe[:, j], 8); mx_ = np.array([Xe[qb == b, j].mean() for b in range(8)]); mv_ = np.array([effect(ye[qb == b], te[qb == b])["diff"] * 100 for b in range(8)])
     ax.scatter(mx_, mv_, color="#e45756", s=25, zorder=3, label="measured, 8 bins"); ax.axhline(0, color="k", lw=.5); ax.set_title(f); ax.set_xlabel("feature value"); ax.set_ylabel("uplift (points)")
     pdr[f] = np.ptp(pdm) * 100; agree[f] = stats.spearmanr(np.interp(mx_, g, pdm), mv_)[0] if len(g) > 2 and np.ptp(pdm) > 0 else np.nan
-axs[0, 0].legend(fontsize=7); fig.tight_layout(); fmax = max(pdr, key=pdr.get); n_ag = sum(v > .5 for v in agree.values() if np.isfinite(v))
+axs[0, 2].legend(fontsize=7, loc="upper right"); fig.tight_layout(); fmax = max(pdr, key=pdr.get); n_ag = sum(v > .5 for v in agree.values() if np.isfinite(v))
 rep.fig(fig, "partial_dependence", f"Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for {fmax}, by {pdr[fmax]:.2f} points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for {n_ag} of 6 features ({', '.join(f'{k} {v:+.2f}' if np.isfinite(v) else f'{k} n/a (too few distinct values for a curve)' for k, v in agree.items())}); a rank correlation from eight noisy bins is only a rough guide.", SEC)
 rep.result("PDP features agreeing with measured bins (of 6)", n_ag)
 
