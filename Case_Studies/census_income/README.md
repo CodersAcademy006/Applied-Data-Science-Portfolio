@@ -17,18 +17,23 @@ About 300,000 people from the 1994 and 1995 US Current Population Surveys (UCI d
 * Scores are reported one vote per person and weighted to the population, side by side.
 
 ## Results
-TODO-after-run. The table is filled from `reports/results.json` after the Kaggle run, and each number is checked against its figure.
+All numbers come from `reports/results.json` (full data, Kaggle run) and each is checked against its figure. AUC is the chance that a randomly chosen high earner gets a higher score than a randomly chosen other person (0.5 is a coin flip, 1.0 is perfect).
 
 | Question | Answer |
 |---|---|
-| Exam AUC of the final model (95% range) | TODO-after-run |
-| Best simple rule and its exam AUC | TODO-after-run |
-| Gain of boosted trees over logistic regression | TODO-after-run |
-| Best encoding for high-cardinality columns | TODO-after-run |
-| Cost in AUC of dropping sex, race and Hispanic origin | TODO-after-run |
-| Can sex and race be rebuilt from the other columns (AUC) | TODO-after-run |
-| Man-woman gap in true-positive rate on the exam | TODO-after-run |
-| Exam AUC on rows with no twin in training | TODO-after-run |
+| Exam AUC of the final model (95% range) | 0.9530 (0.9509 to 0.9553) |
+| Best simple rule and its exam AUC | "worked all 52 weeks", 0.7605. The hand-made points rule with five more questions scores lower (0.7340) |
+| Gain of boosted trees over logistic regression | +0.0045 AUC on the exam (95% range +0.0035 to +0.0054). Small but real; logistic regression is already at 0.9485, so the champion wins by a thin margin |
+| Best encoding for high-cardinality columns | One-hot scored highest (0.9498) but the whole spread between encodings is 0.0010, smaller than the fold-to-fold noise of about 0.0023. No encoding clearly wins, so the final model kept the native one |
+| Cost in AUC of dropping sex, race and Hispanic origin | 0.0029 on the development folds, 0.0023 on the exam (0.9553 with, 0.9530 without) |
+| Can sex and race be rebuilt from the other columns (AUC) | Sex 0.819, Black 0.787, Asian or Pacific Islander 0.957 |
+| Man-woman gap in true-positive rate on the exam | 17.2 points for the final model (29.9 points when the model sees sex). Men are flagged 10.3% of the time and women 2.7% |
+| Exam AUC on rows with no twin in training | 0.9377, against 0.9804 on rows that have a twin. 26.9% of exam rows have a twin |
+
+Other numbers worth knowing: calibration is close (average gap 0.18 points, Brier score 0.0326), permutation importance and SHAP agree with a rank correlation of 0.80, and the top columns are age, tax filer status, weeks worked, occupation code and education rank. Flipping only the sex answer in the model that sees sex raises the average predicted chance by 3.4 points.
+
+## Kaggle run time
+Full run on a Kaggle CPU, seconds per notebook: 00 = 17, 01 = 78, 02 = 559, 03 = 120. Notebook 02 is far above the 60 second target (about 100 model fits, 91 seconds for the encodings alone); 01 and 03 are also above 60 seconds. Whole run including setup and report: about 17 minutes.
 
 ## Run it
 ```

@@ -91,7 +91,7 @@ for i, k in enumerate(names):
     if ci_all[k] is not None: ax.plot(ci_all[k], [i, i], c="k", lw=2)
     ax.text(a_[i] + .003, i, f"{a_[i]:.3f}", va="center", fontsize=8)
 ax.set_xlabel("exam AUC (black line: 95% range from bootstrap)"); ax.set_title("The ladder again, on the official test file")
-rep.fig(fig, "exam_ladder", f"On the exam the final model scores AUC {ex.auc['final boosted model']:.4f} (95% range {ci['final boosted model'][0]:.4f} to {ci['final boosted model'][1]:.4f}); logistic regression {ex.auc['logistic regression']:.4f}, the points rule {ex.auc['points rule']:.4f}, the depth-3 tree {ex.auc['tree, depth 3']:.4f}.", SEC1)
+rep.fig(fig, "exam_ladder", f"On the exam the final model scores AUC {ex.auc['final boosted model']:.4f} (95% range {ci['final boosted model'][0]:.4f} to {ci['final boosted model'][1]:.4f}); logistic regression {ex.auc['logistic regression']:.4f}, the points rule {ex.auc['points rule']:.4f}, the depth-3 tree {ex.auc['tree, depth 3']:.4f}. The points rule ({ex.auc['points rule']:.4f}) {'scores below' if ex.auc['points rule'] < ex.auc['one rule: 52 weeks'] else 'scores above'} the single 52-week rule ({ex.auc['one rule: 52 weeks']:.4f}).", SEC1)
 rep.result("EXAM AUC 95% range", [float(ci["final boosted model"][0]), float(ci["final boosted model"][1])])
 rep.result("EXAM AUC gain over logistic, 95% range", [float(dci[0]), float(dci[1])])
 

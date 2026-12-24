@@ -1,0 +1,488 @@
+{
+ "answers_per_column": {
+  "n": 1,
+  "file": "01_answers_per_column.png",
+  "takeaway": "8 of the 33 code columns have 20 or more different answers (red), up to 52 for industry code. These big columns are where the way of encoding matters most (compared in part 2).",
+  "section": "0. The file and its codes"
+ },
+ "kinds_of_nothing": {
+  "n": 2,
+  "file": "02_kinds_of_nothing.png",
+  "takeaway": "Only 7 columns have more than 1% of '?' (migration msa, migration region, migration within region, migration sunbelt, father birth country, mother birth country, own birth country); the biggest is migration msa at 50%. 'Not in universe' is far more common than '?', for example 99% in veterans questionnaire.",
+  "section": "0. The file and its codes"
+ },
+ "age_pyramid": {
+  "n": 3,
+  "file": "03_age_pyramid.png",
+  "takeaway": "24% of the file are children under 15, of whom 0.00% earn above 50k, and 52.1% of people are women. The oldest group is 90 years, a cap (top code) that hides anyone older.",
+  "section": "0. The file and its codes"
+ },
+ "pile_ups": {
+  "n": 4,
+  "file": "04_pile_ups.png",
+  "takeaway": "Weeks worked is two lumps: 48% worked 0 weeks and 35% worked all 52. Only 3.7% have any capital gain, and 390 people sit exactly at 99,999, the cap. 725 people share the top age of 90.",
+  "section": "0. The file and its codes"
+ },
+ "label_balance": {
+  "n": 5,
+  "file": "05_label_balance.png",
+  "takeaway": "6.2% of people in the training file earn above 50k, or 6.4% once weights are applied. The test file has 6.2%, so the two official files differ by 0.0 points, and a model that says 'nobody' would be 93.8% accurate and useless.",
+  "section": "0. The file and its codes"
+ },
+ "weight_distribution": {
+  "n": 6,
+  "file": "06_weight_distribution.png",
+  "takeaway": "Weights run from 38 to 18,656 people per row, the largest 11.5 times the median. The effective sample size is 150,465, which is 75% of the 199,523 rows.",
+  "section": "1. Weights: who counts for how many"
+ },
+ "weight_by_group": {
+  "n": 7,
+  "file": "07_weight_by_group.png",
+  "takeaway": "Mean weight is 2,179 for Black against 912 for Amer Indian Aleut or Eskimo; by age band it ranges from 1,668 (0-14) to 1,824 (15-24). Men average 1,774 and women 1,710. A group with a small mean weight is over-sampled.",
+  "section": "1. Weights: who counts for how many"
+ },
+ "share_one_vote_vs_weighted": {
+  "n": 8,
+  "file": "08_share_one_vote_vs_weighted.png",
+  "takeaway": "Weighting moves group shares by up to 2.6 percentage points (largest for Black in race). Panel by panel the largest move is 2.6 for race, 0.9 for sex and 1.0 for age.",
+  "section": "1. Weights: who counts for how many"
+ },
+ "rate_one_vote_vs_weighted": {
+  "n": 9,
+  "file": "09_rate_one_vote_vs_weighted.png",
+  "takeaway": "Weighting moves group income rates by at most 1.37 points for race, 0.15 for sex and 0.60 for age band. The ranking of groups is unchanged for sex, age band.",
+  "section": "1. Weights: who counts for how many"
+ },
+ "weight_decile_vs_income": {
+  "n": 10,
+  "file": "10_weight_decile_vs_income.png",
+  "takeaway": "The high-earner rate is 5.1% in the smallest-weight decile and 7.1% in the largest, against 6.2% overall. The spread between the two ends is 1.9 points.",
+  "section": "1. Weights: who counts for how many"
+ },
+ "twin_groups": {
+  "n": 11,
+  "file": "11_twin_groups.png",
+  "takeaway": "27.0% of rows have at least one twin. Among twin groups 1.2% contain both labels, with 1.1% for pairs and 0.4% for the biggest bucket.",
+  "section": "2. Twins and the '?' code"
+ },
+ "train_test_overlap": {
+  "n": 12,
+  "file": "12_train_test_overlap.png",
+  "takeaway": "26.9% of the official test rows have an identical-answers twin in the training file. A model that memorises will look good on these rows, so part 3 also reports the exam on test rows with no twin.",
+  "section": "2. Twins and the '?' code"
+ },
+ "unknown_by_year_and_age": {
+  "n": 13,
+  "file": "13_unknown_by_year_and_age.png",
+  "takeaway": "The migration '?' share is 0.0% in year 94 and 100.0% in year 95, and it runs from 49% to 51% across age bands.",
+  "section": "2. Twins and the '?' code"
+ },
+ "unknown_vs_income": {
+  "n": 14,
+  "file": "14_unknown_vs_income.png",
+  "takeaway": "For own birth country, '?' people earn above 50k 8.8% of the time against 6.2% for known answers (n=3,393 unknown). For migration msa the two groups are 6.6% and 5.8%.",
+  "section": "2. Twins and the '?' code"
+ },
+ "rate_by_age": {
+  "n": 15,
+  "file": "15_rate_by_age.png",
+  "takeaway": "Highest: 45-54 at 16.2% (n=23,199); lowest: 0-14 at 0.0% (n=47,422). 0 of the 47,422 children under 15 earn above 50k.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "age_by_sex": {
+  "n": 16,
+  "file": "16_age_by_sex.png",
+  "takeaway": "Men are above women in 6 of 7 age bands. The gap is widest in the 45-54 band at 20.7 points and both curves peak at 45-54 for men and 45-54 for women.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_education": {
+  "n": 17,
+  "file": "17_rate_by_education.png",
+  "takeaway": "Highest: Masters, professional, doctorate at 38.2% (n=9,597); lowest: Child at 0.0% (n=47,422).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "education_by_age_heatmap": {
+  "n": 18,
+  "file": "18_education_by_age_heatmap.png",
+  "takeaway": "The richest cell is Masters, professional, doctorate aged 45-54 at 50%. The rate rises with every education step in 6 of 6 age bands.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_class_of_worker": {
+  "n": 19,
+  "file": "19_rate_by_class_of_worker.png",
+  "takeaway": "Highest: Self-employed-incorporated at 35.1% (n=3,227); lowest: Without pay at 0.7% (n=145).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_marital_status": {
+  "n": 20,
+  "file": "20_rate_by_marital_status.png",
+  "takeaway": "Highest: Married-civilian spouse present at 11.4% (n=84,173); lowest: Married-A F spouse present at 2.3% (n=663).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_occupation": {
+  "n": 21,
+  "file": "21_rate_by_occupation.png",
+  "takeaway": "Highest: Executive admin and managerial at 28.8% (n=12,485); lowest: Private household services at 0.3% (n=673).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_industry": {
+  "n": 22,
+  "file": "22_rate_by_industry.png",
+  "takeaway": "Highest: Mining at 26.0% (n=561); lowest: Private household services at 0.6% (n=820).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_weeks_and_sex": {
+  "n": 23,
+  "file": "23_rate_by_weeks_and_sex.png",
+  "takeaway": "Among adults who worked all 52 weeks 15.2% (weighted) earn above 50k, against 2.7% of the rest. The man-woman gap in the 52-week bar (one vote each) is 15.0 points.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "capital_income": {
+  "n": 24,
+  "file": "24_capital_income.png",
+  "takeaway": "Adults with a capital gain or dividend earn above 50k 25.1% of the time against 4.9% for the rest, a ratio of 5.1. Among people with a gain, the top fifth by size has a rate of 87%.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "hourly_wage": {
+  "n": 25,
+  "file": "25_hourly_wage.png",
+  "takeaway": "Only 5.7% of people report an hourly wage, so the column is zero for 94.3%. Among those who report one, the high-earner rate is 1.2% in the lowest band and 39.4% in the top band.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_citizenship": {
+  "n": 26,
+  "file": "26_rate_by_citizenship.png",
+  "takeaway": "Highest: Foreign born- U S citizen by naturalizat at 10.3% (n=5,644); lowest: Native- Born in Puerto Rico or U S Outly at 2.5% (n=1,312).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "rate_by_household_role": {
+  "n": 27,
+  "file": "27_rate_by_household_role.png",
+  "takeaway": "Highest: Householder at 12.8% (n=75,475); lowest: Child under 18 never married at 0.0% (n=50,426).",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "sex_gap_like_for_like": {
+  "n": 28,
+  "file": "28_sex_gap_like_for_like.png",
+  "takeaway": "The weighted man-woman gap is 7.7 points for everyone, 13.7 for ages 25-64, 16.3 for those who also worked 52 weeks and 27.5 among those who also hold a bachelors degree or higher. As a ratio of rates the steps read 3.86, 3.93, 3.19, 2.41.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "race_gap_like_for_like": {
+  "n": 29,
+  "file": "29_race_gap_like_for_like.png",
+  "takeaway": "The weighted White-Black gap is 4.6 points for everyone and 14.6 in the narrowest group (ages 25-64, 52 weeks, bachelors or higher). Asian or Pacific Islander people are at 7.6% against 7.0% for White people in the first bar.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "sex_odds_ratio_by_controls": {
+  "n": 30,
+  "file": "30_sex_odds_ratio_by_controls.png",
+  "takeaway": "With no controls men have 4.66 times the odds of earning above 50k. After controlling for age, education, weeks, occupation, class of worker and marital status the odds ratio is 3.82 (weighted 3.80), still above 1.",
+  "section": "3. Group gaps and like-for-like comparisons"
+ },
+ "mutual_information_label": {
+  "n": 31,
+  "file": "31_mutual_information_label.png",
+  "takeaway": "The strongest single columns are occupation code, education, edu rank, explaining 27.2%, 24.0% and 22.7% of the label's uncertainty. No column explains more than 27.2%, so income comes from many columns together.",
+  "section": "4. Columns, proxies and leakage"
+ },
+ "proxy_map": {
+  "n": 32,
+  "file": "32_proxy_map.png",
+  "takeaway": "Columns near the top right carry both income and group information. The most likely sex proxies are occupation code, major occupation, household detail; for race they are occupation code, education, tax filer status.",
+  "section": "4. Columns, proxies and leakage"
+ },
+ "numeric_correlations": {
+  "n": 33,
+  "file": "33_numeric_correlations.png",
+  "takeaway": "Against the label, the strongest rank correlation is edu rank at 0.30. The weakest is wage per hour at -0.01. Weeks worked and number of employees move together at 0.88.",
+  "section": "4. Columns, proxies and leakage"
+ },
+ "single_column_auc": {
+  "n": 34,
+  "file": "34_single_column_auc.png",
+  "takeaway": "The strongest single column is occupation code with AUC 0.866; the next two are education (0.850) and major occupation (0.845). The dashed line marks 0.9.",
+  "section": "4. Columns, proxies and leakage"
+ },
+ "ladder_auc": {
+  "n": 35,
+  "file": "35_ladder_auc.png",
+  "takeaway": "The coin-flip rung scores 0.500. One rule reaches 0.761, five added questions 0.739, logistic regression 0.944, depth-3 tree 0.868 and boosted trees 0.949. The weighted bars sit within 0.5 AUC points of the one-vote bars. The hand-made points rule scores below the single 52-week rule, so those five extra questions did not help; the big jump comes with logistic regression.",
+  "section": "5. The simplicity ladder"
+ },
+ "ladder_precision_recall": {
+  "n": 36,
+  "file": "36_ladder_precision_recall.png",
+  "takeaway": "At each model's best-F1 threshold boosted trees flag 6.1% of people with precision 59% and recall 60%; logistic regression gets precision 54% and recall 61%. The dashed line is the 6.1% base rate.",
+  "section": "5. The simplicity ladder"
+ },
+ "explainable_tree": {
+  "n": 37,
+  "file": "37_explainable_tree.png",
+  "takeaway": "The first question is 'edu_rank <= 11.5'. With only 8 leaves the tree reaches AUC 0.868, against 0.949 for boosted trees. The highest-probability leaf has 93% high earners and the base rate is 6.1%.",
+  "section": "5. The simplicity ladder"
+ },
+ "tree_depth_curve": {
+  "n": 38,
+  "file": "38_tree_depth_curve.png",
+  "takeaway": "Validation AUC climbs from 0.749 at depth 1 to a best of 0.924 at depth 8 (74 leaves) and ends at 0.919 at depth 12. Depth 3 already holds 87% of the best tree's lift over a coin flip.",
+  "section": "5. The simplicity ladder"
+ },
+ "complexity_vs_auc": {
+  "n": 39,
+  "file": "39_complexity_vs_auc.png",
+  "takeaway": "The biggest single step up the ladder is to 'one rule: worked all 52 weeks' (+0.261 AUC). The last rung uses about 388 times as many leaves as the depth-3 tree for +0.082 AUC.",
+  "section": "5. The simplicity ladder"
+ },
+ "threshold_tradeoff": {
+  "n": 40,
+  "file": "40_threshold_tradeoff.png",
+  "takeaway": "The best F1 (59%) is at threshold 0.32, flagging 6.1% of people with precision 59% and recall 60%. A higher threshold gives purer lists and misses more high earners.",
+  "section": "5. The simplicity ladder"
+ },
+ "encoding_comparison": {
+  "n": 41,
+  "file": "41_encoding_comparison.png",
+  "takeaway": "The best encoding is onehot (AUC 0.9498) and the worst is ordinal (0.9488), a spread of 0.0010. Removing the 7 high-cardinality columns gives 0.9491, so those columns add +0.0004 AUC with native encoding. The fold-to-fold spread is about 0.0023, so the gap between best and worst encoding is smaller than the noise and no encoding clearly wins.",
+  "section": "6. Encoding columns with many answers"
+ },
+ "encoding_average_precision": {
+  "n": 42,
+  "file": "42_encoding_average_precision.png",
+  "takeaway": "On average precision (the demanding score for rare high earners) the best encoding is onehot at 0.645 and the worst is target at 0.640; with the high-cardinality columns removed it is 0.638.",
+  "section": "6. Encoding columns with many answers"
+ },
+ "target_encoding_leak": {
+  "n": 43,
+  "file": "43_target_encoding_leak.png",
+  "takeaway": "Computing the encoding on all rows gives AUC 0.9019 against 0.8966 when it is computed inside each fold, an inflation of +0.0053. The number is visible here because the seven columns have 33 to 52 answers each, so each answer has many people behind it; with columns that have thousands of answers the same mistake grows.",
+  "section": "6. Encoding columns with many answers"
+ },
+ "weights_and_dedupe_experiment": {
+  "n": 44,
+  "file": "44_weights_and_dedupe_experiment.png",
+  "takeaway": "Fitting with the instance weights changes one-vote AUC by -0.0006 and weighted AUC by -0.0004. Training on one row per twin group changes AUC by -0.0001 (validation rows are never altered).",
+  "section": "7. Experiments and tuning"
+ },
+ "class_weight_experiment": {
+  "n": 45,
+  "file": "45_class_weight_experiment.png",
+  "takeaway": "Up-weighting the 6.1% of high earners by 8 moves AUC from 0.9495 to 0.9482 but the Brier score from 0.0338 to 0.0569, and the probabilities no longer match real rates (left).",
+  "section": "7. Experiments and tuning"
+ },
+ "feature_group_ablation": {
+  "n": 46,
+  "file": "46_feature_group_ablation.png",
+  "takeaway": "Removing 'work and job' costs 0.0151 AUC, the most of any family; removing 'migration' costs -0.0003. Because the families overlap (job, education and capital income all tell about income) the losses do not add up to the full score.",
+  "section": "7. Experiments and tuning"
+ },
+ "tuning_search": {
+  "n": 47,
+  "file": "47_tuning_search.png",
+  "takeaway": "The best of eight settings has 15 leaves, learning rate 0.05 and minimum leaf size 100, with AUC 0.9479. The worst scores 0.9437, so the whole grid spans 0.0042, which is 5.0 times the typical fold-to-fold spread (0.0008).",
+  "section": "7. Experiments and tuning"
+ },
+ "learning_curve": {
+  "n": 48,
+  "file": "48_learning_curve.png",
+  "takeaway": "Using 4,221 training rows gives AUC 0.9325; with 41,366 rows it is 0.9492. The last step (from 20,775 rows) adds +0.0021, so the curve is still rising. The full 199,523-row file is larger than this development sample.",
+  "section": "7. Experiments and tuning"
+ },
+ "price_of_dropping_sensitive": {
+  "n": 49,
+  "file": "49_price_of_dropping_sensitive.png",
+  "takeaway": "Dropping the three columns changes AUC from 0.9492 to 0.9463 (-0.0029) and average precision from 0.6356 to 0.6191. Fold-to-fold spread is about 0.0025.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "selection_rate_by_group": {
+  "n": 50,
+  "file": "50_selection_rate_by_group.png",
+  "takeaway": "Weighted, men are flagged 9.5 points more often than women with the sex column and 6.7 points more often without it; the real high-earner rate gap is 7.3 points. Dropping the column moves the flagged-rate gap by -2.8 points.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "error_rates_by_group_dev": {
+  "n": 51,
+  "file": "51_error_rates_by_group_dev.png",
+  "takeaway": "With the sex column the model finds 68% of high-earning men and 42% of high-earning women (TPR gap 26.6 points); false alarms hit 5.55% of other men and 1.16% of other women (FPR gap 4.39 points). The false-alarm bars are drawn 10 times taller.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "proxy_reconstruction": {
+  "n": 52,
+  "file": "52_proxy_reconstruction.png",
+  "takeaway": "From the remaining columns alone a model guesses sex with AUC 0.819, Black versus others with 0.787 and Asian or Pacific Islander versus others with 0.957. All three are above the 0.5 coin-flip line.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "proxy_drivers_sex": {
+  "n": 53,
+  "file": "53_proxy_drivers_sex.png",
+  "takeaway": "The columns that give sex away are household detail, occupation code, marital status, together 70% of the split gain. These are the first places to look when asking where group information enters the income model.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "mean_score_by_sex": {
+  "n": 54,
+  "file": "54_mean_score_by_sex.png",
+  "takeaway": "The average predicted probability is 0.096 for men and 0.028 for women with the sex column, and 0.087 versus 0.036 without it. The real rates are 0.098 and 0.026.",
+  "section": "8. Dropping sex and race, and the proxies left behind"
+ },
+ "exam_ladder": {
+  "n": 55,
+  "file": "55_exam_ladder.png",
+  "takeaway": "On the exam the final model scores AUC 0.9530 (95% range 0.9509 to 0.9553); logistic regression 0.9485, the points rule 0.7340, the depth-3 tree 0.8721. The points rule (0.7340) again scores below the single 52-week rule (0.7605).",
+  "section": "9. The exam, opened once"
+ },
+ "bootstrap_ranges": {
+  "n": 56,
+  "file": "56_bootstrap_ranges.png",
+  "takeaway": "Across 200 redraws the final AUC varies by 0.0011 (sd). The gain over logistic regression is +0.0045 with a 95% range of +0.0035 to +0.0054, excluding zero. Average precision runs from 0.661 to 0.683.",
+  "section": "9. The exam, opened once"
+ },
+ "exam_roc_and_pr": {
+  "n": 57,
+  "file": "57_exam_roc_and_pr.png",
+  "takeaway": "At a 5% false-alarm rate the final model finds 74% of high earners, against 71% for logistic regression and 49% for the points rule.",
+  "section": "9. The exam, opened once"
+ },
+ "validation_vs_exam": {
+  "n": 58,
+  "file": "58_validation_vs_exam.png",
+  "takeaway": "Validation AUC in part 2 was 0.9443 for logistic regression and 0.9495 for boosted trees (on a development sample); the exam gives 0.9485 and 0.9530. The boosted model moves by +0.0035.",
+  "section": "9. The exam, opened once"
+ },
+ "exam_twins_vs_new": {
+  "n": 59,
+  "file": "59_exam_twins_vs_new.png",
+  "takeaway": "26.9% of exam rows have an identical-answers twin in the training file. The AUC is 0.9804 on those rows and 0.9377 on the 72,911 rows without a twin, so memorising twins does inflate the headline.",
+  "section": "9. The exam, opened once"
+ },
+ "exam_one_vote_vs_weighted": {
+  "n": 60,
+  "file": "60_exam_one_vote_vs_weighted.png",
+  "takeaway": "Weighted to the US population the exam gives AUC 0.9528 and AP 0.6803, against 0.9530 and 0.6726 one vote each. At the frozen threshold 6.5% of the population is flagged (weighted) against 6.4% of the people in the file.",
+  "section": "9. The exam, opened once"
+ },
+ "exam_confusion": {
+  "n": 61,
+  "file": "61_exam_confusion.png",
+  "takeaway": "Of 6,186 exam people above 50k, 3,863 are flagged and 2,323 are missed. Of 93,576 others, 2,493 are flagged by mistake. Weighted, that is 6.9 million found, 4.1 million missed and 4.3 million falsely flagged.",
+  "section": "9. The exam, opened once"
+ },
+ "calibration_three_views": {
+  "n": 62,
+  "file": "62_calibration_three_views.png",
+  "takeaway": "In the equal-size view the average gap between predicted and observed rate is 0.18 points, and the Brier score (squared probability error) is 0.0326 against 0.0582 for always predicting the base rate. The top bin predicts 46% and observes 47%; weighted it observes 48%.",
+  "section": "10. Calibration"
+ },
+ "score_distribution": {
+  "n": 63,
+  "file": "63_score_distribution.png",
+  "takeaway": "The median score is 0.004 for people at 50k or less and 0.450 for people above. The dashed line is the frozen threshold at 0.31; 38% of high earners score under it.",
+  "section": "10. Calibration"
+ },
+ "exam_selection_rate": {
+  "n": 64,
+  "file": "64_exam_selection_rate.png",
+  "takeaway": "Men are flagged 10.3% of the time and women 2.7% (weighted 10.4% and 2.8%). By race the flagged share runs from 1.4% (Other) to 8.2% (Asian or Pacific Islander). The black ticks are the real high-earner rates.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "exam_tpr_fpr_by_group": {
+  "n": 65,
+  "file": "65_exam_tpr_fpr_by_group.png",
+  "takeaway": "The model finds 66% of high-earning men and 49% of high-earning women, a TPR gap of 17.2 points; the false-alarm gap is 2.46 points. By race TPR runs from 43% to 70% and by age band from 0% to 69%.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "exam_precision_by_group": {
+  "n": 66,
+  "file": "66_exam_precision_by_group.png",
+  "takeaway": "A flag is right 65% of the time for men and 45% for women. By race it runs from 56% to 73%; the dashed line is the overall 61%.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "exam_calibration_by_group": {
+  "n": 67,
+  "file": "67_exam_calibration_by_group.png",
+  "takeaway": "The average calibration gap is 0.93 points for men and 0.84 points for women. Where the curves for two groups sit on top of each other, the same score means the same chance in both.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "exam_with_vs_without_sensitive": {
+  "n": 68,
+  "file": "68_exam_with_vs_without_sensitive.png",
+  "takeaway": "On the exam, dropping sex, race and Hispanic origin moves the man-woman flagged gap from 10.1 to 7.6 points and the TPR gap from 29.9 to 17.2 points, at AUC 0.9553 versus 0.9530.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "fairness_vs_threshold": {
+  "n": 69,
+  "file": "69_fairness_vs_threshold.png",
+  "takeaway": "Moving the threshold changes the TPR gap between 1.0 and 17.6 points and the flagged gap between 0.8 and 17.2. The best F1 along the sweep is 62%. This sweep is descriptive; the frozen threshold stays at 0.31.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "exam_auc_by_group": {
+  "n": 70,
+  "file": "70_exam_auc_by_group.png",
+  "takeaway": "Ranking quality is best for Other (AUC 0.966) and weakest for Masters+ (0.887). Within age band the AUC runs from 0.907 to 0.930; by sex it is 0.946 for men and 0.946 for women.",
+  "section": "11. Error rates by sex, race and age"
+ },
+ "mistake_profiles": {
+  "n": 71,
+  "file": "71_mistake_profiles.png",
+  "takeaway": "Missed high earners average 46 years and 45 weeks worked, against 47 years and 50 weeks for those found. 29% of the missed are women, against 17% of those found.",
+  "section": "12. The mistakes"
+ },
+ "error_rate_by_segment": {
+  "n": 72,
+  "file": "72_error_rate_by_segment.png",
+  "takeaway": "The overall wrong-call rate is 4.8%. It is highest for Masters+ (edu group) at 21.1%, which also has 38% high earners; segments with few high earners have few errors simply because there is little to get wrong.",
+  "section": "12. The mistakes"
+ },
+ "error_kinds": {
+  "n": 73,
+  "file": "73_error_kinds.png",
+  "takeaway": "Among missed high earners 74% worked all year and 29% had capital income; among false alarms 89% worked all year and 58% had capital income. The tables above list the most confident individual mistakes.",
+  "section": "12. The mistakes"
+ },
+ "permutation_importance": {
+  "n": 74,
+  "file": "74_permutation_importance.png",
+  "takeaway": "Shuffling age costs 0.0282 AUC, the most of any column, followed by occupation code (0.0159) and weeks worked (0.0140). 12 of 42 columns cost more than 0.001 AUC each.",
+  "section": "13. Why the model answers as it does"
+ },
+ "shap_beeswarm": {
+  "n": 75,
+  "file": "75_shap_beeswarm.png",
+  "takeaway": "Across 2,000 exam people the largest average push on the score comes from age (mean absolute SHAP 0.79), then tax filer status (0.60) and weeks worked (0.53). Colour shows the column's value (category columns use their code order, so only the spread is readable for them).",
+  "section": "13. Why the model answers as it does"
+ },
+ "shap_importance": {
+  "n": 76,
+  "file": "76_shap_importance.png",
+  "takeaway": "The top five columns by SHAP are age, tax filer status, weeks worked, occupation code, edu rank; together they carry 67% of all the average push.",
+  "section": "13. Why the model answers as it does"
+ },
+ "permutation_vs_shap": {
+  "n": 77,
+  "file": "77_permutation_vs_shap.png",
+  "takeaway": "The two rankings agree with a rank correlation of 0.80. 4 of the top five columns appear in both lists (age, occupation code, tax filer status, weeks worked).",
+  "section": "13. Why the model answers as it does"
+ },
+ "shap_dependence": {
+  "n": 78,
+  "file": "78_shap_dependence.png",
+  "takeaway": "For age the average SHAP value is -1.26 for the lowest tenth of values and +0.90 for the highest tenth. Each dot is one person; the vertical spread at one x value shows other columns changing the effect.",
+  "section": "13. Why the model answers as it does"
+ },
+ "partial_dependence": {
+  "n": 79,
+  "file": "79_partial_dependence.png",
+  "takeaway": "Setting everyone's age to a single value, the average predicted chance peaks at age 57 (7.4%) and is lowest at 0.9%. The grey lines on the age panel are 40 individual people, and they do not all share the average shape. Over the sweep, weeks worked moves the average chance from 2.6% to 7.0%, education rank from 3.0% to 8.7% and dividends from 5.4% to 9.8%.",
+  "section": "13. Why the model answers as it does"
+ },
+ "flip_sex_whatif": {
+  "n": 80,
+  "file": "80_flip_sex_whatif.png",
+  "takeaway": "In the model that sees sex, changing only that answer raises the average predicted chance by 3.45 points from female to male overall, and by up to 8.8 points in the 45-54 band. The model without sex cannot make this change, yet part 2 showed other columns still rebuild sex with AUC 0.82.",
+  "section": "13. Why the model answers as it does"
+ },
+ "shap_by_sex": {
+  "n": 81,
+  "file": "81_shap_by_sex.png",
+  "takeaway": "The columns that most separate the average push for men and women are occupation code, weeks worked, industry code. occupation code differs by +0.24 log-odds between men and women on average.",
+  "section": "13. Why the model answers as it does"
+ }
+}
