@@ -47,3 +47,6 @@ python get_data.py                    # full: also keeps every minute row (run o
 python build_report.py                # report.html and report.pdf from reports/
 ```
 `kaggle/runner.py` runs all of it on a Kaggle CPU kernel.
+
+## Where this was last run
+Where this study was last run and with which library versions was not recorded. `reports/environment.json` says so.
