@@ -186,7 +186,7 @@ pr_ = pd.crosstab(d.page_rank, d.y, normalize="index") * 100
 axs[0].bar(pr_.index, pr_[1], color=PHI); axs[0].set_xlabel("page_rank"); axs[0].set_ylabel("phishing share of rows (%)")
 age = pd.cut(d.domain_age, [-100, -1, 0, 365, 1095, 3650, 1e6], labels=["negative", "0", "under 1y", "1-3y", "3-10y", "10y+"])
 ar = d.groupby(age, observed=True).y.agg(["mean", "size"]); lo, hi = wilson(ar["mean"] * ar["size"], ar["size"])
-axs[1].bar(ar.index.astype(str), 100 * ar["mean"], yerr=[100 * (ar["mean"] - lo), 100 * (hi - ar["mean"])], color=PHI, capsize=2); axs[1].set_xlabel("domain age"); axs[1].tick_params(axis="x", labelsize=8)
+axs[1].bar(ar.index.astype(str), 100 * ar["mean"], yerr=np.clip([100 * (ar["mean"] - lo), 100 * (hi - ar["mean"])], 0, None), color=PHI, capsize=2); axs[1].set_xlabel("domain age"); axs[1].tick_params(axis="x", labelsize=8)
 rep.fig(fig, "selection_bias", f"Phishing share by page_rank (left) and domain-age bucket (right). Only {obscure:.1%} of legitimate rows are obscure, so the safe pages look like a popularity list. A filter trained on this will tend to flag any small, new, honest site.", "1. Clones and leaks")
 R["legit rows with zero traffic and low rank"] = float(obscure)
 
@@ -223,7 +223,7 @@ rep.fig(fig, "url_text_violins", f"Six address-text columns by label. The widest
 w = d.groupby("y").phish_hints.mean()
 hint = d.groupby(d.phish_hints.clip(upper=4)).y.agg(["mean", "size"]); lo, hi = wilson(hint["mean"] * hint["size"], hint["size"])
 fig, ax = plt.subplots(figsize=(5.5, 3.3))
-ax.bar(hint.index.astype(str), 100 * hint["mean"], yerr=[100 * (hint["mean"] - lo), 100 * (hi - hint["mean"])], color=PHI, capsize=2)
+ax.bar(hint.index.astype(str), 100 * hint["mean"], yerr=np.clip([100 * (hint["mean"] - lo), 100 * (hi - hint["mean"])], 0, None), color=PHI, capsize=2)
 ax.set_xlabel("number of scam words in the address (4 = 4 or more)"); ax.set_ylabel("phishing share (%)")
 rep.fig(fig, "phish_hints", f"Addresses with no scam word (login, secure, update ...) are {100*hint['mean'].iloc[0]:.0f}% phishing and addresses with 4 or more are {100*hint['mean'].iloc[-1]:.0f}% ({int(hint['size'].iloc[-1])} rows). Hints are rare: {(d.phish_hints > 0).mean():.0%} of rows have any hint.", "1. Clones and leaks")
 
@@ -241,7 +241,7 @@ rep.fig(fig, "host_flags", f"Host-name flags and how often each is on. The dashe
 # %%
 sub = d.groupby(d.nb_subdomains.clip(upper=5)).y.agg(["mean", "size"]); lo, hi = wilson(sub["mean"] * sub["size"], sub["size"])
 fig, ax = plt.subplots(figsize=(5.5, 3.3))
-ax.bar(sub.index.astype(str), 100 * sub["mean"], yerr=[100 * (sub["mean"] - lo), 100 * (hi - sub["mean"])], color=PHI, capsize=2)
+ax.bar(sub.index.astype(str), 100 * sub["mean"], yerr=np.clip([100 * (sub["mean"] - lo), 100 * (hi - sub["mean"])], 0, None), color=PHI, capsize=2)
 ax.set_xlabel("sub-domain count (5 = 5 or more)"); ax.set_ylabel("phishing share (%)"); ax.axhline(100 * d.y.mean(), ls="--", c="k", lw=1)
 rep.fig(fig, "subdomain_rate", f"Phishing share by sub-domain count runs from {100*sub['mean'].min():.0f}% to {100*sub['mean'].max():.0f}%. The largest step is between {sub['mean'].diff().abs().idxmax()-1} and {sub['mean'].diff().abs().idxmax()} sub-domains.", "1. Clones and leaks")
 
