@@ -20,3 +20,6 @@ Non Refund bookings cancel 99% to 100% of the time in this data, which is very o
 
 ## How to run
 Notebooks in `notebooks/` run in order 00 to 03. `reports/report.html` and `reports/report.pdf` hold all 54 figures with their takeaways, and `reports/results.json` holds the headline numbers. The full Kaggle run took about 10 minutes. Tests: `pytest tests` (sample mode). The raw file is not in the repo; `get_data.py` fetches it.
+
+## Where this was last run
+Where this study was last run and with which library versions was not recorded. `reports/environment.json` says so.
