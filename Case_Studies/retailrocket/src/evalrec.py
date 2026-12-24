@@ -101,7 +101,7 @@ def boot_means(vecs, mask, B=BOOT, seed=0):
     return out
 
 
-def table(results, mask, ks=KS, B=BOOT, seed=0):
+def table(results, mask, B=BOOT, ks=KS, seed=0):
     """Long table: model, metric, k, mean, low, high for hit rate, recall, MRR. results = {model name: score_model output}."""
     rows = []
     for name, r in results.items():
