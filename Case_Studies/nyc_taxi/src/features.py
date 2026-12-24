@@ -29,7 +29,7 @@ def add_features(df, zt):
     z = zt.set_index("id")
     d = df.copy()
     t = d.tpep_pickup_datetime
-    d["hour"] = t.dt.hour; d["dow"] = t.dt.dayofweek; d["is_weekend"] = (d.dow >= 5).astype(int)
+    d["hour"] = t.dt.hour; d["dow"] = t.dt.day_of_week; d["is_weekend"] = (d.dow >= 5).astype(int)
     d["rush"] = ((d.dow < 5) & (d.hour.between(7, 9) | d.hour.between(16, 19))).astype(int)
     d["pax"] = d.passenger_count.fillna(1).clip(1, 6)
     d["pu"], d["do"] = d.pulocationid.astype(int), d.dolocationid.astype(int)

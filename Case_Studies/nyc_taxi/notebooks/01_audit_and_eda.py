@@ -176,6 +176,7 @@ verdict("H8", eh > ed, f"hour explains {100*eh:.1f}% of the spread in log minute
 # H9
 cc = card.dropna(subset=["tip_share"]); cc = cc[(cc.tip_share < 1)]
 rho = float(stats.spearmanr(cc.fare_amount, cc.tip_share)[0])
+rep.result("H9 rank correlation fare and tip share", round(rho, 4))
 verdict("H9", rho < 0, f"rank correlation between fare and tip share is {rho:+.3f} over {len(cc):,} card trips.")
 # H10
 cross = d[d.pu_b != d.do_b].speed.median(); same = d[d.pu_b == d.do_b].speed.median()
