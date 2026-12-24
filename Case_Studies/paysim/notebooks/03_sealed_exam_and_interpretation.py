@@ -138,7 +138,7 @@ rep.fig(fig, "score_separation", f"{pct(1 - lowf, 0)} of exam frauds score above
 pr_ = to_real_prob(p0, share); edges = np.array([0, 1e-4, 1e-3, 5e-3, .02, .1, .3, .6, 1.0001]); g = pd.cut(pr_, edges, include_lowest=True)
 cb = pd.DataFrame({"g": g, "p": pr_, "y": y, "w": w}).groupby("g").apply(lambda d: pd.Series({"pred": np.average(d.p, weights=d.w), "obs": np.average(d.y, weights=d.w), "n": len(d), "wn": d.w.sum()})); cb = cb[cb.n >= 5] if (cb.n >= 5).any() else cb[cb.n > 0]  # tiny smoke samples can leave every group small
 fig, ax = plt.subplots(figsize=(5.8, 5.2)); ax.plot([1e-5, 1], [1e-5, 1], color=GREY, ls="--"); ax.scatter(cb.pred.clip(lower=1e-6), cb.obs.clip(lower=1e-6), s=np.sqrt(cb.n) * 6, color=BLUE); ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("predicted fraud probability (real-traffic scale)"); ax.set_ylabel("observed fraud rate"); ax.set_title("Calibration on the exam")
-gap_c = float(np.average(np.abs(np.log10(cb.pred.clip(lower=1e-6)) - np.log10(cb.obs.clip(lower=1e-6))), weights=cb.n))
+gap_c = float(np.average(np.abs(np.log10(cb.pred.clip(lower=1e-6)) - np.log10(cb.obs.clip(lower=1e-6))), weights=cb.n)) if len(cb) and cb.n.sum() > 0 else 0.0  # smoke samples can leave no scored group
 rep.fig(fig, "calibration", f"Across {len(cb)} score groups the typical gap between predicted and observed rates is a factor of {10**gap_c:.1f} (points on the dashed line mean a perfect match; bubble size is the number of rows). " + pick(10 ** gap_c < 2, "Probabilities are usable as real-traffic risks.", "Use the scores for ranking only; as probabilities they are off by a wide factor."), SEC)
 
 # %% [markdown]
