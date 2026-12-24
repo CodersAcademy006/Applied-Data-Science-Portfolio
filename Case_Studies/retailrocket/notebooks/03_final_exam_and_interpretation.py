@@ -15,7 +15,7 @@
 # **Words:** see part 2 for hit rate, recall, MRR, coverage and popularity bias. **Paired gap**: the difference between two models on the same visitors, with its own bootstrap range. If the range includes zero, the models are not clearly different.
 
 # %%
-import sys, pathlib, warnings, time
+import sys, pathlib, warnings, time, textwrap
 warnings.filterwarnings("ignore")
 HERE = pathlib.Path.cwd()
 PROJ = HERE.parent if HERE.name == "notebooks" else HERE
@@ -62,7 +62,7 @@ tv = tab["view"]; nW = int(es["view"].warm.sum())
 top, topv = V.best(tv, "hit", 10); runner, rv = V.best(tv, "hit", 10, exclude=(top,))
 display(tv[tv.k == 10].pivot(index="model", columns="metric", values="mean").round(4))
 fig, ax = plt.subplots(figsize=(11, 3.8)); V.grouped_ci(ax, tv, "hit"); ax.set_ylabel("hit rate (views)"); ax.set_title("EXAM: hit rate at k = 5, 10, 20 (warm visitors, 95% bootstrap ranges)")
-rep.fig(fig, "exam_hit_at_k", f"On {nW:,} warm exam visitors the best model at k = 10 is '{top}' (hit@10 {topv:.3f}, range {tv[(tv.model==top)&(tv.metric=='hit')&(tv.k==10)].low.iloc[0]:.3f} to {tv[(tv.model==top)&(tv.metric=='hit')&(tv.k==10)].high.iloc[0]:.3f}); runner-up '{runner}' {rv:.3f}. The model picked on validation was '{head_name}' ({V.get(tv, head_name, 'hit', 10):.3f}), {'the same as the exam winner' if head_name == top else 'not the exam winner'}.", "13. Final exam")
+rep.fig(fig, "exam_hit_at_k", f"On {nW:,} warm exam visitors the best model at k = 10 is '{top}' (hit@10 {topv:.3f}, range {tv[(tv.model==top)&(tv.metric=='hit')&(tv.k==10)].low.iloc[0]:.3f} to {tv[(tv.model==top)&(tv.metric=='hit')&(tv.k==10)].high.iloc[0]:.3f}); runner-up '{runner}' {rv:.3f}. The model picked on validation was '{head_name}' ({V.get(tv, head_name, 'hit', 10):.3f}), {'the same as the exam winner' if head_name == top else 'second on the exam' + ('; the two 95% ranges overlap so the order may be luck' if V.overlap(tv, top, head_name, 'hit', 10) else '; the ranges do not overlap')}.", "13. Final exam")
 rep.result("EXAM warm visitors (views)", nW); rep.result("EXAM best model (views)", top); rep.result("EXAM best hit@10 (views)", float(topv)); rep.result("EXAM headline model", head_name); rep.result("EXAM headline hit@10", float(V.get(tv, head_name, "hit", 10)))
 bl = V.best(tv, "hit", 10, exclude=[n for n in names if family(n) in ("Random", "Co-visit", "Item-item cosine", "SVD", "Next item")])
 rep.result("EXAM best simple baseline hit@10", float(bl[1]))
@@ -116,7 +116,7 @@ if "buy" in tab:
     mvw = tab["view"][(tab["view"].metric == "hit") & (tab["view"].k == 10)].set_index("model")["mean"].reindex(names); mbw = tab["buy"][(tab["buy"].metric == "hit") & (tab["buy"].k == 10)].set_index("model")["mean"].reindex(names)
     rho = stats.spearmanr(mvw, mbw)[0]; flip = winners["view"][0] != winners["buy"][0]
     bt = tab["buy"]; ov = V.overlap(bt, winners["buy"][0], winners["view"][0], "hit", 10) if flip else None
-    cap = f"Winners at hit@10: " + ", ".join(f"{k}: '{winners[k][0]}' ({winners[k][1]:.3f})" for k in kinds) + f". The rank correlation between the view and buy orderings is {'n/a (ties)' if not np.isfinite(rho) else f'{rho:.2f}'}. " + (("The model that wins on views is not the winner on purchases; " + ("but on purchases their ranges overlap, so the flip may be noise." if ov else "and their ranges do not overlap, so the flip is real.")) if flip else "The same model wins views and purchases.")
+    cap = f"Winners at hit@10: " + ", ".join(f"{k}: '{winners[k][0]}' ({winners[k][1]:.3f})" for k in kinds) + f". The rank correlation between the view and buy orderings is {'n/a (ties)' if not np.isfinite(rho) else f'{rho:.2f}'}. " + (("Purchases have a different winner than views; " + ("on purchases their ranges overlap, so the flip may be noise." if ov else "their ranges do not overlap, so the flip is real.")) if flip else "The same model wins views and purchases.")
     rep.result("EXAM winner buys", winners["buy"][0]); rep.result("EXAM rank correlation views vs buys", float(rho) if np.isfinite(rho) else None)
 else:
     cap = "Too few buying visitors to score purchases: " + ", ".join(f"{k}: '{winners[k][0]}'" for k in kinds)
@@ -189,7 +189,7 @@ if rows:
         t = ac[ac.model == n_].set_index("bucket").reindex(bks); ax.bar(np.arange(len(bks)) + (i - .5) * w, t.m, w, yerr=V.ci_err(t.m, t.lo, t.hi), capsize=2, label=n_)
     ax.set_xticks(range(len(bks))); ax.set_xticklabels([f"{b}\n(n={int(ac[ac.bucket == b].n.iloc[0])})" for b in bks]); ax.set_xlabel("distinct items the visitor touched before"); ax.set_ylabel("hit@10 (views)"); ax.legend(fontsize=8); ax.set_title("Error analysis by visitor activity")
     a1 = ac[ac.model == head_name].set_index("bucket").m
-    rep.fig(fig, "error_by_activity", f"For '{head_name}' hit@10 goes from {a1.iloc[0]:.3f} for the least active group ({a1.index[0]}) to {a1.iloc[-1]:.3f} for the most active ({a1.index[-1]}). {'More history helps, as a personalised model should.' if a1.iloc[-1] > a1.iloc[0] else 'More history does not help here.'}", "16. Error analysis")
+    rep.fig(fig, "error_by_activity", f"For '{head_name}' hit@10 goes from {a1.iloc[0]:.3f} for the least active group ({a1.index[0]}) to {a1.iloc[-1]:.3f} for the most active ({a1.index[-1]}). {('The rise is clear' if ac[ac.model == head_name].set_index('bucket').lo.iloc[-1] > ac[ac.model == head_name].set_index('bucket').hi.iloc[0] else 'The ranges of the first and last group overlap, so the rise may be noise') if a1.iloc[-1] > a1.iloc[0] else 'More history does not help here.'}{'' if a1.is_monotonic_increasing else ' The curve is not a straight climb (the groups in between do not rise in order).'} The last group is small (n={int(ac[ac.bucket == a1.index[-1]].n.iloc[0])}), so its range is wide.", "16. Error analysis")
 
 # %%
 bi_ = res["view"][head_name]["rec"]; bp_ = res["view"][names[2]]["rec"]
@@ -207,7 +207,7 @@ if out:
     po = pd.DataFrame(out); bks = list(dict.fromkeys(po.bucket)); fig, ax = plt.subplots(figsize=(8, 3.6)); w = .38
     for i, n_ in enumerate((head_name, names[2])):
         t = po[po.model == n_].set_index("bucket").reindex(bks); ax.bar(np.arange(len(bks)) + (i - .5) * w, t.m, w, yerr=V.ci_err(t.m, t.lo, t.hi), capsize=2, label=n_)
-    ax.set_xticks(range(len(bks))); ax.set_xticklabels([f"{b}\n(n={int(po[po.bucket == b].n.iloc[0]):,})" for b in bks], fontsize=8); ax.set_ylabel("share of wanted (visitor, item) pairs found in the top 10"); ax.legend(fontsize=8); ax.set_title("Error analysis by item popularity")
+    ax.set_xticks(range(len(bks))); ax.set_xticklabels([f"{b}\n(n={int(po[po.bucket == b].n.iloc[0]):,})" for b in bks], fontsize=8); ax.set_ylabel("share of wanted pairs found (top 10)"); ax.legend(fontsize=8); ax.set_title("Error analysis by item popularity")
     h_ = po[po.model == head_name].set_index("bucket").m
     rep.fig(fig, "error_by_item_popularity", f"For '{head_name}' the share of wanted pairs found is {h_.iloc[0]:.3f} for {h_.index[0]} items and {h_.iloc[-1]:.3f} for {h_.index[-1]} items. {'The model finds popular items far more easily than unpopular ones, the usual popularity bias.' if h_.iloc[-1] > 2 * max(h_.iloc[0], 1e-9) else 'Success is spread more evenly over popularity levels.'} Pairs are treated as independent in the ranges.", "16. Error analysis")
 
@@ -247,7 +247,7 @@ fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.8)); ax[0].scatter(100 * b_["cov"]
 for n_, r_ in b_.iterrows(): ax[0].annotate(V.short(n_, 16).replace("\n", " "), (100 * r_["cov"], r_.hit), fontsize=6.5, xytext=(3, 3), textcoords="offset points")
 ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xlabel("coverage at 10 (% of catalogue)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("EXAM accuracy against coverage")
 ax[1].barh([V.short(i, 22).replace("\n", " ") for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of top 10"); ax[1].set_title("Popularity bias")
-rep.fig(fig, "exam_coverage_popularity", f"'{real['cov'].idxmax()}' has the widest coverage among non-random models ({100*real['cov'].max():.2f}%), '{real['pop'].idxmax()}' the strongest popularity lean ({real['pop'].max():.2f}). The exam winner '{top}' covers {100*b_['cov'][top]:.2f}% of the catalogue.", "16. Error analysis")
+rep.fig(fig, "exam_coverage_popularity", f"'{real['cov'].idxmax()}' has the widest coverage among non-random models ({100*real['cov'].max():.2f}%), and every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so that scale hardly separates them. The exam winner '{top}' covers {100*b_['cov'][top]:.2f}% of the catalogue.", "16. Error analysis")
 rep.result("EXAM coverage@10 of best model %", float(100 * b_["cov"][top]))
 
 # %% [markdown]
@@ -283,8 +283,8 @@ for i in hits + miss:
     rows.append({"visitor": int(K_[i]), "recently looked at": ", ".join(label(j) for j in hist), "top 5 recommended": ", ".join(("*" if R_[i, j] else "") + label(j) for j in ex_rec[i]), "wanted later": ", ".join(label(j) for j in R_[i].indices[:3]), "found": i in hits})
 ex = pd.DataFrame(rows); pd.set_option("display.max_colwidth", 90); display(ex)
 if len(ex):
-    fig, ax = plt.subplots(figsize=(13, 0.7 + 0.55 * len(ex))); ax.axis("off")
-    tb = ax.table(cellText=[[str(v)[:60] for v in r] for r in ex.values], colLabels=list(ex.columns), loc="center", cellLoc="left"); tb.auto_set_font_size(False); tb.set_fontsize(6.5); tb.scale(1, 1.8)
+    fig, ax = plt.subplots(figsize=(14, 0.7 + 1.1 * len(ex))); ax.axis("off")
+    tb = ax.table(cellText=[[textwrap.fill(str(v), 34) for v in r] for r in ex.values], colLabels=list(ex.columns), loc="center", cellLoc="left"); tb.auto_set_font_size(False); tb.set_fontsize(6.5); tb.scale(1, 3.2)
     rep.fig(fig, "example_recommendations", f"{int(ex.found.sum())} of {len(ex)} example visitors got at least one wanted item in their top 5 from '{lin.name}' (a * marks a found item). Items are anonymous ids with their category, so the table shows the mechanics, and the evidence for each pick is on the next figures.", "17. Interpretation")
 
 # %%
@@ -320,8 +320,8 @@ gap_b = E.boot_means({'d': res['view'][top]['pu']['hit10'] - res['view'][bl[0]][
 summ = pd.DataFrame({"hit@10 (views)": tv[(tv.metric == "hit") & (tv.k == 10)].set_index("model")["mean"], "recall@10": tv[(tv.metric == "recall") & (tv.k == 10)].set_index("model")["mean"], "MRR@20": tv[tv.metric == "mrr"].set_index("model")["mean"],
                      "coverage@10 %": 100 * b_["cov"], "popularity pct": b_["pop"]}).reindex(names).round(4)
 display(summ)
-fig, ax = plt.subplots(figsize=(9, 0.6 + 0.4 * len(summ))); ax.axis("off")
-tb = ax.table(cellText=summ.reset_index().values.astype(str), colLabels=["model"] + list(summ.columns), loc="center"); tb.auto_set_font_size(False); tb.set_fontsize(8); tb.scale(1, 1.5)
+fig, ax = plt.subplots(figsize=(11, 0.6 + 0.4 * len(summ))); ax.axis("off")
+tb = ax.table(cellText=summ.reset_index().values.astype(str), colLabels=["model"] + list(summ.columns), loc="center"); tb.auto_set_font_size(False); tb.set_fontsize(8); tb.scale(1, 1.5); tb.auto_set_column_width(col=list(range(len(summ.columns) + 1)))
 rep.fig(fig, "exam_scoreboard", f"Exam scoreboard on {nW:,} warm visitors. Best hit@10 {topv:.3f} ('{top}') against {bl[1]:.3f} for the best simple baseline ('{bl[0]}'); the paired gap is {gap_b[0]:+.3f} (95% range {gap_b[1]:+.3f} to {gap_b[2]:+.3f}), which is {'clearly above zero' if gap_b[1] > 0 else 'not clearly above zero'}.", "13. Final exam")
 rep.result("EXAM gain over best baseline hit@10", float(topv - bl[1]))
 print(rep.count(), "figures in this notebook run")

@@ -3,7 +3,7 @@
 ## Status: code complete, smoke only. Nothing run in full.
 - Done: get_data.py, src/ (data, recs, evalrec, viz), tests (5 pass in sample mode), 4 notebooks as jupytext .py, build_report.py, kaggle/runner.py + kernel-metadata.json.
 - Smoke (RR_SAMPLE=1, 18.7k rows, 10k visitors): all four notebooks run, 65 figures, each with a computed takeaway. Mac timings: 00 3s, 01 5s, 02 5s, 03 4s. Smoke metrics are noise (33 warm visitors); only the code path is checked.
-- Not done: full run, README results, NOTES findings (marked TODO-after-run), executed .ipynb files, reports/.
+- Full run passed on Kaggle; README, NOTES, executed notebooks and reports/ are filled in. A rerun is only needed for the figure layout fixes listed in NOTES.md.
 
 ## Next steps for the lead
 1. Push the kernel: copy kaggle/runner.py and kernel-metadata.json to a temp dir, `kaggle kernels push -p .`. It attaches dataset retailrocket/ecommerce-dataset (under /kaggle/input), runs get_data.py, smokes all four notebooks, then runs them in full and builds the report. Output in /kaggle/working/out.

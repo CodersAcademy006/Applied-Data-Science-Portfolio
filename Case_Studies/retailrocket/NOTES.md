@@ -1,6 +1,41 @@
 # Retailrocket project: working notes
 
-Findings are filled after the full Kaggle run from `reports/results.json`. TODO-after-run.
+Findings come from the full Kaggle run (`reports/results.json`, `reports/captions.json`).
+
+## Findings
+- Data: 2,756,101 raw events, 2,662,581 after cleaning; 1,752,870 sessions; 87% of shoppers have one session. Train 95 days, validation 21, exam 21.
+- Funnel: 1,404,104 viewers, 37,655 added to cart, 11,659 bought. Top 1% of items take 23% of views (guess was 25%: the one failed hypothesis, 9 of 10 held).
+- Abnormal shoppers: 75 shoppers with 500+ events own 3.4% of events and 21% of purchase rows. Removing them moves validation hit@10 by -0.009 to +0.006, inside the noise.
+- Validation (1,404 warm viewers): Co-visit 0.050, cosine 0.044, next-item 0.041, SVD 0.019, popular last 7 days 0.007, most popular 0.004, random 0.000. Ranges overlap between the top three.
+- Exam (1,566 warm viewers, 18,178 cold): cosine 0.052 (0.040 to 0.063), Co-visit 0.050, next-item 0.036, SVD 0.020, best simple rule 0.010. Cosine versus Co-visit is not a clear win (paired range crosses zero). Cosine versus the best simple rule is +0.042 (+0.030 to +0.054).
+- A fancy method losing: SVD and the session next-item model score below the two co-counting models. SVD is only about twice the best popularity rule. The headline model was picked on validation (Co-visit) and ties the exam winner.
+- Few buyers: 197 warm buyers in validation and 171 in the exam, so purchase gaps are not trustworthy. Co-visit leads on carts (0.077) and buys (0.041) but ranges overlap.
+- Coverage: best models reach about 4.5% of the catalogue; every model sits at popularity percentile 0.99 to 1.00. Co-visit finds 0.097 of wanted top-1% pairs and 0.006 of bottom-half pairs.
+- Activity: hit@10 for Co-visit goes 0.044 (1 item, n=889), 0.052, 0.076 (5-19 items), 0.061 (20+, n=33). Not a clean climb, ranges overlap at the ends.
+- Freshness: 0.176 when the last event was under a day ago, 0.028 at 14+ days.
+- Hit rule: allowing repeats lets a list of the shopper's own recent items score 0.193 (views), so headline numbers exclude seen items.
+- Interpretation: hiding the newest item costs 0.027; shuffled histories give 0.001. Median top pick shares 1 session with the newest history item (39 shoppers checked).
+- Sample: view scoring uses 20,000 sampled exam shoppers; all buyers and carts are scored in full.
+
+## Kaggle seconds per notebook (full run, 515 s total)
+| Notebook | Seconds | Flag |
+|---|---|---|
+| 00_what_we_have | 15.9 | |
+| 01_audit_and_eda | 59.6 | at the limit |
+| 02_recommenders_and_validation | 205.7 | above 60 s (about 30 model fits plus sweeps and 3 folds) |
+| 03_final_exam_and_interpretation | 70.2 | above 60 s |
+Other stages: data 28.9 s, pip 8.0 s, smoke of all four notebooks 92.6 s, report 6.0 s.
+
+## Figure layout problems to fix on the next rerun
+Fixed in code already (takes effect at the next run, the saved PNGs still show the old layout):
+- 66 exam scoreboard: model names cut at the left edge (wider figure, auto column width).
+- 63 example recommendations: long cells cut off (cells now wrap, taller rows).
+- 58 error by item popularity: y-axis label cut at the top (shorter label).
+- Legends and bars say "Popular last 1 days" in the saved PNGs (model name now says "1 day").
+Still open:
+- 32/33 recall and MRR panels: x labels of the first three models run into each other (needs a smaller font or rotation in `V.grouped_ci` and the MRR bar).
+- 34/61 coverage scatter: the log-scale axis shows a "0" tick and a couple of labels overlap.
+Caption fixes already in captions.json and the notebooks: MRR wording, popularity-bias wording, activity curve, exam winner versus validation pick.
 
 ## Decisions made while building (with reasons)
 - Smoke sample = all rows of 1 in 138 visitors (about 18.7k rows), so the whole 4.5 months is covered and a time split still works. Item categories are synthetic in smoke mode only.
@@ -11,7 +46,14 @@ Findings are filled after the full Kaggle run from `reports/results.json`. TODO-
 - A setting changes from its default in tuning only when the gap beats the bootstrap half-width.
 - Abnormal visitors stay removed in the exam whatever the ablation says (the ablation is reported).
 
-## Failures and guards
+## Kaggle failures and guards
+Three full runs failed before the one that passed:
+1. Runner syntax error: a mis-indented line (`bad = []`) in `kaggle/runner.py` stopped the run before any notebook started. Fix: indentation corrected. Guard to use next time: run `python -m py_compile kaggle/runner.py` before every push.
+2. Real-data failure in a model fit: a model fit failed on real data. Guard: the runner now smokes every notebook on a real sample (about 150,000 rows, 1 in 18 shoppers, real categories), runs all notebooks, collects every failure, and only then stops.
+3. `prune_topn` bug: it used `sp.csr_matrix(M)`, which does not copy a matrix that is already CSR, and then zeroed small entries in place. That corrupted the raw co-visit counts the other models read, and notebook 02 failed in the full run. Guard: `copy=True`, plus `test_prune_topn_leaves_the_input_alone` in `tests/test_smoke.py`.
+The details of failure 2 were not kept in this repo's history; only the runner change that guards against it is.
+
+## Standing guards
 - Groups with fewer than 30 visitors are skipped with a printed note (1 in smoke mode so code paths run).
 - Error bars are clipped at zero.
 - No external recommender library; no sklearn display helpers.

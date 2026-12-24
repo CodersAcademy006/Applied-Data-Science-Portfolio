@@ -2,10 +2,24 @@
 
 An online shop's event log, 4.5 months in 2015: who viewed, added to the cart or bought which item. There are no ratings. I build recommenders by hand (no recommender library), test them on the future with a time split, and check what counts as a good recommendation.
 
-**Read first:** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. TODO-after-run: the report is built by the full Kaggle run.
+**Read first:** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. It has 66 figures, each with a takeaway computed from the run.
 
 ## Results in plain words
-TODO-after-run. Fill from `reports/results.json` (keys starting `EXAM`, `val`, `chosen`). Do not quote numbers that are not in that file.
+The task: for each shopper, list 10 items they will look at in the next 21 days. A "hit" means at least one of the 10 was something they really looked at, and it has to be an item they had not touched before. Seen items are never recommended.
+
+- **Most shoppers have no history.** In the sealed exam window (the last 21 days), 92% of the shoppers who viewed something had never been seen in training. Only 1,566 shoppers are warm (they have history); 18,178 are cold and every model hands them the same popular list. The numbers below are for the warm ones. For purchases there are only 171 warm buyers in the exam, so purchase results come with wide ranges.
+- **Item-item cosine scored best on the exam, but Co-visit ("people who viewed this also viewed") is level with it.** Hit rate at 10 is 0.052 for cosine (range 0.040 to 0.063) and 0.050 for Co-visit. Their ranges overlap, so I cannot call a winner. Co-visit is the model I picked on validation (0.050 there too).
+- **Both beat the simple rules by about five times.** The best simple rule (most popular items of the last day) scores 0.010; the paired gap to cosine is +0.042 (range +0.030 to +0.054). Most-popular-overall scores 0.006.
+- **The fancier methods lose.** SVD factors score 0.020 and the next-item-in-session model 0.036, both below the two co-counting models. On the exam SVD only manages about twice the best simple rule. A plain count of who viewed what together does the job here.
+- **Coverage is low.** The best models put only about 4.5% of the catalogue in anyone's top 10. All models recommend items from the very top of the popularity ranking, so popular items are found far more often than tail items (Co-visit finds 0.097 of wanted top-1% pairs and 0.006 of bottom-half pairs).
+- **Validation and exam agree.** Exam minus validation hit@10 stays between -0.005 and +0.003 for every model, and the same model won all three time-ordered folds in part 2 (Co-visit, mean 0.053, spread 0.005).
+- **Hit definition changes the story.** If already-seen items may be recommended, a plain list of the shopper's own recent items scores 0.193 on views, far above the models. So repeats must be excluded to measure anything about discovery.
+- **Sessions with 3+ items** (a different, easier task): Co-visit reaches hit@10 0.411.
+- **Why it works.** Hiding the newest history item costs 0.027 hit@10; shuffling histories between shoppers drops it from 0.052 to 0.001. Many picks rest on thin evidence: for the 39 shoppers checked, 62% of top picks share fewer than 3 sessions with the newest history item.
+- **Settings I picked on validation.** Co-visit without popularity dampening (alpha 0), cosine shrink 50, 32 SVD factors, last 20 items with decay 0.9, equal weights for view, cart and buy. Dropping the 75 abnormal visitors (500+ events, 21% of purchase rows) changes scores by -0.009 to +0.006, inside the noise, so the rule stays for being a sensible filter.
+- **Audit.** 9 of my 10 written-down guesses held. The one that failed: the top 1% of items take 23% of views, below my guess of 25%.
+
+Limits: the view results use a sample of 20,000 shoppers from the exam window; ranges are bootstrap over shoppers; 87% of shoppers have a single session, so the data has little per-shopper signal.
 
 ## How this study differs from the others
 - Implicit feedback: a funnel (view, cart, buy), long tails of items and visitors, and a counted rule for abnormal visitors.

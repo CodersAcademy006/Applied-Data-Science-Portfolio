@@ -26,7 +26,7 @@
 # * **Bootstrap range**: redraw the visitors with replacement 200 times and recompute the number each time. The 2.5th to 97.5th percentile is the 95% range. If two models' ranges overlap, the gap between them may be luck.
 
 # %%
-import sys, pathlib, warnings, time
+import sys, pathlib, warnings, time, textwrap
 warnings.filterwarnings("ignore")
 HERE = pathlib.Path.cwd()
 PROJ = HERE.parent if HERE.name == "notebooks" else HERE
@@ -158,7 +158,7 @@ V.grouped_ci(ax[0], tab_v, "recall"); ax[0].set_ylabel("recall (share of wanted 
 t = tab_v[(tab_v.metric == "mrr")].set_index("model").reindex([m.name for m in models])
 ax[1].bar(range(len(t)), t["mean"], yerr=V.ci_err(t["mean"], t.low, t.high), capsize=2, color="#b279a2"); ax[1].set_xticks(range(len(t))); ax[1].set_xticklabels([V.short(m) for m in t.index], fontsize=7.5); ax[1].set_title("MRR (top 20)")
 mr, mrv = V.best(tab_v, "mrr", 20); rc, rcv = V.best(tab_v, "recall", 10)
-rep.fig(fig, "models_recall_mrr", f"Best recall@10 is '{rc}' at {rcv:.3f}, best MRR is '{mr}' at {mrv:.3f}. {'Both metrics crown the same model.' if rc == mr else 'The two metrics crown different models, which is possible because recall rewards finding many wanted items and MRR rewards a good first one.'} MRR of {mrv:.3f} means the first useful item sits around position {1/max(mrv,1e-9):.0f} on average among visitors who hit.", "10. Model comparison")
+rep.fig(fig, "models_recall_mrr", f"Best recall@10 is '{rc}' at {rcv:.3f}, best MRR is '{mr}' at {mrv:.3f}. {'Both metrics crown the same model.' if rc == mr else 'The two metrics crown different models, which is possible because recall rewards finding many wanted items and MRR rewards a good first one.'} MRR is averaged over every visitor, including those with no hit in the top 20 (they score 0), so a value like {mrv:.3f} is small mainly because most visitors have no hit.", "10. Model comparison")
 
 # %%
 b_ = pd.DataFrame({m.name: {"coverage": res_v[m.name]["beyond"]["coverage10"], "pop": res_v[m.name]["beyond"]["pop_pct10"], "top1": res_v[m.name]["beyond"]["top1pct_share10"],
@@ -169,7 +169,7 @@ for n_, r_ in b_.iterrows(): ax[0].annotate(V.short(n_, 18), (100 * r_.coverage,
 ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xlabel("catalogue coverage at k=10 (% of items ever recommended, log-ish)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("Accuracy against coverage")
 ax[1].barh([V.short(i, 22) for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of the top 10 (1 = most popular)"); ax[1].set_title("Popularity bias")
 real = b_.drop(index="Random items", errors="ignore"); bh = b_.hit.idxmax()
-rep.fig(fig, "coverage_and_popularity_bias", f"'{real.coverage.idxmax()}' reaches the widest coverage among the non-random models ({100*real.coverage.max():.2f}% of the catalogue) and '{real['pop'].idxmax()}' leans hardest on popular items (average percentile {real['pop'].max():.2f}). The most accurate model, '{bh}', covers {100*b_.coverage[bh]:.2f}% of the catalogue and its top 10 has an average popularity percentile of {b_['pop'][bh]:.2f}.", "10. Model comparison")
+rep.fig(fig, "coverage_and_popularity_bias", f"'{real.coverage.idxmax()}' reaches the widest coverage among the non-random models ({100*real.coverage.max():.2f}% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so this scale hardly separates them; coverage tells them apart better. The most accurate model, '{bh}', covers {100*b_.coverage[bh]:.2f}% of the catalogue (average popularity percentile {b_['pop'][bh]:.2f}).", "10. Model comparison")
 rep.result("val best model hit@10 (views)", float(tv)); rep.result("val best model (views)", top)
 rep.result("val hit10 by model", {m.name: V.get(tab_v, m.name, "hit", 10) for m in models})
 

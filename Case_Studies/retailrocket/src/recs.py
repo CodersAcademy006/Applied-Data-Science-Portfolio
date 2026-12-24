@@ -157,7 +157,7 @@ class Popular(Rec):
     """Everyone gets the items with the most (weighted) events in the last `days` days before the cutoff; days=None means all time."""
     def __init__(self, days=None):
         self.days = days
-        self.name = "Most popular" if days is None else f"Popular last {days} days"
+        self.name = "Most popular" if days is None else f"Popular last {days} day{'s' if days != 1 else ''}"
 
     def fit(self, ctx):
         super().fit(ctx)
