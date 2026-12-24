@@ -152,7 +152,7 @@
  "accuracy_vs_time": {
   "n": 26,
   "file": "26_accuracy_vs_time.png",
-  "takeaway": "The fastest model is k nearest neighbours (2.0 s) with 68.5% accuracy. The most accurate is Extra trees (5.5 s) with 75.4%. Timings come from this machine and shift on others, but the order of magnitude holds.",
+  "takeaway": "The fastest model is k nearest neighbours (1.5 s) with 68.5% accuracy. The most accurate is Extra trees (5.0 s) with 75.4%. Timings come from this machine and shift on others, but the order of magnitude holds.",
   "section": "3. Model families"
  },
  "per_type_f1_by_model": {
@@ -170,7 +170,7 @@
  "feature_families": {
   "n": 29,
   "file": "29_feature_families.png",
-  "takeaway": "Best set: '+ road/fire sums and gaps' at 76.3% accuracy (+1.36 points, better in 3 of 3 folds). Water columns -1.78, road/fire +1.36, aspect -0.15. Fold-to-fold spread of the baseline is 1.97 points.",
+  "takeaway": "Best set: '+ road/fire sums and gaps' at 76.3% accuracy (+1.36 points, better in 3 of 3 folds). Water columns -1.73, road/fire +1.36, aspect -0.15. Fold-to-fold spread of the baseline is 1.97 points.",
   "section": "5. Feature work"
  },
  "drop_a_group": {

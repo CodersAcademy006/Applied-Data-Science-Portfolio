@@ -46,3 +46,6 @@ COVER_SAMPLE=1 python -m pytest -q tests
 python get_data.py                 # full file (11 MB download)
 ```
 Heavy sizes sit behind environment variables: `COVER_TUNE_ROWS` (default 25,000), `COVER_FIT_ROWS` (200,000), `COVER_BOOT` (200), `COVER_SHAP` (2,000).
+
+## Where this was last run
+Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.

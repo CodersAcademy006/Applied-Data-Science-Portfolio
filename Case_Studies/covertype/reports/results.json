@@ -15,7 +15,7 @@
  "accuracy always-biggest-type (%)": 48.79,
  "best model family (published columns)": "Extra trees",
  "feature set carried forward": "published 54 only",
- "gain of all made columns (points)": -0.819,
+ "gain of all made columns (points)": -1.088,
  "most costly group to remove": "Elevation",
  "accuracy after merging most confused pair (%)": 91.94,
  "class weights used": "balanced",
