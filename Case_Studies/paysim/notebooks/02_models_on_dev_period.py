@@ -25,7 +25,7 @@ from reportkit import Report, stage
 import data as D
 from features import add_model_cols, ALL, PRE, POST, NOBAL, READABLE, GROUPS, LADDER, feats
 from models import zoo, cv, fit, oof, score, topk, rule_table, FOLDS, BUDGET, SEED
-from util import pct, n_, pick, ratio
+from util import pct, n_, pick, ratio, wrap
 rep = Report("/tmp/paysim_smoke" if D.SMOKE else PROJ); SEC = "2. Models on the development period"
 BLUE, RED, GREY, GREEN = "#4c78a8", "#e45756", "#bab0ac", "#54a24b"; NJ = int(os.environ.get("N_JOBS", "1"))
 s = add_model_cols(D.load_sample()); dev, _sealed = D.split(s); del _sealed        # the exam rows are dropped here and never looked at
@@ -196,12 +196,12 @@ fig, ax = plt.subplots(figsize=(8, 3.8)); ax.errorbar(leaves, mp, yerr=[rl[k].pr
 ax.set_xlabel("number of leaves (rules)"); ax.set_ylabel("PR score"); ax.legend(); ax.set_title("How small can the rule list be?")
 rep.fig(fig, "rule_list_size_curve", f"A tree with {K} leaves reaches PR {rl[K].pr.mean():.3f}, which is {pct(rl[K].pr.mean() / max(max(mp), 1e-9), 0)} of the best small tree ({max(mp):.3f}). Boosted trees reach {bt_pr:.3f}, so the readable list gives up {bt_pr - rl[K].pr.mean():+.3f} PR to stay readable.", SEC)
 rep.result("rule list leaves", K)
-tree = clone(DecisionTreeClassifier(max_leaf_nodes=K, min_samples_leaf=20, random_state=SEED)).fit(dev[READABLE], dev.is_fraud); rt = rule_table(tree, dev, READABLE); rt["precision"] = rt.precision.round(3); rt["share_of_all_fraud"] = rt.share_of_all_fraud.round(3); rt["real_rows"] = rt.real_rows.round(0)
+tree = clone(DecisionTreeClassifier(max_leaf_nodes=K, min_samples_leaf=20, random_state=SEED)).fit(dev[READABLE], dev.is_fraud); rt = rule_table(tree, dev, READABLE); rt["precision"] = rt.precision.round(3); rt["share_of_all_fraud"] = rt.share_of_all_fraud.round(3); rt["real_rows"] = rt.real_rows.round(0).astype(int)
 print(rt.to_string(index=False))
 
 # %%
-fig, ax = plt.subplots(figsize=(12, .55 * len(rt) + 1)); ax.axis("off")
-tb = ax.table(cellText=rt.values, colLabels=["rule (if ... then alert score as shown)", "real rows hit", "share of those that are fraud", "share of all fraud inside"], loc="center", cellLoc="left", colWidths=[.58, .12, .15, .15]); tb.auto_set_font_size(False); tb.set_fontsize(8); tb.scale(1, 1.6)
+fig, ax = plt.subplots(figsize=(12, .8 * len(rt) + 1)); ax.axis("off")
+tb = ax.table(cellText=[[wrap(r_[0])] + list(r_[1:]) for r_ in rt.values], colLabels=["rule", "rows hit", "% fraud", "% of all fraud"], loc="center", cellLoc="left", colWidths=[.58, .12, .15, .15]); tb.auto_set_font_size(False); tb.set_fontsize(8); tb.scale(1, 2.6)
 top = rt.iloc[0]
 rep.fig(fig, "rule_list_table", f"The {K}-leaf rule list on the development period. The sharpest rule ('{top.rule}') covers {n_(top.real_rows)} real rows, of which {pct(top.precision, 0)} are fraud, and holds {pct(top.share_of_all_fraud, 0)} of all fraud. These are in-sample counts for reading; the exam gives honest ones.", SEC)
 
@@ -218,7 +218,8 @@ for (k, p_), c in zip(curves.items(), [BLUE, RED, GREEN, GREY]): ax.plot([x * 10
 ax.set_xscale("log"); ax.set_xlabel("share of real transactions reviewed (%)"); ax.set_ylabel("share of all fraud found"); ax.legend(fontsize=8); ax.set_title("Fraud found against review effort")
 r_pre = topk(oo.is_fraud, oo.p.values, oo.w)[0]; r_rule = topk(oo.is_fraud, oo_t.p.values + 1e-9 * np.random.default_rng(2).random(len(oo_t)), oo.w)[0]; r_amt = topk(oo.is_fraud, oo.amount.values, oo.w)[0]
 rep.fig(fig, "budget_curve", f"At a {BUDGET*100:.1f}% review budget the pre-event boosted model finds {pct(r_pre, 0)} of all fraud, the {K}-leaf rule list {pct(r_rule, 0)}, and 'bigger amount = riskier' {pct(r_amt, 0)}. Rule lists give few distinct scores, so ties are broken at random.", SEC)
-thr = float(np.quantile(np.repeat(oo.p.values, np.maximum(oo.w.values.astype(int), 1))[::7], 1 - BUDGET)) if len(oo) else .5   # score cut that spends the budget on real-scale traffic
+oo_tuned = oof(HGB(**TUNED), dev, PRE)         # the final model is the tuned one, so the alert line comes from ITS out-of-fold scores
+_o = np.argsort(-oo_tuned.p.values, kind="stable"); _cw = np.cumsum(oo_tuned.w.values[_o]); thr = float(oo_tuned.p.values[_o][min(np.searchsorted(_cw, BUDGET * _cw[-1]), len(_o) - 1)])   # score of the last row the review budget reaches, on real-scale weights
 
 # %% [markdown]
 # ## 11. Save what notebook 03 needs

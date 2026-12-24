@@ -13,3 +13,8 @@ def wilson(k, n, z=1.96):
     if n == 0: return (np.nan, np.nan)
     p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
     return ((c - h) / d, (c + h) / d)
+
+
+def wrap(s, n=60):
+    import textwrap
+    return "\n".join(textwrap.wrap(s, n, break_long_words=False))
