@@ -45,3 +45,6 @@ Limits: the view results use a sample of 20,000 shoppers from the exam window; r
 
 ## Data
 Retailrocket e-commerce dataset (Kaggle `retailrocket/ecommerce-dataset`, CC BY-NC-SA 4.0). Item categories come from the `categoryid` property in the item property files.
+
+## Where this was last run
+Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.

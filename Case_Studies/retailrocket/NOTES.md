@@ -29,11 +29,7 @@ Speed-up candidates: notebook 02 (cache fitted models between sweeps, fewer swee
 
 ## Figure review of the rerun
 Checked and fixed: 66 (exam scoreboard, names no longer cut), 63 (example recommendations, cells wrap), 58 (y label fits), "Popular last 1 day" wording in legends, 32 (hit rate labels), 57 (activity).
-Still broken in the saved PNGs, fixed in the code after the rerun and awaiting the next run:
-- 33 and 49 recall and MRR panels: x labels of the first three models ran into each other. Labels now wrap at 10 characters in a smaller font (`V.grouped_ci` and the MRR bars).
-- 34 and 61 coverage scatter: the log axis showed a "0" tick and the labels of the three best models overlapped. Ticks are now 0.1, 1, 10; the three best points get labels on different sides; the two panels are spaced further apart so model names stay out of the left panel.
-- Caption 57 missed a full stop before "The curve is not a straight climb"; fixed in the code.
-The saved captions.json and report still show the old wording for these until the rerun.
+Also fixed and checked in the second Kaggle rerun (code at 58cd880): 33 and 49 (model names under the bars wrap and no longer collide), 34 and 61 (no "0" tick on the log axis, the best points are labelled on different sides, model names stay out of the left panel) and the caption of 57. Every number in `results.json` is the same as the first rerun.
 
 ## Decisions made while building (with reasons)
 - Smoke sample = all rows of 1 in 18 shoppers (about 150,000 rows, real categories), so the whole 4.5 months is covered and a time split still works. Item categories are synthetic only in the 20,000-row table made by `get_data.py --sample`.

@@ -278,7 +278,7 @@
  "fit_time": {
   "n": 47,
   "file": "47_fit_time.png",
-  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (29.6 s in total) and the quickest 'Random items' (0.00 s). All fits together took 122 s on this machine.",
+  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (33.0 s in total) and the quickest 'Random items' (0.00 s). All fits together took 138 s on this machine.",
   "section": "12. Ablations"
  },
  "exam_hit_at_k": {
@@ -338,7 +338,7 @@
  "error_by_activity": {
   "n": 57,
   "file": "57_error_by_activity.png",
-  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.044 for the least active group (1 item) to 0.061 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise The curve is not a straight climb (the groups in between do not rise in order). The last group is small (n=33), so its range is wide.",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.044 for the least active group (1 item) to 0.061 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise. The curve is not a straight climb (the groups in between do not rise in order). The last group is small (n=33), so its range is wide.",
   "section": "16. Error analysis"
  },
  "error_by_item_popularity": {
