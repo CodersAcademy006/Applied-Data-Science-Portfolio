@@ -26,3 +26,14 @@ def test_environment_is_recorded(tmp_path):
     Report(tmp_path)
     env = json.loads((tmp_path / "reports" / "environment.json").read_text())
     assert env["where"] in ("kaggle", "local") and env["python"] and "numpy" in env["libraries"]
+
+def test_long_label_is_wrapped(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from reportkit import wrap_long_labels
+    fig, ax = plt.subplots(figsize=(3, 2))
+    ax.set_ylabel("a very long label that is much taller than this small plot")
+    ax.set_xlabel("short")
+    wrap_long_labels(fig)
+    assert "\n" in ax.get_ylabel() and "\n" not in ax.get_xlabel()
