@@ -1,7 +1,5 @@
 # Flights project: working notes
 
-Plain notes in the order I found things. The notebooks hold the evidence; this file is the short version. **TODO-after-run: fill every line below from `reports/results.json` after the Kaggle run.** Nothing here may carry a number that was not computed.
-
 Plain notes. The notebooks hold the evidence; every number here comes from `reports/results.json` or the executed notebooks.
 
 ## What the raw file looked like (notebook 00)
