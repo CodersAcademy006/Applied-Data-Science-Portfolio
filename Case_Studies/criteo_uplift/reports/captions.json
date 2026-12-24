@@ -38,7 +38,7 @@
  "file_order_check": {
   "n": 7,
   "file": "07_file_order_check.png",
-  "takeaway": "Across 20 blocks in file order the visit rate moves between 2.20% and 8.91% (143% of its mean). With 37,482 rows per block and about 4.7% visits, pure chance would move it by roughly 5%, so the order carries a strong trend. Treated share per block runs from 0% to 100% too, so the file is sorted in chunks. The sample and the dev/exam split are random, so models are not harmed, but no group may ever be cut by row position (see the tie rule in notebook 1).",
+  "takeaway": "Across 20 blocks in file order the visit rate moves between 2.20% and 8.91% (143% of its mean). With 37,482 rows per block and about 4.7% visits, pure chance would move it by roughly 5%, so the order carries a strong trend. Treated share per block runs from 0% to 100% too, so the file is sorted in chunks. The sample and the dev/exam split are random, so models see no trend from file order. No group may ever be cut by row position (see the tie rule in notebook 1).",
   "section": "0. What we have"
  },
  "treatment_share_by_feature_decile": {

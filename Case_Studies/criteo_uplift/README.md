@@ -20,7 +20,7 @@ No claim goes beyond the randomised assignment: statements describe groups of us
 The file is large (297 MB compressed), so `get_data.py` streams it and keeps a **fixed random sample of about 1.5 million rows** (seeded, so the same rows every run) and counts the whole file on the way for a sample-versus-file check. A fixed random shuffle splits the sample into a development half (notebooks 0 to 2) and a sealed exam half (notebook 3, opened once, marker file written).
 
 ## Results
-Numbers below come from the full Kaggle run (`reports/results.json`). Sample: 1,499,303 of 13,979,592 rows; 749,652 development users and 749,651 exam users.
+Numbers below come from the latest full Kaggle run (`reports/results.json`). Sample: 1,499,303 of 13,979,592 rows; 749,652 development users and 749,651 exam users.
 
 - **The experiment is balanced where it counts.** Largest standardised difference 0.044 (limit 0.1) and a boosted-tree model guesses treatment with AUC 0.507, a coin flip. Treated share is 85.0%.
 - **Average effect (development half).** Visit rate 4.85% treated against 3.79% control, a gap of +1.065 points (range +0.942 to +1.189). Conversion 0.302% against 0.189%, a gap of +0.113 points (range +0.085 to +0.142). The exam half gives +1.004 and +0.105 points. Only 3.6% of treated users were exposed, so these are assigned-group (intention-to-treat) effects.
@@ -30,8 +30,8 @@ Numbers below come from the full Kaggle run (`reports/results.json`). Sample: 1,
 - **Who is hurt.** Only 141 exam users (0.019%) get a negative predicted effect. Their measured effect is -2.66 points with a range from -14.27 to +8.95, which includes zero, so no harm is shown.
 - **Importance.** Permutation importance and SHAP agree only moderately (rank correlation 0.52): f6 and f2 matter most for permutation, f8 and f6 for SHAP.
 - **The effect differs a lot between users.** 11 of 12 features pass the Bonferroni line in the heterogeneity test (hypothesis H6 confirmed; only f11 does not), strongest f6. Across 48 feature-quartile segments the visit rate in control and the effect of the ad have rank correlation +0.79, so users who visit anyway also respond more. The widest quartile spread is 3.28 points on f0. The treated share is within 1.44 points of 85.0% in every feature decile, which is above what chance gives (about 0.13) but small; it matches the small balance gaps above.
-- **Tie handling.** Features with many repeated values are cut into groups with ties split at random (`qbin` in `src/uplift.py`), never by row position, because the file is stored in blocks with different treated shares. The first Kaggle run cut by row position and gave wrong group results (figures 8, 19, 20, 21, 59, 64 and H6); this run uses the fixed code and those figures are checked.
-- **Kaggle time.** Data 52 s, notebook 0 18 s, notebook 1 52 s, notebook 2 219 s, notebook 3 317 s, report 6 s, whole run 840 s including the smoke pass. Notebooks 2 and 3 are well above the 60 s target.
+- **Tie handling.** Features with many repeated values are cut into groups with ties split at random (`qbin` in `src/uplift.py`), never by row position, because the file is stored in blocks with different treated shares. The first Kaggle run cut by row position and gave wrong group results (figures 8, 19, 20, 21, 59, 64 and H6); the later runs use the fixed code, and those figures were opened and checked in the latest review.
+- **Kaggle time.** Data 39 s, notebook 0 13 s, notebook 1 36 s, notebook 2 173 s, notebook 3 220 s, report 4 s, whole run 619 s including the smoke pass. Notebooks 2 and 3 are well above the 60 s target.
 
 ## Files
 | Path | What |
