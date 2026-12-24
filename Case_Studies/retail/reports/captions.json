@@ -218,7 +218,7 @@
  "training_window": {
   "n": 37,
   "file": "37_training_window.png",
-  "takeaway": "Training on 'all earlier cutoffs' scores best at AUC 0.772; the spread between choices is 0.001. More history helps.",
+  "takeaway": "Training on 'all earlier cutoffs' scores best at AUC 0.772; the spread between choices is 0.002. More history helps.",
   "section": "8. Models and experiments"
  },
  "tuning_grid": {
@@ -296,13 +296,13 @@
  "shap_beeswarm": {
   "n": 50,
   "file": "50_shap_beeswarm.png",
-  "takeaway": "By average push on the prediction the top features are 'total spend' (0.251), 'number of orders' (0.102) and 'average order value' (0.093). Higher values of 'total spend' raise the chance of returning (rank correlation +0.99).",
+  "takeaway": "By average push on the prediction the top features are 'total spend' (0.242), 'number of orders' (0.101) and 'average order value' (0.093). Higher values of 'total spend' raise the chance of returning (rank correlation +0.98).",
   "section": "12. What the model learned"
  },
  "shap_dependence": {
   "n": 51,
   "file": "51_shap_dependence.png",
-  "takeaway": "For 'total spend', customers in the lowest 10% of values (at most 161) get an average push of -0.445 and those in the top 10% (at least 4,561) get +0.534. Wide vertical spread at one value means other features change the effect.",
+  "takeaway": "For 'total spend', customers in the lowest 10% of values (at most 161) get an average push of -0.440 and those in the top 10% (at least 4,561) get +0.478. Wide vertical spread at one value means other features change the effect.",
   "section": "12. What the model learned"
  },
  "partial_dependence": {

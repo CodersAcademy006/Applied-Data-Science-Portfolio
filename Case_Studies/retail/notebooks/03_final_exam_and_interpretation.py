@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Online Retail II, part 3: the final exam, the mistakes, and what the model learned
 #
-# Part 2 chose a model using only cutoffs up to 9 June 2011. Now I open the final exam: the cutoff of **9 September 2011**, with the answer window running to 8 December 2011. Nobody has looked at it so far, not in the exploring, not in the tuning.
+# Part 2 chose a model using only cutoffs up to 9 June 2011. Now I open the final exam: the cutoff of **9 September 2011**, with the answer window running to 8 December 2011. Nobody has looked at it so far, it was never used in the exploring or in the tuning.
 #
 # **Why one shot.** If I looked at the exam score, tweaked something and looked again, the exam would turn into one more practice set and the score would be optimistic. So the exam is computed once, in one cell, and every later cell reuses those same predictions.
 #

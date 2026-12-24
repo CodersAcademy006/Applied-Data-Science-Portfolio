@@ -61,7 +61,7 @@ hi, lo = cut_tab.came_back.idxmax(), cut_tab.came_back.idxmin()
 rep.fig(fig, "cutoff_overview", f"The pool grows from {cut_tab.customers.iloc[0]:,} to {cut_tab.customers.iloc[-1]:,} customers across the cutoffs. The share who buy again within 90 days ranges from {100*cut_tab.came_back.min():.0f}% (cutoff {lo.date()}) to {100*cut_tab.came_back.max():.0f}% (cutoff {hi.date()}), so a single date would mislead.", "6. Building the prediction table")
 
 # %% [markdown]
-# **Note 2.1.** The base rate moves from cutoff to cutoff. A model that is only "good in autumn" would look fine on some dates and poor on others. This is why every score below is shown per cutoff and not only as one average.
+# **Note 2.1.** The base rate moves from cutoff to cutoff. A model that is only "good in autumn" would look fine on some dates and poor on others. This is why every score below is shown for each cutoff, next to the average.
 #
 # ### What do the features look like, split by the answer?
 # **Why look:** if the feature distributions barely differ between returners and non-returners, no model can do much. If they differ a lot, I know where to expect the signal.
@@ -219,7 +219,7 @@ with stage("window", 900): win = {("last 2 cutoffs" if W == 2 else "last 4 cutof
 fig, ax = plt.subplots(figsize=(6.5, 3.8)); ax.bar(list(win), list(win.values()), color="#59a14f"); ax.set_ylim(min(win.values()) - .03, max(win.values()) + .03); ax.set_ylabel("mean AUC")
 for i, v in enumerate(win.values()): ax.text(i, v, f"{v:.3f}", ha="center", va="bottom")
 bw = max(win, key=win.get)
-rep.fig(fig, "training_window", f"Training on '{bw}' scores best at AUC {win[bw]:.3f}; the spread between choices is {max(win.values())-min(win.values()):.3f}. {'More history helps.' if bw == 'all earlier cutoffs' else 'Older history does not help here.'}", "8. Models and experiments")
+rep.fig(fig, "training_window", f"Training on '{bw}' scores best at AUC {win[bw]:.3f}; the spread between choices is {max(win.values())-min(win.values()):.3f}. {'The choices differ by less than 0.005 AUC, so the length of history makes no clear difference here.' if max(win.values()) - min(win.values()) < 0.005 else ('More history helps.' if bw == 'all earlier cutoffs' else 'Older history does not help here.')}", "8. Models and experiments")
 
 # %% [markdown]
 # ### Experiment C: tune the gradient boosting settings

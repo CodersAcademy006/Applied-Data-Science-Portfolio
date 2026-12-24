@@ -1,6 +1,6 @@
 # Online Retail II project: working notes
 
-Plain notes in the order I found things. The notebooks hold the evidence; this is the short version. All numbers come from the full run on Kaggle (`reports/results.json`).
+Plain notes in the order I found things. The notebooks hold the evidence; this is the short version. All numbers come from the full-data run on the Mac (`reports/results.json`).
 
 ## What the raw file looked like (notebook 00)
 - 1,067,371 rows in two sheets. Both sheets contain 1 to 9 Dec 2010: 1,088 invoice numbers (45,046 rows) appear twice.
@@ -62,5 +62,9 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 - The CLV formula lost to the naive rule, and my recalibration made calibration worse. I kept both results and the simpler choices.
 - The headline gain over a "most orders" rule is statistically real and small in business terms.
 
-## Figure layout fixes
-- Code fixed, awaiting Kaggle rerun. Fixed in the notebook sources: the empty negative half on the SHAP dependence axes (figure 51), partial dependence curves squeezed into a sliver by far-out customers (figure 52), long rule names sitting on the left panel and a legend over the lines in figure 33, value labels sitting on error whiskers (figures 32 and 40), overlapping tick numbers in figure 17.
+## Run times (full data, Mac)
+Seconds per notebook, read from the write times of the executed notebooks: 00 not separable (it includes the one-off data load), 01 = 23, 02 = 225, 03 = 15. Notebook 02 is the speed-up candidate against the 60 second target (16 monthly cutoffs, several model families, a 16-setting tuning grid and the learning curve).
+
+## Figure problems
+- The six figures that had layout problems (17, 32, 33, 40, 51, 52) now read cleanly. Figure 17 keeps its long tail on purpose (it shows why part 1 takes logs).
+- Figure 37 (`training_window`): the saved caption says "More history helps" although the three choices differ by only 0.002 AUC, far below the fold-to-fold spread. The notebook now says there is no clear difference when the gap is under 0.005. Code fixed, awaiting rerun; until then the saved caption for figure 37 still carries the old sentence.
