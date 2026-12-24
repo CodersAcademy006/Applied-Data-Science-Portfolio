@@ -23,6 +23,18 @@ def environment():
     return {"where": "kaggle" if Path("/kaggle").exists() else "local", "python": platform.python_version(),
             "platform": platform.platform(), "libraries": libs}
 
+def wrap_long_labels(fig):
+    """Break axis labels that are longer than their axis onto two lines, so they are not cut at the picture edge."""
+    import textwrap
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        box = ax.get_window_extent(r)
+        for lab, room, side in ((ax.xaxis.label, box.width, "width"), (ax.yaxis.label, box.height, "height")):
+            t = lab.get_text()
+            if t and "\n" not in t and getattr(lab.get_window_extent(r), side) > room:
+                lab.set_text(textwrap.fill(t, max(12, len(t) // 2 + 4)))
+
 
 class Report:
     def __init__(self, project_dir, seed=42):
@@ -41,6 +53,7 @@ class Report:
         else:
             n = len(self.caps) + 1
         path = self.dir / "figures" / f"{n:02d}_{name}.png"
+        wrap_long_labels(fig)
         fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
         self.caps[name] = {"n": n, "file": path.name, "takeaway": takeaway, "section": section}
         self.cap_f.write_text(json.dumps(self.caps, indent=1))
