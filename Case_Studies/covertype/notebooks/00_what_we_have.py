@@ -85,7 +85,7 @@ first, rest = raw[raw.row < 15120], raw[raw.row >= 15120]
 sh_first = first.Cover_Type.value_counts(normalize=True).max() * 100
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8), gridspec_kw={"width_ratios": [1.4, 1]})
 mix.plot.bar(stacked=True, ax=ax[0], color=COLORS, width=.9, legend=False); ax[0].set_xlabel("position in the file (tenths)"); ax[0].set_ylabel("% of cells"); ax[0].set_title("Class mix along the file")
-ax[0].legend(CLASSES, fontsize=7, bbox_to_anchor=(1.0, 1.0))
+ax[0].legend(CLASSES, fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22), frameon=False)  # below the panel, so it cannot cover the right panel
 pd.DataFrame({"first 15,120 rows": first.Cover_Type.value_counts(normalize=True).sort_index() * 100, "the rest": rest.Cover_Type.value_counts(normalize=True).sort_index() * 100}).set_axis(CLASSES).plot.bar(ax=ax[1], width=.8)
 ax[1].set_ylabel("% of cells"); plt.setp(ax[1].get_xticklabels(), rotation=45, ha="right", fontsize=8); ax[1].set_title("Head of the file vs the rest")
 spread = mix.max() - mix.min()

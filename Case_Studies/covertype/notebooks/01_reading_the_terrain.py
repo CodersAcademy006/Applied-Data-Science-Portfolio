@@ -69,7 +69,7 @@ single = pd.Series(single).sort_values()
 base = d.y.value_counts(normalize=True).max() * 100
 fig, ax = plt.subplots(figsize=(8, 4.2))
 ax.barh([short(c) for c in single.index], single.values, color=["#f58518" if c == single.index[-1] else "#4c78a8" for c in single.index])
-ax.axvline(base, ls="--", c="k", lw=1, label=f"always the biggest type: {base:.1f}%"); ax.set_xlabel("accuracy of a tree that sees only this column (%)"); ax.legend(loc="lower right", frameon=False)
+ax.axvline(base, ls="--", c="k", lw=1, label=f"always the biggest type: {base:.1f}%"); ax.set_xlabel("accuracy of a tree that sees only this column (%)"); ax.set_xlim(0, max(single.max(), base) * 1.12); ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False)
 best = single.index[-1]
 rep.fig(fig, "single_column_power", f"Alone, '{short(best)}' reaches {single.iloc[-1]:.1f}% on unseen blocks, then '{short(single.index[-2])}' at {single.iloc[-2]:.1f}%. The always-biggest-type rule gets {base:.1f}%. {int((single > base + 1).sum())} of {len(single)} columns beat it by more than a point.", "1. Which columns know the most")
 vd("H1", "Elevation is the strongest single column.", best == "Elevation", f"The strongest single column is {short(best)} ({single.iloc[-1]:.1f}%). Elevation scores {single['Elevation']:.1f}%.")
@@ -126,7 +126,7 @@ vd("H4", "Krummholz has the highest median elevation.", order[-1] == 6, f"The hi
 fig, axs = plt.subplots(2, 4, figsize=(13, 6.4), subplot_kw={"projection": "polar"})
 for k, a_ in enumerate(axs.ravel()[:7]):
     h, e = np.histogram(np.deg2rad(d.Aspect[d.y == k]), 24, range=(0, 2 * np.pi), density=True)
-    a_.bar(e[:-1], h, width=2 * np.pi / 24, color=COLORS[k], align="edge"); a_.set_theta_zero_location("N"); a_.set_theta_direction(-1); a_.set_yticklabels([]); a_.set_title(CLASSES[k], fontsize=9)
+    a_.bar(e[:-1], h, width=2 * np.pi / 24, color=COLORS[k], align="edge"); a_.set_theta_zero_location("N"); a_.set_theta_direction(-1); a_.set_yticklabels([]); a_.tick_params(axis="x", labelsize=6, pad=-2); a_.set_title(CLASSES[k], fontsize=9, pad=12)
 axs.ravel()[7].axis("off")
 south = lambda k: ((d.Aspect[d.y == k] >= 135) & (d.Aspect[d.y == k] <= 225)).mean() * 100
 sp = [south(k) for k in range(7)]
@@ -187,7 +187,7 @@ rep.fig(fig, "elevation_vs_distances", f"Colour bands run along the elevation ax
 g = d.groupby("soil").y.agg(n="size", top=lambda v: v.value_counts(normalize=True).max() * 100, who=lambda v: v.value_counts().idxmax())
 big = g[g.n >= 200].sort_values("top", ascending=False)
 sx = pd.crosstab(d.soil, d.y, normalize="index").loc[big.index[:25]] * 100
-fig, ax = plt.subplots(figsize=(8, 7)); sns.heatmap(sx.set_axis(CLASSES, axis=1), annot=True, fmt=".0f", cmap="YlOrRd", ax=ax, annot_kws={"size": 7}, cbar=False); ax.set_ylabel("soil type number (purest first)"); plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
+fig, ax = plt.subplots(figsize=(8, 7)); sns.heatmap(sx.set_axis(CLASSES, axis=1), annot=True, fmt=".0f", cmap="YlOrRd", ax=ax, annot_kws={"size": 7}, cbar=False); ax.set_ylabel("soil type number (purest first)"); plt.setp(ax.get_yticklabels(), rotation=0); plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
 npure = int((big.top >= 80).sum())
 rep.fig(fig, "soil_purity", f"Among the {len(big)} soil types with at least 200 cells, {npure} of them are 80% or more one tree type. The purest, soil {int(big.index[0])}, is {big.top.iloc[0]:.0f}% {CLASSES[int(big.who.iloc[0])]}. Soil is a strong hint where it is pure and silent where it is mixed.", "5. Soil")
 vd("H8", "At least five big soil types are 80% or more one tree type.", npure >= 5, f"{npure} soil types pass.")
@@ -226,7 +226,7 @@ dec = pd.qcut(dist[:, 1], 10, labels=False, duplicates="drop")
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 4))
 ax[0].bar(["any look-alike", "look-alike from\nanother block"], [same_any.mean() * 100, same_other.mean() * 100], color=["#e45756", "#4c78a8"]); ax[0].set_ylabel("% with the same tree type"); ax[0].set_ylim(0, 100)
 for i, v in enumerate([same_any.mean() * 100, same_other.mean() * 100]): ax[0].text(i, v + 1, f"{v:.1f}%", ha="center")
-ax[1].plot(range(len(np.unique(dec))), [same_any[dec == q].mean() * 100 for q in np.unique(dec)], marker="o"); ax[1].set_xlabel("how far away the look-alike is (0 = closest tenth, 9 = farthest tenth)"); ax[1].set_ylabel("% same tree type")
+ax[1].plot(range(len(np.unique(dec))), [same_any[dec == q].mean() * 100 for q in np.unique(dec)], marker="o"); ax[1].set_xlabel("how far away the look-alike is\n(0 = closest tenth, 9 = farthest tenth)"); ax[1].set_ylabel("% same tree type")
 rep.fig(fig, "neighbour_copying", f"The closest look-alike has the same tree type {same_any.mean()*100:.1f}% of the time. Forbidding look-alikes from the same block gives {same_other.mean()*100:.1f}%. In the closest tenth of look-alikes the match is {same_any[dec == 0].mean()*100:.1f}%, in the farthest tenth {same_any[dec == dec.max()].mean()*100:.1f}%.", "7. Neighbours copy each other")
 vd("H10", "The nearest look-alike matches at least 80% of the time, and clearly less once same-block look-alikes are removed.", bool(same_any.mean() >= .8 and same_other.mean() < same_any.mean() - .03), f"Any look-alike {same_any.mean()*100:.1f}%; other-block look-alike {same_other.mean()*100:.1f}%.")
 rep.result("nearest look-alike same type (%)", round(float(same_any.mean() * 100), 2)); rep.result("look-alike from another block same type (%)", round(float(same_other.mean() * 100), 2))

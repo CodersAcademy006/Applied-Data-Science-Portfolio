@@ -71,11 +71,13 @@ ex_scores.round(3)
 
 # %%
 cvres = {k: rep.res.get(k) for k in ["block-fold accuracy, tuned (%)", "block-fold macro F1, tuned (%)", "accuracy elevation-only rule (%)", "accuracy always-biggest-type (%)"]}
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.2))
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.2), sharey=True)  # shared names, so value labels cannot run into the right panel
 order_e = list(ex_scores.sort_values("accuracy").index)
 for j, c in enumerate(["accuracy", "macro_f1"]):
     ax[j].barh(order_e, ex_scores.loc[order_e, c] * 100, color=["#f58518" if n == "Final LightGBM" else "#9aa5b1" for n in order_e]); ax[j].set_xlabel(f"{'accuracy' if c == 'accuracy' else 'macro F1'} on the exam (%)")
     for i, n in enumerate(order_e): ax[j].text(ex_scores.loc[n, c] * 100 + .5, i, f"{ex_scores.loc[n, c]*100:.1f}", va="center", fontsize=8)
+    ax[j].set_xlim(0, ex_scores[c].max() * 100 * 1.15)
+fig.tight_layout(w_pad=2)
 ae, fe_ = ex_scores.loc["Final LightGBM", "accuracy"] * 100, ex_scores.loc["Final LightGBM", "macro_f1"] * 100
 rival_best = ex_scores.drop("Final LightGBM").accuracy.idxmax()
 rep.fig(fig, "exam_scoreboard", f"On the exam the final model gets {ae:.1f}% accuracy and {fe_:.1f}% macro F1. The best rival is {rival_best} at {ex_scores.loc[rival_best,'accuracy']*100:.1f}%. The elevation-only rule gets {ex_scores.loc['Elevation-only rule','accuracy']*100:.1f}% and always-the-biggest-type {ex_scores.loc['Always the biggest type','accuracy']*100:.1f}%.", "10. Final exam: how good is it")
@@ -111,7 +113,8 @@ dif = {n: boot["Final LightGBM"] - boot[n] for n in riv}
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 for j, nm in enumerate(["accuracy", "macro F1"]):
     m_ = [dif[n][:, j].mean() for n in riv]; l_ = [np.percentile(dif[n][:, j], 2.5) for n in riv]; h_ = [np.percentile(dif[n][:, j], 97.5) for n in riv]
-    ax[j].errorbar(m_, range(len(riv)), xerr=[np.array(m_) - l_, np.array(h_) - m_], fmt="o", capsize=4, color="#f58518"); ax[j].axvline(0, c="k", lw=1); ax[j].set_yticks(range(len(riv))); ax[j].set_yticklabels(riv); ax[j].set_xlabel(f"final model minus rival, {nm} (points)"); ax[j].invert_yaxis()
+    ax[j].errorbar(m_, range(len(riv)), xerr=[np.array(m_) - l_, np.array(h_) - m_], fmt="o", capsize=4, color="#f58518"); ax[j].axvline(0, c="k", lw=1); ax[j].set_yticks(range(len(riv))); ax[j].set_yticklabels(riv); ax[j].set_xlabel(f"final model minus rival, {nm} (points)"); ax[j].invert_yaxis(); ax[j].set_xlim(min(ax[j].get_xlim()[0], 0) - 1, ax[j].get_xlim()[1] + 3)
+    if j == 1: ax[j].set_yticklabels([])  # same order as the left panel
 cl = [n for n in riv if np.percentile(dif[n][:, 0], 2.5) > 0]
 rep.fig(fig, "paired_differences", f"The final model beats {len(cl)} of {len(riv)} rivals clearly on accuracy (the whole 95% range above zero): {', '.join(cl) or 'none'}. Against {riv[int(np.argmin([dif[n][:,0].mean() for n in riv]))]}, the closest rival, the average gap is {min(dif[n][:,0].mean() for n in riv):+.1f} points.", "10. Final exam: how good is it")
 
@@ -120,7 +123,7 @@ cvA, cvF = cvres["block-fold accuracy, tuned (%)"], cvres["block-fold macro F1, 
 assert cvA is not None, "run notebook 02 first"
 fig, ax = plt.subplots(figsize=(7, 4)); xx = np.arange(2)
 ax.bar(xx - .2, [cvA or 0, cvF or 0], .4, label="notebook 02: block folds on development cells", color="#4c78a8"); ax.bar(xx + .2, [ae, fe_], .4, yerr=[[ae - lo[0], fe_ - lo[1]], [hi[0] - ae, hi[1] - fe_]], capsize=4, label="exam on unseen blocks", color="#f58518")
-ax.set_xticks(xx); ax.set_xticklabels(["accuracy", "macro F1"]); ax.set_ylabel("%"); ax.legend(fontsize=8, loc="lower right")
+ax.set_xticks(xx); ax.set_xticklabels(["accuracy", "macro F1"]); ax.set_ylabel("%"); ax.set_ylim(0, 110); ax.legend(fontsize=8, loc="upper center", ncol=1)
 ratio = len(fit_idx) / max(int(rep.res.get("tuning sample size", len(fit_idx))), 1)
 rep.fig(fig, "cv_vs_exam", f"Block-fold estimate from notebook 02: accuracy {cvA}% and macro F1 {cvF}%. The exam gives {ae:.1f}% and {fe_:.1f}%. The final model trained on {ratio:.1f} times as many cells as the tuning folds, which tends to lift the score, while the exam areas can be harder or easier than average, which moves it either way.", "10. Final exam: how good is it")
 
@@ -129,7 +132,7 @@ rep.fig(fig, "cv_vs_exam", f"Block-fold estimate from notebook 02: accuracy {cvA
 
 # %%
 cmc, cmn = confusion(ye, pred), confusion(ye, pred, normalize=True)
-fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Share of each true type given each answer"); heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
+fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Share of each true type given each answer"); heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[1].set_yticks([]); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
 off = cmc.copy(); np.fill_diagonal(off, 0); pairs = pd.Series({(i, j): off[i, j] + off[j, i] for i in range(7) for j in range(i + 1, 7)}).sort_values(ascending=False); nerr = int(off.sum())
 rec = np.diag(cmn)
 rep.fig(fig, "exam_confusion", f"{nerr:,} of {len(ye):,} exam cells are wrong. The biggest confusion pair is {CLASSES[pairs.index[0][0]]} with {CLASSES[pairs.index[0][1]]} ({pairs.iloc[0]/nerr*100:.0f}% of mistakes), then {CLASSES[pairs.index[1][0]]} with {CLASSES[pairs.index[1][1]]} ({pairs.iloc[1]/nerr*100:.0f}%). Recall runs from {rec.min()*100:.0f}% ({CLASSES[int(rec.argmin())]}) to {rec.max()*100:.0f}% ({CLASSES[int(rec.argmax())]}).", "11. Mistakes and per-type views")
@@ -295,7 +298,9 @@ rep.fig(fig, "shap_dependence_elevation", f"Elevation pushes {CLASSES[0]} up for
 perm_rank = pi["drop"].rank(); shap_rank = glob.rank(); common = [c for c in feats if c in pi.index and c in glob.index]
 rho = pd.Series(perm_rank[common]).corr(pd.Series(shap_rank[common]), method="spearman")
 fig, ax = plt.subplots(figsize=(6.4, 5.4)); ax.scatter(shap_rank[common], perm_rank[common], s=22, c="#4c78a8")
-for c in glob.tail(5).index: ax.annotate(c.replace("Horizontal_Distance_To_", "H_").replace("Vertical_Distance_To_", "V_"), (shap_rank[c], perm_rank[c]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+# the five strongest columns sit on top of each other, so their names are stacked in a column to the right with thin lines
+for i_, c in enumerate(glob.tail(5).sort_values(ascending=False).index): ax.annotate(c.replace("Horizontal_Distance_To_", "H_").replace("Vertical_Distance_To_", "V_"), (shap_rank[c], perm_rank[c]), fontsize=7, xytext=(18, 6 - 12 * i_), textcoords="offset points", ha="left", arrowprops=dict(arrowstyle="-", lw=.5, color="#888"))
+ax.set_xlim(right=float(shap_rank[common].max()) + 20); ax.set_ylim(top=float(perm_rank[common].max()) + 5)
 ax.set_xlabel("rank by SHAP (high = strong)"); ax.set_ylabel("rank by permutation importance (high = strong)")
 t5s, t5p = set(glob.tail(5).index), set(pi.tail(5).index)
 rep.fig(fig, "two_methods_agree", f"The two methods have rank correlation {rho:.2f} across {len(common)} columns. Their top-5 lists share {len(t5s & t5p)} columns ({', '.join(sorted(t5s & t5p)) or 'none'}). A column can rank high in SHAP and low here when it has a repeating twin.", "15. What the model leans on")
@@ -315,7 +320,7 @@ for i, g in enumerate(grid):
     curves[i] = fm.predict_proba(Z[feats]).mean(0)
 fig, ax = plt.subplots(figsize=(9.5, 4.4))
 for k in range(7): ax.plot(grid, curves[:, k] * 100, color=COLORS[k], label=CLASSES[k], lw=2)
-ax.set_xlabel("elevation set to this value for every cell (m)"); ax.set_ylabel("average chance given (%)"); ax.legend(fontsize=7, ncol=2)
+ax.set_xlabel("elevation set to this value for every cell (m)"); ax.set_ylabel("average chance given (%)"); ax.legend(fontsize=7, ncol=1, loc="center left", bbox_to_anchor=(1.01, .5), frameon=False)
 dom = [CLASSES[int(curves[i].argmax())] for i in (0, len(grid) // 2, -1)]
 rep.fig(fig, "pdp_elevation", f"Moving elevation from {grid[0]:,.0f} to {grid[-1]:,.0f} m changes the top answer from {dom[0]} through {dom[1]} to {dom[2]}. At the middle value the strongest type gets {curves[len(grid)//2].max()*100:.0f}% of the average chance. Derived columns that include elevation are moved with it.", "16. Partial dependence")
 

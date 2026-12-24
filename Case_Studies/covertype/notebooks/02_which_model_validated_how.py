@@ -79,8 +79,8 @@ names = ["Random forest", "k nearest neighbours", "LightGBM"]; w = .38
 for j, (way, col) in enumerate([("random split", "#e45756"), ("block split", "#4c78a8")]):
     v = [tab.loc[(n, way), "acc"] for n in names]; e = [tab.loc[(n, way), "sd"] for n in names]
     b = ax.bar(np.arange(3) + (j - .5) * w, v, w, yerr=e, capsize=4, color=col, label=way)
-    for x_, y_ in zip(np.arange(3) + (j - .5) * w, v): ax.text(x_, y_ + 1.2, f"{y_:.1f}", ha="center", fontsize=8)
-ax.set_xticks(range(3)); ax.set_xticklabels(names); ax.set_ylim(40, 100); ax.set_ylabel("accuracy (%)"); ax.legend(loc="lower right")
+    for x_, y_ in zip(np.arange(3) + (j - .5) * w, v): ax.text(x_, y_ + 1.2 + 4.5 * (j == 1), f"{y_:.1f}", ha="center", fontsize=8)  # block-split bars carry tall error whiskers, so lift their label above them
+ax.set_xticks(range(3)); ax.set_xticklabels(names); ax.set_ylim(40, 105); ax.set_ylabel("accuracy (%)"); ax.legend(loc="upper center", ncol=2)
 gap = {n: tab.loc[(n, "random split"), "acc"] - tab.loc[(n, "block split"), "acc"] for n in names}
 rep.fig(fig, "random_vs_block_split", f"The same random forest scores {tab.loc[('Random forest','random split'),'acc']:.1f}% with a random split and {tab.loc[('Random forest','block split'),'acc']:.1f}% on unseen blocks, a gap of {gap['Random forest']:+.1f} points. For kNN the gap is {gap['k nearest neighbours']:+.1f} and for LightGBM {gap['LightGBM']:+.1f}. Error bars show the spread over the three folds.", "1. Honest validation")
 vd("G1", "A random split scores at least 2 points higher than a block split for the random forest.", gap["Random forest"] >= 2, f"The gap is {gap['Random forest']:+.1f} points.")
@@ -126,6 +126,7 @@ order_m = list(mt.index)
 for j, (c, lab) in enumerate([("accuracy", "accuracy (%)"), ("macro_f1", "macro F1 (%)")]):
     ax[j].barh(order_m, [tabs[n][c].mean() * 100 for n in order_m], xerr=[tabs[n][c].std() * 100 for n in order_m], color=["#4c78a8" if "forest" in n or "trees" in n or "gradient" in n.lower() or "LightGBM" in n else "#9aa5b1" for n in order_m], capsize=3)
     ax[j].set_xlabel(lab); ax[j].invert_yaxis(); ax[j].set_xlim(left=max(0, min(tabs[n][c].mean() for n in order_m) * 100 - 15))
+    if j == 1: ax[j].set_yticklabels([])  # same order as the left panel; its names ran into the left bars
     for i, n in enumerate(order_m): ax[j].text(tabs[n][c].mean() * 100 + tabs[n][c].std() * 100 + .3, i, f"{tabs[n][c].mean()*100:.1f}", va="center", fontsize=8)
 rep.fig(fig, "model_comparison", f"On unseen blocks the order by accuracy is {', '.join(f'{n} {mt.accuracy[n]*100:.1f}' for n in order_m)}. Whiskers are the spread over three folds, so gaps smaller than the whisker length are not clear wins.", "3. Model families")
 bestm = order_m[0]
@@ -137,7 +138,7 @@ rep.result("best model family (published columns)", bestm)
 # %%
 fig, ax = plt.subplots(figsize=(7.5, 4.3))
 for n in order_m: ax.scatter(secs[n], mt.loc[n, "accuracy"] * 100, s=90, label=n)
-ax.set_xscale("log"); ax.set_xlabel("seconds to fit and predict all 3 folds (log scale)"); ax.set_ylabel("accuracy (%)"); ax.legend(fontsize=7, loc="lower right")
+ax.set_xscale("log"); ax.set_xlabel("seconds to fit and predict all 3 folds (log scale)"); ax.set_ylabel("accuracy (%)"); ax.legend(fontsize=7, loc="center left", bbox_to_anchor=(1.01, .5), frameon=False)
 fast = min(order_m, key=lambda n: secs[n])
 rep.fig(fig, "accuracy_vs_time", f"The fastest model is {fast} ({secs[fast]:.1f} s) with {mt.loc[fast,'accuracy']*100:.1f}% accuracy. The most accurate is {bestm} ({secs[bestm]:.1f} s) with {mt.loc[bestm,'accuracy']*100:.1f}%. Timings come from this machine and shift on others, but the order of magnitude holds.", "3. Model families")
 
@@ -178,7 +179,7 @@ ft = pd.DataFrame({n: {"accuracy": t.accuracy.mean() * 100, "macro F1": t.macro_
                       "gain vs 54 (points)": (t.accuracy - base_t.accuracy).mean() * 100, "folds better": int(((t.accuracy - base_t.accuracy) > 0).sum())} for n, t in fe.items()}).T
 fig, ax = plt.subplots(figsize=(9, 4)); ax.barh(ft.index, ft["gain vs 54 (points)"], color=["#54a24b" if v > 0 else "#e45756" for v in ft["gain vs 54 (points)"]])
 for i, (v, k) in enumerate(zip(ft["gain vs 54 (points)"], ft["folds better"])): ax.text(v + (.03 if v >= 0 else -.03), i, f"{v:+.2f}  ({int(k)}/3 folds)", va="center", ha="left" if v >= 0 else "right", fontsize=8)
-ax.axvline(0, c="k", lw=1); ax.invert_yaxis(); ax.set_xlabel("accuracy change versus the 54 published columns (points)")
+ax.axvline(0, c="k", lw=1); ax.invert_yaxis(); ax.set_xlabel("accuracy change versus the 54 published columns (points)"); ax.set_xlim(ax.get_xlim()[0] - 1.2, ax.get_xlim()[1] + 1.2)  # room so the value labels clear the names
 bestset = ft["accuracy"].idxmax()
 rep.fig(fig, "feature_families", f"Best set: '{bestset}' at {ft.loc[bestset,'accuracy']:.1f}% accuracy ({ft.loc[bestset,'gain vs 54 (points)']:+.2f} points, better in {int(ft.loc[bestset,'folds better'])} of 3 folds). Water columns {ft.loc['+ water columns','gain vs 54 (points)']:+.2f}, road/fire {ft.loc['+ road/fire sums and gaps','gain vs 54 (points)']:+.2f}, aspect {ft.loc['+ aspect sin/cos','gain vs 54 (points)']:+.2f}. Fold-to-fold spread of the baseline is {ft.loc['published 54 only','sd']:.2f} points.", "5. Feature work")
 vd("G3", "The water columns lift accuracy by at least 0.3 points.", ft.loc["+ water columns", "gain vs 54 (points)"] >= .3, f"Gain {ft.loc['+ water columns','gain vs 54 (points)']:+.2f} points, better in {int(ft.loc['+ water columns','folds better'])} of 3 folds.")
@@ -207,7 +208,7 @@ P, tb, _ = oof_run(lgb(), Xt, yt, cv, feats_final)
 pred = P.argmax(1)
 cmn = confusion(yt, pred, normalize=True); cmc = confusion(yt, pred)
 fig, ax = plt.subplots(1, 2, figsize=(14, 5.2)); heat(ax[0], cmn, CLASSES, ".2f", vmax=1); ax[0].set_title("Share of each true type given each answer (rows add to 1)")
-heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
+heat(ax[1], cmc, CLASSES, ".0f", "Greens"); ax[1].set_title("Counts"); ax[1].set_yticks([]); ax[0].set_ylabel("true type"); ax[0].set_xlabel("model's answer")
 off = cmc.copy(); np.fill_diagonal(off, 0); pairs = pd.Series({(i, j): off[i, j] + off[j, i] for i in range(7) for j in range(i + 1, 7)}).sort_values(ascending=False)
 err = int(off.sum())
 rep.fig(fig, "cv_confusion", f"Accuracy {accuracy_score(yt, pred)*100:.1f}%. The most confused pair is {CLASSES[pairs.index[0][0]]} with {CLASSES[pairs.index[0][1]]}: {int(pairs.iloc[0]):,} of {err:,} mistakes ({pairs.iloc[0]/err*100:.0f}%). The next is {CLASSES[pairs.index[1][0]]} with {CLASSES[pairs.index[1][1]]} ({pairs.iloc[1]/err*100:.0f}%). Low-recall type: {CLASSES[int(np.diag(cmn).argmin())]} at {np.diag(cmn).min()*100:.0f}%.", "6. Look-alike types and class merging")
@@ -314,7 +315,7 @@ Pf, tf, _ = oof_run(final, Xt, yt, cv, feats_final)
 auc = [roc_auc_score(yt == k, Pf[:, k]) for k in range(7)]; ap = [average_precision_score(yt == k, Pf[:, k]) for k in range(7)]
 sz = np.bincount(yt, minlength=7) / len(yt) * 100
 fig, ax = plt.subplots(1, 2, figsize=(12.5, 4))
-xx = np.arange(7); ax[0].bar(xx - .2, auc, .4, label="AUC", color="#4c78a8"); ax[0].bar(xx + .2, ap, .4, label="average precision", color="#54a24b"); ax[0].set_xticks(xx); ax[0].set_xticklabels(CLASSES, rotation=25, ha="right", fontsize=8); ax[0].set_ylim(0, 1.05); ax[0].legend(fontsize=8, loc="lower left")
+xx = np.arange(7); ax[0].bar(xx - .2, auc, .4, label="AUC", color="#4c78a8"); ax[0].bar(xx + .2, ap, .4, label="average precision", color="#54a24b"); ax[0].set_xticks(xx); ax[0].set_xticklabels(CLASSES, rotation=25, ha="right", fontsize=8); ax[0].set_ylim(0, 1.2); ax[0].legend(fontsize=8, loc="upper center", ncol=2)
 f1k = f1_score(yt, Pf.argmax(1), average=None, labels=range(7)); ax[1].scatter(sz, f1k * 100, s=80, c=COLORS)
 for k in range(7): ax[1].annotate(CLASSES[k], (sz[k], f1k[k] * 100), fontsize=7, xytext=(4, 4), textcoords="offset points")
 ax[1].set_xscale("log"); ax[1].set_xlabel("type's share of cells (%, log scale)"); ax[1].set_ylabel("F1 (%)")
