@@ -1,0 +1,482 @@
+{
+ "raw_rows": {
+  "n": 1,
+  "file": "01_raw_rows.png",
+  "takeaway": "Ten raw rows, five per label. The file has 5,574 rows and two columns. Read them before trusting any chart: the label alone does not tell you what a message looks like.",
+  "section": "0. What we have"
+ },
+ "class_balance": {
+  "n": 2,
+  "file": "02_class_balance.png",
+  "takeaway": "13.4% of the 5,574 messages are spam, so 'let everything through' is already 86.6% accurate. Accuracy alone says nothing here; the two mistake types have to be counted apart.",
+  "section": "0. What we have"
+ },
+ "sources": {
+  "n": 3,
+  "file": "03_sources.png",
+  "takeaway": "69.9% of the real messages come from one Singapore student corpus, while most spam comes from a UK forum. A model may pick up that dialect gap, so notebook 2 tests how much it leans on slang.",
+  "section": "0. What we have"
+ },
+ "length_hist": {
+  "n": 4,
+  "file": "04_length_hist.png",
+  "takeaway": "Median length is 149 characters for spam and 52 for real messages. The spam histogram peaks in the 150 to 160 character bin; a single text holds at most 160 characters.",
+  "section": "0. What we have"
+ },
+ "length_ecdf": {
+  "n": 5,
+  "file": "05_length_ecdf.png",
+  "takeaway": "36.0% of real messages and 1.2% of spam are 40 characters or shorter. Short texts are where the two classes overlap, which is where a filter will find it hardest.",
+  "section": "0. What we have"
+ },
+ "words_box": {
+  "n": 6,
+  "file": "06_words_box.png",
+  "takeaway": "Median words per message: spam 25, real 11. The lowest quarter of spam starts at 22 words, and the top quarter of real messages starts at 19, so the middle halves do not overlap.",
+  "section": "0. What we have"
+ },
+ "encoding_oddities": {
+  "n": 7,
+  "file": "07_encoding_oddities.png",
+  "takeaway": "A '?' sits in front of a number in 5 spam rows and 0 real rows, while a true pound sign appears in 253 spam rows. That is 5 damaged rows in total, so the damage is small; the models still read '?' before a number as a money sign.",
+  "section": "0. What we have"
+ },
+ "exact_repeats": {
+  "n": 8,
+  "file": "08_exact_repeats.png",
+  "takeaway": "403 rows are exact repeats of an earlier row (309 real, 94 spam), and 0 repeated texts carry both labels. I keep the first copy of each text. The median repeated text is 50 characters long for real messages and 154 for spam.",
+  "section": "0. What we have"
+ },
+ "repeat_sizes": {
+  "n": 9,
+  "file": "09_repeat_sizes.png",
+  "takeaway": "Most repeated texts appear twice; the most repeated one appears 30 times. The long tail is the reason I will group near copies before splitting the data.",
+  "section": "0. What we have"
+ },
+ "cluster_sizes": {
+  "n": 10,
+  "file": "10_cluster_sizes.png",
+  "takeaway": "22.4% of spam clusters hold two or more messages, against 1.2% of real-message clusters. The biggest spam cluster has 12 messages.",
+  "section": "1. Near copies"
+ },
+ "link_sweep": {
+  "n": 11,
+  "file": "11_link_sweep.png",
+  "takeaway": "At the chosen link of 0.7 the file has 4,908 clusters. Loosening it to 0.5 merges them down to 4,749, and no cluster holds both labels at any link tried (the exact repeats were already removed).",
+  "section": "1. Near copies"
+ },
+ "top_templates": {
+  "n": 12,
+  "file": "12_top_templates.png",
+  "takeaway": "The ten biggest spam templates in the practice data hold 62 of 539 spam messages (11.5%). A filter that memorises these ten already looks good; that is why the exam has to hold out whole clusters.",
+  "section": "1. Near copies"
+ },
+ "random_split_peek": {
+  "n": 13,
+  "file": "13_random_split_peek.png",
+  "takeaway": "With a random split, 39.7% of spam test messages and 2.7% of real test messages have a near copy in training (5 repeats, practice data). Splitting by cluster brings them down to 0.0% and 0.0%.",
+  "section": "1. Near copies"
+ },
+ "tell_shares": {
+  "n": 14,
+  "file": "14_tell_shares.png",
+  "takeaway": "A long number appears in 76.4% of spam and 0.1% of real messages. Other tells, spam against real: has a money sign 30.6% against 0.4%; has a link 18.0% against 0.2%; shouts (a word of 4+ capitals) 59.6% against 5.4%; has an exclamation mark 46.0% against 11.6%.",
+  "section": "2. Tells"
+ },
+ "capital_share": {
+  "n": 15,
+  "file": "15_capital_share.png",
+  "takeaway": "Median capital-letter share is 15.0% for spam and 4.5% for real messages.",
+  "section": "2. Tells"
+ },
+ "keyword_ladder": {
+  "n": 16,
+  "file": "16_keyword_ladder.png",
+  "takeaway": "Left: how often a message with the word is spam. Right: how much of all spam contains the word. The widest single word is 'to' at 61.6% of spam.",
+  "section": "2. Tells"
+ },
+ "greedy_word_rule": {
+  "n": 17,
+  "file": "17_greedy_word_rule.png",
+  "takeaway": "Picking words that are 90%+ spam, one rule of 10 words (longnum, moneytoken, shortcode, urltoken, mobile ...) reaches 92.9% of spam and blocks 0.9% of real messages. With 20 words the rule reaches 95.2% of spam and blocks 1.1% of real messages.",
+  "section": "2. Tells"
+ },
+ "slang_gap": {
+  "n": 18,
+  "file": "18_slang_gap.png",
+  "takeaway": "30.3% of real messages contain at least one of these slang words, against 32.7% of spam. Part 2 removes these words and measures how much the score changes.",
+  "section": "2. Tells"
+ },
+ "tells_per_message": {
+  "n": 19,
+  "file": "19_tells_per_message.png",
+  "takeaway": "6.5% of spam carries none of the four tells, and 94.0% of real messages carry none. Spam with no tell is the part a rule list cannot see.",
+  "section": "2. Tells"
+ },
+ "first_words": {
+  "n": 20,
+  "file": "20_first_words.png",
+  "takeaway": "Among the 16 most common first words, 'you' is spam 42.2% of the time (90 messages); 'im' is spam 0.0% of the time.",
+  "section": "3. First words, punctuation, length"
+ },
+ "punctuation": {
+  "n": 21,
+  "file": "21_punctuation.png",
+  "takeaway": "Share of messages containing each mark. The biggest gap in relative terms is for '\u00a3 or ?': 30.1% of spam against 0.1% of real messages.",
+  "section": "3. First words, punctuation, length"
+ },
+ "length_deciles": {
+  "n": 22,
+  "file": "22_length_deciles.png",
+  "takeaway": "Spam share runs from 0.4% in the shortest tenth of messages to 42.3% in the longest tenth. The AUC of length alone is 0.873.",
+  "section": "3. First words, punctuation, length"
+ },
+ "log_odds_words": {
+  "n": 23,
+  "file": "23_log_odds_words.png",
+  "takeaway": "Strongest spam words: longnum, shortcode, claim, prize, moneytoken, cs. Strongest real-message words: he, lor, da, she, later, him. Compare the real-message list with the slang gap shown earlier.",
+  "section": "4. Words"
+ },
+ "single_count_auc": {
+  "n": 24,
+  "file": "24_single_count_auc.png",
+  "takeaway": "The best single count is 'digits' with AUC 0.959; the weakest is 'question marks' at 0.474.",
+  "section": "5. Handmade counts"
+ },
+ "count_correlations": {
+  "n": 25,
+  "file": "25_count_correlations.png",
+  "takeaway": "The most tangled pair is 'digits' and 'longest digit run' (correlation 1.00). Pairs this tight carry nearly the same information.",
+  "section": "5. Handmade counts"
+ },
+ "one_line_rules": {
+  "n": 26,
+  "file": "26_one_line_rules.png",
+  "takeaway": "One-line rules catch between 18.0% and 93.5% of spam while blocking 0.1% to 22.0% of real messages. Best on 'catch minus 10 times block': 'has a long number'.",
+  "section": "6. One-line rules"
+ },
+ "dumb_costs": {
+  "n": 27,
+  "file": "27_dumb_costs.png",
+  "takeaway": "Cost per 1,000 messages on practice data: block nothing 130, block everything 8701, one long-number rule 35. Any model has to beat 35.",
+  "section": "1. Dumb answers"
+ },
+ "random_vs_grouped": {
+  "n": 28,
+  "file": "28_random_vs_grouped.png",
+  "takeaway": "Random folds report a catch rate 0.2 points higher on average than folds grouped by cluster (at 0.5% false blocks). The grouped number is the honest one, so the rest of the study uses it.",
+  "section": "2. Validation scheme"
+ },
+ "fold_auc": {
+  "n": 29,
+  "file": "29_fold_auc.png",
+  "takeaway": "AUC of every model on each of the five folds (black line = mean). Mean AUC: Naive Bayes 0.990, Logistic regression 0.993, Logistic regression (letters) 0.995, Boosted trees 0.994. The widest spread inside one model is 0.015.",
+  "section": "2. Validation scheme"
+ },
+ "roc_log": {
+  "n": 30,
+  "file": "30_roc_log.png",
+  "takeaway": "Catch rate against false-block rate, with the false-block axis on a log scale because the interesting part is below 1%. At 0.5% false blocks the best is Logistic regression (letters) at 95.4%; the worst is Boosted trees at 93.7%.",
+  "section": "3. Model line-up"
+ },
+ "pr_curves": {
+  "n": 31,
+  "file": "31_pr_curves.png",
+  "takeaway": "Precision against recall for each model. Average precision (AP) in the legend; it is 1.0 for a perfect filter and equals the spam share for a coin flip.",
+  "section": "3. Model line-up"
+ },
+ "catch_by_budget": {
+  "n": 32,
+  "file": "32_catch_by_budget.png",
+  "takeaway": "Spam caught when real messages may be blocked at most 0.1%, 0.5%, 1% or 2% of the time. At 0.1% the models range from 85.9% to 91.3%; at 2% from 95.7% to 96.8%.",
+  "section": "3. Model line-up"
+ },
+ "score_histograms": {
+  "n": 33,
+  "file": "33_score_histograms.png",
+  "takeaway": "Score histograms on a log axis. Share of messages scored between 0.2 and 0.8 (the unsure zone): Naive Bayes 2.1%, Logistic regression 2.6%, Logistic regression (letters) 2.7%, Boosted trees 0.9%.",
+  "section": "3. Model line-up"
+ },
+ "cost_curves": {
+  "n": 34,
+  "file": "34_cost_curves.png",
+  "takeaway": "Cost against threshold at a 10-to-1 price (y axis cut at 60). Lowest costs per 1,000: Naive Bayes 17.1 at 0.69, Logistic regression 23.6 at 0.73, Logistic regression (letters) 16.9 at 0.50, Boosted trees 23.1 at 0.98. Main model: Logistic regression (letters).",
+  "section": "4. Cost and threshold"
+ },
+ "price_ratios": {
+  "n": 35,
+  "file": "35_price_ratios.png",
+  "takeaway": "As blocking a real message gets pricier (1 to 100 times a miss), the best threshold of Logistic regression (letters) moves from 0.26 to 0.59 and its lowest cost from 9.9 to 19.0 per 1,000.",
+  "section": "4. Cost and threshold"
+ },
+ "confusions": {
+  "n": 36,
+  "file": "36_confusions.png",
+  "takeaway": "Counts at each model's own chosen threshold on practice data (rows: truth, columns: what the filter did). Order of the counts saved in results.json is caught, blocked real, missed, passed real.",
+  "section": "4. Cost and threshold"
+ },
+ "realistic_mix": {
+  "n": 37,
+  "file": "37_realistic_mix.png",
+  "takeaway": "At the file's 13% spam share the main model flags a pile that is 99.8% spam; at 1% spam it falls to 97.0%, because the same false-block rate hits a bigger crowd of real messages. These are re-weighted numbers, not measured on a 1% inbox.",
+  "section": "5. Other spam shares"
+ },
+ "ablations": {
+  "n": 38,
+  "file": "38_ablations.png",
+  "takeaway": "Base catch rate 94.6%. The biggest drop comes from 'no number shapes (raw digits)' (92.6%); removing slang gives 94.8%, and dropping number shapes gives 92.6%.",
+  "section": "6. Ablations"
+ },
+ "slang_reliance": {
+  "n": 39,
+  "file": "39_slang_reliance.png",
+  "takeaway": "After deleting 20 slang words from every message, the catch rate changes by Naive Bayes -1.5, Logistic regression +0.2, Logistic regression (letters) -0.0, Boosted trees -0.0 points (a positive number is a gain).",
+  "section": "6. Ablations"
+ },
+ "learning_curve": {
+  "n": 40,
+  "file": "40_learning_curve.png",
+  "takeaway": "Going from 40% to 100% of the training messages changes the catch rate by Naive Bayes +1.5, Logistic regression +1.5, Logistic regression (letters) +0.7, Boosted trees +1.7 points. Curves that still climb at the right edge would profit from more labelled data.",
+  "section": "7. Data size"
+ },
+ "tuning_nb_lr": {
+  "n": 41,
+  "file": "41_tuning_nb_lr.png",
+  "takeaway": "Naive Bayes costs between 17.1 and 22.4 per 1,000 across five smoothing values (best alpha 0.1); logistic regression between 19.0 and 27.2 (best C 100).",
+  "section": "8. Tuning"
+ },
+ "tuning_boosted": {
+  "n": 42,
+  "file": "42_tuning_boosted.png",
+  "takeaway": "Boosted-tree cost ranges from 21.5 to 27.0; the best cell is 31 leaves with 300 trees. The default (15 leaves, 150 trees) costs 23.1.",
+  "section": "8. Tuning"
+ },
+ "tiny_model": {
+  "n": 43,
+  "file": "43_tiny_model.png",
+  "takeaway": "With only 20 words the catch rate is 90.4% (5 words: 86.6%); the full logistic regression gets 95.7%. A model within 2 points of the full one needs 100 words.",
+  "section": "9. Small models"
+ },
+ "speed_size": {
+  "n": 44,
+  "file": "44_speed_size.png",
+  "takeaway": "Fit time, scoring time and size (log axes). Fastest to score: Naive Bayes (0.014 ms per message); smallest: Logistic regression (248 KB). Timings come from one run on one machine.",
+  "section": "10. Speed and size"
+ },
+ "exam_roc": {
+  "n": 45,
+  "file": "45_exam_roc.png",
+  "takeaway": "Exam ROC curves on a log false-block axis; dots mark the frozen thresholds from part 2. Exam AUC: Naive Bayes 0.9890, Logistic regression 0.9955, Logistic regression (letters) 0.9951, Boosted trees 0.9931.",
+  "section": "1. The exam"
+ },
+ "exam_scoreboard": {
+  "n": 46,
+  "file": "46_exam_scoreboard.png",
+  "takeaway": "At the frozen thresholds the exam catch rates are Naive Bayes 91.2%, Logistic regression 84.2%, Logistic regression (letters) 93.0%, Boosted trees 84.2%; cost per 1,000 ranges from 7.8 to 27.4, against 111.5 for blocking nothing. Practice cost for the main model was 16.9.",
+  "section": "1. The exam"
+ },
+ "exam_ranges": {
+  "n": 47,
+  "file": "47_exam_ranges.png",
+  "takeaway": "95% ranges from 400 cluster-level bootstrap draws. Main model (Logistic regression (letters)): catch 93.0% (range 87.7% to 97.7%), cost 7.8 (range 2.0 to 13.6). The exam is small, so the ranges are wide.",
+  "section": "2. Ranges"
+ },
+ "paired_cost_gap": {
+  "n": 48,
+  "file": "48_paired_cost_gap.png",
+  "takeaway": "Paired cost gaps against Logistic regression (letters) over the same bootstrap draws. The range sits entirely above zero for: Logistic regression, Boosted trees.",
+  "section": "2. Ranges"
+ },
+ "calibration_raw": {
+  "n": 49,
+  "file": "49_calibration_raw.png",
+  "takeaway": "Reliability on the exam (dot size shows how many messages sit in the bin; bins with under 3 messages are hidden). Brier score (lower is better): Naive Bayes 0.0101, Logistic regression 0.0105, Logistic regression (letters) 0.0072, Boosted trees 0.0101.",
+  "section": "3. Calibration"
+ },
+ "calibration_fix": {
+  "n": 50,
+  "file": "50_calibration_fix.png",
+  "takeaway": "Platt scaling changes the exam Brier score by Naive Bayes +0.0010, Logistic regression -0.0004, Logistic regression (letters) -0.0024, Boosted trees -0.0001 (negative means better). The biggest improvement is for Logistic regression (letters).",
+  "section": "3. Calibration"
+ },
+ "length_bands": {
+  "n": 51,
+  "file": "51_length_bands.png",
+  "takeaway": "Main model by message length. Spam catch ranges from 76.9% to 100.0% across bands, and the false-block rate from 0.0% to 0.0%.",
+  "section": "4. Weak spots"
+ },
+ "catch_by_tells": {
+  "n": 52,
+  "file": "52_catch_by_tells.png",
+  "takeaway": "Spam with no tell is caught 44.4% of the time (n=9); spam with two tells 97.6% (n=41). Where n is tiny the range is wide, so read the bars with the ranges.",
+  "section": "4. Weak spots"
+ },
+ "false_blocks_by_kind": {
+  "n": 53,
+  "file": "53_false_blocks_by_kind.png",
+  "takeaway": "False-block rate among real messages, by kind. The main model blocked no real exam message of any of these kinds, so every bar is empty; the group sizes are in the labels.",
+  "section": "4. Weak spots"
+ },
+ "mistakes_read": {
+  "n": 54,
+  "file": "54_mistakes_read.png",
+  "takeaway": "The mistakes of the main model on the exam, read in full: 8 missed spam and 0 blocked real messages. The longest lists are cut to 8 rows.",
+  "section": "4. Weak spots"
+ },
+ "attack_by_style": {
+  "n": 55,
+  "file": "55_attack_by_style.png",
+  "takeaway": "Share of the hand-written spam each model catches at its frozen threshold. Overall: Naive Bayes 52.1%, Logistic regression 16.7%, Logistic regression (letters) 39.6%, Boosted trees 0.0%; the exam catch rates were 84.2% to 93.0%. Hardest style for Logistic regression (letters): 'friendly voice' at 0.0%.",
+  "section": "5. The attack set"
+ },
+ "hard_real_blocked": {
+  "n": 56,
+  "file": "56_hard_real_blocked.png",
+  "takeaway": "Share of the 28 hard real messages each model blocks. Overall: Naive Bayes 0.0%, Logistic regression 0.0%, Logistic regression (letters) 3.6%, Boosted trees 3.6%. On the exam the same models block 0.0% to 0.1% of real messages.",
+  "section": "5. The attack set"
+ },
+ "attack_summary": {
+  "n": 57,
+  "file": "57_attack_summary.png",
+  "takeaway": "Catch rate falls from the exam to the attack set by Naive Bayes 39 points, Logistic regression 68 points, Logistic regression (letters) 53 points, Boosted trees 84 points. The attack set is small (48 spam, 28 real), so differences of a few messages are noise.",
+  "section": "5. The attack set"
+ },
+ "attack_rewrites": {
+  "n": 58,
+  "file": "58_attack_rewrites.png",
+  "takeaway": "Exam spam after one automatic rewrite at a time. The most damaging single rewrite is 'spaced digits' against Boosted trees, which keeps only 41.2% caught. All rewrites together leave 52.6% for Logistic regression (letters).",
+  "section": "5. The attack set"
+ },
+ "attack_scores": {
+  "n": 59,
+  "file": "59_attack_scores.png",
+  "takeaway": "Score distribution of the main model. Median score: exam spam 0.96, attack spam 0.37, hard real messages 0.05; the dashed line is the frozen threshold 0.50.",
+  "section": "5. The attack set"
+ },
+ "hardening_effect": {
+  "n": 60,
+  "file": "60_hardening_effect.png",
+  "takeaway": "Hardening changes the hand-written attack catch rate by Naive Bayes -13 points, Logistic regression +23 points, Logistic regression (letters) +10 points, Boosted trees +0 points, and the hard-real false-block rate of the main model from 3.6% to 3.6%.",
+  "section": "6. Hardening"
+ },
+ "hardening_price": {
+  "n": 61,
+  "file": "61_hardening_price.png",
+  "takeaway": "What hardening costs on the clean exam: cost per 1,000 changes by Naive Bayes +2.0, Logistic regression +13.7, Logistic regression (letters) -2.0, Boosted trees -12.7.",
+  "section": "6. Hardening"
+ },
+ "top_words_by_model": {
+  "n": 62,
+  "file": "62_top_words_by_model.png",
+  "takeaway": "The 12 features each model leans on most (spam side). Naive Bayes, logistic regression and the boosted model read words and number shapes (longnum, shortcode, moneytoken, urltoken, smallnum stand for long numbers, 5-digit codes, money amounts, links and short numbers). The letter model reads letter groups. Top five: Naive Bayes: longnum, shortcode, call longnum, to shortcode, claim; Logistic regression: moneytoken, longnum, urltoken, shortcode, to shortcode; Logistic regression (letters):  0, 00, 50,  1, 0 ; Boosted trees: longest digit run, digits, long numbers, chars, capital share.",
+  "section": "7. Interpretation"
+ },
+ "top_overlap": {
+  "n": 63,
+  "file": "63_top_overlap.png",
+  "takeaway": "Overlap of the three word models' top-30 lists. Lowest pair: Naive Bayes and Boosted trees at 0.03. Features in all three lists: 2 (ringtone, tones).",
+  "section": "7. Interpretation"
+ },
+ "word_deletion": {
+  "n": 64,
+  "file": "64_word_deletion.png",
+  "takeaway": "Mean fall in spam score on the exam spam that contains the word. Biggest average drop across models: '[link]' (0.10); the model most sensitive to deleting words overall is Logistic regression.",
+  "section": "8. Interpretation"
+ },
+ "methods_agree": {
+  "n": 65,
+  "file": "65_methods_agree.png",
+  "takeaway": "For logistic regression the two methods agree with a rank correlation of 0.88 over 10 words. A word with a large weight can still cause a small drop when other words in the message carry the same signal.",
+  "section": "8. Interpretation"
+ },
+ "strong_words_in_attacks": {
+  "n": 66,
+  "file": "66_strong_words_in_attacks.png",
+  "takeaway": "An exam spam message holds 4.96 of the 20 strongest spam words on average. The attack style with fewest is 'letter swaps' with 1.50; the hard real messages hold 1.54.",
+  "section": "8. Interpretation"
+ },
+ "boosted_permutation": {
+  "n": 67,
+  "file": "67_boosted_permutation.png",
+  "takeaway": "Shuffling one handmade count at a time in the exam. Largest fall in AUC: 'longest digit run' (0.0046); counts that barely matter: words, question marks, has money sign. Baseline AUC is 0.9931.",
+  "section": "8. Interpretation"
+ },
+ "attack_toolbox": {
+  "n": 68,
+  "file": "68_attack_toolbox.png",
+  "takeaway": "The 8 kinds of single edit the attacker can try, shown on one real spam message. The attacker tries up to 30 random candidate edits per step and keeps the one that lowers the filter's score the most.",
+  "section": "9. Red team vs blue team"
+ },
+ "attack_paths": {
+  "n": 69,
+  "file": "69_attack_paths.png",
+  "takeaway": "Score of 14 fresh spam messages after each edit against Logistic regression (letters) at round 0 (red lines end under the threshold 0.10; grey lines never got there). Over all 96 fresh spam messages the attacker succeeds on 19.8%.",
+  "section": "9. Red team vs blue team"
+ },
+ "success_by_budget": {
+  "n": 70,
+  "file": "70_success_by_budget.png",
+  "takeaway": "Share of fresh spam that gets through the round-0 filter as the attacker is allowed more edits. With no edits 3.1% gets through (Logistic regression (letters)); with 6 edits 19.8%.",
+  "section": "9. Red team vs blue team"
+ },
+ "success_by_round": {
+  "n": 71,
+  "file": "71_success_by_round.png",
+  "takeaway": "Attack success per round on fresh spam. Logistic regression (letters): 19.8% at round 0 to 10.4% at round 5 with red-team retraining, and to 12.5% with random-edit retraining.",
+  "section": "9. Red team vs blue team"
+ },
+ "false_blocks_by_round": {
+  "n": 72,
+  "file": "72_false_blocks_by_round.png",
+  "takeaway": "Real messages blocked per round (fresh real messages, threshold reset each round for a 1% budget on the cal split). Logistic regression (letters): 1.1% at round 0 and 1.8% at round 5.",
+  "section": "9. Red team vs blue team"
+ },
+ "hard_real_by_round": {
+  "n": 73,
+  "file": "73_hard_real_by_round.png",
+  "takeaway": "The 28 hard hand-written real messages (friend's phone number, shouting, bank texts) blocked per round. Logistic regression (letters): 9 of 28 at round 0 and 10 of 28 at round 5. Each message is 3.6 points.",
+  "section": "9. Red team vs blue team"
+ },
+ "clean_catch_by_round": {
+  "n": 74,
+  "file": "74_clean_catch_by_round.png",
+  "takeaway": "Catch rate on fresh spam with no rewriting. Logistic regression (letters): 96.9% at round 0 and 95.8% at round 5. This is the price check: hardening is no use if clean spam starts slipping through.",
+  "section": "9. Red team vs blue team"
+ },
+ "hand_written_by_round": {
+  "n": 75,
+  "file": "75_hand_written_by_round.png",
+  "takeaway": "The 48 hand-written attack messages, never used in training or by the attacker's search. Logistic regression (letters): 75.0% caught at round 0, 89.6% at round 5 (random-edit control 77.1%). A rise here means the loop learned something that carries over to wording the attacker never tried.",
+  "section": "9. Red team vs blue team"
+ },
+ "edits_needed": {
+  "n": 76,
+  "file": "76_edits_needed.png",
+  "takeaway": "How hard the attacker has to work. Logistic regression (letters): 4.1 edits on average at round 0 against 3.8 at round 5 (a blank point means the attacker won on no message). Right: share of fresh spam beaten cheaply.",
+  "section": "9. Red team vs blue team"
+ },
+ "edit_mix_by_round": {
+  "n": 77,
+  "file": "77_edit_mix_by_round.png",
+  "takeaway": "Which edits the attacker picks (all attacked messages, edits used). For Logistic regression (letters) the most used edit is 'space letters' (32.8%) at round 0 and 'delete' (44.2%) at round 5; the attacker's favourite edit changed between the first and last round.",
+  "section": "9. Red team vs blue team"
+ },
+ "loop_scoreboard": {
+  "n": 78,
+  "file": "78_loop_scoreboard.png",
+  "takeaway": "Round 0 against round 5 for Logistic regression (letters). Red-team retraining: attack success 19.8% to 10.4%, clean catch 96.9% to 95.8%, real blocked 1.1% to 1.8%.",
+  "section": "9. Red team vs blue team"
+ },
+ "words_learned": {
+  "n": 79,
+  "file": "79_words_learned.png",
+  "takeaway": "Words the word-based logistic regression learned from the attacker's rewrites. Biggest gains: smallnum smallnum, moneytoken, what you, longnum, shortcode, him. Biggest losses: call, from, then, free, txt, or. 3 of the 10 biggest gains contain one of the attacker's filler words (going, lor, sorry, she, did, much ...), which the red team added to spam messages and which the filter therefore started to read as spam words.",
+  "section": "10. What blue learned"
+ },
+ "rewritten_examples": {
+  "n": 80,
+  "file": "80_rewritten_examples.png",
+  "takeaway": "Pool spam as the attacker rewrote it in the last round against the Logistic regression (letters) filter of that round, with the score before and after. These rewrites are what the blue team trains on next.",
+  "section": "10. What blue learned"
+ }
+}

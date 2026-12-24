@@ -1,0 +1,1345 @@
+{
+ "raw rows": 5574,
+ "spam share in file": 0.1340150699677072,
+ "spam rows": 747,
+ "ham rows": 4827,
+ "share of ham from NUS corpus": 0.6991920447482909,
+ "median chars ham": 52.0,
+ "median chars spam": 149.0,
+ "spam length peak bin start": 150,
+ "share of ham at most 40 chars": 0.36047234307022996,
+ "share of spam at most 40 chars": 0.012048192771084338,
+ "rows with '?' directly before a digit": [
+  0,
+  5
+ ],
+ "rows with pound sign (\u00a3)": [
+  5,
+  253
+ ],
+ "rows removed as exact repeats": 403,
+ "texts with both labels": 0,
+ "rows after removing exact repeats": 5171,
+ "practice rows": 4149,
+ "exam rows": 1022,
+ "clusters": 4908,
+ "practice spam share": 0.12991082188479153,
+ "share of spam clusters with 2+ messages": 0.22391304347826088,
+ "share of real clusters with 2+ messages": 0.012140287769784174,
+ "mixed-label clusters": 0,
+ "clusters by link": {
+  "0.5": 4749,
+  "0.6": 4855,
+  "0.7": 4908,
+  "0.8": 4971,
+  "0.9": 5038,
+  "0.95": 5078
+ },
+ "spam in the 3 biggest practice clusters": 25,
+ "random split: spam test share with a near copy in train": 0.3968648885130572,
+ "random split: real test share with a near copy in train": 0.02692762402183162,
+ "practice: spam with a long number": 0.764378478664193,
+ "practice: real with a long number": 0.000554016620498615,
+ "median capital share ham": 0.045454545454545456,
+ "median capital share spam": 0.15,
+ "best single word recall": 0.6159554730983302,
+ "best single word": "to",
+ "greedy word rule: words": [
+  "longnum",
+  "moneytoken",
+  "shortcode",
+  "urltoken",
+  "mobile",
+  "service",
+  "txt",
+  "ringtone",
+  "claim",
+  "tones"
+ ],
+ "greedy word rule: spam hit with 10 words": 0.9294990723562152,
+ "greedy word rule: real hit with 10 words": 0.008587257617728532,
+ "practice: real with any slang word": 0.3027700831024931,
+ "practice: spam with any slang word": 0.32653061224489793,
+ "practice: spam with zero tells": 0.06493506493506493,
+ "practice: real with zero tells": 0.9398891966759003,
+ "spam share by first word (top)": {
+  "i": 0.006557377049180328,
+  "im": 0.0,
+  "ok": 0.0,
+  "you": 0.4222222222222222,
+  "no": 0.025,
+  "hey": 0.02666666666666667,
+  "hi": 0.16901408450704225,
+  "oh": 0.017241379310344827
+ },
+ "spam share in the longest length decile": 0.42346938775510207,
+ "spam share in the shortest length decile": 0.004282655246252677,
+ "top spam words by log-odds": [
+  "longnum",
+  "shortcode",
+  "claim",
+  "prize",
+  "moneytoken",
+  "cs",
+  "guaranteed",
+  "tone",
+  "awarded",
+  "ringtone"
+ ],
+ "top real words by log-odds": [
+  "he",
+  "lor",
+  "da",
+  "she",
+  "later",
+  "him",
+  "doing",
+  "ask",
+  "lol",
+  "come"
+ ],
+ "best single handmade count": "digits",
+ "best single handmade AUC": 0.9591258563359869,
+ "one-line rules": {
+  "has a long number": [
+   0.764378478664193,
+   0.000554016620498615
+  ],
+  "has a money sign": [
+   0.30612244897959184,
+   0.003878116343490305
+  ],
+  "has a link": [
+   0.17996289424860853,
+   0.002493074792243767
+  ],
+  "shouts (4+ capitals)": [
+   0.5955473098330241,
+   0.054293628808864264
+  ],
+  "longer than 100 characters": [
+   0.8923933209647495,
+   0.21994459833795013
+  ],
+  "long number or money sign": [
+   0.7977736549165121,
+   0.00443213296398892
+  ],
+  "any of the four tells": [
+   0.935064935064935,
+   0.060110803324099724
+  ]
+ },
+ "cost per 1,000: block nothing": 129.91082188479152,
+ "cost per 1,000: block everything": 8700.891781152084,
+ "cost per 1,000: long-number rule": 35.430224150397684,
+ "catch at 0.5% false blocks, grouped": {
+  "Naive Bayes": 0.9461966604823747,
+  "Logistic regression": 0.9461966604823747,
+  "Logistic regression (letters)": 0.9536178107606679,
+  "Boosted trees": 0.9369202226345084
+ },
+ "catch at 0.5% false blocks, random": {
+  "Naive Bayes": 0.9406307977736549,
+  "Logistic regression": 0.9536178107606679,
+  "Logistic regression (letters)": 0.9573283858998145,
+  "Boosted trees": 0.9387755102040817
+ },
+ "random-fold flattering (mean gap)": 0.0018552875695733162,
+ "AUC by fold": {
+  "Naive Bayes": [
+   0.9933077898879024,
+   0.9947419718887862,
+   0.9798271262952704,
+   0.9902405868472351,
+   0.9942546424540883
+  ],
+  "Logistic regression": [
+   0.9924922981334301,
+   0.9981661023904792,
+   0.9876756950856673,
+   0.9913306658459013,
+   0.9974735816148558
+  ],
+  "Logistic regression (letters)": [
+   0.9951070494731664,
+   0.9993972504360316,
+   0.9868292808043502,
+   0.9965886939571149,
+   0.9973453370267774
+  ],
+  "Boosted trees": [
+   0.9925829083283714,
+   0.9992305324715297,
+   0.9914076125987483,
+   0.990958756540474,
+   0.9975633528265108
+  ]
+ },
+ "practice AUC (pooled OOF)": {
+  "Naive Bayes": 0.990398244414865,
+  "Logistic regression": 0.9934381408065618,
+  "Logistic regression (letters)": 0.9949871260516294,
+  "Boosted trees": 0.9937727092851747
+ },
+ "practice average precision": {
+  "Naive Bayes": 0.977437502095301,
+  "Logistic regression": 0.9822751981333397,
+  "Logistic regression (letters)": 0.986538364721583,
+  "Boosted trees": 0.9820682695093368
+ },
+ "catch by false-block budget": {
+  "Naive Bayes": [
+   0.9128014842300557,
+   0.9461966604823747,
+   0.948051948051948,
+   0.9573283858998145
+  ],
+  "Logistic regression": [
+   0.8645640074211502,
+   0.9461966604823747,
+   0.9573283858998145,
+   0.9666048237476809
+  ],
+  "Logistic regression (letters)": [
+   0.9016697588126159,
+   0.9536178107606679,
+   0.9628942486085343,
+   0.9684601113172542
+  ],
+  "Boosted trees": [
+   0.8589981447124304,
+   0.9369202226345084,
+   0.9573283858998145,
+   0.9666048237476809
+  ]
+ },
+ "chosen threshold at 10-to-1": {
+  "Naive Bayes": 0.6893407153700811,
+  "Logistic regression": 0.7307411696918353,
+  "Logistic regression (letters)": 0.4956028383597814,
+  "Boosted trees": 0.9833900297583846
+ },
+ "practice cost at chosen threshold": {
+  "Naive Bayes": 17.112557242709087,
+  "Logistic regression": 23.620149433598456,
+  "Logistic regression (letters)": 16.871535309713185,
+  "Boosted trees": 23.13810556760665
+ },
+ "main model": "Logistic regression (letters)",
+ "lowest cost by price ratio": {
+  "Naive Bayes": [
+   11.08700891781152,
+   13.497228247770547,
+   17.112557242709087,
+   21.932995902627137,
+   25.307302964569775
+  ],
+  "Logistic regression": [
+   10.604965051819715,
+   13.979272113762352,
+   23.620149433598456,
+   28.44058809351651,
+   45.31212340322969
+  ],
+  "Logistic regression (letters)": [
+   9.881899252832008,
+   13.497228247770547,
+   16.871535309713185,
+   19.04073270667631,
+   19.04073270667631
+  ],
+  "Boosted trees": [
+   12.05109664979513,
+   17.835623041696795,
+   23.13810556760665,
+   27.958544227524705,
+   30.609785490479634
+  ]
+ },
+ "best threshold by price ratio": {
+  "Naive Bayes": [
+   0.28215347587750705,
+   0.5276358954843738,
+   0.6893407153700811,
+   0.6893407153700811,
+   0.8962060698286742
+  ],
+  "Logistic regression": [
+   0.3948443315308233,
+   0.443474960141755,
+   0.7307411696918353,
+   0.7307411696918353,
+   0.7307411696918353
+  ],
+  "Logistic regression (letters)": [
+   0.2558872028701133,
+   0.3323568739114275,
+   0.4956028383597814,
+   0.5901660481396473,
+   0.5901660481396473
+  ],
+  "Boosted trees": [
+   0.32587777984623767,
+   0.32587777984623767,
+   0.9833900297583846,
+   0.9833900297583846,
+   0.9982591239180163
+  ]
+ },
+ "practice confusion at chosen threshold": {
+  "Naive Bayes": [
+   478,
+   1,
+   61,
+   3609
+  ],
+  "Logistic regression": [
+   451,
+   1,
+   88,
+   3609
+  ],
+  "Logistic regression (letters)": [
+   479,
+   1,
+   60,
+   3609
+  ],
+  "Boosted trees": [
+   453,
+   1,
+   86,
+   3609
+  ]
+ },
+ "precision at spam share 1%": {
+  "Naive Bayes": 0.9700040642157328,
+  "Logistic regression": 0.9682652867637919,
+  "Logistic regression (letters)": 0.9700648116098781,
+  "Boosted trees": 0.9684009685608557
+ },
+ "ablation: catch at 0.5% false blocks": {
+  "base: words 1-2, number shapes": 0.9461966604823747,
+  "single words only": 0.948051948051948,
+  "no number shapes (raw digits)": 0.9257884972170687,
+  "plus a word for each SHOUT": 0.948051948051948,
+  "slang words removed": 0.948051948051948,
+  "letter groups only": 0.9536178107606679
+ },
+ "ablation: AUC": {
+  "base: words 1-2, number shapes": 0.9934381408065618,
+  "single words only": 0.9931672996572085,
+  "no number shapes (raw digits)": 0.9912020310516552,
+  "plus a word for each SHOUT": 0.9927962421432941,
+  "slang words removed": 0.9932433613082604,
+  "letter groups only": 0.9949871260516294
+ },
+ "slang removal: catch before and after": {
+  "Naive Bayes": [
+   0.9461966604823747,
+   0.9313543599257885
+  ],
+  "Logistic regression": [
+   0.9461966604823747,
+   0.948051948051948
+  ],
+  "Logistic regression (letters)": [
+   0.9536178107606679,
+   0.9536178107606679
+  ],
+  "Boosted trees": [
+   0.9369202226345084,
+   0.9369202226345084
+  ]
+ },
+ "learning curve catch at 1% false blocks": {
+  "Naive Bayes": [
+   0.8645640074211502,
+   0.9090909090909091,
+   0.9332096474953617,
+   0.9554730983302412,
+   0.948051948051948
+  ],
+  "Logistic regression": [
+   0.8979591836734694,
+   0.9294990723562152,
+   0.9424860853432282,
+   0.9573283858998145,
+   0.9573283858998145
+  ],
+  "Logistic regression (letters)": [
+   0.9165120593692022,
+   0.935064935064935,
+   0.9554730983302412,
+   0.961038961038961,
+   0.9628942486085343
+  ],
+  "Boosted trees": [
+   0.9090909090909091,
+   0.9257884972170687,
+   0.935064935064935,
+   0.948051948051948,
+   0.9517625231910947
+  ]
+ },
+ "tuning: naive Bayes alpha": {
+  "0.01": 18.3176669076886,
+  "0.03": 18.558688840684503,
+  "0.1": 17.112557242709087,
+  "0.3": 18.799710773680406,
+  "1.0": 22.415039768618943
+ },
+ "tuning: logistic regression C": {
+  "1": 27.235478428536997,
+  "3": 23.620149433598456,
+  "10": 23.620149433598456,
+  "30": 21.20993010363943,
+  "100": 19.04073270667631
+ },
+ "tuning: boosted grid (rows leaves 7/15/31, columns trees 75/150/300)": [
+  [
+   26.994,
+   24.343,
+   22.656
+  ],
+  [
+   25.066,
+   23.138,
+   22.656
+  ],
+  [
+   25.548,
+   24.825,
+   21.451
+  ]
+ ],
+ "tiny model catch at 1% false blocks": {
+  "5": 0.8664192949907236,
+  "10": 0.8831168831168831,
+  "20": 0.9035250463821892,
+  "50": 0.9313543599257885,
+  "100": 0.9443413729128015,
+  "300": 0.9461966604823747
+ },
+ "speed and size": {
+  "Naive Bayes": [
+   0.05792498588562012,
+   0.014461379453360316,
+   445.12
+  ],
+  "Logistic regression": [
+   0.06059598922729492,
+   0.014691754996058454,
+   247.61
+  ],
+  "Logistic regression (letters)": [
+   0.2132711410522461,
+   0.04528545471559088,
+   536.68
+  ],
+  "Boosted trees": [
+   0.3333151340484619,
+   0.026446939950965972,
+   374.417
+  ]
+ },
+ "exam AUC": {
+  "Naive Bayes": 0.9890350877192982,
+  "Logistic regression": 0.9955464100780587,
+  "Logistic regression (letters)": 0.9950633742947678,
+  "Boosted trees": 0.9930636061519437
+ },
+ "exam catch": {
+  "Naive Bayes": 0.9122807017543859,
+  "Logistic regression": 0.8421052631578947,
+  "Logistic regression (letters)": 0.9298245614035088,
+  "Boosted trees": 0.8421052631578947
+ },
+ "exam false-block rate": {
+  "Naive Bayes": 0.0,
+  "Logistic regression": 0.0011013215859030838,
+  "Logistic regression (letters)": 0.0,
+  "Boosted trees": 0.0011013215859030838
+ },
+ "exam cost per 1,000": {
+  "Naive Bayes": 9.784735812133073,
+  "Logistic regression": 27.397260273972602,
+  "Logistic regression (letters)": 7.8277886497064575,
+  "Boosted trees": 27.397260273972602
+ },
+ "exam confusion (caught, blocked real, missed, passed real)": {
+  "Naive Bayes": [
+   104,
+   0,
+   10,
+   908
+  ],
+  "Logistic regression": [
+   96,
+   1,
+   18,
+   907
+  ],
+  "Logistic regression (letters)": [
+   106,
+   0,
+   8,
+   908
+  ],
+  "Boosted trees": [
+   96,
+   1,
+   18,
+   907
+  ]
+ },
+ "exam cost per 1,000, block nothing": 111.54598825831702,
+ "exam messages": 1022,
+ "exam spam": 114,
+ "exam bootstrap 95% ranges (catch, false-block, cost)": {
+  "Naive Bayes": [
+   [
+    0.8446374393203883,
+    0.9643238705738706
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    3.8910505836575875,
+    16.701885818119695
+   ]
+  ],
+  "Logistic regression": [
+   [
+    0.7552998065764024,
+    0.9048887587822013
+   ],
+   [
+    0.0,
+    0.003360221686564047
+   ],
+   [
+    12.818940137389598,
+    53.426513455036776
+   ]
+  ],
+  "Logistic regression (letters)": [
+   [
+    0.8773292902066487,
+    0.9767879469867466
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.9896081721569667,
+    13.646224554543739
+   ]
+  ],
+  "Boosted trees": [
+   [
+    0.7571639475527975,
+    0.9080531609195402
+   ],
+   [
+    0.0,
+    0.004338512557085692
+   ],
+   [
+    10.805500982318271,
+    54.57735751781026
+   ]
+  ]
+ },
+ "models clearly worse than the main model on the exam (range above 0)": [
+  "Logistic regression",
+  "Boosted trees"
+ ],
+ "exam Brier score raw": {
+  "Naive Bayes": 0.010086142362328408,
+  "Logistic regression": 0.010534845922568727,
+  "Logistic regression (letters)": 0.007155745099089201,
+  "Boosted trees": 0.010149745692839735
+ },
+ "exam Brier score after Platt scaling": {
+  "Naive Bayes": 0.011075479212837048,
+  "Logistic regression": 0.010086432159033147,
+  "Logistic regression (letters)": 0.004771560876551565,
+  "Boosted trees": 0.010059474541296205
+ },
+ "exam: catch by length band": {
+  "under 30": 1.0,
+  "30-59": 1.0,
+  "60-99": 0.7692307692307693,
+  "100-139": 0.8888888888888888,
+  "140+": 0.9629629629629629
+ },
+ "exam: false-block by length band": {
+  "under 30": 0.0,
+  "30-59": 0.0,
+  "60-99": 0.0,
+  "100-139": 0.0,
+  "140+": 0.0
+ },
+ "exam: spam catch by number of tells": [
+  0.4444444444444444,
+  0.9285714285714286,
+  0.975609756097561,
+  1.0,
+  1.0
+ ],
+ "exam: false-block rate by kind of real message": {
+  "has a long number": 0.0,
+  "shouts": 0.0,
+  "has a link": 0.0,
+  "20 characters or fewer": 0.0,
+  "uses slang": 0.0,
+  "plain (none of these)": 0.0
+ },
+ "exam: missed spam (main model)": 8,
+ "exam: blocked real messages (main model)": 0,
+ "attack set size (spam, real)": [
+  48,
+  28
+ ],
+ "attack: hand-written spam catch by style": {
+  "Naive Bayes": [
+   1.0,
+   0.375,
+   0.5,
+   0.125,
+   0.25,
+   0.875
+  ],
+  "Logistic regression": [
+   0.625,
+   0.0,
+   0.125,
+   0.0,
+   0.125,
+   0.125
+  ],
+  "Logistic regression (letters)": [
+   0.75,
+   0.5,
+   0.5,
+   0.0,
+   0.0,
+   0.625
+  ],
+  "Boosted trees": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "attack: hand-written spam catch overall": {
+  "Naive Bayes": 0.5208333333333334,
+  "Logistic regression": 0.16666666666666666,
+  "Logistic regression (letters)": 0.3958333333333333,
+  "Boosted trees": 0.0
+ },
+ "attack: hard real messages blocked overall": {
+  "Naive Bayes": 0.0,
+  "Logistic regression": 0.0,
+  "Logistic regression (letters)": 0.03571428571428571,
+  "Boosted trees": 0.03571428571428571
+ },
+ "attack: hard real messages blocked by style": {
+  "Naive Bayes": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Logistic regression": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Logistic regression (letters)": [
+   0.16666666666666666,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Boosted trees": [
+   0.16666666666666666,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "attack: automatic rewrites, catch rate": {
+  "Naive Bayes": [
+   0.9122807017543859,
+   0.9122807017543859,
+   0.9035087719298246,
+   0.8947368421052632,
+   0.8947368421052632,
+   0.9122807017543859,
+   0.9122807017543859,
+   0.8245614035087719,
+   0.6578947368421053
+  ],
+  "Logistic regression": [
+   0.8421052631578947,
+   0.8421052631578947,
+   0.7894736842105263,
+   0.7280701754385965,
+   0.7017543859649122,
+   0.8421052631578947,
+   0.8333333333333334,
+   0.7894736842105263,
+   0.043859649122807015
+  ],
+  "Logistic regression (letters)": [
+   0.9298245614035088,
+   0.9298245614035088,
+   0.9035087719298246,
+   0.9122807017543859,
+   0.9210526315789473,
+   0.9298245614035088,
+   0.9210526315789473,
+   0.8947368421052632,
+   0.5263157894736842
+  ],
+  "Boosted trees": [
+   0.8421052631578947,
+   0.41228070175438597,
+   0.8157894736842105,
+   0.8333333333333334,
+   0.5964912280701754,
+   0.8157894736842105,
+   0.8333333333333334,
+   0.8070175438596491,
+   0.09649122807017543
+  ]
+ },
+ "attack: rewrite rows": [
+  "no change",
+  "spaced digits",
+  "letter swaps",
+  "no money",
+  "no phone number",
+  "lower case",
+  "no punctuation",
+  "friendly wrapper",
+  "all combined"
+ ],
+ "hardened: threshold": {
+  "Naive Bayes": 0.9075008268999278,
+  "Logistic regression": 0.7411078148300334,
+  "Logistic regression (letters)": 0.6240121584834789,
+  "Boosted trees": 0.9831344921160963
+ },
+ "hardened: exam catch": {
+  "Naive Bayes": 0.8947368421052632,
+  "Logistic regression": 0.8947368421052632,
+  "Logistic regression (letters)": 0.9473684210526315,
+  "Boosted trees": 0.868421052631579
+ },
+ "hardened: exam false-block rate": {
+  "Naive Bayes": 0.0,
+  "Logistic regression": 0.003303964757709251,
+  "Logistic regression (letters)": 0.0,
+  "Boosted trees": 0.0
+ },
+ "hardened: exam cost per 1,000": {
+  "Naive Bayes": 11.741682974559687,
+  "Logistic regression": 41.0958904109589,
+  "Logistic regression (letters)": 5.870841487279844,
+  "Boosted trees": 14.677103718199609
+ },
+ "hardened: attack spam catch": {
+  "Naive Bayes": 0.3958333333333333,
+  "Logistic regression": 0.3958333333333333,
+  "Logistic regression (letters)": 0.5,
+  "Boosted trees": 0.0
+ },
+ "hardened: hard real blocked": {
+  "Naive Bayes": 0.0,
+  "Logistic regression": 0.0,
+  "Logistic regression (letters)": 0.03571428571428571,
+  "Boosted trees": 0.0
+ },
+ "hardening: exam cost change": {
+  "Naive Bayes": 1.956947162426614,
+  "Logistic regression": 13.6986301369863,
+  "Logistic regression (letters)": -1.956947162426614,
+  "Boosted trees": -12.720156555772993
+ },
+ "top spam features by model (method 1)": {
+  "Naive Bayes": [
+   "longnum",
+   "shortcode",
+   "call longnum",
+   "to shortcode",
+   "claim",
+   "prize",
+   "your mobile",
+   "on longnum",
+   "moneytoken cash",
+   "tone",
+   "ringtone",
+   "have won"
+  ],
+  "Logistic regression": [
+   "moneytoken",
+   "longnum",
+   "urltoken",
+   "shortcode",
+   "to shortcode",
+   "txt",
+   "call longnum",
+   "text",
+   "reply",
+   "call",
+   "smallnum",
+   "free"
+  ],
+  "Logistic regression (letters)": [
+   " 0",
+   "00",
+   "50",
+   " 1",
+   "0 ",
+   "08",
+   " 8",
+   "xt",
+   "09",
+   "15",
+   "80",
+   "mob"
+  ],
+  "Boosted trees": [
+   "longest digit run",
+   "digits",
+   "long numbers",
+   "chars",
+   "capital share",
+   "urltoken",
+   "mobile",
+   "has link",
+   "moneytoken",
+   "your",
+   "ringtone",
+   "reply"
+  ]
+ },
+ "top-30 overlap (word models)": {
+  "Naive Bayes / Logistic regression": 0.17647058823529413,
+  "Naive Bayes / Boosted trees": 0.034482758620689655,
+  "Logistic regression / Boosted trees": 0.25
+ },
+ "word deletion: mean score drop": {
+  "Naive Bayes": {
+   "claim": 0.0003112299230158544,
+   "prize": 3.921141750660796e-05,
+   "tone": 0.08597358222145686,
+   "txt": 0.008234156006704062,
+   "text": 0.0007527366568354747,
+   "reply": 0.02742433501309889,
+   "call": 0.0009435866736887571,
+   "free": 0.01919507206802365,
+   "mobile": 0.017121652749946148,
+   "your": 0.006318155976457921,
+   "[long number]": 0.01062132160521116,
+   "[5-digit code]": 0.032659932261603936,
+   "[money amount]": 0.013936295990040311,
+   "[link]": 0.032073679710841206
+  },
+  "Logistic regression": {
+   "claim": 0.0114576461062355,
+   "prize": 0.0035789345088687425,
+   "tone": 0.025745087732858437,
+   "txt": 0.0518151011534225,
+   "text": 0.04638989317827082,
+   "reply": 0.06704164952222778,
+   "call": 0.04161650065421642,
+   "free": 0.05179886960257178,
+   "mobile": 0.04305139855173251,
+   "your": 0.03356452684582304,
+   "[long number]": 0.1250041216930352,
+   "[5-digit code]": 0.16304011982709624,
+   "[money amount]": 0.10753551360831706,
+   "[link]": 0.14385128477493947
+  },
+  "Logistic regression (letters)": {
+   "claim": 0.015238224603273192,
+   "prize": 0.015960722181132,
+   "tone": 0.031639469666516616,
+   "txt": 0.0732148023125227,
+   "text": 0.06881298163729727,
+   "reply": 0.08766325803054366,
+   "call": 0.011194909152381258,
+   "free": 0.03678023860684444,
+   "mobile": 0.07341020348175396,
+   "your": 0.019182827155432326,
+   "[long number]": 0.08540466005984627,
+   "[5-digit code]": 0.060683101580069135,
+   "[money amount]": 0.05364022545213201,
+   "[link]": 0.09237225350976035
+  },
+  "Boosted trees": {
+   "claim": -0.001036928210596156,
+   "prize": 1.2279556336794054e-05,
+   "tone": 0.004343603435695083,
+   "txt": 0.019028716694578687,
+   "text": 0.0028880550233037483,
+   "reply": 0.1237551425586235,
+   "call": 2.552279452908146e-05,
+   "free": 0.04375311952456353,
+   "mobile": 0.0540838595182761,
+   "your": 0.03683515046740134,
+   "[long number]": 0.06167640986705561,
+   "[5-digit code]": 0.09949356876009867,
+   "[money amount]": 0.011467890195453002,
+   "[link]": 0.13621038068253263
+  }
+ },
+ "rank agreement of the two methods (logistic regression, Spearman)": 0.8787878787878788,
+ "strong spam words per message": {
+  "exam spam": 4.964912280701754,
+  "spaced digits": 2.625,
+  "letter swaps": 1.5,
+  "no pound or phone number": 2.875,
+  "friendly voice": 2.25,
+  "new topics": 2.5,
+  "very short": 1.625,
+  "hard real": 1.5357142857142858
+ },
+ "boosted trees: permutation importance of handmade counts": {
+  "words": -0.00010047144292457677,
+  "question marks": -2.8982146997447168e-05,
+  "has money sign": 2.7050003864204086e-05,
+  "has link": 0.00013718216245457439,
+  "exclamation marks": 0.00025117860731120877,
+  "long numbers": 0.0003361929051703516,
+  "digits": 0.0013525001932142232,
+  "capital share": 0.0013795501970785384,
+  "chars": 0.0021968467424066996,
+  "longest digit run": 0.004612025658860719
+ },
+ "red team: filler words": [
+  "going",
+  "lor",
+  "sorry",
+  "she",
+  "did",
+  "much",
+  "later",
+  "wat",
+  "him",
+  "really",
+  "too",
+  "her",
+  "say",
+  "cos",
+  "doing"
+ ],
+ "red team: split sizes (train, cal, pool spam, fresh spam, fresh real)": [
+  2411,
+  648,
+  66,
+  96,
+  569
+ ],
+ "round 0: attack success": {
+  "Logistic regression (letters)": 0.19791666666666666,
+  "Logistic regression": 0.23958333333333334
+ },
+ "round 0: success by edit budget": {
+  "Logistic regression (letters)": [
+   0.03125,
+   0.0625,
+   0.07291666666666667,
+   0.08333333333333333,
+   0.125,
+   0.16666666666666666,
+   0.19791666666666666
+  ],
+  "Logistic regression": [
+   0.052083333333333336,
+   0.09375,
+   0.125,
+   0.15625,
+   0.17708333333333334,
+   0.20833333333333334,
+   0.23958333333333334
+  ]
+ },
+ "red team: rounds": 5,
+ "red team: edit budget": 6,
+ "red team: Logistic regression (letters) | red-team retraining": {
+  "success": [
+   0.19791666666666666,
+   0.125,
+   0.11458333333333333,
+   0.10416666666666667,
+   0.10416666666666667,
+   0.10416666666666667
+  ],
+  "edits": [
+   4.0625,
+   3.111111111111111,
+   3.375,
+   3.142857142857143,
+   3.2857142857142856,
+   3.8333333333333335
+  ],
+  "easy": [
+   0.07291666666666667,
+   0.07291666666666667,
+   0.0625,
+   0.0625,
+   0.0625,
+   0.0625
+  ],
+  "clean_catch": [
+   0.96875,
+   0.96875,
+   0.96875,
+   0.96875,
+   0.96875,
+   0.9583333333333334
+  ],
+  "fresh_block": [
+   0.01054481546572935,
+   0.005272407732864675,
+   0.012302284710017574,
+   0.01757469244288225,
+   0.01757469244288225,
+   0.01757469244288225
+  ],
+  "hand_catch": [
+   0.75,
+   0.75,
+   0.7916666666666666,
+   0.875,
+   0.875,
+   0.8958333333333334
+  ],
+  "hard_block": [
+   0.32142857142857145,
+   0.2857142857142857,
+   0.32142857142857145,
+   0.39285714285714285,
+   0.35714285714285715,
+   0.35714285714285715
+  ],
+  "thr": [
+   0.09699424330351043,
+   0.1354867003095775,
+   0.1309991534447452,
+   0.11734129115731741,
+   0.13157716491138424,
+   0.13922170153625135
+  ],
+  "cost": [
+   118.796992481203,
+   63.1578947368421,
+   121.80451127819549,
+   165.41353383458647,
+   165.41353383458647,
+   165.41353383458647
+  ]
+ },
+ "red team: Logistic regression (letters) | random-edit retraining": {
+  "success": [
+   0.19791666666666666,
+   0.15625,
+   0.11458333333333333,
+   0.125,
+   0.125,
+   0.125
+  ],
+  "edits": [
+   4.0625,
+   3.5,
+   2.375,
+   2.7777777777777777,
+   3.0,
+   2.888888888888889
+  ],
+  "easy": [
+   0.07291666666666667,
+   0.07291666666666667,
+   0.07291666666666667,
+   0.07291666666666667,
+   0.07291666666666667,
+   0.07291666666666667
+  ],
+  "clean_catch": [
+   0.96875,
+   0.96875,
+   0.96875,
+   0.96875,
+   0.9583333333333334,
+   0.96875
+  ],
+  "fresh_block": [
+   0.01054481546572935,
+   0.005272407732864675,
+   0.007029876977152899,
+   0.005272407732864675,
+   0.01054481546572935,
+   0.008787346221441126
+  ],
+  "hand_catch": [
+   0.75,
+   0.7291666666666666,
+   0.7708333333333334,
+   0.7708333333333334,
+   0.7708333333333334,
+   0.7708333333333334
+  ],
+  "hard_block": [
+   0.32142857142857145,
+   0.2857142857142857,
+   0.2857142857142857,
+   0.2857142857142857,
+   0.2857142857142857,
+   0.2857142857142857
+  ],
+  "thr": [
+   0.09699424330351043,
+   0.13620034249472057,
+   0.13551464323820955,
+   0.14245992266789384,
+   0.14457404767914997,
+   0.14469252150793044
+  ],
+  "cost": [
+   118.796992481203,
+   67.66917293233082,
+   76.69172932330827,
+   63.1578947368421,
+   108.27067669172932,
+   93.23308270676692
+  ]
+ },
+ "red team: Logistic regression | red-team retraining": {
+  "success": [
+   0.23958333333333334,
+   0.21875,
+   0.17708333333333334,
+   0.16666666666666666,
+   0.15625,
+   0.16666666666666666
+  ],
+  "edits": [
+   3.3333333333333335,
+   3.875,
+   3.4166666666666665,
+   3.272727272727273,
+   2.8,
+   3.1818181818181817
+  ],
+  "easy": [
+   0.13541666666666666,
+   0.10416666666666667,
+   0.10416666666666667,
+   0.09375,
+   0.09375,
+   0.09375
+  ],
+  "clean_catch": [
+   0.9479166666666666,
+   0.9479166666666666,
+   0.9479166666666666,
+   0.9479166666666666,
+   0.9479166666666666,
+   0.9479166666666666
+  ],
+  "fresh_block": [
+   0.01054481546572935,
+   0.008787346221441126,
+   0.01054481546572935,
+   0.01054481546572935,
+   0.008787346221441126,
+   0.007029876977152899
+  ],
+  "hand_catch": [
+   0.625,
+   0.625,
+   0.6458333333333334,
+   0.6458333333333334,
+   0.6458333333333334,
+   0.625
+  ],
+  "hard_block": [
+   0.17857142857142858,
+   0.21428571428571427,
+   0.25,
+   0.2857142857142857,
+   0.2857142857142857,
+   0.25
+  ],
+  "thr": [
+   0.15565711451868378,
+   0.1769900249823727,
+   0.1842125142851157,
+   0.18185760576169926,
+   0.19284933668936544,
+   0.21243288058808169
+  ],
+  "cost": [
+   124.81203007518798,
+   106.76691729323308,
+   115.78947368421052,
+   114.28571428571429,
+   97.74436090225564,
+   84.21052631578948
+  ]
+ },
+ "red team: Logistic regression | random-edit retraining": {
+  "success": [
+   0.23958333333333334,
+   0.23958333333333334,
+   0.2604166666666667,
+   0.2708333333333333,
+   0.25,
+   0.2708333333333333
+  ],
+  "edits": [
+   3.3333333333333335,
+   3.235294117647059,
+   3.0526315789473686,
+   3.1904761904761907,
+   3.1666666666666665,
+   3.0952380952380953
+  ],
+  "easy": [
+   0.13541666666666666,
+   0.125,
+   0.15625,
+   0.15625,
+   0.14583333333333334,
+   0.14583333333333334
+  ],
+  "clean_catch": [
+   0.9479166666666666,
+   0.9375,
+   0.9375,
+   0.9479166666666666,
+   0.9375,
+   0.9479166666666666
+  ],
+  "fresh_block": [
+   0.01054481546572935,
+   0.005272407732864675,
+   0.0035149384885764497,
+   0.005272407732864675,
+   0.005272407732864675,
+   0.005272407732864675
+  ],
+  "hand_catch": [
+   0.625,
+   0.6041666666666666,
+   0.5208333333333334,
+   0.5208333333333334,
+   0.5208333333333334,
+   0.5208333333333334
+  ],
+  "hard_block": [
+   0.17857142857142858,
+   0.14285714285714285,
+   0.10714285714285714,
+   0.10714285714285714,
+   0.10714285714285714,
+   0.10714285714285714
+  ],
+  "thr": [
+   0.15565711451868378,
+   0.20973782784521808,
+   0.24378053940551278,
+   0.2401114154461833,
+   0.24651382136413694,
+   0.2459239725622092
+  ],
+  "cost": [
+   124.81203007518798,
+   79.69924812030075,
+   67.66917293233082,
+   84.21052631578948,
+   81.203007518797,
+   84.21052631578948
+  ]
+ },
+ "red team: most used edit at round 0 and last round": [
+  "space letters",
+  "delete"
+ ],
+ "red team: scoreboard (main blue, round 0 / last round)": {
+  "red-team": {
+   "success": [
+    0.19791666666666666,
+    0.10416666666666667
+   ],
+   "clean_catch": [
+    0.96875,
+    0.9583333333333334
+   ],
+   "hand_catch": [
+    0.75,
+    0.8958333333333334
+   ],
+   "fresh_block": [
+    0.01054481546572935,
+    0.01757469244288225
+   ]
+  },
+  "random edits": {
+   "success": [
+    0.19791666666666666,
+    0.125
+   ],
+   "clean_catch": [
+    0.96875,
+    0.96875
+   ],
+   "hand_catch": [
+    0.75,
+    0.7708333333333334
+   ],
+   "fresh_block": [
+    0.01054481546572935,
+    0.008787346221441126
+   ]
+  }
+ },
+ "red team: top-10 gains containing a filler word": 3,
+ "red team: words with the biggest weight gain": [
+  "smallnum smallnum",
+  "moneytoken",
+  "what you",
+  "longnum",
+  "shortcode",
+  "him",
+  "is not",
+  "camera"
+ ],
+ "red team: words with the biggest weight loss": [
+  "call",
+  "from",
+  "then",
+  "free",
+  "txt",
+  "or",
+  "my",
+  "but"
+ ]
+}
