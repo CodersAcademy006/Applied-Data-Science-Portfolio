@@ -1,6 +1,6 @@
 hypothesis,evidence (computed),verdict
 H1 features are balanced (|SMD| < 0.1),max |SMD| = 0.0442 on f3,CONFIRMED
-H2 features cannot predict treatment,3-fold AUC = 0.5073 (shuffled label 0.4998),CONFIRMED
+H2 features cannot predict treatment,3-fold AUC = 0.5076 (shuffled label 0.5004),CONFIRMED
 H3 treatment raises the visit rate,"diff +1.0654%, range +0.9419% to +1.1888%",CONFIRMED
 H4 treatment raises the conversion rate,"diff +0.11322%, range +0.08449% to +0.14195%",CONFIRMED
 H5 conversion effect is less precisely measured than visit effect,range width / effect = 0.51 (conversion) vs 0.23 (visit),CONFIRMED

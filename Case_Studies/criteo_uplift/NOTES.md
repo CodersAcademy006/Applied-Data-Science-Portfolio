@@ -22,16 +22,16 @@ Decisions and pitfalls, in the order they came up. Findings (numbers) are taken 
 - A learner tuned on the same folds it is judged on can look better than it is. Tuning uses development folds and the exam removes that bias (stated in notebooks 2 and 3).
 
 ## Findings
-Taken from `reports/results.json` of the latest full Kaggle run (619 s in total, with the tie fix). The numbers match the run before it, because the seeds are fixed; only plot code and timings changed.
+Taken from `reports/results.json` of the latest full run, on the Mac (24 Dec, 4 + 18 + 184 + 105 s). This run's numbers differ from the earlier Kaggle runs even though the sample file and seeds are the same (the Mac has a newer scikit-learn), and one conclusion flipped: the development pick is now S-logistic and the best exam point value is the S-learner. Both runs say the same thing in substance: the learners cannot be ranked on this exam.
 
 - Design held: balance max |SMD| 0.044, propensity AUC 0.507, exposure 3.6% treated and 0% control, placebo z 16.9 against a largest shuffled value of 3.92.
-- Exam scoreboard (AUUC per 1,000 users): X-learner 3.74, S-learner 3.63, response model 3.51, S-logistic 3.36, T-learner 3.34, best single feature 3.29, class transform 2.75, random 0.22. Single ranges overlap among the top five learners and the baselines; class transformation sits lower. The development pick (S-learner, 3.63) was not the exam top (X-learner, 3.74). The paired bootstrap (figure 47) puts the S-learner clearly ahead of the response model, the best single feature, class transformation and random, and level with the T-learner, S-logistic and X-learner; the lead over the response model is small, so the simple rival is close.
+- Exam scoreboard (AUUC per 1,000 users): S-learner 3.68 (3.19 to 4.16), T-learner 3.62, response model 3.52, X-learner 3.53, S-logistic 3.39, best single feature 3.29, class transform 2.87, random 0.22. All five learners are above random's range; the paired bootstrap (figure 47) puts S-logistic clearly ahead of only random and class transformation. The development pick (S-logistic, 3.39) was not the exam top point value (S-learner).
 - Class-transform weights scored lower with the 1/e weights (1.84) than without (2.97). Noted as a result, with a fold spread of 0.66.
 - Heterogeneity: 11 of 12 features pass the Bonferroni line (H6 confirmed, f11 is the one that does not); baseline visit rate and effect across 48 segments have rank correlation +0.79; partial dependence agrees with the measured bins for 4 of the 4 features that have a usable curve (f5 and f11 have too few distinct grid values).
 - Decile balance: treated share stays within 1.44 points of 85.0% (chance about 0.13). Gaps are real and small, in line with max |SMD| 0.044.
-- Conversion rankings have wide ranges (few events per decile); the visit-trained ranking was used for the money story (dev conversion AUUC 0.538 against 0.381 for the conversion-trained one).
-- Money story: best share 25% (693 per 100,000) against 250 for everyone and 671 on the split-half check. Ranges of the targeted options overlap the range for everyone. Break-even ad cost for treating everyone is 0.0105 (assumed value 10). All assumptions.
-- Stability: top learner won 4 of 10 re-splits, rank correlation between re-splits 0.51, top-10% overlap 53%. One shuffled-label T-learner run reached AUUC 2.48, so a single run proves little.
+- Conversion rankings have wide ranges (few events per decile); the visit-trained ranking was used for the money story (dev conversion AUUC 0.445 against 0.388 for the conversion-trained one).
+- Money story: best share 20% (698 per 100,000) against 250 for everyone and 643 (top 15%) on the split-half check. Ranges of the targeted options overlap the range for everyone. Break-even ad cost for treating everyone is 0.0105 (assumed value 10). All assumptions.
+- Stability: average ranks over ten re-splits run from 1.9 (S-logistic) to 4.9 (class transform), rank correlation between re-splits 0.51, top-10% overlap 52%. Shuffled-label T-learner runs average -0.13 with a largest value of 2.45, so a single run proves little.
 
 ## Tie bug found earlier (fixed, checked in the rerun)
 `rank(method="first")` broke ties in feature values by row position. The dataset file is stored in blocks whose treated share runs from 0% to 100% (figure 7), so cells of features with many repeated values mixed file order into the groups. Symptoms were a treated share per decile off by up to 71 points (figure 8), a visit effect of -36 points in f11 quartile 1 (figure 19), nan slope and nan rank correlations (figures 59 and 64), and flat partial dependence for f5 and f11. Fix: `qbin` in `src/uplift.py` splits ties at random, empty segments are skipped and printed, partial dependence uses the full range of each feature, and the plots use `tight_layout`.
@@ -42,8 +42,8 @@ Checked in the latest rerun: figure 8 stays within 1.44 points of 85.0% (small r
 * Figure 64: f5 and f11 have only a few distinct values (the histograms in figure 3 show most users on one value), so their partial dependence curves are flat lines at one point. This is a property of the data. The caption says "n/a (too few distinct values for a curve)".
 * Figure 64: the legend in the f8 panel sits on top of one measured dot. Cosmetic; not changed, so no rerun is waiting.
 
-## Run time (Kaggle CPU, latest run)
-Data 39 s, notebook 0 13 s, notebook 1 36 s, notebook 2 173 s, notebook 3 220 s, report 4 s, whole run 619 s including the smoke pass. Notebooks 0 and 1 meet the 60 s target. Notebooks 2 and 3 are speed-up candidates: cut `CRITEO_TUNE_N`, `CRITEO_BOOT` or the learner grid if a faster rerun is wanted (notebook 2 fits five learners over tuning, out-of-fold, ablation, stability and placebo runs; notebook 3 runs the 200-redraw bootstrap, the money sweeps and SHAP).
+## Run time
+Mac, one thread (24 Dec): notebook 0 4 s, 1 18 s, 2 184 s, 3 105 s. Kaggle CPU earlier: data 39 s, notebooks 13, 36, 173 and 220 s. Notebooks 2 and 3 are above the 60 s target (about 20 uplift models on 750,000 users each); cut `CRITEO_TUNE_N`, `CRITEO_BOOT` or the learner grid if a faster rerun is wanted.
 
-## Known cosmetic defects (found by an edge-clipping scan of every figure)
-Axis labels run past the picture edge in: Figure 10 (y label cut at the top edge) and figure 15 (right panel's y label cut). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
+## Local rerun on the Mac (24 Dec)
+Reran all four notebooks locally on the 1,499,303-row sample after merging the label-wrapping fix: no failed cells, 64 figures, no figure with cut-off labels (figures 10 and 15 are fixed). README and the findings above quote this run. Sections above that quote Kaggle numbers (the tie bug check, for example) describe the earlier run.

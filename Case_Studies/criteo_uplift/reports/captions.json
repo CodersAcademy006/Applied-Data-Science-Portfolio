@@ -62,7 +62,7 @@
  "propensity_check": {
   "n": 11,
   "file": "11_propensity_check.png",
-  "takeaway": "A gradient boosting model on 300,000 users guesses treatment with 3-fold AUC 0.5073; predicted chances range from 0.744 to 0.962 around the true 0.849. An AUC of 0.507 is within 0.01 of a coin flip.",
+  "takeaway": "A gradient boosting model on 300,000 users guesses treatment with 3-fold AUC 0.5076; predicted chances range from 0.728 to 0.960 around the true 0.849. An AUC of 0.508 is within 0.01 of a coin flip.",
   "section": "1. Experiment audit and plain effects"
  },
  "ate_rates": {
@@ -140,115 +140,115 @@
  "accuracy_is_meaningless": {
   "n": 24,
   "file": "24_accuracy_is_meaningless.png",
-  "takeaway": "Saying 'nobody visits' is 95.3% accurate and the response model at 0.5 reaches 95.8%, so accuracy cannot tell models apart. The response model predicts who visits well (AUC 0.944) and scores AUUC 3.08 per 1,000 users against -0.36 for random (fold spread 0.11). Its ranking happens to carry some uplift signal here, but the accuracy and AUC numbers say nothing about that, only the Qini curve does.",
+  "takeaway": "Saying 'nobody visits' is 95.3% accurate and the response model at 0.5 reaches 95.8%, so accuracy cannot tell models apart. The response model predicts who visits well (AUC 0.944) and scores AUUC 3.09 per 1,000 users against -0.36 for random (fold spread 0.09). Its ranking happens to carry some uplift signal here, but the accuracy and AUC numbers say nothing about that, only the Qini curve does.",
   "section": "2. Uplift models and validation"
  },
  "qini_baselines": {
   "n": 25,
   "file": "25_qini_baselines.png",
-  "takeaway": "Out-of-fold Qini curves. The response model ends at the same total as everything else (the plain effect) but its curve sits at AUUC 3.08; the best single raw feature scores 3.01 per 1,000 users. Random is -0.36, as it must be.",
+  "takeaway": "Out-of-fold Qini curves. The response model ends at the same total as everything else (the plain effect) but its curve sits at AUUC 3.09; the best single raw feature scores 3.01 per 1,000 users. Random is -0.36, as it must be.",
   "section": "2. Uplift models and validation"
  },
  "tuning_grid": {
   "n": 26,
   "file": "26_tuning_grid.png",
-  "takeaway": "Best setting: 200 users per leaf and 7 leaves, AUUC 3.44 per 1,000 users. The whole grid spans 2.51 to 3.44, against a fold-to-fold spread of about 0.56, so the choice matters more than fold noise.",
+  "takeaway": "Best setting: 200 users per leaf and 7 leaves, AUUC 3.46 per 1,000 users. The whole grid spans 2.69 to 3.46, against a fold-to-fold spread of about 0.51, so the choice matters more than fold noise.",
   "section": "2. Uplift models and validation"
  },
  "qini_learners": {
   "n": 27,
   "file": "27_qini_learners.png",
-  "takeaway": "All five uplift learners against the baselines. Highest mean AUUC: S-learner with 3.27 per 1,000 users, runner-up S-logistic with 3.26; the gap of 0.01 compares with a fold spread of 0.11.",
+  "takeaway": "All five uplift learners against the baselines. Highest mean AUUC: S-logistic with 3.21 per 1,000 users, runner-up X-learner with 3.09; the gap of 0.13 compares with a fold spread of 0.63.",
   "section": "2. Uplift models and validation"
  },
  "auuc_cv": {
   "n": 28,
   "file": "28_auuc_cv.png",
-  "takeaway": "Mean AUUC with its spread over 3 folds (dots = single folds). 3 of 5 learners beat the best single raw feature (3.01); the response model sits at 3.08. S-learner is best at 3.27.",
+  "takeaway": "Mean AUUC with its spread over 3 folds (dots = single folds). 3 of 5 learners beat the best single raw feature (3.01); the response model sits at 3.10. S-logistic is best at 3.21.",
   "section": "2. Uplift models and validation"
  },
  "uplift_by_decile": {
   "n": 29,
   "file": "29_uplift_by_decile.png",
-  "takeaway": "For S-learner, the top decile has a measured effect of +5.49 points (range +4.08 to +6.91) and the bottom decile -0.10 (range -0.46 to +0.26), against the plain average +0.95. The ranking separates users.",
+  "takeaway": "For S-logistic, the top decile has a measured effect of +5.63 points (range +4.29 to +6.97) and the bottom decile +0.43 (range -0.57 to +1.42), against the plain average +0.95. The ranking separates users.",
   "section": "2. Uplift models and validation"
  },
  "uplift_calibration": {
   "n": 30,
   "file": "30_uplift_calibration.png",
-  "takeaway": "Points on the dashed line mean predicted uplift equals measured uplift. A fitted line through each learner's 10 points has slope T-learner 0.50, S-learner 1.36, S-logistic 1.02, Class transform 0.29, X-learner 0.75; slopes above 1 mean the model under-states differences between users and slopes below 1 mean it over-states them.",
+  "takeaway": "Points on the dashed line mean predicted uplift equals measured uplift. A fitted line through each learner's 10 points has slope T-learner 0.55, S-learner 1.34, S-logistic 1.01, Class transform 0.27, X-learner 0.68; slopes above 1 mean the model under-states differences between users and slopes below 1 mean it over-states them.",
   "section": "2. Uplift models and validation"
  },
  "learner_agreement": {
   "n": 31,
   "file": "31_learner_agreement.png",
-  "takeaway": "Rank correlation between the learners' scores runs from 0.05 (lowest pair: S-logistic and Class transform) to 0.59. Where it is low the learners would send ads to different people.",
+  "takeaway": "Rank correlation between the learners' scores runs from 0.03 (lowest pair: S-logistic and Class transform) to 0.63. Where it is low the learners would send ads to different people.",
   "section": "2. Uplift models and validation"
  },
  "tau_distributions": {
   "n": 32,
   "file": "32_tau_distributions.png",
-  "takeaway": "Spread of predicted uplift per learner. Share of users with a negative predicted uplift: T-learner 20%, S-learner 10%, S-logistic 13%, Class transform 22%, X-learner 9%. The S-learner gives exactly zero for 0.0% of users: trees can ignore the treatment flag when its effect is small next to the rest.",
+  "takeaway": "Spread of predicted uplift per learner. Share of users with a negative predicted uplift: T-learner 19%, S-learner 9%, S-logistic 15%, Class transform 22%, X-learner 9%. The S-learner gives exactly zero for 0.0% of users: trees can ignore the treatment flag when its effect is small next to the rest.",
   "section": "2. Uplift models and validation"
  },
  "sure_things_view": {
   "n": 33,
   "file": "33_sure_things_view.png",
-  "takeaway": "Rank correlation between 'who visits anyway' and T-learner uplift is +0.48. Across baseline-chance deciles the measured uplift moves from +4.60 points (users most likely to visit anyway) to -0.02 (least likely), rank trend -0.95.",
+  "takeaway": "Rank correlation between 'who visits anyway' and T-learner uplift is +0.48. Across baseline-chance deciles the measured uplift moves from +4.67 points (users most likely to visit anyway) to +0.02 (least likely), rank trend -0.95.",
   "section": "2. Uplift models and validation"
  },
  "conversion_models": {
   "n": 34,
   "file": "34_conversion_models.png",
-  "takeaway": "With 764 treated and 71 control conversion events in the tuning rows, the best learner is S-logistic at 0.394 per 1,000 users with a fold spread of 0.023; random is 0.022. The best learner clears its own spread.",
+  "takeaway": "With 764 treated and 71 control conversion events in the tuning rows, the best learner is S-logistic at 0.397 per 1,000 users with a fold spread of 0.067; random is 0.022. The best learner clears its own spread.",
   "section": "2. Uplift models and validation"
  },
  "visit_score_for_conversion": {
   "n": 35,
   "file": "35_visit_score_for_conversion.png",
-  "takeaway": "Ranking users by the visit-trained S-learner gives conversion AUUC 0.538 per 1,000 users; the conversion-trained S-logistic gives 0.381. The visit model is at least as good for conversions, which matters because visit labels are about 17 times more plentiful.",
+  "takeaway": "Ranking users by the visit-trained S-logistic gives conversion AUUC 0.445 per 1,000 users; the conversion-trained S-logistic gives 0.388. The visit model is at least as good for conversions, which matters because visit labels are about 17 times more plentiful.",
   "section": "2. Uplift models and validation"
  },
  "ablation_drop_feature": {
   "n": 36,
   "file": "36_ablation_drop_feature.png",
-  "takeaway": "Dropping one feature at a time (T-learner, 150,000 rows, 3 folds): 4 features cost more than their fold spread (f9, f10, f11, f4); the biggest loss is 0.89 per 1,000 users from f9. Removing f1, f0, f2, f8 scores higher, so they add noise.",
+  "takeaway": "Dropping one feature at a time (T-learner, 150,000 rows, 3 folds): 3 features cost more than their fold spread (f9, f5, f4); the biggest loss is 0.56 per 1,000 users from f9. Removing f3, f7, f1, f0, f2 scores higher, so they add noise.",
   "section": "2. Uplift models and validation"
  },
  "learning_curve": {
   "n": 37,
   "file": "37_learning_curve.png",
-  "takeaway": "AUUC goes from 0.45 with 10,000 training users to 3.03 with 100,000; the last step adds +0.36, against a typical repeat-to-repeat spread of 0.62 at smaller sizes. The curve is flattening within noise.",
+  "takeaway": "AUUC goes from 0.64 with 10,000 training users to 2.62 with 100,000; the last step adds -0.09, against a typical repeat-to-repeat spread of 0.69 at smaller sizes. The curve is flattening within noise.",
   "section": "2. Uplift models and validation"
  },
  "ablation_class_weights": {
   "n": 38,
   "file": "38_ablation_class_weights.png",
-  "takeaway": "Class transformation with the 1/e and 1/(1-e) weights scores 1.84; without them 2.97. The weights score worse in this run, which I did not expect and note as a finding (difference -1.13, fold spread 0.66); they matter in theory because only 15% of users are control.",
+  "takeaway": "Class transformation with the 1/e and 1/(1-e) weights scores 2.27; without them 3.02. The weights make no visible difference here (difference -0.75, fold spread 0.85); they matter in theory because only 15% of users are control.",
   "section": "2. Uplift models and validation"
  },
  "stability_auuc": {
   "n": 39,
   "file": "39_stability_auuc.png",
-  "takeaway": "Over 10 random re-splits (75,000 training users each) the learners' AUUC ranges are wide: S-logistic wins 4 of 10 times; 4 different learner(s) came first at least once. Mean AUUC runs from 1.30 to 3.37 with typical spread 0.61.",
+  "takeaway": "Over 10 random re-splits (75,000 training users each) the learners' AUUC ranges are wide: S-logistic wins 4 of 10 times; 4 different learner(s) came first at least once. Mean AUUC runs from 1.14 to 3.36 with typical spread 0.61.",
   "section": "2. Uplift models and validation"
  },
  "stability_ranks": {
   "n": 40,
   "file": "40_stability_ranks.png",
-  "takeaway": "Rank of each learner in each re-split. Average ranks: T-learner 3.0, S-learner 2.6, S-logistic 2.0, Class transform 4.9, X-learner 2.5. A learner whose rank swings between 1 and 5 cannot be called the best one on this much data.",
+  "takeaway": "Rank of each learner in each re-split. Average ranks: T-learner 3.1, S-learner 2.4, S-logistic 1.9, Class transform 4.9, X-learner 2.7. A learner whose rank swings between 1 and 5 cannot be called the best one on this much data.",
   "section": "2. Uplift models and validation"
  },
  "stability_ranking_agreement": {
   "n": 41,
   "file": "41_stability_ranking_agreement.png",
-  "takeaway": "Same T-learner, ten different training halves, scoring the same 20,000 reference users. Pairs agree on rank at 0.51 on average (lowest 0.41); the top-10% lists overlap by 53% on average, where two random lists would overlap by about 5%. The top group is reasonably stable.",
+  "takeaway": "Same T-learner, ten different training halves, scoring the same 20,000 reference users. Pairs agree on rank at 0.51 on average (lowest 0.39); the top-10% lists overlap by 52% on average, where two random lists would overlap by about 5%. The top group is reasonably stable.",
   "section": "2. Uplift models and validation"
  },
  "placebo_models": {
   "n": 42,
   "file": "42_placebo_models.png",
-  "takeaway": "T-learner AUUC with the real label averages 2.87; with a shuffled label (true uplift zero) it averages -0.21 with a largest value of 2.48. The real label does not beat every shuffled run (its lowest value 1.98 is below the shuffled maximum 2.48), though the middle of the real runs sits far above the middle of the shuffled ones (2.91 against -0.50); one shuffled run can look good by luck.",
+  "takeaway": "T-learner AUUC with the real label averages 2.81; with a shuffled label (true uplift zero) it averages -0.13 with a largest value of 2.45. The real label does not beat every shuffled run (its lowest value 1.89 is below the shuffled maximum 2.45), though the middle of the real runs sits far above the middle of the shuffled ones (2.75 against -0.41); one shuffled run can look good by luck.",
   "section": "2. Uplift models and validation"
  },
  "segment_tree": {
@@ -266,121 +266,121 @@
  "exam_qini_visit": {
   "n": 45,
   "file": "45_exam_qini_visit.png",
-  "takeaway": "Exam Qini curves for visits. The shaded band is the bootstrap 95% range for S-learner. At the right end every curve equals the plain exam effect (+1.004%); S-learner reaches 84% of that total by targeting only the top 30%, where random targeting gives 30%.",
+  "takeaway": "Exam Qini curves for visits. The shaded band is the bootstrap 95% range for S-logistic. At the right end every curve equals the plain exam effect (+1.004%); S-logistic reaches 82% of that total by targeting only the top 30%, where random targeting gives 30%.",
   "section": "3. Final exam and decisions"
  },
  "exam_auuc_forest": {
   "n": 46,
   "file": "46_exam_auuc_forest.png",
-  "takeaway": "On the exam, 5 of 5 learners have a range entirely above random's. Highest point value: X-learner at 3.74 (range 3.21 to 4.26); the development-fold winner was S-learner at 3.63. Best single feature: 3.29; response model: 3.51.",
+  "takeaway": "On the exam, 5 of 5 learners have a range entirely above random's. Highest point value: S-learner at 3.68 (range 3.19 to 4.16); the development-fold winner was S-logistic at 3.39. Best single feature: 3.29; response model: 3.52.",
   "section": "3. Final exam and decisions"
  },
  "exam_paired_differences": {
   "n": 47,
   "file": "47_exam_paired_differences.png",
-  "takeaway": "Paired bootstrap of S-learner against each other model. It is clearly ahead of 4 of 7 (Random, Best single feature, Response model, Class transform) and clearly behind 0 (none). Overlap with zero means the exam cannot rank those two.",
+  "takeaway": "Paired bootstrap of S-logistic against each other model. It is clearly ahead of 2 of 7 (Random, Class transform) and clearly behind 0 (none). Overlap with zero means the exam cannot rank those two.",
   "section": "3. Final exam and decisions"
  },
  "dev_vs_exam": {
   "n": 48,
   "file": "48_dev_vs_exam.png",
-  "takeaway": "Average exam minus development-fold AUUC over the five learners: +0.61 per 1,000 users. Exam scores come from models trained on the whole development half, so some difference is expected from training size; a clearly lower exam would point to over-optimistic tuning.",
+  "takeaway": "Average exam minus development-fold AUUC over the five learners: +0.69 per 1,000 users. Exam scores come from models trained on the whole development half, so some difference is expected from training size; a clearly lower exam would point to over-optimistic tuning.",
   "section": "3. Final exam and decisions"
  },
  "exam_deciles_visit": {
   "n": 49,
   "file": "49_exam_deciles_visit.png",
-  "takeaway": "On users never used for fitting, the top decile shows +5.79 points (range +4.86 to +6.72) and the bottom decile +0.02 (range -0.04 to +0.08); rank trend over the ten deciles -0.81. Plain exam average +1.00.",
+  "takeaway": "On users never used for fitting, the top decile shows +6.16 points (range +5.30 to +7.03) and the bottom decile +0.40 (range -0.07 to +0.88); rank trend over the ten deciles -0.50. Plain exam average +1.00.",
   "section": "3. Final exam and decisions"
  },
  "exam_conversion_models": {
   "n": 50,
   "file": "50_exam_conversion_models.png",
-  "takeaway": "3 of 4 conversion rankings have a bootstrap range wholly above random's (T-learner, S-logistic, visit-trained S-learner). The ranking chosen on development data for money, visit-trained S-learner, scores 0.400 (range 0.283 to 0.521) per 1,000 users.",
+  "takeaway": "3 of 4 conversion rankings have a bootstrap range wholly above random's (T-learner, S-logistic, visit-trained S-logistic). The ranking chosen on development data for money, visit-trained S-logistic, scores 0.372 (range 0.259 to 0.504) per 1,000 users.",
   "section": "3. Final exam and decisions"
  },
  "exam_deciles_conversion": {
   "n": 51,
   "file": "51_exam_deciles_conversion.png",
-  "takeaway": "Measured conversion effect in the top decile is +7.64 extra conversions per 1,000 users (range +4.93 to +10.34) and +0.09 in the bottom decile (range +0.02 to +0.17); the plain average is +1.05. With few conversion events per decile the ranges are wide.",
+  "takeaway": "Measured conversion effect in the top decile is +7.71 extra conversions per 1,000 users (range +5.33 to +10.09) and +0.42 in the bottom decile (range -1.03 to +1.86); the plain average is +1.05. With few conversion events per decile the ranges are wide.",
   "section": "3. Final exam and decisions"
  },
  "budget_extra_conversions": {
   "n": 52,
   "file": "52_budget_extra_conversions.png",
-  "takeaway": "Showing ads to everyone yields 105 extra conversions per 100,000 users. The top 10% of users yield 76 (73% of the total) and the top 30% yield 93 (88%); random targeting would give 10% and 30%. Shaded band: bootstrap 95% range.",
+  "takeaway": "Showing ads to everyone yields 105 extra conversions per 100,000 users. The top 10% of users yield 77 (73% of the total) and the top 30% yield 89 (85%); random targeting would give 10% and 30%. Shaded band: bootstrap 95% range.",
   "section": "3. Final exam and decisions"
  },
  "budget_profit_curve": {
   "n": 53,
   "file": "53_budget_profit_curve.png",
-  "takeaway": "Under the assumed numbers, the best point on the exam curve is the top 25% with profit 693 per 100,000 users, against 250 for showing ads to everyone. That best point was picked on the same data, so I also chose the share on one random half and measured it on the other: the top 17% then earns 671 against 250 for everyone.",
+  "takeaway": "Under the assumed numbers, the best point on the exam curve is the top 20% with profit 698 per 100,000 users, against 250 for showing ads to everyone. That best point was picked on the same data, so I also chose the share on one random half and measured it on the other: the top 15% then earns 643 against 250 for everyone.",
   "section": "3. Final exam and decisions"
  },
  "budget_cost_sweep": {
   "n": 54,
   "file": "54_budget_cost_sweep.png",
-  "takeaway": "Showing ads to everyone breaks even at an ad cost of 0.0105 (value x average effect, assumed value 10.0). When ads cost half of that, the best share is 39%; at 1.5 times that cost it is 10%; at 2 times it is 10%. Stars mark the best share in each row. Costs and value are assumptions.",
+  "takeaway": "Showing ads to everyone breaks even at an ad cost of 0.0105 (value x average effect, assumed value 10.0). When ads cost half of that, the best share is 20%; at 1.5 times that cost it is 10%; at 2 times it is 10%. Stars mark the best share in each row. Costs and value are assumptions.",
   "section": "3. Final exam and decisions"
  },
  "budget_scenarios": {
   "n": 55,
   "file": "55_budget_scenarios.png",
-  "takeaway": "Assumed profit per 100,000 users with bootstrap ranges: top 10% 684, top 20% 681, top 30% 685, top 50% 630, everyone 250. No targeted scenario has a range entirely above the range for everyone, so the gain from targeting is not settled by this exam at these assumed costs.",
+  "takeaway": "Assumed profit per 100,000 users with bootstrap ranges: top 10% 691, top 20% 698, top 30% 653, top 50% 552, everyone 250. No targeted scenario has a range entirely above the range for everyone, so the gain from targeting is not settled by this exam at these assumed costs.",
   "section": "3. Final exam and decisions"
  },
  "who_is_hurt": {
   "n": 56,
   "file": "56_who_is_hurt.png",
-  "takeaway": "0.019% of exam users (141 people) get a negative predicted visit uplift. Their measured visit effect is -2.66 points (range -14.27 to +8.95), against +1.00 for the rest. The range for the predicted-negative group includes zero and does not show harm.",
+  "takeaway": "1.276% of exam users (9,568 people) get a negative predicted visit uplift. Their measured visit effect is +1.77 points (range -1.03 to +4.56), against +0.99 for the rest. The range for the predicted-negative group includes zero and does not show harm.",
   "section": "3. Final exam and decisions"
  },
  "four_groups": {
   "n": 57,
   "file": "57_four_groups.png",
-  "takeaway": "Groups by predicted uplift (top 20% = persuadables, bottom 20% = sleeping dogs) and, for the middle 60%, by baseline visit chance above or below the median. Measured effects: persuadables +3.64, sure things +0.20, lost causes +0.07, sleeping dogs +0.02 points. Sure things visit 1.1% of the time without the ad, lost causes 0.1%.",
+  "takeaway": "Groups by predicted uplift (top 20% = persuadables, bottom 20% = sleeping dogs) and, for the middle 60%, by baseline visit chance above or below the median. Measured effects: persuadables +3.61, sure things +0.24, lost causes +0.06, sleeping dogs +0.19 points. Sure things visit 1.8% of the time without the ad, lost causes 0.1%.",
   "section": "3. Final exam and decisions"
  },
  "group_profiles": {
   "n": 58,
   "file": "58_group_profiles.png",
-  "takeaway": "What each group looks like on the 12 anonymous features. The largest shift is f8 for persuadables at -1.48 standard deviations. Persuadables stand out most on f8 (-1.48).",
+  "takeaway": "What each group looks like on the 12 anonymous features. The largest shift is f8 for persuadables at -1.28 standard deviations. Persuadables stand out most on f8 (-1.28).",
   "section": "3. Final exam and decisions"
  },
  "segment_calibration": {
   "n": 59,
   "file": "59_segment_calibration.png",
-  "takeaway": "Error analysis over 48 segments (12 features x 4 quartiles, 0 skipped as empty) on the exam. Slope of measured on predicted uplift is 1.68 (1 = well calibrated) and the average gap is 0.38 points. Predicted uplift differences are smaller than the real ones.",
+  "takeaway": "Error analysis over 48 segments (12 features x 4 quartiles, 0 skipped as empty) on the exam. Slope of measured on predicted uplift is 1.49 (1 = well calibrated) and the average gap is 0.27 points. Predicted uplift differences are smaller than the real ones.",
   "section": "3. Final exam and decisions"
  },
  "permutation_importance": {
   "n": 60,
   "file": "60_permutation_importance.png",
-  "takeaway": "Shuffling f6 costs 0.10 per 1,000 users of AUUC (baseline 3.54), the most of any feature; the top 3 (f6, f2, f8) account for 91% of the total loss. 7 features cost no more than their repeat-to-repeat spread.",
+  "takeaway": "Shuffling f8 costs 0.56 per 1,000 users of AUUC (baseline 3.56), the most of any feature; the top 3 (f8, f6, f9) account for 77% of the total loss. 5 features cost no more than their repeat-to-repeat spread.",
   "section": "3. Final exam and decisions"
  },
  "shap_importance": {
   "n": 61,
   "file": "61_shap_importance.png",
-  "takeaway": "SHAP on a stand-in model that copies the S-learner score (correlation 0.999, rank correlation 0.965 on 20,000 exam users), explaining 2,000 exam users. The largest average contribution is f8 at 0.53 points; the top 3 are f8, f6, f9.",
+  "takeaway": "SHAP on a stand-in model that copies the S-logistic score (correlation 0.997, rank correlation 0.990 on 20,000 exam users), explaining 2,000 exam users. The largest average contribution is f8 at 0.54 points; the top 3 are f8, f3, f6.",
   "section": "3. Final exam and decisions"
  },
  "shap_beeswarm": {
   "n": 62,
   "file": "62_shap_beeswarm.png",
-  "takeaway": "Each dot is one exam user; position shows how much that feature pushes the uplift score up or down, colour shows the feature value. f8 spans 6.29 points of contribution across these users.",
+  "takeaway": "Each dot is one exam user; position shows how much that feature pushes the uplift score up or down, colour shows the feature value. f8 spans 11.48 points of contribution across these users.",
   "section": "3. Final exam and decisions"
  },
  "two_methods_agree": {
   "n": 63,
   "file": "63_two_methods_agree.png",
-  "takeaway": "The two importance methods agree on rank at +0.52 (Spearman over 12 features). Top 3 by permutation: f6, f2, f8; top 3 by SHAP: f8, f6, f9; 2 of 3 in common.",
+  "takeaway": "The two importance methods agree on rank at +0.59 (Spearman over 12 features). Top 3 by permutation: f8, f6, f9; top 3 by SHAP: f8, f3, f6; 2 of 3 in common.",
   "section": "3. Final exam and decisions"
  },
  "partial_dependence": {
   "n": 64,
   "file": "64_partial_dependence.png",
-  "takeaway": "Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for f6, by 1.21 points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for 4 of 6 features (f6 +0.78, f2 +0.94, f8 +0.94, f9 +0.63, f11 n/a (too few distinct values for a curve), f5 n/a (too few distinct values for a curve)); a rank correlation from eight noisy bins is only a rough guide.",
+  "takeaway": "Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for f6, by 3.34 points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for 4 of 6 features (f8 +0.94, f6 +0.78, f9 +0.63, f3 +0.76, f2 -0.12, f10 n/a (too few distinct values for a curve)); a rank correlation from eight noisy bins is only a rough guide.",
   "section": "3. Final exam and decisions"
  }
 }
