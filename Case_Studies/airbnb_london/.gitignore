@@ -1,0 +1,5 @@
+data/
+reports/_smoke*/
+__pycache__/
+.pytest_cache/
+notebooks/_tmp*.ipynb
