@@ -91,7 +91,7 @@ grid = pd.DataFrame({g_: [(y[:te3] - hw_forecasts(y[:te3], a_, g_, hmax=1)[1]).a
 fig, ax = plt.subplots(figsize=(6, 4))
 sns.heatmap(grid, annot=True, fmt=".2f", cmap="viridis_r", ax=ax, cbar_kws={"label": "one-day-ahead miss on training days (kWh)"}); ax.set_xlabel("weekly-pattern speed (gamma)"); ax.set_ylabel("level speed (alpha)")
 bi = np.unravel_index(np.argmin(grid.values), grid.shape)
-rep.fig(fig, "hw_grid", f"On fold 3's training days the best pair is level speed {ga[bi[0]]} and weekly-pattern speed {gg[bi[1]]} with a miss of {grid.values.min():.2f} kWh; the worst pair misses by {grid.values.max():.2f} kWh. A slow weekly pattern and a fast level win.", "2. Rules and Holt-Winters")
+rep.fig(fig, "hw_grid", f"On fold 3's training days the best pair is level speed {ga[bi[0]]} and weekly-pattern speed {gg[bi[1]]} with a miss of {grid.values.min():.2f} kWh; the worst pair misses by {grid.values.max():.2f} kWh.", "2. Rules and Holt-Winters")
 hw_f, hw_par = [], []
 for i, (te, vs, ve) in enumerate(fl):
     a_, g_ = fit_hw(y, te); hw_par.append((a_, g_))
@@ -128,7 +128,7 @@ tr = pd.DataFrame(board).T
 ax.plot(tr.columns, tr.loc[lb.index[0]], marker="o", label=lb.index[0]); ax.plot(tr.columns, tr.loc[best_rule], marker="s", label=best_rule)
 ax.plot(tr.columns, tr.loc["Holt-Winters (level + weekly pattern)"], marker="^", label="Holt-Winters"); ax.set_xticks([1, 2, 3]); ax.set_xlabel("fold (3 = most recent)"); ax.set_ylabel("average miss (kWh)"); ax.legend(fontsize=8)
 rng = (tr.max(axis=1) - tr.min(axis=1)).loc[lb.index[0]]
-rep.fig(fig, "fold_stability", f"Fold by fold the top model scores {', '.join(f'{v:.2f}' for v in tr.loc[lb.index[0]])} kWh, a range of {rng:.2f} kWh. The folds cover different seasons, so a single split would have given a different story.", "3. Learned models")
+rep.fig(fig, "fold_stability", f"Fold by fold the top model scores {', '.join(f'{v:.2f}' for v in tr.loc[lb.index[0]])} kWh, a range of {rng:.2f} kWh. The three folds end in {', '.join(str(ve.date()) for _, _, ve in fl)}.", "3. Learned models")
 
 # %%
 bt = bts[bm] if bm in bts else bts["Gradient boosting"]
@@ -137,7 +137,7 @@ a_, g_ = hw_par[-1]; hwF = hw_forecasts(y, a_, g_, hmax=1)[1][last.index]; sn = 
 fig, ax = plt.subplots(figsize=(12, 3.8))
 ax.plot(last.index, last.y, color="k", lw=1.4, label="actual"); ax.plot(last.index, last.pred, lw=1.1, label=bm); ax.plot(last.index, hwF, lw=1, label="Holt-Winters", alpha=.8); ax.plot(last.index, sn, lw=.9, ls="--", label="seasonal naive", alpha=.7)
 ax.set_ylabel("energy per day (kWh)"); ax.legend(ncol=4, fontsize=8)
-rep.fig(fig, "forecast_vs_actual_dev", f"In fold 3 ({last.index.min().date()} to {last.index.max().date()}) the model follows the level and the weekly beat. Its worst single day is {last.index[np.argmax(np.abs(last.y - last.pred))].date()} with a miss of {np.abs(last.y - last.pred).max():.1f} kWh; the median miss is {np.abs(last.y - last.pred).median():.1f} kWh.", "3. Learned models")
+rep.fig(fig, "forecast_vs_actual_dev", f"In fold 3 ({last.index.min().date()} to {last.index.max().date()}) the model's worst single day is {last.index[np.argmax(np.abs(last.y - last.pred))].date()} with a miss of {np.abs(last.y - last.pred).max():.1f} kWh; the median miss is {np.abs(last.y - last.pred).median():.1f} kWh.", "3. Learned models")
 
 # %% [markdown]
 # ## 5. Tuning gradient boosting
@@ -148,7 +148,7 @@ depths, lrs = knob([2, 3, 4, 6], [2, 3]), knob([.03, .06, .1], [.05, .1])
 grid_g = pd.DataFrame({lr_: [per_fold(backtest(hgb(dp, lr_), X, y, fl, ALL)).mae.mean() for dp in depths] for lr_ in lrs}, index=depths)
 bd = np.unravel_index(np.argmin(grid_g.values), grid_g.shape); best_depth, best_lr = depths[bd[0]], lrs[bd[1]]
 fig, ax = plt.subplots(figsize=(5.8, 4)); sns.heatmap(grid_g, annot=True, fmt=".2f", cmap="viridis_r", ax=ax, cbar_kws={"label": "backtest miss (kWh)"}); ax.set_xlabel("learning rate"); ax.set_ylabel("tree depth")
-rep.fig(fig, "gbm_tuning_grid", f"Across {grid_g.size} settings the backtest miss runs from {grid_g.values.min():.2f} to {grid_g.values.max():.2f} kWh. Best: depth {best_depth}, learning rate {best_lr}. The whole grid spans {grid_g.values.max()-grid_g.values.min():.2f} kWh, so tuning matters less than the choice of features.", "4. Experiments")
+rep.fig(fig, "gbm_tuning_grid", f"Across {grid_g.size} settings the backtest miss runs from {grid_g.values.min():.2f} to {grid_g.values.max():.2f} kWh. Best: depth {best_depth}, learning rate {best_lr}. The whole grid spans {grid_g.values.max()-grid_g.values.min():.2f} kWh.", "4. Experiments")
 base_cv = per_fold(backtest(hgb(best_depth, best_lr), X, y, fl, ALL)).mae; base = float(base_cv.mean())
 exps = {}
 for loss in ("absolute_error",):
@@ -198,7 +198,7 @@ def cv_with(series, drop_rows=False):
     return per_fold(backtest(hgb(best_depth, best_lr), Xd, yd, fl, ALL)).mae.mean()
 mh = pd.Series({"keep the hole (NaN)": base, "carry forward": cv_with(d.kwh.ffill()), "zero-fill": cv_with(d.kwh.fillna(0)), "drop affected rows": cv_with(d.kwh, True)})
 fig, ax = plt.subplots(figsize=(8, 3.4)); ax.barh(mh.index, mh.values, color=["#3182bd", "#9ecae1", "#e6550d", "#bdbdbd"]); ax.invert_yaxis(); ax.set_xlabel("average miss (kWh)")
-rep.fig(fig, "missing_data_handling", f"Zero-filling gives a miss of {mh['zero-fill']:.2f} kWh against {mh['keep the hole (NaN)']:.2f} kWh for keeping the hole ({mh['zero-fill']-mh['keep the hole (NaN)']:+.2f} kWh). Carrying the last value forward gives {mh['carry forward']:.2f} kWh and dropping affected rows {mh['drop affected rows']:.2f} kWh. Only {int(d.kwh.isna().sum())} days are unknown, so differences are small except for the zero-fill trap.", "4. Experiments")
+rep.fig(fig, "missing_data_handling", f"Zero-filling gives a miss of {mh['zero-fill']:.2f} kWh against {mh['keep the hole (NaN)']:.2f} kWh for keeping the hole ({mh['zero-fill']-mh['keep the hole (NaN)']:+.2f} kWh). Carrying the last value forward gives {mh['carry forward']:.2f} kWh and dropping affected rows {mh['drop affected rows']:.2f} kWh. Only {int(d.kwh.isna().sum())} days are unknown in the whole series.", "4. Experiments")
 for k in mh.index[1:]: exps[f"unknown days: {k}"] = float(mh[k] - base)
 
 # %% [markdown]
@@ -246,13 +246,13 @@ for k, v in hzm.items():
     ax.plot(HS, v.mean(axis=1), marker="o", label=k); ax.fill_between(HS, v.min(axis=1), v.max(axis=1), alpha=.12)
 ax.set_xlabel("days ahead (horizon)"); ax.set_ylabel("average miss (kWh)"); ax.legend(fontsize=8)
 g_m = hzm["Gradient boosting"].mean(axis=1); s_m = hzm["seasonal naive (same weekday)"].mean(axis=1)
-rep.fig(fig, "horizon_curve", f"Gradient boosting misses by {g_m[0]:.2f} kWh at {HS[0]} day ahead and {g_m[-1]:.2f} kWh at {HS[-1]} days ahead. Seasonal naive goes from {s_m[0]:.2f} to {s_m[-1]:.2f}. Shaded bands span the three folds. Forecasts get worse with distance for every method.", "5. Forecast horizon")
+rep.fig(fig, "horizon_curve", f"Gradient boosting misses by {g_m[0]:.2f} kWh at {HS[0]} day ahead and {g_m[-1]:.2f} kWh at {HS[-1]} days ahead. Seasonal naive goes from {s_m[0]:.2f} to {s_m[-1]:.2f}. Shaded bands span the three folds.", "5. Forecast horizon")
 fig, ax = plt.subplots(figsize=(9, 3.6))
 for k in ("Gradient boosting", "Holt-Winters", "moving average of last 7 days"):
     ax.plot(HS, 100 * (1 - hzm[k].mean(axis=1) / s_m), marker="o", label=k)
 ax.axhline(0, color="k", lw=.8); ax.set_xlabel("days ahead (horizon)"); ax.set_ylabel("skill vs seasonal naive (%)"); ax.legend(fontsize=8)
 sk = 100 * (1 - g_m / s_m)
-rep.fig(fig, "horizon_skill", f"Compared with seasonal naive, gradient boosting is {sk[0]:.0f}% better at {HS[0]} day ahead and {sk[-1]:.0f}% better at {HS[-1]} days ahead. The advantage {'shrinks' if sk[-1] < sk[0] else 'grows'} with distance, since recent days say less about the far future.", "5. Forecast horizon")
+rep.fig(fig, "horizon_skill", f"Compared with seasonal naive, gradient boosting is {sk[0]:.0f}% better at {HS[0]} day ahead and {sk[-1]:.0f}% better at {HS[-1]} days ahead. The advantage {'shrinks' if sk[-1] < sk[0] else 'grows'} with distance.", "5. Forecast horizon")
 rep.result("skill vs seasonal naive at 1 day ahead on dev (%)", round(float(sk[0]), 1)); rep.result("skill vs seasonal naive at longest horizon on dev (%)", round(float(sk[-1]), 1))
 
 # %% [markdown]
