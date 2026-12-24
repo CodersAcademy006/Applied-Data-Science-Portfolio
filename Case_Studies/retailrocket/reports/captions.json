@@ -38,7 +38,7 @@
  "category_tree": {
   "n": 7,
   "file": "07_category_tree.png",
-  "takeaway": "The tree has 1,669 categories over 6 levels and 25 top-level categories. 78.8% of the items in the events have a category, and the biggest category holds 2.5% of them. Categories are anonymous numbers, so I can compare them but not name them.",
+  "takeaway": "The tree has 1,669 categories over 6 levels and 25 top-level categories. 78.8% of the items in the events have a category, and the biggest category holds 2.5% of them. Categories are anonymous numbers, so I can compare them and have no names for them.",
   "section": "0. What we have"
  },
  "property_names": {
@@ -98,7 +98,7 @@
  "gap_by_visitor_type": {
   "n": 17,
   "file": "17_gap_by_visitor_type.png",
-  "takeaway": "The median pause between a visitor's events is 140 s for ordinary visitors and 100 s for the heavy group, not much shorter.",
+  "takeaway": "The median pause between a visitor's events is 140 s for ordinary visitors and 100 s for the heavy group, only a little shorter.",
   "section": "3. Abnormal visitors"
  },
  "session_gap_choice": {

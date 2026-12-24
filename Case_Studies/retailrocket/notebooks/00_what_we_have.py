@@ -129,7 +129,7 @@ dc = depth.value_counts().sort_index(); ax[0].bar(dc.index.astype(str), dc.value
 cov = raw.item.drop_duplicates().isin(ic.index).mean()
 per_cat = ic.reindex(raw.item.drop_duplicates()).value_counts()
 ax[1].bar(range(min(30, len(per_cat))), per_cat.values[:30], color="#b279a2"); ax[1].set_xlabel("category rank (30 biggest)"); ax[1].set_ylabel("items"); ax[1].set_title("Items per category")
-rep.fig(fig, "category_tree", f"The tree has {len(parent):,} categories over {int(depth.max())+1} levels and {int((parent.isna()).sum())} top-level categories. {100*cov:.1f}% of the items in the events have a category, and the biggest category holds {100*per_cat.iloc[0]/per_cat.sum():.1f}% of them. {'SMOKE MODE: categories are synthetic here, only the code path is tested.' if SMOKE else 'Categories are anonymous numbers, so I can compare them but not name them.'}", "0. What we have")
+rep.fig(fig, "category_tree", f"The tree has {len(parent):,} categories over {int(depth.max())+1} levels and {int((parent.isna()).sum())} top-level categories. {100*cov:.1f}% of the items in the events have a category, and the biggest category holds {100*per_cat.iloc[0]/per_cat.sum():.1f}% of them. {'SMOKE MODE: categories are synthetic here, only the code path is tested.' if SMOKE else 'Categories are anonymous numbers, so I can compare them and have no names for them.'}", "0. What we have")
 
 # %%
 pc = DATA / "property_counts.csv"
