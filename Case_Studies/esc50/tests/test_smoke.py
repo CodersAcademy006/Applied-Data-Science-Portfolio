@@ -18,7 +18,7 @@ def test_sine_lands_in_the_right_band():
 
 
 def test_full_scale_sine_has_unit_power_and_silence_is_flagged():
-    assert abs(power_spec(sine(1000, a=1.0)).max() - 1.0) < 0.1
+    assert 0.6 < power_spec(sine(1000, a=1.0)).max() <= 1.05     # between bins a Hann window loses up to 1.4 dB
     assert (frame_rms_db(np.zeros(SR * SECONDS, np.float32)) < -90).all()
 
 

@@ -53,7 +53,7 @@ def build_cache(meta, force=False):
     f = CACHE / "features.npz"
     if f.exists() and not force:
         z = np.load(f, allow_pickle=True)
-        if list(z["filename"]) == list(meta.filename): return {k: z[k] for k in z.files}
+        if list(z["filename"]) == list(meta.filename) and list(z["names"]) == names_for()[0]: return {k: z[k] for k in z.files}
     t = time.time()
     res = Parallel(n_jobs=N_JOBS)(delayed(_decode)(AUDIO / fn) for fn in meta.filename)
     names, groups = names_for()
