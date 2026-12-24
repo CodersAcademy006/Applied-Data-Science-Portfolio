@@ -20,7 +20,7 @@ def run(name, cmd, timeout, cwd=None, env=None):
     t = time.time(); say(f"[{name}] start (timeout {min(timeout, left):.0f}s)")
     try:
         p = subprocess.run(cmd, cwd=cwd, env={**os.environ, **(env or {})}, timeout=min(timeout, left), capture_output=True, text=True)
-        say(p.stdout[-3000:]); say(p.stderr[-3000:])
+        say(p.stdout[-3000:]); say(p.stderr[-6000:])
         ok = p.returncode == 0
     except subprocess.TimeoutExpired:
         say(f"[{name}] TIMEOUT"); ok = False
@@ -43,17 +43,19 @@ try:
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab"], 600)
     if not run("data", [sys.executable, "get_data.py"], 1800, cwd=PROJ): raise SystemExit("data failed")
-    # smoke first: every notebook on a 20,000-row sample (synthetic categories), results thrown away, so a code bug costs minutes
+    # smoke first: every notebook on a 20,000-row sample (real categories of those items), results thrown away, so a code bug costs minutes
     if not run("sample", [sys.executable, "get_data.py", "--sample"], 900, cwd=PROJ): raise SystemExit("sample failed")
     senv = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "RR_SAMPLE": "1", "RR_BOOT": "50"}
-    (PROJ / "notebooks" / "_smoke").mkdir(exist_ok=True)
+        bad = []                                                      # smoke every notebook, collect all failures, then stop once
     for nb in NOTEBOOKS:
-        ok = run(f"smoke jupytext {nb}", [sys.executable, "-m", "jupytext", "--to", "ipynb", f"notebooks/{nb}.py", "-o", f"notebooks/_smoke/{nb}.ipynb"], 120, cwd=PROJ)
+        # the smoke notebook sits in notebooks/ itself so its working folder (and the import paths) match the full run
+        ok = run(f"smoke jupytext {nb}", [sys.executable, "-m", "jupytext", "--to", "ipynb", f"notebooks/{nb}.py", "-o", f"notebooks/_smoke_{nb}.ipynb"], 120, cwd=PROJ)
         ok = ok and run(f"smoke execute {nb}", [sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--ExecutePreprocessor.kernel_name=python3",
-                                                 "--ExecutePreprocessor.timeout=900", "--output-dir", "/tmp/rr_smoke_out", f"_smoke/{nb}.ipynb"], 1000, cwd=PROJ / "notebooks", env=senv)
-        if not ok: raise SystemExit(f"smoke {nb} failed")
-    shutil.rmtree("/tmp/retailrocket_smoke", ignore_errors=True); shutil.rmtree(PROJ / "notebooks" / "_smoke", ignore_errors=True)
-    shutil.rmtree(PROJ / "reports", ignore_errors=True)
+                                                 "--ExecutePreprocessor.timeout=900", "--output-dir", "/tmp/rr_smoke_out", f"_smoke_{nb}.ipynb"], 1000, cwd=PROJ / "notebooks", env=senv)
+        if not ok: bad.append(nb)
+    for f in (PROJ / "notebooks").glob("_smoke_*.ipynb"): f.unlink()
+    if bad: raise SystemExit(f"smoke failed for: {', '.join(bad)} (see the log above for each traceback)")
+    shutil.rmtree("/tmp/retailrocket_smoke", ignore_errors=True);     shutil.rmtree(PROJ / "reports", ignore_errors=True)
     (OUT / "data_check.txt").write_text(subprocess.run(["ls", "-la", str(PROJ / "data")], capture_output=True, text=True).stdout)
     env = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg"}
     for nb in NOTEBOOKS:

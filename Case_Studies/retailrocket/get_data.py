@@ -91,11 +91,16 @@ def sample(extra=None, keep_every=138):
     s["pos"] = np.arange(len(s), dtype="int32")
     s.to_parquet(DATA / "events_sample.parquet")
     tree = tree_to_data(extra)
-    ids = np.sort(tree.categoryid.unique())
     items = np.sort(s.item.unique())
-    cat = pd.DataFrame({"item": items, "cat": ids[(items * 2654435761 % 2**32) % min(40, len(ids))]})
+    real = DATA / "item_category.parquet"
+    if real.exists():                                                            # the full run already built the real categories: use them
+        full_cat = pd.read_parquet(real)
+        cat = full_cat[full_cat.item.isin(items)].reset_index(drop=True)
+    else:                                                                        # no real file (Mac smoke): made-up categories, code check only
+        ids = np.sort(tree.categoryid.unique())
+        cat = pd.DataFrame({"item": items, "cat": ids[(items * 2654435761 % 2**32) % min(40, len(ids))]})
     cat.to_parquet(DATA / "item_category_sample.parquet")
-    print(f"SAMPLE: {len(s)} event rows, {s.user.nunique()} visitors, {len(items)} items; item categories are SYNTHETIC")
+    print(f"SAMPLE: {len(s)} event rows, {s.user.nunique()} visitors, {len(items)} items; item categories are {len(cat)} " + ("REAL" if real.exists() else "SYNTHETIC"))
 
 
 if __name__ == "__main__":
