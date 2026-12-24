@@ -51,3 +51,6 @@ The details of failure 2 were not kept in this repo's history; only the runner c
 - Groups with fewer than 30 visitors are skipped with a printed note (1 in smoke mode so code paths run).
 - Error bars are clipped at zero.
 - No external recommender library; no sklearn display helpers.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figures 4, 19, 34 and 65 (long x labels cut at the right edge). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
