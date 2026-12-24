@@ -21,6 +21,10 @@ def load_raw(path=RAW):
     df = pd.read_parquet(path)
     for c in ("posting_date",):
         df[c] = pd.to_datetime(df[c])
+    # the real file stores some numbers as text, so turn them into numbers (bad text becomes missing)
+    for c in ("price", "year", "odometer"):
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
     return df
 
 
