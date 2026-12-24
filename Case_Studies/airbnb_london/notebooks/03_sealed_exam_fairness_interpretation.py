@@ -96,7 +96,7 @@ def cut_fig(col_or_series, name, title, take_fn, order=None):
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.6)); ax[0].bar(g.index.astype(str), g["mdape"] * 100, color="#f58518"); ax[0].set_ylabel("typical miss, %"); ax[0].tick_params(axis="x", rotation=30, labelsize=8)
     ax[1].bar(g.index.astype(str), g["bias"] * 100, color=["#e45756" if v > 0 else "#4c78a8" for v in g["bias"]]); ax[1].axhline(0, color="k", lw=.6); ax[1].set_ylabel("bias, % (above 0 = too high)"); ax[1].tick_params(axis="x", rotation=30, labelsize=8)
     fig.suptitle(title); rep.fig(fig, name, take_fn(g) if len(g) else "Too few exam listings in every group to report.", SEC["A"]); return g
-gp = cut_fig(pd.qcut(ex["act"], 5, duplicates="drop").astype(str), "exam_by_price_band", "Exam errors by true price fifth", lambda g: f"The model is too high by {g['bias'].iloc[0]:+.0%} in the cheapest fifth and {g['bias'].iloc[-1]:+.0%} in the priciest, the usual squeeze toward the middle. Typical miss: {g['mdape'].iloc[0]:.0%} cheapest, {g['mdape'].iloc[-1]:.0%} priciest.")
+gp = cut_fig(pd.qcut(ex["act"], 5, labels=False, duplicates="drop").map(lambda i: f"fifth {int(i) + 1}"), "exam_by_price_band", "Exam errors by true price fifth", lambda g: f"Bias is {g['bias'].iloc[0]:+.0%} in the cheapest fifth and {g['bias'].iloc[-1]:+.0%} in the priciest{', the usual squeeze toward the middle' if g['bias'].iloc[0] > 0 > g['bias'].iloc[-1] else ''}. Typical miss: {g['mdape'].iloc[0]:.0%} cheapest, {g['mdape'].iloc[-1]:.0%} priciest.")
 cut_fig(ex["room_type"].astype(str), "exam_by_room_type", "Exam errors by room type", lambda g: f"Typical miss ranges from {g['mdape'].min():.0%} ({g['mdape'].idxmin()}) to {g['mdape'].max():.0%} ({g['mdape'].idxmax()}).")
 cut_fig(pd.cut(ex["dist_centre_km"], [0, 3, 6, 10, 15, 100], labels=["0-3 km", "3-6", "6-10", "10-15", "15+"]), "exam_by_distance", "Exam errors by distance to the centre", lambda g: f"Typical miss is {g['mdape'].iloc[0]:.0%} near the centre and {g['mdape'].iloc[-1]:.0%} in the outer band; bias runs {g['bias'].min():+.0%} to {g['bias'].max():+.0%}.", ["0-3 km", "3-6", "6-10", "10-15", "15+"])
 cut_fig(np.where(ex["host_commercial"] == 1, "host with 5+ listings", np.where(ex["host_multi"] == 1, "host with 2-4", "single-listing host")), "exam_by_host_type", "Exam errors by host type", lambda g: f"Typical miss is {g['mdape'].min():.0%} for {g['mdape'].idxmin()} and {g['mdape'].max():.0%} for {g['mdape'].idxmax()}.")
@@ -120,7 +120,7 @@ bs = bb.sort_values("bias")
 fig, ax = plt.subplots(figsize=(7.5, max(4, .25 * len(bs)) + .5)); ax.barh(bs.index, bs["bias"] * 100, color=["#e45756" if v > 0 else "#4c78a8" for v in bs["bias"]]); ax.axvline(0, color="k", lw=.6); ax.tick_params(axis="y", labelsize=8)
 ax.set_xlabel("bias, % (right = predicted too high)"); ax.set_title("Bias by borough, each predicted while held out")
 share_pos = (bb["bias"] > 0).mean()
-rep.fig(fig, "fair_bias_by_borough", f"Bias runs from {bb['bias'].min():+.0%} ({bb['bias'].idxmin()}) to {bb['bias'].max():+.0%} ({bb['bias'].idxmax()}); {share_pos:.0%} of the {len(bb)} boroughs are over-priced. The spread between boroughs is {bb['bias'].max() - bb['bias'].min():.0%} points.", SEC["B"])
+rep.fig(fig, "fair_bias_by_borough", f"Bias runs from {bb['bias'].min():+.0%} ({bb['bias'].idxmin()}) to {bb['bias'].max():+.0%} ({bb['bias'].idxmax()}); {share_pos:.0%} of the {len(bb)} boroughs are over-priced. The spread between boroughs is {(bb['bias'].max() - bb['bias'].min()) * 100:.0f} points.", SEC["B"])
 rep.result("bias spread between boroughs (points)", float(bb["bias"].max() - bb["bias"].min())); rep.result("borough typical-miss range", f"{bb['mdape'].min():.0%} to {bb['mdape'].max():.0%}")
 
 ms = bb.sort_values("mdape")
@@ -154,8 +154,8 @@ rep.fig(fig, "fair_by_area_tier", f"Cheapest-third boroughs: typical miss {tt['m
 if kw is not None: rep.result("Kruskal-Wallis p, miss across boroughs", float(kw.pvalue))
 
 # mitigation: a straight-line recalibration on dev predictions, tested on the exam
-a_, b_ = np.polyfit(oof, yd, 1)
-pe_fix = a_ + b_ * pe; err_fix = (np.exp(pe_fix) - ex["act"]) / ex["act"]
+slope_, icpt_ = np.polyfit(oof, yd, 1)
+pe_fix = icpt_ + slope_ * pe; err_fix = (np.exp(pe_fix) - ex["act"]) / ex["act"]
 def spread(e, frame):
     g = pd.DataFrame({"e": e.to_numpy(), "b": frame["neighbourhood_cleansed"].to_numpy()}).groupby("b")["e"].agg(["median", "size"]); g = g[g["size"] >= 5]
     return (g["median"].max() - g["median"].min()) if len(g) > 1 else np.nan
@@ -220,9 +220,9 @@ rep.fig(fig, "partial_dependence", (f"Moving from {s_[0]:.0f} km to {s_[2]:.0f} 
 def occ_frame(f):
     o = f[(f["availability_365"] > 0) & f["unavail_after90"].notna() & (f["days90"] > 0)].copy(); o["near_unavail"] = o["u90"] / o["days90"]; return o.reset_index(drop=True)
 od, oe = occ_frame(dev), occ_frame(d[d["split"] == "exam"])
-cols_o = [c for c in ladder()["host"] + ladder()["structure"] + ladder()["location"] + ladder()["stay_rules"] if c in od.columns] + ["log_price"] + GROUPS["reviews"] + ["number_of_reviews_ltm"]
+cols_o = [c for c in GROUPS["structure"] + GROUPS["location"] + GROUPS["host"] + GROUPS["stay_rules"] if c in od.columns] + ["log_price"] + GROUPS["reviews"] + ["number_of_reviews_ltm"]
 if len(oe) >= 20:
-    Xo, yo = XY(od, cols_o); Xoe, yoe = XY(oe, cols_o)
+    Xo, _ = XY(od, cols_o); Xoe, _ = XY(oe, cols_o); yo = od["unavail_after90"].to_numpy(); yoe = oe["unavail_after90"].to_numpy()
     for c in Xoe.columns:
         if str(Xo[c].dtype) == "category": Xoe[c] = pd.Categorical(Xoe[c].astype(object), categories=Xo[c].cat.categories)
     mo = gbm(**bp).fit(Xo, yo); po = mo.predict(Xoe)

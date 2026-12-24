@@ -11,7 +11,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 def XY(d, cols, target="log_price"):
-    X = d[cols].copy()
+    X = d[list(dict.fromkeys(cols))].copy()
     for c in X.columns:
         dt = str(X[c].dtype)
         if dt in ("object", "string"):

@@ -64,6 +64,9 @@ def type_listings(raw):
         if c in d:
             d[c] = pd.to_datetime(d[c], errors="coerce")
     d["host_id"] = d["host_id"].astype("Int64")
+    for c in d.columns:                      # plain float64 everywhere (nullable dtypes trip up plotting and sklearn)
+        if str(d[c].dtype) in ("Float64", "Int64") and c != "host_id":
+            d[c] = d[c].astype("float64")
     return d
 
 
@@ -103,12 +106,12 @@ def clean(d):
     out = drop("duplicate listing ids", out["id"].duplicated())
     out = drop("no borough name or no coordinates", out["neighbourhood_cleansed"].isna() | out["latitude"].isna() | out["longitude"].isna())
     out = drop("coordinates outside the Greater London box", ~out["latitude"].between(*box["lat"]) | ~out["longitude"].between(*box["lon"]))
-    out = drop("accommodates 0 or above 16 (not a normal home)", (out["accommodates"] < 1) | (out["accommodates"] > 16))
+    out = drop("accommodates 0 or above 16 (an unusual home)", (out["accommodates"] < 1) | (out["accommodates"] > 16))
     out = drop("price at or below 10, or above 5,000 a night (typing slips, test prices)", out["price"].notna() & ((out["price"] <= 10) | (out["price"] > 5000)))
     out = drop("availability_365 above 365 (impossible)", out["availability_365"] > 365)
     out = out.copy()
     out.loc[out["review_scores_rating"] == 0, [c for c in out if c.startswith("review_scores_")]] = np.nan   # a 0 on a 0-5 scale means 'no score'
-    log.append(("review score of exactly 0 turned into empty (not a row drop)", 0))
+    log.append(("review score of exactly 0 turned into empty (no row removed)", 0))
     out["dist_centre_km"] = haversine_km(out["latitude"].to_numpy(), out["longitude"].to_numpy())
     out["log_price"] = np.log(out["price"].astype(float))
     return out.reset_index(drop=True), log

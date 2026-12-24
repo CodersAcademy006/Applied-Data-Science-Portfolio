@@ -116,7 +116,7 @@ q = p.quantile([.01, .5, .99])
 for v in q: ax[0].axvline(np.log10(v), color="#d62728", lw=.8)
 ax[1].hist(t["review_scores_rating"].dropna(), bins=50, color="#59a14f"); ax[1].set_xlabel("overall rating (0-5)"); ax[1].set_title("Overall rating as shown")
 n0 = int((t["review_scores_rating"] == 0).sum())
-rep.fig(fig, "raw_price_and_rating", f"Raw prices run from {p.min():,.0f} to {p.max():,.0f} a night, with 1% below {q.iloc[0]:,.0f} and 1% above {q.iloc[2]:,.0f} (median {q.iloc[1]:,.0f}). Ratings pile up near 5; {n0} listings show a rating of exactly 0, which on a 0-5 scale means 'no score' rather than a real zero.", "00 What we have")
+rep.fig(fig, "raw_price_and_rating", f"Raw prices run from {p.min():,.0f} to {p.max():,.0f} a night, with 1% below {q.iloc[0]:,.0f} and 1% above {q.iloc[2]:,.0f} (median {q.iloc[1]:,.0f}). Ratings pile up near 5; {n0} listings show a rating of exactly 0, which on a 0-5 scale means 'no score'.", "00 What we have")
 
 # %% [markdown]
 # **Note 5.** Prices have a long right tail (a few thousand pounds a night) and a few typing-slip values. The cleaning notebook sets the limits with a count for each rule. A rating of 0 is a placeholder.

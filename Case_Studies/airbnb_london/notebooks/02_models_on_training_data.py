@@ -30,6 +30,7 @@ ds = sample(dp, FRAC).reset_index(drop=True)
 print(f"dev {len(dev):,} | priced {len(dp):,} | experiment sample {len(ds):,} | exam rows untouched: {int((d['split'] != 'dev').sum()):,}")
 assert (dev["split"] == "dev").all()
 LAD = ladder(); FULL = LAD["text"]
+FACTS = GROUPS["structure"] + GROUPS["location"] + GROUPS["host"] + GROUPS["stay_rules"]      # what is known about the listing itself
 FOLD = make_folds(ds, "borough")
 print("rows per borough fold:", [len(v) for _, v in FOLD])
 CACHE = DATA / "cache"; CACHE.mkdir(exist_ok=True)
@@ -93,7 +94,7 @@ bins = pd.cut(hs["size"], [0, 1, 2, 4, 9, 10_000], labels=["1", "2", "3-4", "5-9
 sd_by = hs.groupby(bins, observed=True)["std"].mean()
 fig, ax = plt.subplots(figsize=(7, 3.8)); ax.bar(sd_by.index.astype(str), sd_by.values, color="#4c78a8"); ax.axhline(overall, color="#d62728", ls="--", label=f"all listings: {overall:.2f}")
 ax.set_xlabel("listings held by the host"); ax.set_ylabel("spread of log price inside one host"); ax.legend(); ax.set_title("Listings of one host price alike")
-rep.fig(fig, "leak_host_twins", f"Inside one host the spread of log price is {within:.2f} on average against {overall:.2f} across all listings, so a host's other listings tell a model most of the answer. {len(sib):,} groups share a host and the same first 18 letters of the title.", SEC["B"])
+rep.fig(fig, "leak_host_twins", f"Inside one host the spread of log price is {within:.2f} on average against {overall:.2f} across all listings, so a host's other listings {'tell a model most of the answer' if within < .7 * overall else 'carry some of the answer'}. {len(sib):,} groups share a host and the same first 18 letters of the title.", SEC["B"])
 rep.result("price spread inside a host vs overall", f"{within:.2f} vs {overall:.2f}")
 
 # 2. target encoding done wrong versus right
@@ -113,11 +114,11 @@ fig, ax = plt.subplots(figsize=(7, 3.8)); w = .35; xs = np.arange(2)
 ax.bar(xs - w / 2, [res_te[k][0] for k in ["random", "borough"]], w, label="borough average computed on ALL rows (wrong)", color="#e45756")
 ax.bar(xs + w / 2, [res_te[k][1] for k in ["random", "borough"]], w, label="computed on training rows only (right)", color="#59a14f")
 ax.set_xticks(xs); ax.set_xticklabels(["random folds", "borough folds"]); ax.set_ylabel("R-squared"); ax.legend(fontsize=8); ax.set_title("Borough average price as a feature")
-rep.fig(fig, "leak_target_encoding", f"With borough folds, an average computed over all rows scores {res_te['borough'][0]:.2f} against {res_te['borough'][1]:.2f} when computed from training rows only; the difference of {res_te['borough'][0] - res_te['borough'][1]:+.2f} is the peek at unseen prices. With random folds the gap is {res_te['random'][0] - res_te['random'][1]:+.2f}.", SEC["B"])
+rep.fig(fig, "leak_target_encoding", f"With borough folds, an average computed over all rows scores {res_te['borough'][0]:.2f} against {res_te['borough'][1]:.2f} when computed from training rows only; the difference of {res_te['borough'][0] - res_te['borough'][1]:+.2f} comes from peeking at unseen prices. With random folds the gap is {res_te['random'][0] - res_te['random'][1]:+.2f}.", SEC["B"])
 rep.result("target-encoding leak gain in R2 (borough folds)", float(res_te["borough"][0] - res_te["borough"][1]))
 
-# 3. revenue and estimated nights: price in disguise
-lk = ds.dropna(subset=["estimated_revenue_l365d"]).reset_index(drop=True); ylk = lk["log_price"].to_numpy()
+# 3. revenue and estimated nights: price in disguise (revenue is 0 when nights are 0, so only listings with nights show the identity)
+lk = ds[ds["estimated_revenue_l365d"].notna() & (ds["estimated_occupancy_l365d"] > 0)].reset_index(drop=True); ylk = lk["log_price"].to_numpy()
 fo_lk = make_folds(lk, "borough"); base_cols = LAD["structure"] + ["latitude", "longitude", "dist_centre_km"]
 r_clean = cv_table(gbm(), XY(lk, base_cols)[0], ylk, fo_lk)
 lk["rev_per_night"] = np.log(lk["estimated_revenue_l365d"] / lk["estimated_occupancy_l365d"].replace(0, np.nan))
@@ -125,7 +126,7 @@ r_leak = cv_table(gbm(), XY(lk, base_cols + ["estimated_revenue_l365d", "estimat
 r_leak2 = cv_table(gbm(), XY(lk, base_cols + ["rev_per_night"])[0], ylk, fo_lk)
 lbl = ["structure + place", "+ revenue and nights\n(raw columns)", "+ revenue / nights\n(the price itself)"]; vals = [r_clean.r2.mean(), r_leak.r2.mean(), r_leak2.r2.mean()]
 fig, ax = plt.subplots(figsize=(7, 3.8)); ax.bar(lbl, vals, color=["#59a14f", "#f58518", "#e45756"]); ax.set_ylabel("R-squared (borough folds)"); ax.set_title("Estimated revenue is price in disguise")
-rep.fig(fig, "leak_revenue", f"Adding the estimated revenue and nights columns lifts R-squared from {vals[0]:.2f} to {vals[1]:.2f}; their ratio reaches {vals[2]:.2f} because it IS the price. These columns are banned from the price model.", SEC["B"])
+rep.fig(fig, "leak_revenue", f"Adding the estimated revenue and nights columns lifts R-squared from {vals[0]:.2f} to {vals[1]:.2f}; their ratio reaches {vals[2]:.2f} ({len(lk):,} listings with estimated nights above 0), which is the price itself. These columns are banned from the price model.", SEC["B"])
 rep.result("R2 with revenue leak (ratio)", float(vals[2]))
 
 # 4. review counts: known only after guests stayed
@@ -231,7 +232,7 @@ if len(tx) >= 40:
     W = pd.concat(words_all, axis=1).mean(axis=1).sort_values()
     fig, ax = plt.subplots(figsize=(8, 4.8)); sel = pd.concat([W.head(12), W.tail(12)])
     ax.barh(sel.index, sel.values, color=["#e45756" if v < 0 else "#59a14f" for v in sel.values]); ax.set_xlabel("pushes the price above (+) or below (-) what the columns predict"); ax.set_title("Review words linked with surprise price")
-    rep.fig(fig, "text_top_words", f"Words linked with prices ABOVE the column prediction: {', '.join(W.tail(4).index[::-1])}. Words linked with prices below it: {', '.join(W.head(4).index)}. Words are associations (a word may stand for a place or a size), not causes.", SEC["D"])
+    rep.fig(fig, "text_top_words", f"Words linked with prices ABOVE the column prediction: {', '.join(W.tail(4).index[::-1])}. Words linked with prices below it: {', '.join(W.head(4).index)}. Words are associations only; a word may stand for a place or a size.", SEC["D"])
     rep.result("text experiment R2 without / with words", f"{text_res[0]:.3f} / {text_res[1]:.3f}")
 else:
     print("too few listings with review text in this run: text experiment skipped")
@@ -247,7 +248,7 @@ else:
 oc = dev[(dev["availability_365"] > 0) & dev["unavail_after90"].notna() & (dev["days90"] > 0)].reset_index(drop=True)
 oc = sample(oc, FRAC).reset_index(drop=True); yo = oc["unavail_after90"].to_numpy(); oc["near_unavail"] = oc["u90"] / oc["days90"]
 fo_o = make_folds(oc, "borough")
-cols_o = [c for c in LAD["host"] + LAD["structure"] + LAD["location"] + LAD["stay_rules"] if c in oc.columns] + ["log_price"]
+cols_o = [c for c in FACTS if c in oc.columns] + ["log_price"]
 cols_rev = cols_o + [c for c in GROUPS["reviews"] + ["number_of_reviews_ltm"]]
 def r2o(y_, p_): return 1 - ((y_ - p_) ** 2).sum() / ((y_ - y_.mean()) ** 2).sum()
 res_o = {}
@@ -276,13 +277,13 @@ from sklearn.metrics import roc_auc_score
 dd = sample(dev, FRAC).reset_index(drop=True); dd["dormant"] = (dd["availability_365"] == 0).astype(int); fod = make_folds(dd, "borough")
 aucs = {}
 with stage("dormant classifier", 300):
-    for nm, cl in (("listing facts", LAD["host"] + LAD["structure"] + LAD["location"] + LAD["stay_rules"]), ("+ review counts and scores", LAD["reviews"] + LAD["host"] + LAD["structure"] + LAD["location"] + LAD["stay_rules"] + ["number_of_reviews_ltm"])):
+    for nm, cl in (("listing facts", FACTS), ("+ review counts and scores", GROUPS["reviews"] + FACTS + ["number_of_reviews_ltm"])):
         Xd, _ = XY(dd, cl); a_ = []
         for tr, va in fod:
             if dd["dormant"].iloc[va].nunique() < 2: print("fold with one class skipped"); continue
             c = gbm_clf().fit(Xd.iloc[tr], dd["dormant"].iloc[tr]); a_.append(roc_auc_score(dd["dormant"].iloc[va], c.predict_proba(Xd.iloc[va])[:, 1]))
         aucs[nm] = np.mean(a_) if a_ else np.nan
 fig, ax = plt.subplots(figsize=(6, 3.4)); ax.bar(list(aucs), list(aucs.values()), color=["#4c78a8", "#59a14f"]); ax.axhline(.5, ls="--", color="#999"); ax.set_ylim(.4, 1); ax.set_ylabel("AUC on unseen boroughs (0.5 = coin flip)"); ax.set_title(f"Is a listing dormant? ({dd['dormant'].mean():.0%} are)")
-rep.fig(fig, "dormant_classifier", f"Telling dormant from active listings reaches AUC {aucs['listing facts']:.2f} from facts alone and {aucs['+ review counts and scores']:.2f} with review counts (0.5 is a coin flip). Review counts carry most of the signal because a dormant home has no recent guests.", SEC["E"])
+rep.fig(fig, "dormant_classifier", f"Telling dormant from active listings reaches AUC {aucs['listing facts']:.2f} from facts alone and {aucs['+ review counts and scores']:.2f} with review counts (0.5 is a coin flip). {'Review counts add a lot' if aucs['+ review counts and scores'] - aucs['listing facts'] > .03 else 'Review counts add little'} ({aucs['+ review counts and scores'] - aucs['listing facts']:+.2f} AUC); a dormant home has no recent guests.", SEC["E"])
 rep.result("dormant AUC facts / with reviews", f"{aucs['listing facts']:.3f} / {aucs['+ review counts and scores']:.3f}")
 print("figures so far:", rep.count())

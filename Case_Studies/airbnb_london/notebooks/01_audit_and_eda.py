@@ -55,13 +55,13 @@ for k, v in audit_counts.items(): print(f"{v:>8,}  {k}")
 
 # %%
 gap = (allrows.groupby("priced")[[c for c in allrows.columns if allrows[c].dtype != "O" and str(allrows[c].dtype) not in ("category", "string") and c not in ("id", "host_id", "price", "log_price", "priced")]].apply(lambda g: g.isna().mean())).T
-gap.columns = ["with price", "no price"]; gap["gap"] = (gap["no price"] - gap["with price"]).abs()
+gap.columns = ["no price", "with price"];  gap["gap"] = (gap["no price"] - gap["with price"]).abs()
 gap = gap.sort_values("gap", ascending=False).head(14)[::-1]
 fig, ax = plt.subplots(figsize=(8, 5))
 y = np.arange(len(gap)); ax.barh(y - .2, gap["with price"] * 100, .4, label="has price", color="#4c78a8"); ax.barh(y + .2, gap["no price"] * 100, .4, label="no price", color="#f58518")
 ax.set_yticks(y); ax.set_yticklabels(gap.index); ax.set_xlabel("% empty"); ax.legend(); ax.set_title("Which columns are empty differently when price is missing?")
 top = gap.index[-1]
-rep.fig(fig, "empty_by_price_status", f"The column whose emptiness differs most between priced and unpriced listings is '{top}' ({gap.loc[top, 'with price']:.0%} empty with a price, {gap.loc[top, 'no price']:.0%} without). Unpriced listings are a different population (mostly dormant), not a random slice.", SEC["A"])
+rep.fig(fig, "empty_by_price_status", f"The column whose emptiness differs most between priced and unpriced listings is '{top}' ({gap.loc[top, 'with price']:.0%} empty with a price, {gap.loc[top, 'no price']:.0%} without). Unpriced listings are a different population (mostly dormant).", SEC["A"])
 
 # %%
 dorm_p = allrows.loc[allrows["availability_365"] == 0, "priced"].mean(); act_p = allrows.loc[allrows["availability_365"] > 0, "priced"].mean()
@@ -98,7 +98,7 @@ def top_bot(s, fmt="{:.0f}"):
 fig, ax = plt.subplots(figsize=(7.5, 6)); outline(ax, poly)
 hb = ax.hexbin(dev["longitude"], dev["latitude"], gridsize=55, bins="log", cmap="magma_r", mincnt=1, linewidths=0)
 fig.colorbar(hb, ax=ax, shrink=.7).set_label("listings (log scale)"); ax.set_title("Where the listings are (dev boroughs)")
-rep.fig(fig, "map_density", f"The densest hexagon holds {int(round(10 ** hb.get_array().max())) if hb.get_array().size else 0} listings. Listings thin out with distance from the centre; {(dev['dist_centre_km'] <= 5).mean():.0%} of dev listings sit within 5 km of Charing Cross.", SEC["B"])
+rep.fig(fig, "map_density", f"The densest hexagon holds {int(hb.get_array().max()) if hb.get_array().size else 0} listings. Listings thin out with distance from the centre; {(dev['dist_centre_km'] <= 5).mean():.0%} of dev listings sit within 5 km of Charing Cross.", SEC["B"])
 
 bor = dp.groupby("neighbourhood_cleansed")["price"].agg(["median", "size"]); bor = bor[bor["size"] >= 5]
 map_fig(bor["median"].to_dict(), "Median nightly price by borough", "map_median_price", f"Median price by borough: {top_bot(bor['median'], '{:.0f} pounds')}. Only boroughs with at least 5 priced listings are coloured.", "pounds per night", "YlOrRd")
@@ -125,7 +125,7 @@ bins = pd.cut(dp["dist_centre_km"], np.arange(0, 32, 2)); m = dp.groupby(bins, o
 ax.plot([i.mid for i in m.index], m.values, color="#d62728", lw=2, label="median per 2 km"); ax.legend()
 ax.set_xlabel("distance to Charing Cross (km)"); ax.set_ylabel("log price"); ax.set_title("Price against distance to the centre")
 rho = stats.spearmanr(dp["dist_centre_km"], dp["log_price"])[0]
-rep.fig(fig, "price_vs_distance", f"Rank correlation between distance to the centre and price is {rho:.2f} (-1 = price always falls with distance). The median line drops from {np.exp(m.iloc[0]):.0f} pounds in the first 2 km to {np.exp(m.dropna().iloc[-1]):.0f} pounds in the last band shown.", SEC["B"])
+rep.fig(fig, "price_vs_distance", f"Rank correlation between distance to the centre and price is {rho:.2f} (-1 = price always falls with distance). The median line {'falls' if np.exp(m.dropna().iloc[-1]) < np.exp(m.iloc[0]) else 'rises'} from {np.exp(m.iloc[0]):.0f} pounds in the first 2 km to {np.exp(m.dropna().iloc[-1]):.0f} pounds in the last band shown.", SEC["B"])
 
 # %% [markdown]
 # ## C. Price economics
@@ -134,7 +134,8 @@ rep.fig(fig, "price_vs_distance", f"Rank correlation between distance to the cen
 # %%
 order = [r for r in ["Entire home/apt", "Hotel room", "Private room", "Shared room"] if r in dp["room_type"].astype(str).unique()]
 fig, ax = plt.subplots(figsize=(7.5, 4.2))
-ax.boxplot([dp.loc[dp["room_type"].astype(str) == r, "price"] for r in order], labels=[f"{r}\n(n={int((dp['room_type'].astype(str) == r).sum()):,})" for r in order], showfliers=False)
+ax.boxplot([dp.loc[dp["room_type"].astype(str) == r, "price"] for r in order], showfliers=False)
+ax.set_xticks(range(1, len(order) + 1)); ax.set_xticklabels([f"{r}\n(n={int((dp['room_type'].astype(str) == r).sum()):,})" for r in order])
 ax.set_yscale("log"); ax.set_ylabel("price per night (log scale)"); ax.set_title("Price by room type")
 med = dp.groupby(dp["room_type"].astype(str))["price"].median()
 ratio = med.get("Entire home/apt", np.nan) / med.get("Private room", np.nan)
@@ -153,7 +154,7 @@ fig, ax = plt.subplots(figsize=(7.5, max(4, .25 * len(bb)) + .5))
 ax.hlines(range(len(bb)), bb["25%"], bb["75%"], color="#4c78a8", lw=4, alpha=.5); ax.plot(bb["50%"], range(len(bb)), "o", color="#d62728")
 ax.set_yticks(range(len(bb))); ax.set_yticklabels(bb.index, fontsize=8); ax.set_xlabel("price per night (bar = middle half, dot = median)"); ax.set_title("Price range inside each dev borough")
 spread = (bb["75%"] / bb["25%"]).median()
-rep.fig(fig, "price_by_borough", f"Medians run from {bb['50%'].min():.0f} ({bb['50%'].idxmin()}) to {bb['50%'].max():.0f} pounds ({bb['50%'].idxmax()}). Inside a typical borough the upper quartile is {spread:.1f} times the lower quartile, so most price variation sits inside boroughs, not between them.", SEC["C"])
+rep.fig(fig, "price_by_borough", f"Medians run from {bb['50%'].min():.0f} ({bb['50%'].idxmin()}) to {bb['50%'].max():.0f} pounds ({bb['50%'].idxmax()}). Inside a typical borough the upper quartile is {spread:.1f} times the lower quartile, so most price variation sits inside boroughs.", SEC["C"])
 
 pv = dp.assign(beds=dp["bedrooms"].clip(0, 4)).pivot_table(index="beds", columns=dp["room_type"].astype(str), values="price", aggfunc="median")
 fig, ax = plt.subplots(figsize=(7, 3.6)); im = ax.imshow(pv.values, cmap="YlOrRd", aspect="auto")
@@ -180,7 +181,7 @@ for k in AMEN:
 prem = pd.Series(prem).sort_values()
 fig, ax = plt.subplots(figsize=(7, 6)); ax.barh(prem.index, prem.values * 100, color=["#59a14f" if v > 0 else "#e45756" for v in prem.values])
 ax.set_xlabel("price difference with vs without (%, same room type and size)"); ax.set_title("Amenity price differences")
-rep.fig(fig, "amenity_premium", f"Within the same room type and guest count, the biggest positive gap is {prem.index[-1]} ({prem.iloc[-1] * 100:+.0f}%) and the biggest negative is {prem.index[0]} ({prem.iloc[0] * 100:+.0f}%). These are associations: pricey homes simply tend to have more of everything.", SEC["C"])
+rep.fig(fig, "amenity_premium", f"Within the same room type and guest count, the biggest positive gap is {prem.index[-1]} ({prem.iloc[-1] * 100:+.0f}%) and the biggest negative is {prem.index[0]} ({prem.iloc[0] * 100:+.0f}%). These are associations, because pricey homes tend to have more of everything.", SEC["C"])
 
 hc = dev.groupby("host_id").size().sort_values(ascending=False)
 cum = hc.cumsum() / hc.sum(); xs = np.arange(1, len(hc) + 1) / len(hc)
@@ -201,7 +202,7 @@ rep.fig(fig, "commercial_by_borough", f"Commercial-host share by borough: {top_b
 # %%
 fig, ax = plt.subplots(figsize=(8, 3.8)); ax.hist(dev["availability_365"], bins=73, color="#4c78a8")
 ax.set_xlabel("bookable nights in the next 365"); ax.set_ylabel("listings"); ax.set_title("A spike at zero: dormant listings")
-rep.fig(fig, "availability_hist", f"{(dev['availability_365'] == 0).mean():.0%} of dev listings have no bookable night at all, and {(dev['availability_365'] >= 360).mean():.0%} are open almost every night. Occupancy has two populations, not one.", SEC["D"])
+rep.fig(fig, "availability_hist", f"{(dev['availability_365'] == 0).mean():.0%} of dev listings have no bookable night at all, and {(dev['availability_365'] >= 360).mean():.0%} are open almost every night. Occupancy has two populations.", SEC["D"])
 
 cm = load_table("calendar_month"); cm = cm[cm["listing_id"].isin(act["id"])].merge(act[["id", "neighbourhood_cleansed"]], left_on="listing_id", right_on="id")
 hm = cm.groupby(["neighbourhood_cleansed", "ym"])[["days", "unavail"]].sum(); hm = (hm["unavail"] / hm["days"]).unstack("ym")
@@ -210,13 +211,13 @@ fig, ax = plt.subplots(figsize=(9, max(4, .22 * len(hm)) + .6)); im = ax.imshow(
 ax.set_yticks(range(len(hm))); ax.set_yticklabels(hm.index, fontsize=7); ax.set_xticks(range(hm.shape[1])); ax.set_xticklabels([str(c) for c in hm.columns], rotation=70, fontsize=7); ax.grid(False)
 fig.colorbar(im, ax=ax).set_label("share of nights unavailable"); ax.set_title("Active listings: unavailable share by borough and month")
 mon = (cm.groupby("ym")[["days", "unavail"]].sum().pipe(lambda x: x["unavail"] / x["days"]))
-rep.fig(fig, "calendar_borough_month", f"Over all active dev listings the unavailable share runs from {mon.min():.0%} ({mon.idxmin()}) to {mon.max():.0%} ({mon.idxmax()}). Months far ahead fill up less because guests book late.", SEC["D"])
+rep.fig(fig, "calendar_borough_month", f"Over all active dev listings the unavailable share runs from {mon.min():.0%} ({str(mon.idxmin())[:4]}-{str(mon.idxmin())[4:]}) to {mon.max():.0%} ({str(mon.idxmax())[:4]}-{str(mon.idxmax())[4:]}). Months far ahead fill up less because guests book late.", SEC["D"])
 
 cd = load_table("calendar_dow"); cd = cd[cd["listing_id"].isin(act["id"])]
-dw = cd.groupby("dow")[["days", "unavail"]].sum(); dw = dw["unavail"] / dw["days"]
+dw = cd.groupby("dow")[["days", "unavail"]].sum(); dw = dw["unavail"] / dw["days"]; DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 fig, ax = plt.subplots(figsize=(6.5, 3.6)); ax.bar(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][: len(dw)], dw.values * 100, color="#4c78a8"); ax.set_ylim(dw.min() * 90, dw.max() * 105)
 ax.set_ylabel("% of nights unavailable"); ax.set_title("Unavailable share by weekday (active listings)")
-rep.fig(fig, "calendar_weekday", f"The busiest night of the week is index {int(dw.idxmax())} (0 = Monday) at {dw.max():.1%} unavailable and the quietest is {int(dw.idxmin())} at {dw.min():.1%}; the weekday swing is {dw.max() - dw.min():.1%} points.", SEC["D"])
+rep.fig(fig, "calendar_weekday", f"The busiest night of the week is {DAYS[int(dw.idxmax())]} at {dw.max():.1%} unavailable and the quietest is {DAYS[int(dw.idxmin())]} at {dw.min():.1%}; the weekday swing is {(dw.max() - dw.min()) * 100:.1f} points.", SEC["D"])
 
 mn = dev["minimum_nights"].clip(upper=100)
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8)); ax[0].hist(mn, bins=np.arange(0, 101, 2), color="#4c78a8"); ax[0].set_xlabel("minimum nights (100 = 100 or more)"); ax[0].set_ylabel("listings"); ax[0].set_yscale("log"); ax[0].set_title("Minimum stay")
@@ -225,7 +226,7 @@ rep.fig(fig, "minimum_nights", f"{dev['long_let'].mean():.0%} of dev listings ne
 
 blk = act["long_block_share"].dropna()
 fig, ax = plt.subplots(figsize=(7, 3.8)); ax.hist(blk, bins=40, color="#59a14f"); ax.set_xlabel("share of unavailable nights that sit in runs of 14+ nights"); ax.set_ylabel("active listings"); ax.set_title("Long blocks versus short bookings")
-rep.fig(fig, "long_block_share", f"For {(blk > .5).mean():.0%} of active listings more than half of the unavailable nights sit in blocks of 14+ nights, which looks like host blocking or long stays and not short bookings. The unavailable share therefore overstates real bookings.", SEC["D"])
+rep.fig(fig, "long_block_share", f"For {(blk > .5).mean():.0%} of active listings more than half of the unavailable nights sit in blocks of 14+ nights, which looks like host blocking or long stays. The unavailable share therefore overstates real bookings.", SEC["D"])
 
 rv = dp.assign(proxy=dp["price"] * (365 - dp["availability_365"])).groupby("neighbourhood_cleansed")["proxy"].median()
 cnt = dp.groupby("neighbourhood_cleansed").size(); rv = rv[cnt >= 5].sort_values()
@@ -238,7 +239,7 @@ fig, ax = plt.subplots(figsize=(6, 4.5)); ax.scatter(e_["number_of_reviews_ltm"]
 ax.set_xlabel("reviews in the last 12 months (200 = 200 or more)"); ax.set_ylabel("estimated nights booked (Inside Airbnb)"); ax.set_title("The 'estimated occupancy' follows review counts")
 rho_o = stats.spearmanr(e_["number_of_reviews_ltm"], e_["estimated_occupancy_l365d"])[0]
 zero_ok = float((e_.loc[e_["number_of_reviews_ltm"] == 0, "estimated_occupancy_l365d"] == 0).mean())
-rep.fig(fig, "estimated_occupancy_vs_reviews", f"Estimated nights booked has rank correlation {rho_o:.2f} with last-year review count, and {zero_ok:.0%} of listings with no review in the last year get 0 estimated nights. It is a review-count formula, not an independent measurement, so it cannot test an occupancy model.", SEC["D"])
+rep.fig(fig, "estimated_occupancy_vs_reviews", f"Estimated nights booked has rank correlation {rho_o:.2f} with last-year review count, and {zero_ok:.0%} of listings with no review in the last year get 0 estimated nights. It is a review-count formula that adds no independent measurement, so it cannot test an occupancy model.", SEC["D"])
 rep.result("rank correlation estimated occupancy vs reviews last year", float(rho_o))
 
 # %% [markdown]
@@ -255,11 +256,11 @@ rep.fig(fig, "reviews_per_month", f"Reviews peak at {int(rm['n'].max()):,} in {r
 
 sc = dev["review_scores_rating"].dropna()
 fig, ax = plt.subplots(figsize=(7, 3.8)); ax.hist(sc, bins=40, color="#59a14f"); ax.set_xlabel("overall rating (0-5)"); ax.set_ylabel("listings"); ax.set_title("Ratings pile up at the top")
-rep.fig(fig, "rating_ceiling", f"{(sc >= 4.8).mean():.0%} of rated listings score 4.8 or more and the median is {sc.median():.2f}. A scale that crowded can only separate bad listings from the rest, not good from great.", SEC["E"])
+rep.fig(fig, "rating_ceiling", f"{(sc >= 4.8).mean():.0%} of rated listings score 4.8 or more and the median is {sc.median():.2f}. A scale that crowded mostly separates bad listings from the rest.", SEC["E"])
 
 dpb = dp.assign(band=pd.qcut(dp["price"], 4, labels=["cheapest 25%", "25-50%", "50-75%", "priciest 25%"], duplicates="drop"))
 fig, ax = plt.subplots(figsize=(7, 4)); gs = [g["review_scores_rating"].dropna() for _, g in dpb.groupby("band", observed=True)]
-ax.boxplot(gs, labels=[str(b) for b in dpb["band"].cat.categories[: len(gs)]], showfliers=False); ax.set_ylabel("overall rating"); ax.set_title("Rating by price quarter")
+ax.boxplot(gs, showfliers=False); ax.set_xticks(range(1, len(gs) + 1)); ax.set_xticklabels([str(b) for b in dpb["band"].cat.categories[: len(gs)]]); ax.set_ylabel("overall rating"); ax.set_title("Rating by price quarter")
 rep.fig(fig, "rating_by_price", f"Median rating by price quarter: {', '.join(f'{g.median():.2f}' for g in gs)} (cheapest to priciest). The gap from lowest to highest is {max(g.median() for g in gs) - min(g.median() for g in gs):.2f} stars.", SEC["E"])
 
 rl = load_table("reviews_listing"); totals = rl.drop(columns="listing_id").sum()
@@ -276,7 +277,7 @@ fig, ax = plt.subplots(figsize=(7, 3.8))
 if res:
     R = pd.DataFrame(res); R.plot.bar(ax=ax, width=.8); ax.set_ylim(R.min().min() - .1, R.max().max() + .05); ax.set_xlabel("how often the topic is mentioned (terciles)"); ax.set_ylabel("mean rating"); ax.set_title("Rating when a complaint topic is mentioned more")
     drop = (R.loc["low"] - R.loc["high"]).sort_values(ascending=False)
-    cap = f"Moving from the least to the most mentioned third, mean rating falls by {drop.iloc[0]:.2f} for '{drop.index[0]}' and by {drop.iloc[-1]:.2f} for '{drop.index[-1]}'."
+    cap = f"Moving from the least to the most mentioned third, mean rating changes by {-drop.iloc[0]:+.2f} for '{drop.index[0]}' (the largest fall) and by {-drop.iloc[-1]:+.2f} for '{drop.index[-1]}' (the smallest)."
 else:
     cap = "Too few listings carry 3+ English reviews in this run to compare topic terciles."
 rep.fig(fig, "topic_vs_rating", cap, SEC["E"])
