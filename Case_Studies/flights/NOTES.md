@@ -23,9 +23,9 @@ Plain notes. The notebooks hold the evidence; every number here comes from `repo
 
 ## Exam (notebook 03)
 - AUC 0.758 against 0.622 for the best rule, gain +0.137 (+0.125 to +0.148). Brier score 0.119 against 0.146. Riskiest 20% of flights hold 51% of late flights (rule 31%).
-- Calibration gap 1.5 points; predicted 16.9% against actual 18.2%. Daily correlation 0.94 against 0.83.
+- Calibration gap 1.5 points; predicted 16.8% against actual 18.2%. Daily correlation 0.94 against 0.83.
 - Exam range coverage after calibration 77.6% (target 80%), uncalibrated 71.7%.
-- Cancellations: PR-AUC 0.543, 41% caught in the riskiest 1%.
+- Cancellations: PR-AUC 0.542, 41% caught in the riskiest 1%.
 - Permutation and SHAP agree at rank correlation 0.68, top-5 overlap 3. `month` is third by SHAP and far down by shuffling. The two methods rank some features differently.
 
 ## What did not work
@@ -38,8 +38,18 @@ Plain notes. The notebooks hold the evidence; every number here comes from `repo
 - Guard idea: `get_data.py` could assert the row count (5,819,079 matched this run).
 
 ## Figure problems that need a rerun to fix
-- `56_exam_auc`: both axis labels are cut off at the picture edge. Code fixed, awaiting Kaggle rerun.
-- `72_pdp_ice`: the panel titles are long and overlap each other and the x labels. Code fixed, awaiting Kaggle rerun.
-- `40_ladder`: bar value labels sit on top of the error bars. Code fixed, awaiting Kaggle rerun.
-- `70_perm_vs_shap`: only some dots carry names in the right panel. Code fixed, awaiting Kaggle rerun.
-- `73_pdp_2d` caption was wrong ("adds 1 points" while the row averages go up then back down); the text is fixed, the picture is fine.
+Checked on the fresh Kaggle run (24 Dec): `56_exam_auc`, `72_pdp_ice`, `40_ladder`, `70_perm_vs_shap` (now every dot is named) and `73_pdp_2d` (caption now matches the cells) are fixed; their notes are removed.
+- `50_conformal`: the left x label is cut off at the picture edge. Code fixed (shorter label), awaiting rerun.
+- `70_perm_vs_shap` caption blames overlapping features for the disagreement. For `month` that is wrong: the exam model trained on January to October, so every November or December row falls on the same side of every month split and shuffling month changes nothing (rank 19 by shuffling, 3 by SHAP). The caption now adds this sentence when the gap is 8 ranks or more. Awaiting rerun.
+- `71_shap_dependence`: the month panel is two columns (11 and 12) and says nothing. Code now skips `month` in the four panels. Awaiting rerun. The y labels of the panels also touch the neighbouring tick labels (left as is; cosmetic).
+- `49_quantile_scores` and `50_conformal`: the red 80% line runs through the "73.8%" bar label. Cosmetic, left as is.
+- `70_perm_vs_shap`: the `prev_dep_delay` and `slack` names overlap a little at the bottom left because the two dots are one rank apart. Cosmetic, left as is.
+
+## Real-data checks (24 Dec)
+- `04_junk_codes`: October is numeric for 100% of rows and no other month is, which matches 972,330 numeric cells in the file (twice the 486,165 October flights). The repair covers all 302 accepted numbers.
+- `36_feature_auc`: `prev_dep_delay` and `airline_delay_2h` both print as 0.64; the H11 verdict (not confirmed) rests on a third-decimal gap, so treat it as a tie.
+- Month as a feature cannot learn November or December seasonality in this time split (see above). Honest limit, not a bug; a seasonal feature that exists in the training months (for example days to the nearest holiday) is the only calendar signal that carries over.
+
+## Notebook run times (Kaggle CPU, 24 Dec run, target about 60 s each)
+- Data build 57 s, notebook 00 = 27 s, 01 = 65 s, 02 = 175 s, 03 = 116 s. Whole run 547 s including smoke checks.
+- Speed-up candidates: 02 (about 3 times the target: quantile models, tuning grid, learning curve, cancellation CV) and 03 (about 2 times: 200 bootstrap redraws, SHAP, 2D partial dependence). 01 is within 10% of the target.

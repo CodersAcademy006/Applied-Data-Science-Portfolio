@@ -434,7 +434,7 @@
  "pdp_2d": {
   "n": 73,
   "file": "73_pdp_2d.png",
-  "takeaway": "At 06:00 with a calm airport (0 minutes) the predicted late chance is 14%; at 21:00 with 80 minutes of delay at the airport it is 16%. Raising the airport delay from 0 to 80 minutes changes the predicted chance by about +0.2 points on average across the hours shown (read from the rounded cells). The row average is highest at 10 minutes (about 18%) and about 16% at 0 minutes, so the effect is a bump that rises and then falls.",
+  "takeaway": "At 06:00 with a calm airport (0 minutes) the predicted late chance is 14%; at 21:00 with 80 minutes of delay at the airport it is 16%. Raising the airport delay from 0 to 80 minutes changes the predicted chance by +0.5 points on average across the hours shown. The row average is highest at 10 minutes (18.2%) and 15.9% at 0 minutes, so the effect is a bump that rises and then falls.",
   "section": "24. Interpretation"
  }
 }

@@ -276,11 +276,12 @@ for (px, sy), grp in rk.groupby(["permutation", "SHAP"]):      # features that t
     ax[1].annotate(", ".join(grp.index), (px, sy), fontsize=6.5, xytext=(3, 3), textcoords="offset points")      # every dot carries its name
 ax[1].set_xlabel("rank by permutation importance (1 = most important)"); ax[1].set_ylabel("rank by SHAP importance"); ax[1].set_title("Do the two methods agree?")
 top5 = set(perm.index[-5:]) & set(msh.index[:5])
-rep.fig(fig, "perm_vs_shap", f"The two rankings have rank correlation {rho_ps:.2f}. {len(top5)} of the top 5 features agree between the methods ({', '.join(sorted(top5)) if top5 else 'none'}). {'The methods broadly agree.' if rho_ps > 0.7 else 'The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit.'}", "24. Interpretation")
+month_note = (f" Month is the clearest example: rank {int(rk.loc['month','SHAP'])} by SHAP and {int(rk.loc['month','permutation'])} by shuffling. The model trained on January to October, so every exam row (November or December) lands on the same side of every month split and shuffling one against the other changes nothing.") if ('month' in rk.index and rk.loc['month','permutation'] - rk.loc['month','SHAP'] >= 8) else ""
+rep.fig(fig, "perm_vs_shap", f"The two rankings have rank correlation {rho_ps:.2f}. {len(top5)} of the top 5 features agree between the methods ({', '.join(sorted(top5)) if top5 else 'none'}). {'The methods broadly agree.' if rho_ps > 0.7 else 'The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit.'}{month_note}", "24. Interpretation")
 rep.result("rank correlation permutation vs SHAP", round(float(rho_ps), 3)); rep.result("top-5 overlap permutation vs SHAP", len(top5))
 
 # %%
-top4 = [f for f in msh.index if f not in CATS][:4]
+top4 = [f for f in msh.index if f not in CATS and f != 'month'][:4]      # month only takes the values 11 and 12 on the exam, so its dependence plot is two columns
 fig, ax = plt.subplots(1, 4, figsize=(16, 3.7))
 for a, f in zip(ax, top4):
     xv = Xn[f]; a.scatter(xv, sv[:, FEATS.index(f)], s=5, alpha=.35, color=BLUE); a.axhline(0, color="k", lw=.6); a.set_xlabel(f); a.set_ylabel("SHAP (log-odds)")
