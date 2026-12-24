@@ -24,3 +24,6 @@ I assumed a missed fraud costs its Amount and each alert costs 5 to review. Flag
 - Notebooks in `notebooks/` run in order 00 to 03. `reports/report.html` and `reports/report.pdf` hold all 45 figures with their takeaways. `reports/results.json` holds every headline number.
 - Full run takes about 20 minutes on a free CPU (notebooks 02 and 03 dominate). Tests: `pytest tests` (smoke mode on a sample).
 - The raw file is not stored in the repo. `get_data.py` fetches it.
+
+## Where this was last run
+Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
