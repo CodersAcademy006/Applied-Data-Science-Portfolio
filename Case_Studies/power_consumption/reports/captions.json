@@ -164,109 +164,109 @@
  "leaderboard_dev": {
   "n": 28,
   "file": "28_leaderboard_dev.png",
-  "takeaway": "Best learned model on the backtest: Gradient boosting with 4.34 kWh average miss (std over folds 0.68). That is 9% below the best simple rule (4.75 kWh). Holt-Winters scores 4.41 kWh.",
+  "takeaway": "Best learned model on the backtest: Gradient boosting with 4.30 kWh average miss (std over folds 0.71). That is 9% below the best simple rule (4.75 kWh). Holt-Winters scores 4.41 kWh.",
   "section": "3. Learned models"
  },
  "fold_stability": {
   "n": 29,
   "file": "29_fold_stability.png",
-  "takeaway": "Fold by fold the top model scores 3.63, 4.98, 4.39 kWh, a range of 1.35 kWh. The three folds end in 2009-11-23, 2010-02-21, 2010-05-22.",
+  "takeaway": "Fold by fold the top model scores 3.53, 4.92, 4.43 kWh, a range of 1.39 kWh. The three folds end in 2009-11-23, 2010-02-21, 2010-05-22.",
   "section": "3. Learned models"
  },
  "forecast_vs_actual_dev": {
   "n": 30,
   "file": "30_forecast_vs_actual_dev.png",
-  "takeaway": "In fold 3 (2010-02-22 to 2010-05-22) the model's worst single day is 2010-03-08 with a miss of 18.8 kWh; the median miss is 3.8 kWh.",
+  "takeaway": "In fold 3 (2010-02-22 to 2010-05-22) the model's worst single day is 2010-03-08 with a miss of 19.2 kWh; the median miss is 3.7 kWh.",
   "section": "3. Learned models"
  },
  "gbm_tuning_grid": {
   "n": 31,
   "file": "31_gbm_tuning_grid.png",
-  "takeaway": "Across 12 settings the backtest miss runs from 4.24 to 4.77 kWh. Best: depth 3, learning rate 0.03. The whole grid spans 0.53 kWh.",
+  "takeaway": "Across 12 settings the backtest miss runs from 4.20 to 4.70 kWh. Best: depth 3, learning rate 0.03. The whole grid spans 0.50 kWh.",
   "section": "4. Experiments"
  },
  "ablation_drop_group": {
   "n": 32,
   "file": "32_ablation_drop_group.png",
-  "takeaway": "Removing 'other meters (yesterday)' hurts most (+0.10 kWh). Removing 'recent days' changes the miss by -0.06 kWh. 1 of 8 groups are worth more than 0.05 kWh each.",
+  "takeaway": "Removing 'other meters (yesterday)' hurts most (+0.17 kWh). Removing 'rolling averages' changes the miss by -0.03 kWh. 2 of 8 groups are worth more than 0.05 kWh each.",
   "section": "4. Experiments"
  },
  "ablation_build_up": {
   "n": 33,
   "file": "33_ablation_build_up.png",
-  "takeaway": "Adding groups in this order takes the miss from 4.93 kWh (recent days alone) to 4.24 kWh. The biggest single improvement comes from 'calendar' (-0.39 kWh).",
+  "takeaway": "Adding groups in this order takes the miss from 4.93 kWh (recent days alone) to 4.20 kWh. The biggest single improvement comes from 'calendar' (-0.34 kWh).",
   "section": "4. Experiments"
  },
  "missing_data_handling": {
   "n": 34,
   "file": "34_missing_data_handling.png",
-  "takeaway": "Zero-filling gives a miss of 4.25 kWh against 4.24 kWh for keeping the hole (+0.00 kWh). Carrying the last value forward gives 4.25 kWh and dropping affected rows 4.20 kWh. Only 24 days are unknown in the whole series.",
+  "takeaway": "Zero-filling gives a miss of 4.25 kWh against 4.20 kWh for keeping the hole (+0.05 kWh). Carrying the last value forward gives 4.23 kWh and dropping affected rows 4.20 kWh. Only 24 days are unknown in the whole series.",
   "section": "4. Experiments"
  },
  "window_and_gap": {
   "n": 35,
   "file": "35_window_and_gap.png",
-  "takeaway": "Training on all history gives 4.24 kWh, the last 730 days 4.30 and the last 365 days 4.78. The gap changes the miss from 4.20 (no gap) to 4.24 (7 days) and 4.17 (28 days).",
+  "takeaway": "Training on all history gives 4.20 kWh, the last 730 days 4.27 and the last 365 days 4.77. The gap changes the miss from 4.16 (no gap) to 4.20 (7 days) and 4.17 (28 days).",
   "section": "4. Experiments"
  },
  "horizon_curve": {
   "n": 36,
   "file": "36_horizon_curve.png",
-  "takeaway": "Gradient boosting misses by 4.24 kWh at 1 day ahead and 4.78 kWh at 14 days ahead. Seasonal naive goes from 5.96 to 6.39. Shaded bands span the three folds.",
+  "takeaway": "Gradient boosting misses by 4.20 kWh at 1 day ahead and 4.78 kWh at 14 days ahead. Seasonal naive goes from 5.96 to 6.39. Shaded bands span the three folds.",
   "section": "5. Forecast horizon"
  },
  "horizon_skill": {
   "n": 37,
   "file": "37_horizon_skill.png",
-  "takeaway": "Compared with seasonal naive, gradient boosting is 29% better at 1 day ahead and 25% better at 14 days ahead. The advantage shrinks with distance.",
+  "takeaway": "Compared with seasonal naive, gradient boosting is 30% better at 1 day ahead and 25% better at 14 days ahead. The advantage shrinks with distance.",
   "section": "5. Forecast horizon"
  },
  "residual_diagnostics": {
   "n": 38,
   "file": "38_residual_diagnostics.png",
-  "takeaway": "The misses average -0.45 kWh with standard deviation 5.67; 47% of forecasts are too high. Neighbouring days' misses correlate -0.05 at lag 1. The largest weekday bias is 2.24 kWh (Wed).",
+  "takeaway": "The misses average -0.35 kWh with standard deviation 5.64; 48% of forecasts are too high. Neighbouring days' misses correlate -0.06 at lag 1. The largest weekday bias is 2.17 kWh (Wed).",
   "section": "6. Honesty checks"
  },
  "interval_coverage_dev": {
   "n": 39,
   "file": "39_interval_coverage_dev.png",
-  "takeaway": "At the 90% level the actual coverage is conformal 90%, normal 87%, quantile boosting 88%. Widths at 90%: conformal 19.4 kWh, normal 17.3 kWh, quantile boosting 19.5 kWh. The method with coverage closest to its promise is conformal.",
+  "takeaway": "At the 90% level the actual coverage is conformal 87%, normal 85%, quantile boosting 87%. Widths at 90%: conformal 18.1 kWh, normal 17.1 kWh, quantile boosting 19.3 kWh. The method with coverage closest to its promise is quantile boosting.",
   "section": "6. Honesty checks"
  },
  "hourly_dev": {
   "n": 40,
   "file": "40_hourly_dev.png",
-  "takeaway": "Over fold 3 (2,068 hours) the hourly model misses by 0.46 kW on average, the same hour yesterday by 0.59 kW and the same hour last week by 0.60 kW. The model's worst hour of the day is 21:00 (0.71 kW).",
+  "takeaway": "Over fold 3 (2,068 hours) the hourly model misses by 0.46 kW on average, the same hour yesterday by 0.59 kW and the same hour last week by 0.60 kW. The model's worst hour of the day is 21:00 (0.72 kW).",
   "section": "7. Hour by hour"
  },
  "experiment_summary": {
   "n": 41,
   "file": "41_experiment_summary.png",
-  "takeaway": "Of 14 changes tried, 4 improved the backtest by more than 0.02 kWh and 4 made it worse by more than 0.02 kWh. The best change is 'drop recent days' (-0.06 kWh) and the worst is 'window: last 365 days' (+0.54 kWh).",
+  "takeaway": "Of 14 changes tried, 1 improved the backtest by more than 0.02 kWh and 8 made it worse by more than 0.02 kWh. The best change is 'drop rolling averages' (-0.03 kWh) and the worst is 'window: last 365 days' (+0.57 kWh).",
   "section": "8. Decisions"
  },
  "exam_forecast": {
   "n": 42,
   "file": "42_exam_forecast.png",
-  "takeaway": "Exam days 2010-05-30 to 2010-11-25: the one-day-ahead forecast misses by 4.00 kWh on average. 10 of 170 days (6%) fall outside the 90% interval.",
+  "takeaway": "Exam days 2010-05-30 to 2010-11-25: the one-day-ahead forecast misses by 3.91 kWh on average. 10 of 170 days (6%) fall outside the 90% interval.",
   "section": "1. The sealed exam"
  },
  "exam_scoreboard": {
   "n": 43,
   "file": "43_exam_scoreboard.png",
-  "takeaway": "Gradient boosting: 4.04 kWh (95% range 3.46 to 4.73). Best rule from the development part, 'moving average of last 7 days': 4.14 kWh (3.40 to 4.99).",
+  "takeaway": "Gradient boosting: 3.96 kWh (95% range 3.27 to 4.70). Best rule from the development part, 'moving average of last 7 days': 4.14 kWh (3.40 to 4.99).",
   "section": "1. The sealed exam"
  },
  "exam_bootstrap_difference": {
   "n": 44,
   "file": "44_exam_bootstrap_difference.png",
-  "takeaway": "The model beats 'moving average of last 7 days' in 69% of 200 resampled exams. The average gap is -0.11 kWh with a 95% range of -0.59 to +0.40 kWh.",
+  "takeaway": "The model beats 'moving average of last 7 days' in 83% of 200 resampled exams. The average gap is -0.19 kWh with a 95% range of -0.56 to +0.22 kWh.",
   "section": "1. The sealed exam"
  },
  "interval_calibration_exam": {
   "n": 45,
   "file": "45_interval_calibration_exam.png",
-  "takeaway": "At the promised 90%, actual coverage on 170 exam days is conformal 94%, normal 95%, quantile boosting 89%. Average widths at 90%: conformal 18.6 kWh, normal 18.7 kWh, quantile boosting 16.7 kWh.",
+  "takeaway": "At the promised 90%, actual coverage on 170 exam days is conformal 94%, normal 94%, quantile boosting 91%. Average widths at 90%: conformal 19.3 kWh, normal 18.5 kWh, quantile boosting 16.3 kWh.",
   "section": "2. Intervals"
  },
  "rolling_coverage": {
@@ -278,25 +278,25 @@
  "error_by_weekday": {
   "n": 47,
   "file": "47_error_by_weekday.png",
-  "takeaway": "The largest average miss is on Mon (4.85 kWh) and the smallest on Fri (2.87 kWh). Interval coverage by weekday runs from 88% to 96%.",
+  "takeaway": "The largest average miss is on Mon (4.93 kWh) and the smallest on Fri (2.74 kWh). Interval coverage by weekday runs from 84% to 100%.",
   "section": "3. Error analysis"
  },
  "error_by_month_period": {
   "n": 48,
   "file": "48_error_by_month_period.png",
-  "takeaway": "By month the miss runs from 0.44 kWh (month 5, 2 days) to 5.45 kWh (month 10). Months with few days are noisy. By period: ordinary day 4.16 kWh (125 days), public holiday 3.45 kWh (4 days), summer break (15 Jul to 31 Aug) 3.59 kWh (41 days).",
+  "takeaway": "By month the miss runs from 0.74 kWh (month 5, 2 days) to 5.41 kWh (month 10, 31 days). Months with few days are noisy. By period: ordinary day 4.02 kWh (125 days), public holiday 3.88 kWh (4 days), summer break (15 Jul to 31 Aug) 3.56 kWh (41 days).",
   "section": "3. Error analysis"
  },
  "exam_residuals": {
   "n": 49,
   "file": "49_exam_residuals.png",
-  "takeaway": "Forecasts track actuals with a correlation of 0.71. The misses average +0.40 kWh and their standard deviation is 5.33 kWh. Low actual days sit above the diagonal: the lowest tenth of days is overforecast by +3.2 kWh on average.",
+  "takeaway": "Forecasts track actuals with a correlation of 0.71. The misses average +0.52 kWh and their standard deviation is 5.34 kWh. Low actual days sit above the diagonal: the lowest tenth of days is overforecast by +2.4 kWh on average.",
   "section": "3. Error analysis"
  },
  "cumulative_advantage": {
   "n": 50,
   "file": "50_cumulative_advantage.png",
-  "takeaway": "A falling line means the model is ahead of 'moving average of last 7 days'. After 170 days the running total is -20 kWh; its lowest point was -47 kWh on 2010-10-30 and its highest -3 kWh on 2010-05-30.",
+  "takeaway": "A falling line means the model is ahead of 'moving average of last 7 days'. After 170 days the running total is -36 kWh; its lowest point was -57 kWh on 2010-10-30 and its highest -3 kWh on 2010-06-04.",
   "section": "3. Error analysis"
  },
  "error_by_hour": {
@@ -314,13 +314,13 @@
  "horizon_curve_exam": {
   "n": 53,
   "file": "53_horizon_curve_exam.png",
-  "takeaway": "On the exam, gradient boosting misses by 4.00 kWh at 1 day ahead and 4.13 kWh at 14 days ahead. Seasonal naive: 5.75 and 6.77 kWh. Holt-Winters: 4.13 and 5.90 kWh.",
+  "takeaway": "On the exam, gradient boosting misses by 3.91 kWh at 1 day ahead and 4.06 kWh at 14 days ahead. Seasonal naive: 5.75 and 6.77 kWh. Holt-Winters: 4.13 and 5.90 kWh.",
   "section": "5. Forecast horizon"
  },
  "worst_days": {
   "n": 54,
   "file": "54_worst_days.png",
-  "takeaway": "The eight biggest misses range from 11.3 to 20.2 kWh. 2 of them are days far below the usual level, 0 were already flagged as odd days in part 1, and 1 fall in a holiday or break period.",
+  "takeaway": "The eight biggest misses range from 12.0 to 19.7 kWh. 2 of them are days far below the usual level, 0 were already flagged as odd days in part 1, and 2 fall in a holiday or break period.",
   "section": "6. Mistakes"
  },
  "odd_days_exam": {
@@ -332,31 +332,31 @@
  "permutation_importance": {
   "n": 56,
   "file": "56_permutation_importance.png",
-  "takeaway": "Shuffling 'other_kwh_prev' raises the miss by 1.15 kWh, the most of any feature, followed by 'cos_year' (0.23) and 'summer_break' (0.16). 11 of 26 features matter by more than 0.02 kWh.",
+  "takeaway": "Shuffling 'other_kwh_prev' raises the miss by 0.75 kWh, the most of any feature, followed by 'lag1' (0.26) and 'roll7' (0.19). 15 of 32 features matter by more than 0.02 kWh.",
   "section": "7. Interpretation"
  },
  "shap_summary": {
   "n": 57,
   "file": "57_shap_summary.png",
-  "takeaway": "On 170 exam days the features that move forecasts most are 'other_kwh_prev' (average push 2.88 kWh), 'cos_year' (1.37) and 'weekday_mean4' (0.94). Each dot is one day; colour shows whether the feature value was high or low.",
+  "takeaway": "On 170 exam days the features that move forecasts most are 'other_kwh_prev' (average push 2.29 kWh), 'cos_year' (1.06) and 'weekday_mean4' (0.86). Each dot is one day; colour shows whether the feature value was high or low.",
   "section": "7. Interpretation"
  },
  "shap_dependence": {
   "n": 58,
   "file": "58_shap_dependence.png",
-  "takeaway": "How 'other_kwh_prev' moves the forecast: its SHAP values run from -8.3 to +3.9 kWh across the exam. The rank correlation between the feature and its push is +0.94.",
+  "takeaway": "How 'other_kwh_prev' moves the forecast: its SHAP values run from -6.1 to +2.9 kWh across the exam. The rank correlation between the feature and its push is +0.93.",
   "section": "7. Interpretation"
  },
  "importance_agreement": {
   "n": 59,
   "file": "59_importance_agreement.png",
-  "takeaway": "The two methods rank the 26 features with a Spearman correlation of 0.69. 4 of the top 5 features appear in both lists.",
+  "takeaway": "The two methods rank the 32 features with a Spearman correlation of 0.72. 4 of the top 5 features appear in both lists.",
   "section": "7. Interpretation"
  },
  "partial_dependence": {
   "n": 60,
   "file": "60_partial_dependence.png",
-  "takeaway": "Average forecast as each top feature moves from its 5th to its 95th percentile (training rows): 'other_kwh_prev' changes it by +12.9 kWh, 'cos_year' changes it by +4.6 kWh, 'weekday_mean4' changes it by +2.6 kWh. Grey lines are single days; the orange line is their average.",
+  "takeaway": "Average forecast as each top feature moves from its 5th to its 95th percentile (training rows): 'other_kwh_prev' changes it by +7.9 kWh, 'cos_year' changes it by +3.6 kWh, 'weekday_mean4' changes it by +2.1 kWh. Grey lines are single days; the orange line is their average.",
   "section": "7. Interpretation"
  }
 }

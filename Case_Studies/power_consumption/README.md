@@ -25,13 +25,13 @@ The model forecasts tomorrow a bit better than the simple rules, but on the seal
 
 | quantity | value |
 |---|---|
-| exam average miss, gradient boosting | 4.0 kWh per day (95% range 3.46 to 4.73) |
+| exam average miss, gradient boosting | 3.9 kWh per day (95% range 3.27 to 4.70) |
 | exam average miss, best simple rule picked on development days (average of the last 7 days) | 4.1 kWh per day (range 3.40 to 4.99) |
-| how often the model beats that rule in 200 resampled exams | 69%, with a gap of 0.11 kWh whose range (-0.59 to +0.40) includes zero |
-| 90% interval coverage on the exam (conformal / normal / quantile) | 94% / 95% / 89% |
+| how often the model beats that rule in 200 resampled exams | 83%, with an average gap of 0.19 kWh whose range (-0.56 to +0.22) includes zero |
+| 90% interval coverage on the exam (conformal / normal / quantile) | 94% / 94% / 91% |
 | gain over seasonal naive, 1 day and 14 days ahead (development) | 29% and 25% |
 
-On the development backtest the model beat the best rule by 9% (4.34 against 4.75 kWh), and the weekly pattern and the winter peak are strong (winter uses 1.95 times as much as summer). On the six-month exam that lead shrank to about 2% and the ranges overlap, so I call it a small edge and not a clear win. Intervals were close to their promise on average, but the 30-day rolling coverage of the conformal interval swung between 80% and 100%.
+On the development backtest the model beat the best rule by 9.5% (4.30 against 4.75 kWh), and the weekly pattern and the winter peak are strong (winter uses 1.95 times as much as summer). On the six-month exam that lead shrank to about 5% and the ranges overlap, so I call it a small edge and not a clear win. Intervals were close to their promise on average, but the 30-day rolling coverage of the conformal interval swung between 80% and 100%.
 
 Things worth knowing: 1.25% of minutes are blank, six stretches of a day or more hold 95% of them, and 24 days are unknown. 28 days sit far from the usual pattern.
 
@@ -49,4 +49,4 @@ python build_report.py                # report.html and report.pdf from reports/
 `kaggle/runner.py` runs all of it on a Kaggle CPU kernel.
 
 ## Where this was last run
-Where this study was last run and with which library versions was not recorded. `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
