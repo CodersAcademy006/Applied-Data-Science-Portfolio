@@ -206,7 +206,7 @@
  "healthy_subsample_effect": {
   "n": 35,
   "file": "35_healthy_subsample_effect.png",
-  "takeaway": "Using 3% of the healthy training rows gives AP 0.039, 10% gives 0.065 and all of them gives 0.038 (spread about 0.009). Fit time grows from 0.1s to 0.7s. So thinning the healthy rows with weights costs some accuracy at the 15% I tune with.",
+  "takeaway": "Using 3% of the healthy training rows gives AP 0.039, 10% gives 0.065 and all of them gives 0.038 (spread about 0.009). Fit time grows from 0.1s to 0.3s. So thinning the healthy rows with weights does not cost accuracy: the thinned set scores higher than all rows, so the extra healthy rows add noise at this size at the 15% I tune with.",
   "section": "4. Experiments and ablations"
  },
  "pr_curves_oof": {
@@ -254,7 +254,7 @@
  "dev_vs_exam": {
   "n": 43,
   "file": "43_dev_vs_exam.png",
-  "takeaway": "Development AP 0.116 against exam AP 0.075 (range 0.053 to 0.160): the exam is inside the range around the development number. The frozen threshold was meant to ring 5 alerts per 1,000 drive-days and rang 3.3 on the exam, a stable alert rate.",
+  "takeaway": "Development AP 0.116 against exam AP 0.075 (range 0.053 to 0.160): the exam is inside the range around the development number. The frozen threshold was meant to ring 5 alerts per 1,000 drive-days and rang 3.3 on the exam, a shifted alert rate (-34% against the budget).",
   "section": "6. Final exam"
  },
  "exam_lead_time": {
@@ -332,7 +332,7 @@
  "shap_dependence": {
   "n": 56,
   "file": "56_shap_dependence.png",
-  "takeaway": "For 'SMART 198', rows in the top 10% of values get an average push of +27.21 log-odds and rows at or below the median get -1.04. For 'SMART 197' the spread of dots at one x value shows interactions with other columns.",
+  "takeaway": "For 'SMART 198', rows in the top 10% of values get an average push of +27.21 log-odds and rows at or below the median get -1.04. Pushes this large mean the straight-line model is extrapolating far beyond the values it saw, so read the sign and order of the columns and not the size of the push. For 'SMART 197' the spread of dots at one x value shows interactions with other columns.",
   "section": "9. Interpretation"
  },
  "partial_dependence": {

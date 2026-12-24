@@ -23,30 +23,17 @@ Plain notes on decisions, plus what the real Kaggle run showed and what looked w
 4. Chart cosmetics (figures 19, 20, 40, 52) read correctly now.
 
 ## Things still open
-1. Cox cross-check: the hand fit and lifelines on the 40,000-drive subset still differ by 112.9 (results key "cox hand vs lifelines max abs coef diff"). The new side-by-side printout in notebook 01 shows who diverged: lifelines gives -110.7 for "SMART 197 above 0 on day 1" and negative maker coefficients (-1.33, -0.34, -0.19) where the hand fit gives +2.22 and +0.50, +0.53, +0.50. The hand fit agrees with the full-data hazard ratios (SMART 197 above zero: log ratio 2.31 on all drives, 2.22 on the subset), so lifelines is the fit that diverged. Cross-check on made-up data with the same layout (delayed entry, a rare flag, 160 failures): lifelines and the hand fit agree to three decimals. The real-data subset has still not produced a converged lifelines fit; notebook 01 now retries with smaller steps and prints both log-likelihoods. Awaiting rerun.
+1. Cox cross-check: settled. In the local rerun on the Mac (lifelines 0.30.3) the first lifelines fit looked diverged, the retry with step size 0.2 converged, and the largest coefficient difference to the hand fit on the 40,000-drive subset is 0.040 (log-likelihood -1485.86 hand, -1486.54 lifelines; ties are handled differently, so a small gap is expected). The earlier Kaggle runs showed a difference of 112.9 from a diverged lifelines fit. Only the subset was cross-checked, not all drives.
 2. Training without weights scores higher (0.106) than with weights (0.068) in the boosted-trees ablation, a gap of 0.039 against a fold spread of 0.007. Dropping maker and size also scores higher (0.079) than the full set (0.068). Both gaps are larger than the spread. Weights of about 270 on healthy rows probably make the fit noisy at this thinning; that is a guess and untested. The chosen model is logistic regression, so the frozen exam choice does not depend on it.
 3. The exam average precision range for the champion is skewed (0.053 to 0.160 around 0.075) and the precision curve starts with a spike at 1.0 (figure 41), which suggests a few drive redraws move the top of the ranking (not tested). Treat the range as wide and lopsided.
-4. SHAP pushes for SMART 198 reach about +110 log-odds in figure 56, and the top-10% average is +27 log-odds. The logistic regression uses raw counts, so a very large count extrapolates linearly. The caption now says so (awaiting rerun); a log of the counters before fitting would tame this and is left as a follow-up.
-5. Healthy-row thinning (figure 35): 10% of healthy rows scores higher than all of them, so thinning does not cost accuracy at this size. The old caption said it cost some; code fixed to say what the numbers show (awaiting rerun).
+4. SHAP pushes for SMART 198 reach about +110 log-odds in figure 56, and the top-10% average is +27 log-odds. The logistic regression uses raw counts, so a very large count extrapolates linearly. The caption now says so and figure 56 uses a log x axis (checked in the local rerun); a log of the counters before fitting would tame this and is left as a follow-up.
+5. Healthy-row thinning (figure 35): 10% of healthy rows scores higher than all of them, so thinning does not cost accuracy at this size. The old caption said it cost some; code fixed to say what the numbers show (checked in the local rerun).
 6. Partial dependence (figure 57) uses only 3 to 5 grid points per column, so the curves are straight lines between few dots. Cosmetic.
 7. Age curve: the drop in survival between ages 5 and 6 (figure 12) and the hazard ratio of 4.2 for drives aged 5 and up mix age with batch. Old drives are a different set of models than young ones, so this holds for this fleet in this window.
 8. The H4 verdict (big drives do not fail more) and the Cox capacity ratio of 1.19 per 4 TB point in opposite directions. Both are computed correctly; the Cox number holds maker and first-day counters fixed, the simple comparison does not.
 9. The permutation-versus-SHAP rank correlation fell from 0.82 to 0.42; the verdict is now "partly agree". Both methods put SMART 198, 197 and 187 on top; SMART 242 gets a negative permutation drop but a large SHAP value.
-10. The exam alert rate (3.3) sits 34% below the budget of 5; the figure 43 caption called that "stable" and now (awaiting rerun) says the percentage and calls anything beyond 20% shifted.
+10. The exam alert rate (3.3) sits 34% below the budget of 5; the figure 43 caption called that "stable" and now says the percentage and calls anything beyond 20% shifted.
 
-## Plotting fixes made after reading the new figures, awaiting rerun
-- Figure 41: alarm-level dots now use the colour of their own line (before the rule dot was orange and the age-only dot green, mismatching the legend).
-- Figure 45: right axis label no longer clipped, right axis starts at zero, dates rotated.
-- Figure 43 caption wording (open item 10), figure 35 caption (item 5), figure 56 caption and x axis (item 4), notebook 01 Cox retry and log-likelihood print (item 1). The notebooks `.py` files are changed; the committed `.ipynb` and `reports/` still show the pre-fix figures and captions for these.
-
-## Notebook run times (Kaggle CPU, full data)
-| notebook | seconds |
-|---|---|
-| 00_what_we_have | 32 |
-| 01_audit_and_eda | 67 |
-| 02_models_on_development_data | 64 |
-| 03_final_exam_and_interpretation | 42 |
-All four are close to the 60 s target. The long stage is the data build (2,857 s: two passes over about 2 GB of daily files). Speed-up candidate: cache the parquet files as a Kaggle dataset after the first run so reruns skip it. Total run 3,827 s including smokes (smoke data stage 378 s).
-
-## Code fixed, awaiting rerun
-See the plotting list above.
+## Plotting fixes after reading the figures, checked in the local rerun
+- Figure 41: alarm-level dots use the colour of their own line, matching the legend. Figure 45: right axis label is not clipped, the axis starts at zero, dates are rotated. Figure 43, 35 and 56 captions and the figure 56 axis are updated. Notebook 01 retries lifelines and prints both log-likelihoods. All opened and read against their captions.
+- The local rerun uses scikit-learn 1.9.1, lifelines 0.30.3 (see reports/environment.json). Exam numbers are the same as the earlier Kaggle run (average precision 0.075, AUC 0.846).
