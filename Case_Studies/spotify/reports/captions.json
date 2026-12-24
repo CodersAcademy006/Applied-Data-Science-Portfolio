@@ -74,7 +74,7 @@
  "mi_vs_correlation": {
   "n": 13,
   "file": "13_mi_vs_correlation.png",
-  "takeaway": "The two scores rank the columns quite differently (rank agreement 0.22, where 1 means the same order); the biggest disagreement is acousticness. The largest mutual information is 0.066 (instrumentalness); no column stands far above the rest. Mutual information is exactly zero for time_signature, so no bar is drawn there (the printed 0.000 marks it).",
+  "takeaway": "The two scores rank the columns quite differently (rank agreement 0.16, where 1 means the same order); the biggest disagreement is acousticness. The largest mutual information is 0.064 (acousticness); no column stands far above the rest. Mutual information is exactly zero for mode, so no bar is drawn there (the printed 0.000 marks it).",
   "section": "3. Popularity: guesses and tests"
  },
  "genre_vs_audio_explained": {
@@ -308,7 +308,7 @@
  "training_time_genre": {
   "n": 52,
   "file": "52_training_time_genre.png",
-  "takeaway": "Cost matters too: nearest average sound takes 0 s and boosted trees, flat takes 7 s for the three folds. The best model is boosted trees, flat at 14.7% top-1.",
+  "takeaway": "Cost matters too: nearest average sound takes 0 s and boosted trees, flat takes 8 s for the three folds. The best model is boosted trees, flat at 14.7% top-1.",
   "section": "8. Genre models"
  },
  "exam_popularity_scores": {
@@ -410,7 +410,7 @@
  "hier_vs_flat_exam": {
   "n": 69,
   "file": "69_hier_vs_flat_exam.png",
-  "takeaway": "Family-first minus flat on the exam: top-1 -0.015 (95% range -0.021 to -0.008) and top-5 -0.010 (range -0.021 to -0.000). The top-1 range excludes zero; training took 4 s for family-first and 25 s for flat.",
+  "takeaway": "Family-first minus flat on the exam: top-1 -0.015 (95% range -0.021 to -0.008) and top-5 -0.010 (range -0.021 to -0.000). The top-1 range excludes zero; training took 3 s for family-first and 18 s for flat.",
   "section": "12. Final exam: genre"
  },
  "topk_curve_exam": {

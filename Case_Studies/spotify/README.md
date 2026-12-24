@@ -47,3 +47,6 @@ Full-data run on the Mac, seconds per notebook, read from the write times of the
 
 ## Data and licence
 Kaggle `maharshipandya/-spotify-tracks-dataset` (also on Hugging Face). The licence is ambiguous (Kaggle: ODbL for the database; Hugging Face: BSD), so the data is not committed here and only charts and numbers are published.
+
+## Where this was last run
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
