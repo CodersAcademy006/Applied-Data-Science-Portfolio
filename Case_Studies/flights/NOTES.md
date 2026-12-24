@@ -37,11 +37,9 @@ Plain notes. The notebooks hold the evidence; every number here comes from `repo
 - Smoke run on made-up data found no failures; the real run had none either (all stages ok).
 - Guard idea: `get_data.py` could assert the row count (5,819,079 matched this run).
 
-## Figure problems that need a rerun to fix
-Checked on the fresh Kaggle run (24 Dec): `56_exam_auc`, `72_pdp_ice`, `40_ladder`, `70_perm_vs_shap` (now every dot is named) and `73_pdp_2d` (caption now matches the cells) are fixed; their notes are removed.
-- `50_conformal`: the left x label is cut off at the picture edge. Code fixed (shorter label), awaiting rerun.
-- `70_perm_vs_shap` caption blames overlapping features for the disagreement. For `month` that is wrong: the exam model trained on January to October, so every November or December row falls on the same side of every month split and shuffling month changes nothing (rank 19 by shuffling, 3 by SHAP). The caption now adds this sentence when the gap is 8 ranks or more. Awaiting rerun.
-- `71_shap_dependence`: the month panel is two columns (11 and 12) and says nothing. Code now skips `month` in the four panels. Awaiting rerun. The y labels of the panels also touch the neighbouring tick labels (left as is; cosmetic).
+## Figure problems
+Checked on the second Kaggle rerun (24 Dec): `56_exam_auc`, `72_pdp_ice`, `40_ladder`, `70_perm_vs_shap` (every dot named) and `73_pdp_2d` are fixed. Also fixed and checked: `50_conformal` (the left x label fits), `70_perm_vs_shap` (the caption now explains why month ranks 3 by SHAP and 19 by shuffling: the exam model trained on January to October, so every November or December row sits on one side of every month split) and `71_shap_dependence` (the month panel is gone). `results.json` is unchanged from the first rerun.
+- `71_shap_dependence`: the y labels of the panels touch the neighbouring tick labels (cosmetic, left as is).
 - `49_quantile_scores` and `50_conformal`: the red 80% line runs through the "73.8%" bar label. Cosmetic, left as is.
 - `70_perm_vs_shap`: the `prev_dep_delay` and `slack` names overlap a little at the bottom left because the two dots are one rank apart. Cosmetic, left as is.
 

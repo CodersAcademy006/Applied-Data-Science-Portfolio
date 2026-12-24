@@ -416,13 +416,13 @@
  "perm_vs_shap": {
   "n": 70,
   "file": "70_perm_vs_shap.png",
-  "takeaway": "The two rankings have rank correlation 0.68. 3 of the top 5 features agree between the methods (airline_delay_2h, prev_dep_delay, slack). The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit.",
+  "takeaway": "The two rankings have rank correlation 0.68. 3 of the top 5 features agree between the methods (airline_delay_2h, prev_dep_delay, slack). The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit. Month is the clearest example: rank 3 by SHAP and 19 by shuffling. The model trained on January to October, so every exam row (November or December) lands on the same side of every month split and shuffling one against the other changes nothing.",
   "section": "24. Interpretation"
  },
  "shap_dependence": {
   "n": 71,
   "file": "71_shap_dependence.png",
-  "takeaway": "SHAP dependence for the four strongest numeric features (prev_dep_delay, slack, month, airline_delay_2h): each dot is one flight, height above zero means the feature pushes the chance of lateness up. The vertical spread at one x value shows other features modifying the effect.",
+  "takeaway": "SHAP dependence for the four strongest numeric features (prev_dep_delay, slack, airline_delay_2h, origin_late_share_2h): each dot is one flight, height above zero means the feature pushes the chance of lateness up. The vertical spread at one x value shows other features modifying the effect.",
   "section": "24. Interpretation"
  },
  "pdp_ice": {
