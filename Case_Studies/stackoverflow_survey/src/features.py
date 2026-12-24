@@ -46,3 +46,19 @@ def groups_of(cols):
         elif c in ("country_enc",): out[c] = "country"
         else: out[c] = "other"
     return out
+
+
+def sat_frame(rows, ref):
+    """Satisfaction table. ref maps ResponseId to the log pay the salary model expects for that person (out-of-fold on dev, exam prediction on exam).
+    rel_pay = actual log pay minus expected log pay: positive means paid above people like them."""
+    s = rows.reset_index(drop=True).copy()
+    s["ly"] = np.where((s.usd >= 1000) & (s.usd <= 1e6), np.log(s.usd.clip(lower=1)), np.nan)
+    s["rel_pay"] = s.ly - s.resp.map(ref)
+    return s
+
+
+def sat_matrix(s, vocab):
+    X = build(s, vocab)
+    for c in ("ly", "rel_pay", "ai_sent", "has_so"): X[c] = s[c]
+    X["gender_woman"] = (s.gender == "woman").astype(float)
+    return X

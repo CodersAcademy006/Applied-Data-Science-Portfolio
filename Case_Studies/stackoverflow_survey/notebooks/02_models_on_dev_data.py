@@ -284,10 +284,8 @@ rep.fig(fig, "range_by_country_size", f"Coverage of the 80% range is {pct(cb.rat
 # %%
 sat_all = d[d.jobsat.notna() & ~D.is_exam(d.resp.values)].reset_index(drop=True)
 oof_pay = pd.read_csv(D.DATA / ("salary_oof_sample.csv" if D.SMOKE else "salary_oof.csv")).set_index("resp").oof
-sat_all["ly"] = np.where((sat_all.usd >= 1000) & (sat_all.usd <= 1e6), np.log(sat_all.usd.clip(lower=1)), np.nan)
-sat_all["rel_pay"] = sat_all.ly - sat_all.resp.map(oof_pay)         # pay minus what the salary model expects for that profile
-vs = F.make_vocab(sat_all); Xs = F.build(sat_all, vs); Xs["ly"] = sat_all.ly; Xs["rel_pay"] = sat_all.rel_pay; Xs["ai_sent"] = sat_all.ai_sent; Xs["has_so"] = sat_all.has_so
-Xs["gender_woman"] = (sat_all.gender == "woman").astype(float); ys = sat_all.jobsat.values; cs = sat_all.country.values; fs2 = M.folds_of(len(sat_all), 3)
+sat_all = F.sat_frame(sat_all, oof_pay)
+vs = F.make_vocab(sat_all); Xs = F.sat_matrix(sat_all, vs); ys = sat_all.jobsat.values; cs = sat_all.country.values; fs2 = M.folds_of(len(sat_all), 3)
 print(f"satisfaction dev rows {len(sat_all):,}; with a pay match {int(sat_all.rel_pay.notna().sum()):,}; features {Xs.shape[1]}")
 def sat_scores(y_, p_):
     return {"mae": float(np.mean(np.abs(y_ - p_))), "r2": float(1 - np.sum((y_ - p_) ** 2) / np.sum((y_ - y_.mean()) ** 2)), "rho": float(stats.spearmanr(y_, p_)[0]) if np.std(p_) > 0 else 0.0}
