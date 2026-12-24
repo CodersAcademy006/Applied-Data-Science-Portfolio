@@ -5,7 +5,7 @@
                                       time span is covered); item categories are SYNTHETIC in this mode
 Files are looked for in data/raw, in the path given, and under /kaggle/input (the dataset retailrocket/ecommerce-dataset).
 """
-import sys
+import os, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 EV = {"view": 0, "addtocart": 1, "transaction": 2}
 EXPECT_ROWS = 2_756_101          # used only as a loose floor (at least half), never as an exact check
-SAMPLE_ROWS = 20_000
+SAMPLE_ROWS = int(os.environ.get("RR_SAMPLE_ROWS", 20_000))
 
 
 def find(name, extra=None):
@@ -78,7 +78,7 @@ def full(extra=None):
     print("items with a category:", len(cat))
 
 
-def sample(extra=None, keep_every=138):
+def sample(extra=None, keep_every=int(os.environ.get("RR_SAMPLE_EVERY", 138))):   # Kaggle smoke uses 1 in 18 (about 150k rows), so big-matrix code paths run too
     DATA.mkdir(exist_ok=True)
     raw = pd.read_csv(find("events.csv", extra))
     h = (raw.visitorid.astype("int64") * 2654435761 % 2**32) % keep_every      # deterministic visitor hash

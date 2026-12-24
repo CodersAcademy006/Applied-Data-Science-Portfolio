@@ -76,7 +76,7 @@ class Ctx:
 
 def prune_topn(M, n):
     """Keep only the n largest entries in each row (a neighbour list per item)."""
-    M = sp.csr_matrix(M)
+    M = sp.csr_matrix(M, copy=True)          # a copy: the caller keeps its raw counts (zeroing entries in place once corrupted them)
     big = np.where(np.diff(M.indptr) > n)[0]
     for r in big:
         a, b = M.indptr[r], M.indptr[r + 1]

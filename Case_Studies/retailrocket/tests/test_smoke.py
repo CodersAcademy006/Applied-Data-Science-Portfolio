@@ -68,3 +68,14 @@ def test_pipeline_on_sample():
     # seen items are never recommended when excluded
     rec = R.CoVisit().fit(ctx).recommend(es.H, 10, es.Seen)
     assert not any(es.Seen[i, rec[i]].sum() for i in range(min(50, len(rec))))
+
+
+def test_prune_topn_leaves_the_input_alone():
+    """Pruning a neighbour list must not change the raw counts it was built from (a past bug on the full data)."""
+    import scipy.sparse as sp
+    C = sp.random(200, 200, density=.3, format="csr", dtype=np.float32, random_state=1)
+    before = (C.nnz, C.data.copy(), C.indices.copy())
+    M = R.prune_topn(sp.csr_matrix(C, dtype=np.float32), 10)
+    assert M.getnnz(1).max() <= 10
+    assert C.nnz == before[0] and (C.data == before[1]).all() and (C.indices == before[2]).all()
+    C.multiply(1.0 / np.arange(1, 201))        # still a valid matrix

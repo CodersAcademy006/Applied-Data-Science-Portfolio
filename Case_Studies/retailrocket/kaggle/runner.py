@@ -43,8 +43,8 @@ try:
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab"], 600)
     if not run("data", [sys.executable, "get_data.py"], 1800, cwd=PROJ): raise SystemExit("data failed")
-    # smoke first: every notebook on a 20,000-row sample (real categories of those items), results thrown away, so a code bug costs minutes
-    if not run("sample", [sys.executable, "get_data.py", "--sample"], 900, cwd=PROJ): raise SystemExit("sample failed")
+    # smoke first: every notebook on a about 150,000-row sample (real categories of those items), results thrown away, so a code bug costs minutes
+    if not run("sample", [sys.executable, "get_data.py", "--sample"], 900, cwd=PROJ, env={"RR_SAMPLE_EVERY": "18", "RR_SAMPLE_ROWS": "250000"}): raise SystemExit("sample failed")
     senv = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg", "RR_SAMPLE": "1", "RR_BOOT": "50"}
     bad = []                                                      # smoke every notebook, collect all failures, then stop once
     for nb in NOTEBOOKS:
