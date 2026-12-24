@@ -235,7 +235,8 @@ def perm_importance(model, X, y, t, B=3, seed=0):
 def partial_dependence(model, X, j, grid_n=15, n=20000, seed=0):
     """Set feature j to each grid value for a sample of users, predict uplift, keep every user's curve (ICE) so the average and the spread can be drawn."""
     rng = np.random.default_rng(seed); Xs = X[rng.choice(len(X), min(n, len(X)), replace=False)].copy()
-    grid = np.unique(np.quantile(X[:, j], np.linspace(0, 1, grid_n)))  # whole range, so features with a big pile of one value still get a curve; ice = np.empty((len(Xs), len(grid)))
+    grid = np.unique(np.quantile(X[:, j], np.linspace(0, 1, grid_n)))  # whole range, so features with a big pile of one value still get a curve
+    ice = np.empty((len(Xs), len(grid)))
     for k, v in enumerate(grid):
         Xs[:, j] = v; ice[:, k] = model.predict(Xs)
     return grid, ice
