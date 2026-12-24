@@ -46,7 +46,15 @@ try:
     if missing and not sh([sys.executable, "-m", "pip", "install", "-q", *missing], 600, name="pip install"): raise SystemExit
     if not sh([sys.executable, "get_data.py"], 300, cwd=PROJ, name="get_data"): raise SystemExit
     env = {"NJOBS": "4", "MPLBACKEND": "agg"}
-    for nb in ["00_what_we_have", "01_audit_and_eda", "02_baselines_and_experiments", "03_evaluation_and_interpretation"]:
+    NBS = ["00_what_we_have", "01_audit_and_eda", "02_baselines_and_experiments", "03_evaluation_and_interpretation"]
+    # smoke every notebook first on a real-data sample (outputs go to /tmp), collect every failure, stop before the long run if any
+    bad = []
+    for nb in NBS:
+        nbd = PROJ / "notebooks"
+        sh([sys.executable, "-m", "jupytext", "--to", "ipynb", f"{nb}.py", "-o", f"s_{nb}.ipynb"], 120, cwd=nbd, name=f"jupytext smoke {nb}")
+        if not sh([sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--output-dir=/tmp/smoke_nb", "--ExecutePreprocessor.timeout=900", "--ExecutePreprocessor.kernel_name=python3", f"s_{nb}.ipynb"], 1000, cwd=nbd, env={**env, "SMOKE": "1", "NJOBS": "2"}, name=f"smoke {nb}"): bad.append(nb)
+    if bad: log("smoke failed for", bad); raise SystemExit
+    for nb in NBS:
         nbd = PROJ / "notebooks"
         if not sh([sys.executable, "-m", "jupytext", "--to", "ipynb", f"{nb}.py", "-o", f"{nb}.ipynb"], 120, cwd=nbd, name=f"jupytext {nb}"): break
         if not sh([sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace", "--ExecutePreprocessor.timeout=3000", "--ExecutePreprocessor.kernel_name=python3", f"{nb}.ipynb"], 3300, cwd=nbd, env=env, name=f"run {nb}"): break
