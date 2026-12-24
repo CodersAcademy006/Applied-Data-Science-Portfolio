@@ -20,3 +20,6 @@ The full local run finished with no failed notebook. Notebook 03 reads decisions
 * Raw 80% ranges covered 71.6% on dev; the widened ones covered 79.3%, and 79.3% on the exam.
 * Exam calibration slope is 1.10, (a slope above 1 means predictions are a bit too bunched together).
 * Satisfaction: best model is a tree model (dev R2 0.058, exam R2 0.074). The biggest mover in the partial dependence is the AI-sentiment answer.
+
+## Figure review
+Opened 8 of 75 figures (a random sample). They read correctly, with three cosmetic items left as they are: the job-role names in figure 31 and the age-band names in figure 14 are cut at the edge, and the "if digits were random" bars in figure 20 are too small to see on that axis (they are about 0.1% against 50% to 90%). The other figures were not opened.
