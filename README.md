@@ -49,6 +49,12 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Ready, in review |
 | ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Draft |
 | Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Draft |
+| Ethereum price forecasting | Time series, leak audit | [#59](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/59) | Draft |
+| Book recommender | Recommendation, popularity trap | [#60](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/60) | Draft |
+| SMS spam red team vs blue team | Text classification | [#61](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/61) | Draft |
+| Car insurance claim frequency | Count regression, price-war simulation | [#62](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/62) | Draft |
+| Genshin review sentiment | Text classification, drift | [#63](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/63) | Draft |
+| Loan default with refer-to-a-human option | Classification, conformal sets | [#64](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/64) | Draft |
 
 Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
@@ -57,8 +63,8 @@ Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a 
 ### Featured
 | Project | Task | Status |
 |---|---|---|
-| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuild. Only ~2 months of 2018 data |
-| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuild. README accuracy (85%) not yet backed by saved outputs |
+| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuilt as a case study, Draft PR #59 |
+| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuilt as a case study, Draft PR #63 |
 
 ### Domain projects
 | Project | Domain | Status |
