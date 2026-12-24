@@ -69,7 +69,7 @@
  "EXAM AP model": 0.5212,
  "exam best rule name": "R6 airline-hour + late previous leg",
  "EXAM share of late flights found in riskiest 20% (model) %": 51.2,
- "EXAM share of late flights found in riskiest 20% (rule) %": 31.0,
+ "EXAM share of late flights found in riskiest 20% (rule) %": 31.2,
  "EXAM calibration gap (average points)": 1.54,
  "EXAM predicted late rate %": 16.85,
  "EXAM daily-rate correlation model": 0.944,

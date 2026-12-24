@@ -52,5 +52,5 @@ Checked on the second Kaggle rerun (24 Dec): `56_exam_auc`, `72_pdp_ice`, `40_la
 - Data build 57 s, notebook 00 = 27 s, 01 = 65 s, 02 = 175 s, 03 = 116 s. Whole run 547 s including smoke checks.
 - Speed-up candidates: 02 (about 3 times the target: quantile models, tuning grid, learning curve, cancellation CV) and 03 (about 2 times: 200 bootstrap redraws, SHAP, 2D partial dependence). 01 is within 10% of the target.
 
-## Known cosmetic defects (found by an edge-clipping scan of every figure)
-Axis labels run past the picture edge in: Figure 33 (x label cut at the right edge), figure 62 (right panel's labels cut) and figure 68 (right panel's group names touch the edge). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
+## Local rerun on the Mac (24 Dec)
+Reran all four notebooks locally on the full file (5,819,079 flights, 1,196,589 in the sample) after merging the label-wrapping fix. Notebooks took 7, 15, 68 and 43 seconds on one thread. No failed cells, 73 figures, no figure with cut-off labels (figures 33, 62 and 68 are fixed). One number moved: the share of late flights found by the rule in its riskiest 20% reads 31.2% (31.0% on Kaggle); everything else is identical.

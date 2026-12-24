@@ -59,4 +59,4 @@ Smoke mode (`FLIGHTS_SAMPLE=1`) writes figures to `/tmp/flights_smoke`, never in
 One lead time (2 hours), one year (2015), no weather forecast as an input, noise at small airports because of the 5% sample, and the cancellation timing assumption described in notebook 03 section 7. The minutes-late range under-covers (77.6% against a target of 80%).
 
 ## Where this was last run
-Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
