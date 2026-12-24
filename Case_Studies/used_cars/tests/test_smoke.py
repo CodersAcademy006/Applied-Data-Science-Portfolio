@@ -2,7 +2,7 @@ import os, sys, pathlib
 os.environ["USEDCARS_SAMPLE"] = "1"; os.environ["OMP_NUM_THREADS"] = "1"   # more threads hang on the dev Mac
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 import numpy as np, pandas as pd
-from data import load_raw, clean, audit, price_reason, odo_reason
+from data import load_raw, clean, audit, price_reason, odo_reason, DUPKEY
 from features import add_features, fit_vocab, split_exam, CATS, NUMS
 from models import hgb, ridge, forest, MedianRule, BandRule, cv, score
 
@@ -25,7 +25,7 @@ def test_date_parser():
 
 def test_pipeline():
     raw = load_raw(); df, log = clean(raw)
-    assert df.price.between(500, 150000).all() and df.year.between(1990, 2022).all() and not df.duplicated(["price", "year", "manufacturer", "model", "odometer"]).any()
+    assert df.price.between(500, 150000).all() and df.year.between(1990, 2022).all() and not df.duplicated(DUPKEY).any()
     dev, exam, cut = split_exam(df)
     assert dev.posting_date.max() < cut <= exam.posting_date.min() and not set(dev.grp) & set(exam.grp)
     v = fit_vocab(dev); X = add_features(dev, v); y = dev.y
