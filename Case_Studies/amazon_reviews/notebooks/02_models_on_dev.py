@@ -75,7 +75,7 @@ for name, t, (a, b) in [("random with copies", dev_nd, sp_nd["random"])] + [(k, 
 S = pd.DataFrame(rows).set_index("split"); display(S.round(3))
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.8)); cs = [RED] + [BLUE] * (len(S) - 1)
 axs[0].bar(S.index, S.accuracy * 100, color=cs); axs[0].scatter(range(len(S)), S["positive share in test"] * 100, color="k", marker="_", s=400, label="always-positive baseline", zorder=3)
-axs[0].set_ylim(S.accuracy.min() * 100 - 8, 100); axs[0].set_ylabel("accuracy %"); axs[0].legend(fontsize=8, loc="lower left"); axs[0].set_title("Accuracy by split")
+axs[0].set_ylim(min(S.accuracy.min(), S['positive share in test'].min()) * 100 - 6, 100); axs[0].set_ylabel("accuracy %"); axs[0].legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -.4)); axs[0].set_title("Accuracy by split")
 axs[1].bar(S.index, S.auc * 100, color=cs); axs[1].set_ylim(S.auc.min() * 100 - 8, 100); axs[1].set_ylabel("AUC %"); axs[1].set_title("AUC by split")
 for ax in axs: ax.tick_params(axis="x", rotation=30)
 lo = S.auc.idxmin(); gap = (S.auc["random with copies"] - S.auc[lo]) * 100
