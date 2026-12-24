@@ -51,3 +51,6 @@ Checked on the second Kaggle rerun (24 Dec): `56_exam_auc`, `72_pdp_ice`, `40_la
 ## Notebook run times (Kaggle CPU, 24 Dec run, target about 60 s each)
 - Data build 57 s, notebook 00 = 27 s, 01 = 65 s, 02 = 175 s, 03 = 116 s. Whole run 547 s including smoke checks.
 - Speed-up candidates: 02 (about 3 times the target: quantile models, tuning grid, learning curve, cancellation CV) and 03 (about 2 times: 200 bootstrap redraws, SHAP, 2D partial dependence). 01 is within 10% of the target.
+
+## Known cosmetic defects (found by an edge-clipping scan of every figure)
+Axis labels run past the picture edge in: Figure 33 (x label cut at the right edge), figure 62 (right panel's labels cut) and figure 68 (right panel's group names touch the edge). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
