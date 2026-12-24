@@ -255,7 +255,7 @@ rep.result("top-10% overlap between re-splits", J[iu].mean()); rep.result("rank 
 
 # %%
 fig, ax = plt.subplots(figsize=(7, 3.8)); ax.boxplot([R["T-learner"], plc]); ax.set_xticklabels(["real treatment label", "shuffled treatment label"]); ax.axhline(0, color="k", lw=1); ax.set_ylabel("AUUC (per 1,000 users)")
-rep.fig(fig, "placebo_models", f"T-learner AUUC with the real label averages {R['T-learner'].mean():.2f}; with a shuffled label (true uplift zero) it averages {plc.mean():.2f} with a largest value of {plc.max():.2f}. The real label {'beats every shuffled run' if R['T-learner'].min() > plc.max() else 'does not clearly separate from the shuffled runs in every re-split'}.", SEC)
+rep.fig(fig, "placebo_models", f"T-learner AUUC with the real label averages {R['T-learner'].mean():.2f}; with a shuffled label (true uplift zero) it averages {plc.mean():.2f} with a largest value of {plc.max():.2f}. The real label {'beats every shuffled run' if R['T-learner'].min() > plc.max() else f'does not beat every shuffled run (its lowest value {R[chr(84) + chr(45) + chr(108) + chr(101) + chr(97) + chr(114) + chr(110) + chr(101) + chr(114)].min():.2f} is below the shuffled maximum {plc.max():.2f}), though the middle of the real runs sits far above the middle of the shuffled ones ({np.median(R[chr(84) + chr(45) + chr(108) + chr(101) + chr(97) + chr(114) + chr(110) + chr(101) + chr(114)]):.2f} against {np.median(plc):.2f}); one shuffled run can look good by luck'}.", SEC)
 
 # %% [markdown]
 # ## 7. Who are the segments? A shallow tree on the transformed outcome

@@ -47,6 +47,14 @@ def rank_order(score, seed=0):
     return perm[np.argsort(-s[perm], kind="stable")]
 
 
+def qbin(x, q, seed=0):
+    """Cut x into q equal-sized groups (0 = lowest). Tied values are split at random, never by row position:
+    the file is sorted in blocks and treatment share changes along it, so a position tie-break would leak file order into the groups."""
+    x = np.asarray(x); o = np.random.default_rng(seed).permutation(len(x)); r = np.empty(len(x))
+    r[o] = pd.Series(x[o]).rank(method="first").to_numpy()
+    return pd.qcut(r, q, labels=False)
+
+
 def qini(y, t, order, w=None, grid=100):
     """Qini (uplift) curve. At each share k of users targeted (best score first):
     gain(k) = (outcome rate of treated in the top k - outcome rate of control in the top k) * (users in the top k) / all users.
@@ -227,7 +235,7 @@ def perm_importance(model, X, y, t, B=3, seed=0):
 def partial_dependence(model, X, j, grid_n=15, n=20000, seed=0):
     """Set feature j to each grid value for a sample of users, predict uplift, keep every user's curve (ICE) so the average and the spread can be drawn."""
     rng = np.random.default_rng(seed); Xs = X[rng.choice(len(X), min(n, len(X)), replace=False)].copy()
-    grid = np.unique(np.quantile(X[:, j], np.linspace(.02, .98, grid_n))); ice = np.empty((len(Xs), len(grid)))
+    grid = np.unique(np.quantile(X[:, j], np.linspace(0, 1, grid_n)))  # whole range, so features with a big pile of one value still get a curve; ice = np.empty((len(Xs), len(grid)))
     for k, v in enumerate(grid):
         Xs[:, j] = v; ice[:, k] = model.predict(Xs)
     return grid, ice

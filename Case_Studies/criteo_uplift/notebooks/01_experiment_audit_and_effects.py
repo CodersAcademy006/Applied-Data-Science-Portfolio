@@ -33,7 +33,7 @@ from sklearn.model_selection import cross_val_predict
 from sklearn.metrics import roc_auc_score, roc_curve
 from reportkit import Report, stage
 from data import SMOKE, OUT, FEATS, dev
-from uplift import effect, sdm, GB, SEED
+from uplift import effect, sdm, GB, SEED, qbin
 from viz import forest
 pd.set_option("display.width", 170, "display.max_columns", 30)
 rep = Report(OUT); SEC = "1. Experiment audit and plain effects"
@@ -64,14 +64,14 @@ def verdict(h, evidence, ok):
 # **Why.** Random assignment should make the two groups twins on every feature. Three views: how treatment share varies over each feature's bins, standardised differences, and whole-distribution gaps.
 
 # %%
-bins = pd.DataFrame({f: pd.qcut(df[f].rank(method="first"), 10, labels=False) for f in FEATS})
+bins = pd.DataFrame({f: qbin(df[f], 10) for f in FEATS}, index=df.index)
 share_map = pd.DataFrame({f: df.groupby(bins[f]).treatment.mean() for f in FEATS}).T
 dev_from_all = (share_map - t.mean()) * 100
 fig, ax = plt.subplots(figsize=(9, 4.6)); lim = max(.5, np.abs(dev_from_all.to_numpy()).max())
 im = ax.imshow(dev_from_all, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto"); ax.grid(False)
 ax.set_yticks(range(12)); ax.set_yticklabels(FEATS); ax.set_xticks(range(10)); ax.set_xticklabels(range(1, 11)); ax.set_xlabel("decile of the feature (1 = lowest)"); plt.colorbar(im, label="treated share minus overall (percentage points)")
 exp_sd = 100 * np.sqrt(t.mean() * (1 - t.mean()) / (len(df) / 10))
-rep.fig(fig, "treatment_share_by_feature_decile", f"Treated share in every feature decile stays within {np.abs(dev_from_all.to_numpy()).max():.2f} percentage points of the overall {t.mean():.1%}; pure chance with {len(df) // 10:,} users per cell would typically move it by about {exp_sd:.2f} points (one standard deviation).", SEC)
+rep.fig(fig, "treatment_share_by_feature_decile", f"Treated share in every feature decile stays within {np.abs(dev_from_all.to_numpy()).max():.2f} percentage points of the overall {t.mean():.1%}; pure chance with {len(df) // 10:,} users per cell would typically move it by about {exp_sd:.2f} points (one standard deviation). {'That is within a few standard deviations, as a clean experiment should give.' if np.abs(dev_from_all.to_numpy()).max() < 5 * exp_sd else 'That is far beyond chance: check how the cells were cut before trusting any group result.'}", SEC)
 
 # %%
 S = pd.Series({f: sdm(df.loc[t == 1, f], df.loc[t == 0, f]) for f in FEATS})
@@ -87,7 +87,7 @@ rep.result("max abs SMD", S.abs().max())
 ks = pd.Series({f: stats.ks_2samp(df.loc[t == 1, f], df.loc[t == 0, f]).statistic for f in FEATS})
 n1, n0 = int((t == 1).sum()), int((t == 0).sum()); crit = 1.36 * np.sqrt((n1 + n0) / (n1 * n0))
 fig, ax = plt.subplots(figsize=(8, 3.4)); ax.bar(FEATS, ks, color="#72b7b2"); ax.axhline(crit, color="#e45756", ls="--", label="5% line expected from chance alone"); ax.set_ylabel("largest gap between the two distributions (KS)"); ax.legend()
-rep.fig(fig, "balance_ks", f"A distribution-wide check, which also catches differences in shape: {int((ks > crit).sum())} of {len(ks)} features cross the 5% chance line ({crit:.4f}); the largest gap is {ks.max():.4f} on {ks.idxmax()}. With 12 features, about {12 * .05:.1f} crossings are expected by luck alone.", SEC)
+rep.fig(fig, "balance_ks", f"A distribution-wide check, which also catches differences in shape: {int((ks > crit).sum())} of {len(ks)} features cross the 5% chance line ({crit:.4f}); the largest gap is {ks.max():.4f} on {ks.idxmax()}. With 12 features, about {12 * .05:.1f} crossings are expected by luck alone. {'The count is above what luck gives' if int((ks > crit).sum()) > 12 * .05 + 2 else 'The count matches luck'}; with this many users even a gap of {ks.max():.4f} is detectable, and the standardised differences above stay small, so the gaps are tiny in size.", SEC)
 
 # %% [markdown]
 # **A stricter test.** If I train a model to guess who was treated from the 12 features, a clean experiment makes that impossible: AUC near 0.5. I also run the same model on a shuffled label to see what 'impossible' looks like.
@@ -206,7 +206,7 @@ rep.result("exposure share treated", e_t)
 # **One feature at a time.** I cut each feature into quartiles and measure the effect inside each. If the effect moves across bins, uplift modelling has something to find. The test below (Cochran Q) asks whether the 10 per-bin effects differ by more than their own sampling noise.
 
 # %%
-q4 = pd.DataFrame({f: pd.qcut(df[f].rank(method="first"), 4, labels=False) for f in FEATS}); seg = []
+q4 = pd.DataFrame({f: qbin(df[f], 4) for f in FEATS}, index=df.index); seg = []
 for f in FEATS:
     for b in range(4):
         m = (q4[f] == b).to_numpy(); e = effect(y_v[m], t[m]); e.update(feature=f, quartile=b + 1, ctrl_rate=e["p0"]); seg.append(e)
@@ -214,12 +214,12 @@ seg = pd.DataFrame(seg)
 fig, axs = plt.subplots(3, 4, figsize=(14, 7), sharey=True)
 for ax, f in zip(axs.ravel(), FEATS):
     s = seg[seg.feature == f]; ax.errorbar(s.quartile, s["diff"] * 100, yerr=np.vstack([np.clip(s["diff"] - s.lo, 0, None), np.clip(s.hi - s["diff"], 0, None)]) * 100, fmt="o-", capsize=3); ax.axhline(ev["diff"] * 100, color="#e45756", ls="--", lw=1); ax.set_title(f, fontsize=9); ax.set_xticks([1, 2, 3, 4])
-fig.supxlabel("quartile of the feature (1 = lowest)"); fig.supylabel("visit effect (percentage points)")
+fig.supxlabel("quartile of the feature (1 = lowest)"); fig.supylabel("visit effect (percentage points)"); fig.tight_layout()
 rng_f = seg.groupby("feature")["diff"].agg(lambda s: s.max() - s.min())
-rep.fig(fig, "effect_by_feature_quartile", f"Visit effect by feature quartile (dashed = overall {ev['diff'] * 100:.2f} points). The widest spread across quartiles is {rng_f.max() * 100:.2f} points on {rng_f.idxmax()}; the flattest is {rng_f.min() * 100:.2f} points on {rng_f.idxmin()}.", SEC)
+rep.fig(fig, "effect_by_feature_quartile", f"Visit effect by feature quartile (dashed = overall {ev['diff'] * 100:.2f} points). The widest spread across quartiles is {rng_f.max() * 100:.2f} points on {rng_f.idxmax()}; the flattest is {rng_f.min() * 100:.2f} points on {rng_f.idxmin()}. {'A spread this large against an overall effect near one point comes from a problem with how the cells were cut and says nothing about real differences between users, because quartiles of one feature should not differ by tens of points.' if rng_f.max() > 10 * abs(ev['diff']) and rng_f.max() > .05 else ''}", SEC)
 
 # %%
-dec = pd.DataFrame({f: pd.qcut(df[f].rank(method="first"), 10, labels=False) for f in FEATS}); Q = {}
+dec = pd.DataFrame({f: qbin(df[f], 10) for f in FEATS}, index=df.index); Q = {}
 for f in FEATS:
     es = [effect(y_v[(dec[f] == b).to_numpy()], t[(dec[f] == b).to_numpy()]) for b in range(10)]
     d = np.array([e["diff"] for e in es]); w = 1 / np.array([e["se"] ** 2 for e in es]); dbar = (w * d).sum() / w.sum(); q = (w * (d - dbar) ** 2).sum(); Q[f] = (q, stats.chi2.sf(q, 9))

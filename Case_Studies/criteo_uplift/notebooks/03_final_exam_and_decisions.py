@@ -212,7 +212,7 @@ fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
 for a_, oc, u in zip(ax, ("visit", "conversion"), (100, K)):
     s = G[G.outcome == oc]; a_.bar(s.group, s["diff"] * u, yerr=np.vstack([np.clip(s["diff"] - s.lo, 0, None), np.clip(s.hi - s["diff"], 0, None)]) * u, color=["#e45756", "#4c78a8"], capsize=4); a_.axhline(0, color="k", lw=1); a_.set_ylabel("measured effect (points)" if oc == "visit" else "extra conversions per 1,000 users"); a_.set_title(oc)
 gn = G[(G.outcome == "visit") & (G.group == "predicted negative")].iloc[0]; gp = G[(G.outcome == "visit") & (G.group == "predicted positive")].iloc[0]
-rep.fig(fig, "who_is_hurt", f"{neg.mean():.0%} of exam users get a negative predicted visit uplift. Their measured visit effect is {gn['diff'] * 100:+.2f} points (range {gn['lo'] * 100:+.2f} to {gn['hi'] * 100:+.2f}), against {gp['diff'] * 100:+.2f} for the rest. {'The ad looks harmful or useless for this group' if gn['hi'] < 0 else ('The range for the predicted-negative group includes zero and does not show harm' if gn['lo'] <= 0 <= gn['hi'] else 'The group still shows a positive effect, so the sign of the score does not find harmed users')}.", SEC)
+rep.fig(fig, "who_is_hurt", f"{neg.mean():.3%} of exam users ({int(neg.sum()):,} people) get a negative predicted visit uplift. Their measured visit effect is {gn['diff'] * 100:+.2f} points (range {gn['lo'] * 100:+.2f} to {gn['hi'] * 100:+.2f}), against {gp['diff'] * 100:+.2f} for the rest. {'The ad looks harmful or useless for this group' if gn['hi'] < 0 else ('The range for the predicted-negative group includes zero and does not show harm' if gn['lo'] <= 0 <= gn['hi'] else 'The group still shows a positive effect, so the sign of the score does not find harmed users')}.", SEC)
 rep.result("share predicted negative", neg.mean()); rep.result("measured visit effect, predicted negative", gn["diff"])
 
 # %%
@@ -237,15 +237,15 @@ big = Z.abs().stack().idxmax()
 rep.fig(fig, "group_profiles", f"What each group looks like on the 12 anonymous features. The largest shift is {big[0]} for {big[1]} at {Z.loc[big]:+.2f} standard deviations. Persuadables stand out most on {Z['persuadables'].abs().idxmax()} ({Z.loc[Z['persuadables'].abs().idxmax(), 'persuadables']:+.2f}).", SEC)
 
 # %%
-q4 = {f: pd.qcut(pd.Series(Xe[:, j]).rank(method="first"), 4, labels=False).to_numpy() for j, f in enumerate(FEATS)}; pts = []
+q4 = {f: qbin(Xe[:, j], 4) for j, f in enumerate(FEATS)}; pts = []
 for f in FEATS:
     for b in range(4):
         m = q4[f] == b; e = effect(ye[m], te[m]); pts.append((f, b + 1, tau_e[m].mean(), e["diff"], e["se"]))
-P = pd.DataFrame(pts, columns=["feature", "q", "pred", "meas", "se"])
+P = pd.DataFrame(pts, columns=["feature", "q", "pred", "meas", "se"]); nbad = int(P[["pred", "meas"]].isna().any(axis=1).sum()); P = P.dropna(subset=["pred", "meas"])  # empty or one-armed cells are skipped
 fig, ax = plt.subplots(figsize=(6, 5.2)); ax.errorbar(P.pred * 100, P.meas * 100, yerr=1.96 * P.se * 100, fmt="o", alpha=.6, color="#4c78a8"); mm = max(np.abs(P.pred).max(), np.abs(P.meas).max()) * 100; ax.plot([-mm, mm], [-mm, mm], "k--", lw=1)
 ax.set_xlabel("average predicted uplift in the segment (points)"); ax.set_ylabel("measured uplift in the segment (points)")
 slope = np.polyfit(P.pred, P.meas, 1)[0]; mae = np.abs(P.pred - P.meas).mean()
-rep.fig(fig, "segment_calibration", f"Error analysis over 48 segments (12 features x 4 quartiles) on the exam. Slope of measured on predicted uplift is {slope:.2f} (1 = well calibrated) and the average gap is {mae * 100:.2f} points. {'Predicted uplift differences are smaller than the real ones' if slope > 1.3 else ('The model exaggerates differences between segments' if slope < .7 else 'Predicted and measured segment uplift move together about one for one')}.", SEC)
+rep.fig(fig, "segment_calibration", f"Error analysis over {len(P)} segments (12 features x 4 quartiles, {nbad} skipped as empty) on the exam. Slope of measured on predicted uplift is {slope:.2f} (1 = well calibrated) and the average gap is {mae * 100:.2f} points. {'Predicted uplift differences are smaller than the real ones' if slope > 1.3 else ('The model exaggerates differences between segments' if slope < .7 else 'Predicted and measured segment uplift move together about one for one')}.", SEC)
 big_gap = P.assign(gap=(P.pred - P.meas).abs()).sort_values("gap", ascending=False).iloc[0]
 print(f"largest segment error: {big_gap.feature} quartile {int(big_gap.q)}: predicted {big_gap.pred * 100:+.2f}, measured {big_gap.meas * 100:+.2f} points")
 
@@ -295,11 +295,11 @@ top6 = [FEATS[i] for i in od[:6]]; fig, axs = plt.subplots(2, 3, figsize=(14, 7)
 for ax, f in zip(axs.ravel(), top6):
     j = FEATS.index(f); g, ice = partial_dependence(models[chosen], Xe, j, grid_n=15, n=min(20_000, len(Xe)), seed=6); pdm = ice.mean(0)
     ax.fill_between(g, np.percentile(ice, 10, 0) * 100, np.percentile(ice, 90, 0) * 100, color="#bab0ac", alpha=.5, label="middle 80% of users"); ax.plot(g, pdm * 100, color="#4c78a8", lw=2, label="average (partial dependence)")
-    qb = pd.qcut(pd.Series(Xe[:, j]).rank(method="first"), 8, labels=False).to_numpy(); mx_ = np.array([Xe[qb == b, j].mean() for b in range(8)]); mv_ = np.array([effect(ye[qb == b], te[qb == b])["diff"] * 100 for b in range(8)])
+    qb = qbin(Xe[:, j], 8); mx_ = np.array([Xe[qb == b, j].mean() for b in range(8)]); mv_ = np.array([effect(ye[qb == b], te[qb == b])["diff"] * 100 for b in range(8)])
     ax.scatter(mx_, mv_, color="#e45756", s=25, zorder=3, label="measured, 8 bins"); ax.axhline(0, color="k", lw=.5); ax.set_title(f); ax.set_xlabel("feature value"); ax.set_ylabel("uplift (points)")
-    pdr[f] = np.ptp(pdm) * 100; agree[f] = stats.spearmanr(np.interp(mx_, g, pdm), mv_)[0]
-axs[0, 0].legend(fontsize=7); fmax = max(pdr, key=pdr.get); n_ag = sum(v > .5 for v in agree.values())
-rep.fig(fig, "partial_dependence", f"Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for {fmax}, by {pdr[fmax]:.2f} points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for {n_ag} of 6 features ({', '.join(f'{k} {v:+.2f}' for k, v in agree.items())}).", SEC)
+    pdr[f] = np.ptp(pdm) * 100; agree[f] = stats.spearmanr(np.interp(mx_, g, pdm), mv_)[0] if len(g) > 2 and np.ptp(pdm) > 0 else np.nan
+axs[0, 0].legend(fontsize=7); fig.tight_layout(); fmax = max(pdr, key=pdr.get); n_ag = sum(v > .5 for v in agree.values() if np.isfinite(v))
+rep.fig(fig, "partial_dependence", f"Partial dependence of predicted visit uplift for the six most important features. The average curve moves most for {fmax}, by {pdr[fmax]:.2f} points across its range. Red dots are measured exam effects in 8 bins of each feature: the model's average curve and the measured dots agree in direction (rank correlation above 0.5) for {n_ag} of 6 features ({', '.join(f'{k} {v:+.2f}' if np.isfinite(v) else f'{k} n/a (too few distinct values for a curve)' for k, v in agree.items())}); a rank correlation from eight noisy bins is only a rough guide.", SEC)
 rep.result("PDP features agreeing with measured bins (of 6)", n_ag)
 
 # %% [markdown]

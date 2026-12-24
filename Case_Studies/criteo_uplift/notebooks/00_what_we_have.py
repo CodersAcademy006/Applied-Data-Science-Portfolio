@@ -103,7 +103,7 @@ fig, axs = plt.subplots(3, 4, figsize=(14, 7))
 for ax, f in zip(axs.ravel(), FEATS):
     ax.hist(df[f], bins=60, color="#4c78a8"); ax.set_title(f"{f}  ({df[f].nunique()} distinct)", fontsize=9); ax.set_yscale("log")
 few = [f for f in FEATS if df[f].nunique() < 50]
-rep.fig(fig, "feature_histograms", f"Twelve features, counts on a log scale. {len(few)} of them have fewer than 50 distinct values ({', '.join(few) if few else 'none'}), so they behave like category codes; the rest are continuous.", SEC)
+rep.fig(fig, "feature_histograms", f"Twelve features, counts on a log scale. {len(few)} {'feature has' if len(few) == 1 else 'features have'} fewer than 50 distinct values ({', '.join(few) if few else 'none'}) and behave like category codes; the rest are continuous.", SEC)
 
 # %%
 nu = df[FEATS].nunique()
@@ -142,7 +142,7 @@ fig, ax = plt.subplots(1, 3, figsize=(13, 3.2))
 for a_, c, t_ in zip(ax, bt.columns, ["treated share", "visit rate", "conversion rate"]):
     a_.plot(bt.index, bt[c], marker="o", color="#4c78a8"); a_.set_title(t_); a_.set_xlabel("block of rows in file order"); a_.set_ylim(0, None)
 spread = (bt.visit.max() - bt.visit.min()) / bt.visit.mean()
-rep.fig(fig, "file_order_check", f"Across 20 blocks in file order the visit rate moves between {bt.visit.min():.2%} and {bt.visit.max():.2%} ({spread:.0%} of its mean). With {len(df) // 20:,} rows per block and about {df.visit.mean():.1%} visits, pure chance would move it by roughly {2 * np.sqrt(df.visit.mean() * (1 - df.visit.mean()) / (len(df) // 20)) / df.visit.mean():.0%}, so the order {'looks random' if spread < 3 * 2 * np.sqrt(df.visit.mean() * (1 - df.visit.mean()) / (len(df) // 20)) / df.visit.mean() else 'carries a trend and needs a look'}.", SEC)
+rep.fig(fig, "file_order_check", f"Across 20 blocks in file order the visit rate moves between {bt.visit.min():.2%} and {bt.visit.max():.2%} ({spread:.0%} of its mean). With {len(df) // 20:,} rows per block and about {df.visit.mean():.1%} visits, pure chance would move it by roughly {2 * np.sqrt(df.visit.mean() * (1 - df.visit.mean()) / (len(df) // 20)) / df.visit.mean():.0%}, so the order {'looks random' if spread < 3 * 2 * np.sqrt(df.visit.mean() * (1 - df.visit.mean()) / (len(df) // 20)) / df.visit.mean() else 'carries a strong trend'}. Treated share per block runs from {bt.treated.min():.0%} to {bt.treated.max():.0%} too, so the file is sorted in chunks. The sample and the dev/exam split are random, so models are not harmed, but no group may ever be cut by row position (see the tie rule in notebook 1).", SEC)
 
 # %% [markdown]
 # ## What I take into notebook 1
