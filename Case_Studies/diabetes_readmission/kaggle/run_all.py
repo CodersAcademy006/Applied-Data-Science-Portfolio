@@ -30,7 +30,7 @@ def finish():
         src = PROJ / sub
         if src.exists():
             for p in src.rglob("*"):
-                if p.is_file() and (sub == "reports" or p.suffix == ".ipynb"):
+                if p.is_file() and (sub == "reports" or (p.suffix == ".ipynb" and not p.name.startswith("s_"))):
                     d = OUT / sub / p.relative_to(src); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, d)
     (OUT / "status.json").write_text(json.dumps(STATUS, indent=1)); log("status", STATUS)
     shutil.rmtree(REPO, ignore_errors=True)    # raw data lives inside the clone; do not ship it back
