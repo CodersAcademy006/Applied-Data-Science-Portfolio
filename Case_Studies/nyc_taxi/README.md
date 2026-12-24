@@ -35,4 +35,4 @@ Numbers come from the full Kaggle run (`reports/results.json`). Sample: 716,658 
 No weather data, no street coordinates (zones only), a random 12% sample of the rows, and two months of one year.
 
 ## Where this was last run
-Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.

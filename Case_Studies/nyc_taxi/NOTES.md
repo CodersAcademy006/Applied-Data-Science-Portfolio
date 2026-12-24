@@ -32,5 +32,5 @@
 - Nested double quotes inside f-strings break on Python 3.11: use single quotes inside.
 - Python urllib SSL fails on some Macs: get_data.py uses curl.
 
-## Known cosmetic defects (found by an edge-clipping scan of every figure)
-Axis labels run past the picture edge in: Figure 56 (the colour bar label is cut at the top). The numbers and captions are fine; the labels need shortening in the plotting code and a rerun. Not fixed yet.
+## Local rerun on the Mac (24 Dec)
+Reran all four notebooks locally on the full two months (5,972,150 rows, 716,658 in the working sample; notebooks took 3, 9, 50 and 32 seconds) after merging the label-wrapping fix: no failed cells, 80 figures, no figure with cut-off labels (figure 56 is fixed). Every number in `results.json` is identical to the Kaggle run, so the README needs no change.
