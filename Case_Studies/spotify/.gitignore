@@ -1,1 +1,5 @@
 data/
+.pytest_cache/
+__pycache__/
+notebooks/_tmp*
+notebooks/_smoke*

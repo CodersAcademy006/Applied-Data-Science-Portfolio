@@ -119,8 +119,11 @@ class HierGenre:
         self.f = gclf(**self.kw).fit(X, fam)
         self.sub = {}
         y, fam = np.asarray(y), np.asarray(fam)
+        self.single = {}
         for f in self.fams:
             m = fam == f
+            if m.sum() and len(set(y[m])) == 1:
+                self.single[f] = self.genres.index(y[m][0])        # only one genre of this family was seen: it gets the family's whole probability
             if m.sum() and len(set(y[m])) > 1:
                 n = max(20, self.kw.get("n_estimators", 60) // 2)
                 self.sub[f] = gclf(**{**self.kw, "n_estimators": n}).fit(X[m], y[m])
@@ -135,6 +138,8 @@ class HierGenre:
         for k, f in enumerate(self.fams):
             if f in self.sub:
                 P += PF[:, [k]] * full_proba(self.sub[f], X, self.genres)
+            elif f in self.single:
+                P[:, self.single[f]] += PF[:, k]
         return P
 
 
