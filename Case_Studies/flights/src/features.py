@@ -25,7 +25,7 @@ CASCADE = ["slack", "prev_arr_delay", "prev_dep_delay", "prev_airborne", "chain_
 FEATS = SCHEDULE + AIRPORT + CASCADE
 CATS = ["airline", "origin", "dest"]
 GROUPS = {"schedule": SCHEDULE, "airport state": AIRPORT, "aircraft chain": CASCADE}
-HOLIDAYS = pd.to_datetime(["2015-01-01", "2015-05-25", "2015-07-04", "2015-09-07", "2015-11-26", "2015-12-25"]).dayofyear.values - 1
+HOLIDAYS = pd.to_datetime(["2015-01-01", "2015-05-25", "2015-07-04", "2015-09-07", "2015-11-26", "2015-12-25"]).day_of_year.values - 1
 
 
 def prepare(df):

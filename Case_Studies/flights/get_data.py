@@ -1,4 +1,4 @@
-"""Build the working sample from flights.csv (5.8M rows, 560 MB: run this on Kaggle, not on a small machine).
+"""Build the working sample from flights.csv (5.8M rows, 560 MB: run this on Kaggle; a small machine cannot hold it).
 
   python get_data.py              real file: looks in /kaggle/input, data/raw/ or $FLIGHTS_RAW
   python get_data.py --synthetic  small made-up frame for smoke runs (then set FLIGHTS_SAMPLE=1)

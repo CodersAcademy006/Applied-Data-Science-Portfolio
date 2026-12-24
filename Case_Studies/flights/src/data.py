@@ -50,7 +50,7 @@ def _num_mask(s):
 
 
 def recover_codes(df, min_votes=5, min_share=0.9):
-    """From a point in the year some airports show up as 5-digit numbers (government airport IDs) instead of IATA letters.
+    """From a point in the year some airports show up as 5-digit numbers (government airport IDs) where IATA letter codes belong.
     The same scheduled flight (airline, flight number, scheduled minute, distance) flew earlier in the year with letters, so we
     let those earlier rows vote for what each number means. Returns (frame with codes repaired, table of what each number became)."""
     keys = ["AIRLINE", "FLIGHT_NUMBER", "SCHEDULED_DEPARTURE", "DISTANCE"]

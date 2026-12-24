@@ -52,16 +52,16 @@ print(f"{len(df):,} sample rows stand for {pop['rows']:,} flights; development m
 fig, ax = plt.subplots(figsize=(12, 4.2))
 ev = [(-14 * 24 * 60, "schedule published\n(weeks ahead)"), (-LEAD, f"T-2h\nPREDICT HERE"), (0, "scheduled\ndeparture"),
       (25, "pushback\n(DEPARTURE_DELAY)"), (45, "wheels off\n(TAXI_OUT, WHEELS_OFF)"), (200, "wheels on / landing\n(ARRIVAL_DELAY)"), (260, "cause reported\n(5 delay-cause columns)")]
-xs = [-420, -LEAD, 0, 28, 60, 230, 290]
+xs = [-420, -LEAD, 0, 40, 95, 235, 300]; ys = [0.2, -0.2, 0.2, -0.2, 0.5, -0.2, 0.2]
 ax.hlines(0, -450, 330, color="#999", lw=2)
-for x, (_, lab) in zip(xs, ev):
-    leak = x > -LEAD
-    ax.plot([x], [0], "o", color="#c0504d" if leak else "#4c78a8", ms=11, zorder=3)
-    ax.text(x, 0.18 if (xs.index(x) % 2 == 0) else -0.18, lab, ha="center", va="bottom" if (xs.index(x) % 2 == 0) else "top", fontsize=9)
+for x, y, (_, lab) in zip(xs, ys, ev):
+    ax.plot([x], [0], "o", color="#c0504d" if x > -LEAD else "#4c78a8", ms=11, zorder=3)
+    if abs(y) > .3: ax.plot([x, x], [0, y], color="#bbb", lw=.8)
+    ax.text(x, y, lab, ha="center", va="bottom" if y > 0 else "top", fontsize=9, bbox=dict(fc="white", ec="none", alpha=.85, pad=1.5), zorder=4)
 ax.axvline(-LEAD, color="#c0504d", lw=2, ls="--"); ax.axvspan(-450, -LEAD, color="#4c78a8", alpha=.07); ax.axvspan(-LEAD, 330, color="#c0504d", alpha=.07)
-ax.text(-440, 0.62, "allowed: schedule, the aircraft's earlier legs that\nhave already landed, delays already seen at the airport", fontsize=9, color="#2c5a8a", va="top")
-ax.text(-90, -0.62, "forbidden: everything the flight itself produces", fontsize=9, color="#a03030", va="bottom")
-ax.set_ylim(-0.7, 0.75); ax.set_xlim(-450, 330); ax.set_yticks([]); ax.set_xticks([]); ax.grid(False)
+ax.text(-440, 0.92, "allowed: schedule, the aircraft's earlier legs that\nhave already landed, delays already seen at the airport", fontsize=9, color="#2c5a8a", va="top")
+ax.text(-90, -0.72, "forbidden: everything the flight itself produces", fontsize=9, color="#a03030", va="bottom")
+ax.set_ylim(-0.75, 0.95); ax.set_xlim(-450, 330); ax.set_yticks([]); ax.set_xticks([]); ax.grid(False)
 for s in ("left", "bottom"): ax.spines[s].set_visible(False)
 ax.set_title("A flight's timeline (not to scale) and the moment I predict")
 rep.fig(fig, "timeline", f"The prediction moment is {LEAD} minutes before scheduled departure. Left of the dashed line: the schedule, earlier legs of the same plane that had already landed, and delays already seen at the airport. Right of it: pushback, taxi, take-off, landing and the delay causes. None of those may reach a model.", "0. The moment of prediction")
