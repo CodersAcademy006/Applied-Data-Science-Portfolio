@@ -42,3 +42,6 @@ def super_legend(ax, loc="best"):
 
 
 def pct(x, d=0): return f"{100*x:.{d}f}%"
+
+
+def pts(x, d=1): return f"{100*x:.{d}f} points"

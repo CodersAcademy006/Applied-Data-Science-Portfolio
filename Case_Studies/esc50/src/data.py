@@ -65,3 +65,23 @@ def build_cache(meta, force=False):
 
 
 def audit_frame(c): return pd.DataFrame(c["audit"], columns=list(c["audit_cols"]))
+
+
+def _aug_one(path, kind, seed, snr):
+    from audio import load_clip, hand_features, augment, add_noise
+    x, _, _ = load_clip(path); rng = np.random.default_rng(seed)
+    x = add_noise(x, snr, rng) if kind == "snr" else augment(x, kind, rng)
+    return hand_features(x, True)[0]
+
+
+def aug_features(meta, rows, kind, snr=None, seed=1000, tag=""):
+    """Hand features of augmented copies of the clips in `rows` (positions in meta). kind: shift_gain, noise, speed, or snr (fixed noise level).
+    One random copy per clip, seeded per clip so a rerun gives the same copies. Cached next to the main cache."""
+    from joblib import Parallel, delayed
+    tag = f"aug_{kind}{'' if snr is None else int(snr)}{tag}"; f = CACHE / f"{tag}.npz"; fn = np.array(meta.filename.values[rows])
+    if f.exists():
+        z = np.load(f, allow_pickle=True)
+        if list(z["filename"]) == list(fn): return z["X"]
+    t = time.time()
+    X = np.stack(Parallel(n_jobs=N_JOBS)(delayed(_aug_one)(AUDIO / meta.filename.values[r], kind, seed + int(r), snr) for r in rows))
+    np.savez(f, filename=fn, X=X); print(f"{tag}: {len(rows)} augmented clips in {time.time()-t:.0f}s"); return X
