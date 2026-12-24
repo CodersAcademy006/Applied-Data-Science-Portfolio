@@ -11,7 +11,7 @@ from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 SEED = 42
-BUDGET = 0.005       # an analyst team can look at the top 0.5% of in-scope transactions (real traffic, not sample rows)
+BUDGET = 0.005       # an analyst team can look at the top 0.5% of in-scope transactions (measured on real traffic, using the weights)
 FOLDS = [(300, 400), (400, 500), (500, 600)]   # (train up to step a, validate on steps a+1..b): forward in time, never backward
 
 
@@ -43,7 +43,7 @@ def score(y, p, w):
 
 
 def fit(model, d, cols):
-    """Trained on sample rows as they are (every fraud, a share of normals). Weights are used for scoring, not training."""
+    """Trained on sample rows as they are (every fraud, a share of normals). Weights are used only when scoring."""
     return clone(model).fit(d[cols], d.is_fraud)
 
 

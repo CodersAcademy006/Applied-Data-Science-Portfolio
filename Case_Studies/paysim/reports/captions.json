@@ -206,7 +206,7 @@
  "training_window": {
   "n": 35,
   "file": "35_training_window.png",
-  "takeaway": "Scores are all past hours 0.999, last 300 hours 1.000, last 150 hours 1.000. The three differ by about 0.001, so this does not show that recent data is better.",
+  "takeaway": "Scores are all past hours 0.999, last 300 hours 1.000, last 150 hours 1.000. The best window is 'last 150 hours'. The gap between windows is within the fold noise, so this does not show that recent data is better.",
   "section": "2. Models on the development period"
  },
  "weighted_vs_unweighted": {
@@ -296,7 +296,7 @@
  "missed_vs_caught": {
   "n": 50,
   "file": "50_missed_vs_caught.png",
-  "takeaway": "8 sample frauds are missed and 1592 caught. Median amount: caught 417,129, missed 0. Missed frauds have 'sender emptied' in 0% of cases against 97% for caught ones. At least half of the missed frauds have an amount of zero (the median missed amount is 0).",
+  "takeaway": "8 sample frauds are missed and 1592 caught. Median amount: caught 417,129, missed 0. Missed frauds have 'sender emptied' in 0% of cases against 97% for caught ones. 100% of the missed frauds have an amount of zero.",
   "section": "3. Final exam and interpretation"
  },
  "false_alert_profile": {
@@ -344,7 +344,7 @@
  "importance_agreement": {
   "n": 58,
   "file": "58_importance_agreement.png",
-  "takeaway": "Rank correlation between the two methods is 0.83. They share 4 of their top four columns (amount, amount_eq_old, hour, old_orig). 9 of 13 columns tie at the bottom of the permutation ranking (shuffling them costs nothing), so the middle of the plot compares ties. The two methods tell the same story at the top.",
+  "takeaway": "Rank correlation between the two methods is 0.83. They share 4 of their top four columns (amount, amount_eq_old, hour, old_orig). 9 of 13 columns cost nothing when shuffled and tie at the bottom of the permutation ranking, so the middle of the plot compares ties. The two methods tell the same story at the top.",
   "section": "3. Final exam and interpretation"
  },
  "partial_dependence": {

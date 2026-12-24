@@ -14,6 +14,7 @@ import sys, pathlib, warnings, json
 warnings.filterwarnings("ignore")
 HERE = pathlib.Path.cwd(); PROJ = HERE.parent if HERE.name == "notebooks" else HERE
 sys.path[:0] = [str(PROJ / "src"), str(PROJ.parents[1])]
+import textwrap
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, joblib
 from sklearn.metrics import average_precision_score, roc_auc_score, precision_recall_curve
 from sklearn.inspection import partial_dependence
@@ -109,7 +110,7 @@ rep.fig(fig, "exam_budget_curves", f"At 0.5% review, recall is {rk[HEAD][2]:.2f}
 # %%
 thr = DS["threshold"]; alert = p0 >= thr
 tp, fp, fn, tn = [float(w[m].sum()) for m in (alert & (y == 1), alert & (y == 0), ~alert & (y == 1), ~alert & (y == 0))]
-fig, ax = plt.subplots(figsize=(6, 4.2)); cm = np.array([[tp, fn], [fp, tn]]); ax.imshow(np.log10(cm + 1), cmap="Blues"); ax.grid(False)
+fig, ax = plt.subplots(figsize=(6, 4.2)); cm = np.array([[tp, fp], [fn, tn]]); ax.imshow(np.log10(cm + 1), cmap="Blues"); ax.grid(False)
 ax.set_xticks([0, 1], ["fraud", "normal"]); ax.set_yticks([0, 1], ["alerted", "not alerted"]); ax.set_xlabel("what the row really is"); ax.set_title("Exam confusion counts at real scale")
 for (i, j), v in np.ndenumerate(cm): ax.text(j, i, n_(v), ha="center", va="center", fontsize=11, color="white" if np.log10(v + 1) > np.log10(cm.max() + 1) * .6 else "black")
 a_rate = (tp + fp) / w.sum(); prec_, rec_ = ratio(tp, tp + fp), ratio(tp, tp + fn)
@@ -224,7 +225,10 @@ rep.fig(plt.gcf(), "shap_beeswarm", f"Each dot is an exam row. For '{ms_v.index[
 # %%
 rho = spearmanr(pi.reindex(PRE).values, ms_v.reindex(PRE).values)[0]; top_p, top_s = set(pi.index[-4:]), set(ms_v.index[-4:])
 fig, ax = plt.subplots(figsize=(6, 5.2)); ax.scatter(pi.reindex(PRE).rank(), ms_v.reindex(PRE).rank(), color=BLUE)
-for c in PRE: ax.annotate(c, (pi.reindex(PRE).rank()[c], ms_v.reindex(PRE).rank()[c]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+tied = [c for c in PRE if pi[c] <= 1e-9]
+for c in PRE:
+    if c not in tied: ax.annotate(c, (pi.reindex(PRE).rank()[c], ms_v.reindex(PRE).rank()[c]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+if tied: ax.text(.02, .02, "tied at zero cost when shuffled (all share one x rank):\n" + "\n".join(textwrap.wrap(", ".join(tied), 60)), transform=ax.transAxes, fontsize=7, va="bottom")
 ax.set_xlabel("rank by permutation importance"); ax.set_ylabel("rank by SHAP"); ax.set_title("Do the two methods agree?")
 rep.fig(fig, "importance_agreement", f"Rank correlation between the two methods is {rho:.2f}. They share {len(top_p & top_s)} of their top four columns ({', '.join(sorted(top_p & top_s)) or 'none'}). " + f"{int((pi <= 1e-9).sum())} of {len(pi)} columns cost nothing when shuffled and tie at the bottom of the permutation ranking, so the middle of the plot compares ties. " + pick(rho > .7, "The two methods tell the same story at the top.", "The methods disagree on the order, so only the overlap should be trusted."), SEC)
 rep.result("importance rank agreement (spearman)", round(float(rho), 3)); rep.result("top column permutation", pi.index[-1]); rep.result("top column SHAP", ms_v.index[-1])
@@ -234,7 +238,8 @@ top3 = list(pi.index[-3:][::-1]); Xpd = ex[PRE].astype(float).sample(min(4000, l
 for a, c in zip(ax, top3):
     pdp = partial_dependence(M["boost_pre"], Xpd, [c], grid_resolution=25, kind="average"); gv = pdp["grid_values"][0]; av = pdp["average"][0]
     a.plot(gv, av, color=BLUE); a.set_xlabel(c); a.set_ylabel("average model score"); a.set_title(f"Effect of {c}")
-    if gv.max() / max(abs(gv).min(), 1e-9) > 1e3: a.set_xscale("symlog")
+    if len(np.unique(gv)) <= 2: a.set_xticks(np.unique(gv))
+    elif gv.max() / max(abs(gv).min(), 1e-9) > 1e3: a.set_xscale("symlog")
     notes.append(f"{c}: {av[0]:.2f} at {gv[0]:.3g} to {av[-1]:.2f} at {gv[-1]:.3g}")
 rep.fig(fig, "partial_dependence", "Average model score as one column varies, all else as observed: " + "; ".join(notes) + ". Flat stretches mean the model ignores that range.", SEC)
 

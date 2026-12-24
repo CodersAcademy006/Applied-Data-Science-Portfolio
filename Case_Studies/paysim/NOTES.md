@@ -24,7 +24,7 @@ Plain notes from the full Kaggle run. Numbers come from `reports/results.json` a
 * Figures 8 and 17 report different spread numbers for traffic and fraud (0.85 and 0.07 against 1.63 and 0.45). Figure 8 groups by hour of day (24 points); figure 17 uses each of the 743 hours. The verdict is the same; the numbers should not be compared.
 
 ## Speed
-Kaggle seconds from `status.json`: notebook 00 took 40.5 s, 01 took 30.4 s, 02 took 105.1 s, 03 took 24.2 s, data build 84.8 s. Only notebook 02 misses the 60 second target.
+Kaggle seconds from the rerun `status.json`: notebook 00 took 39.3 s, 01 took 28.4 s, 02 took 92.4 s, 03 took 22.7 s, data build 87.5 s. Only notebook 02 misses the 60 second target. Speed-up candidates for 02: fewer tuning cells, fewer models in the family comparison, and a smaller sample for the window and normal-share checks. Notebook 00 at 39 s is under target.
 
 ## Design decisions (made before the run)
 - Scope: TRANSFER and CASH_OUT only. Notebook 01 tests this on all rows and counts frauds lost by dropping the other types (0).
@@ -42,10 +42,18 @@ Kaggle seconds from `status.json`: notebook 00 took 40.5 s, 01 took 30.4 s, 02 t
 - sklearn partial dependence refuses integer columns: cast to float first.
 - Caption text that states a conclusion is built with `pick(condition, yes, no)` from computed numbers, never typed.
 
-## Needs a rerun (layout and text fixed in the code, pictures still old)
-* Figure 61 (scoreboard): model names were clipped; column widths are now automatic.
-* Figure 59 (partial dependence): y labels ran into the next panel; panels now have more space. The first panel's x axis shows odd tick labels (-0.05 to 1.05 for a yes/no column); not fixed.
-* Figure 58 (importance agreement): point labels overlap at the tied bottom row. Not fixed.
-* Figure 51 (false alerts): the amount histogram no longer draws a placeholder bar when there are no false alerts.
-* Figure 32 (model comparison): bars all sit at 1.00 on a zero-to-one axis, which hides the differences; caption says so. Not fixed.
-* Captions for figures 22, 32, 35, 38, 43, 44, 45, 46, 47, 49, 50, 51, 53, 58 and 61 were rewritten in `captions.json` by hand to match the new code; the next run regenerates them from the numbers. Figures 35, 50 and 58 contain a count or a share read from the figures (the size of the window gap, the share of missed frauds with zero amount, the number of tied columns) that the next run will compute.
+## Checked after the rerun
+- Figure 61 (scoreboard): model names fit now. Fixed.
+- Figure 51 (false alerts): no placeholder bar; the left panel shows only normal rows and the caption says there are no false alerts. Fixed.
+- Figure 49 (calibration): still only 2 score groups with enough rows, now computed in the caption (typical gap a factor of 1.6) and the caption says scores are for ranking only. Verdict unchanged.
+- Captions for figures 22, 35, 38, 43 to 47, 49, 50, 53 and 61 are now computed by the code. Figures 35, 50 and 58 captions now compute the window gap (within fold noise), the share of missed frauds with zero amount (100%) and the tied-column count (9 of 13). The hand edits are gone.
+
+## Figure problems still open (fixed in code, awaiting rerun)
+- Figure 46 (confusion counts): the 2 by 2 grid was transposed. It showed 8 in "alerted, normal" and 0 in "not alerted, fraud", while the caption says 1,592 alerts all fraud and 8 missed frauds. The matrix is now built as alerted row [fraud, normal] and not-alerted row [fraud, normal].
+- Figure 59 (partial dependence): the first panel's x axis shows -0.05 to 1.05 for a yes/no column; the code now puts ticks only at 0 and 1.
+- Figure 58 (importance agreement): labels of the nine tied columns overprinted each other; the code now prints them once in a corner note.
+
+## Figure problems still open (not fixed)
+- Figures 32 and 35: bars all sit at 1.00 on a zero-to-one axis, which hides the differences. Captions say so; a zoomed axis is a possible later change.
+- Figure 59 y values are model scores on a log-odds scale (negative numbers), described as "average model score" in the caption.
+- Figure 51 left panel: the legend overlaps the top of the last bar.

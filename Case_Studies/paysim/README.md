@@ -17,20 +17,20 @@ That study works on anonymous PCA columns. PaySim has account ids and balances, 
 The full file is read on Kaggle (it is too big for a laptop). Only `TRANSFER` and `CASH_OUT` rows are modelled (proof in notebook 01). The sample keeps **every** fraud and a fixed 5% of normal rows. Each kept normal row has weight 20 (1 divided by the share), each fraud weight 1. Every score (PR score, AUC, recall at a review budget, precision) is computed with these weights, so it describes real traffic. Notebook 00 shows the weighted fraud rate matches the full file; notebook 02 shows what the numbers would look like without weights and whether training on fewer normals changes the score. Account history features are computed on the full file before sampling.
 
 ## Results in plain words
-Numbers come from `reports/results.json` and the figure captions (full Kaggle run, 61 figures). The data is simulated, so these numbers say how well each method finds the simulator's pattern. They say nothing about how a real bank would do.
+Numbers come from `reports/results.json` and the figure captions (full Kaggle rerun, 61 figures). The data is simulated, so these numbers say how well each method finds the simulator's pattern. They say nothing about how a real bank would do.
 
 * **The file's own flag is almost useless.** It marks 16 rows, all fraud, but that is 0.195% of the 8,213 frauds. On the exam it scores a PR score of 0.041.
 * **Fraud lives in two transaction types only.** All 8,213 frauds sit in TRANSFER and CASH_OUT (43.5% of rows), so the study keeps just those two.
 * **The simulator gives the fraud away.** In 97.6% of fraud rows the amount equals the sender's whole old balance, against 0.00% of normal rows. One plain rule, "sender emptied", scores a PR score of 0.968 on the exam (range 0.958 to 0.975).
 * **Headline model:** boosted trees on columns known before the money moves scored 0.9995 on the exam (range 0.999 to 1.000). That beats the best plain rule by about 0.03, and the ranges do not overlap. On the development folds a 4-leaf tree matched or slightly beat boosted trees (1.000 against 0.999), so the extra machinery earns very little here. A 2-leaf rule list scored 0.965 on the exam.
-* **Without any balance column** the score drops to 0.674 (range 0.624 to 0.712). Columns written after the transfer add nothing on top of the before-the-transfer ones (1.000 against 1.000).
-* **Alerts at the threshold picked on development (0.285):** the exam alerts on 3.62% of real traffic, 1,592 alerts, all fraud, with 8 frauds missed (recall 99.5%). The missed frauds are mostly zero-amount rows.
+* **Without any balance column** the score drops to 0.674 (range 0.624 to 0.712). Columns written after the transfer add almost nothing on top of the before-the-transfer ones (0.9998 against 0.9995 on the exam).
+* **Alerts at the threshold picked on development (0.285):** the exam alerts on 3.62% of real traffic, 1,592 alerts, all fraud, with 8 frauds missed (recall 99.5%). All of the missed frauds are zero-amount rows.
 * **Review budget of 0.5% of traffic:** recall is 0.138 for every model that works. That ceiling comes from the budget. Fraud is 3.64% of exam traffic, so 0.5% of reviews can never find more than 14% of it.
 * **The period changed.** Fraud is 0.243% of development rows and 3.64% of exam rows (about 15 times more), so PR scores in the two periods are not directly comparable.
 * **Hour of day:** fraud share is 7.11% in hours 0 to 5 and 0.18% in hours 8 to 19.
 * **Importance:** permutation and SHAP agree (rank correlation 0.83) and both put `amount_eq_old` first. Shuffling it costs 0.941 PR. Nine of the 13 columns cost nothing when shuffled.
 * **Calibration is not claimed.** Scores pile up at the two ends, only 2 score groups have enough rows, and the figure cannot say whether the probabilities mean what they say. Use the scores for ranking only.
-* **Kaggle time:** notebook 00 took 41 s, 01 took 30 s, 02 took 105 s and 03 took 24 s. Notebook 02 misses the 60 second target; the data build took another 85 s.
+* **Kaggle time:** notebook 00 took 39 s, 01 took 28 s, 02 took 92 s and 03 took 23 s. Notebook 02 misses the 60 second target; the data build took another 88 s.
 
 ## Files
 | Path | What |
