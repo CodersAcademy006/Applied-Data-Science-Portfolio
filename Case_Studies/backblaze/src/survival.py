@@ -42,7 +42,9 @@ def km_at(curve, t):
 
 def step_xy(curve, tmax):
     """x, y arrays to draw a step curve from time 0 to tmax."""
-    x = np.r_[0, curve.time.to_numpy(), tmax]; return x, np.r_[1, curve.S.to_numpy(), curve.S.iloc[-1]], np.r_[1, curve.lo.to_numpy(), curve.lo.iloc[-1]], np.r_[1, curve.hi.to_numpy(), curve.hi.iloc[-1]]
+    if len(curve) == 0: return np.array([0, tmax]), np.ones(2), np.ones(2), np.ones(2)
+    x = np.r_[0, curve.time.to_numpy(), tmax]
+    return x, np.r_[1, curve.S.to_numpy(), curve.S.iloc[-1]], np.r_[1, curve.lo.to_numpy(), curve.lo.iloc[-1]], np.r_[1, curve.hi.to_numpy(), curve.hi.iloc[-1]]
 
 
 def nelson_aalen(entry, exit_, event):

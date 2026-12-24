@@ -171,7 +171,7 @@ rep.fig(fig, "four_healthy_drives", f"Four healthy drives at random: {nz} of {le
 # **Note 7.** A rule such as "any of these counters is above zero" can only be judged by counting how often it rings for drives that are fine, and how many failures it misses. I measure both in notebook 02.
 #
 # ## What I take into notebook 01
-# * Build **one row per drive** (first day, last day, failed or still running) because failure is a drive-level event, not a row-level one.
+# * Build **one row per drive** (first day, last day, failed or still running) because a failure happens once per drive.
 # * Use **power-on hours** (SMART 9) as the drive's age, because the quarter only shows a slice of each drive's life.
 # * Treat the weights as part of the data in every count.
 
