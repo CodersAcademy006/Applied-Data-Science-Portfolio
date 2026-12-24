@@ -10,7 +10,11 @@
 * **Speed:** 3 folds, 100-tree models for ablations, an 8-setting grid, 200 bootstrap draws, SHAP on 2,000 rows. `PHISH_SAMPLE=1` shrinks everything to about 3,000 rows and writes to /tmp/phish_smoke.
 
 ## Open items
-TODO-after-run: list what did not work, surprising findings, and any figure whose caption needed a fix.
+- Three runs on Kaggle: version 1 failed on library partial dependence, version 2 failed on a negative error bar in the full data (both fixed, see below), version 3 ran clean, all four notebooks, 79 figures.
+- Surprise: the best single column alone (google_index, AUC 0.865) comes from an outside lookup, and removing the four suspect lookup columns raises cost from 135 to 182.
+- Surprise: tuning did not matter much (the worst setting costs 145 against 127 for the best, with 373 saved against the dumb answer).
+- The depth-3 tree is clearly worse than the boosted model (310 against 168 on the same 8 columns), so a tiny readable model costs real money here.
+- Caption fixes after opening 3 of 79 PNGs (59, 60, 70): the hardening caption now warns that the 100% hardened recall comes from one fixed attack pattern, and the calibration caption says the middle bins have few points.
 
 ## Kaggle failures and guards
 - First Kaggle smoke failed in notebook 03: scikit-learn's partial dependence helper hit "cannot reshape array of size 1 into shape (2)" on the newer version Kaggle ships. It passed on the Mac. Guard: partial dependence and the ICE plot are now computed by hand (set one column to each grid value and average the predictions), so the code does not depend on the library version.

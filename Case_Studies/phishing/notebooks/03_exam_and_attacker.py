@@ -139,7 +139,7 @@ fr, mp = calibration_curve(ye, pe, n_bins=10, strategy="quantile")
 fig, ax = plt.subplots(figsize=(4.8, 4.4))
 ax.plot([0, 1], [0, 1], "k--", lw=1); ax.plot(mp, fr, marker="o", color=PHI); ax.set_xlabel("predicted probability"); ax.set_ylabel("share that is phishing")
 br = brier_score_loss(ye, pe)
-rep.fig(fig, "exam_calibration", f"When the model says {mp[-1]:.0%}, {fr[-1]:.0%} of those exam pages are phishing; at {mp[0]:.0%} the share is {fr[0]:.0%}. Brier score (average squared miss of the probability) is {br:.4f}; always guessing the base rate gives {ye.mean()*(1-ye.mean()):.4f}.", "6. The exam")
+rep.fig(fig, "exam_calibration", f"When the model says {mp[-1]:.0%}, {fr[-1]:.0%} of those exam pages are phishing; at {mp[0]:.0%} the share is {fr[0]:.0%}. Scores bunch at the two ends, so only {len(mp)} points could be drawn and the middle ones sit above the line (the model is a little cautious there). Brier score (average squared miss of the probability) is {br:.4f}; always guessing the base rate gives {ye.mean()*(1-ye.mean()):.4f}.", "6. The exam")
 R["EXAM Brier"] = float(br)
 
 # %% [markdown]
@@ -278,7 +278,7 @@ verdict("hardening restores much of the recall and costs little on clean pages",
 fig, axs = plt.subplots(1, 2, figsize=(9.5, 3.6)); x = np.arange(2)
 axs[0].bar(x - .2, tab.loc[["clean cost", "attacked cost"], "original"], .4, color=LEG, label="original"); axs[0].bar(x + .2, tab.loc[["clean cost", "attacked cost"], "hardened"], .4, color=PHI, label="hardened"); axs[0].set_xticks(x, ["clean exam", "attacked exam"]); axs[0].set_ylabel("cost per 1,000"); axs[0].legend(fontsize=8)
 axs[1].bar(x - .2, 100 * tab.loc[["clean recall", "attacked recall"], "original"], .4, color=LEG); axs[1].bar(x + .2, 100 * tab.loc[["clean recall", "attacked recall"], "hardened"], .4, color=PHI); axs[1].set_xticks(x, ["clean exam", "attacked exam"]); axs[1].set_ylabel("recall (%)")
-rep.fig(fig, "hardening_effect", f"Original against hardened model. Under attack, cost goes {tab.loc['attacked cost','original']:.0f} to {tab.loc['attacked cost','hardened']:.0f} and recall {100*tab.loc['attacked recall','original']:.1f}% to {100*tab.loc['attacked recall','hardened']:.1f}%. On clean pages cost goes {tab.loc['clean cost','original']:.0f} to {tab.loc['clean cost','hardened']:.0f}.", "8. The attacker test")
+rep.fig(fig, "hardening_effect", f"Original against hardened model. Under attack, cost goes {tab.loc['attacked cost','original']:.0f} to {tab.loc['attacked cost','hardened']:.0f} and recall {100*tab.loc['attacked recall','original']:.1f}% to {100*tab.loc['attacked recall','hardened']:.1f}%. On clean pages cost goes {tab.loc['clean cost','original']:.0f} to {tab.loc['clean cost','hardened']:.0f}. Read the hardened bars with care: the attack writes the same safe-page median into every edited column, so a model trained on attacked copies can learn that exact fingerprint. A perfect hardened recall shows the model spotted this particular attack. It says little about an attacker who edits with varied values.", "8. The attacker test")
 for k in tab.index: R[f"hardening: {k}, original"] = float(tab.loc[k, "original"]); R[f"hardening: {k}, hardened"] = float(tab.loc[k, "hardened"])
 tab.round(3)
 
