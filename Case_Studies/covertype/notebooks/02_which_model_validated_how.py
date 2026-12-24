@@ -14,7 +14,7 @@
 # | G4 | Aspect as sine and cosine changes accuracy by under 0.2 points either way. |
 # | G5 | More than half of all mistakes of a good model are Spruce/Fir versus Lodgepole confusions. |
 # | G6 | Balanced class weights raise macro F1 and lower plain accuracy. |
-# | G7 | Using the last 30% more training rows still lifts accuracy by at least 0.5 points. |
+# | G7 | Going from 70% to 100% of the training cells still lifts accuracy by at least 0.5 points. |
 #
 # **Words used in this notebook**
 # * **Accuracy**: share of cells named correctly. Every cell counts the same, so the big types dominate.
@@ -193,7 +193,7 @@ for g in GROUPS:
     t = oof_run(lgb(), Xt, yt, cv, drop_group(RAW_FEATS, g))[1]; rows[g] = (base_t.macro_f1 - t.macro_f1).mean() * 100
 ab = pd.Series(rows).sort_values()
 fig, ax = plt.subplots(figsize=(8.5, 4)); ax.barh(ab.index, ab.values, color="#e45756"); ax.set_xlabel("macro F1 lost when the group is removed (points)"); ax.axvline(0, c="k", lw=1)
-rep.fig(fig, "drop_a_group", f"Removing '{ab.index[-1]}' costs {ab.iloc[-1]:.1f} macro-F1 points, the most of any group. Removing '{ab.index[0]}' costs {ab.iloc[0]:.1f}. Columns that repeat each other cover for each other, so a small loss means 'replaceable', not 'useless'.", "5. Feature work")
+rep.fig(fig, "drop_a_group", f"Removing '{ab.index[-1]}' costs {ab.iloc[-1]:.1f} macro-F1 points, the most of any group. Removing '{ab.index[0]}' changes it by {-ab.iloc[0]:+.1f}. Columns that repeat each other cover for each other, so a small loss means 'replaceable', not 'useless'.", "5. Feature work")
 rep.result("most costly group to remove", ab.index[-1])
 
 # %% [markdown]
@@ -296,12 +296,12 @@ for f in fr:
         sub = np.random.RandomState(SEED + fi).choice(a, int(len(a) * f), replace=False)
         m = clone(final).fit(Xt.iloc[sub][feats_final], yt[sub]); p = m.predict_proba(Xt.iloc[b][feats_final])
         lc.append({"share": f, "rows": len(sub), "fold": fi, "acc": accuracy_score(yt[b], m.classes_[p.argmax(1)]) * 100, "train_acc": accuracy_score(yt[sub], m.predict(Xt.iloc[sub][feats_final])) * 100})
-lc = pd.DataFrame(lc); g_ = lc.groupby("rows")[["acc", "train_acc"]].agg(["mean", "std"])
+lc = pd.DataFrame(lc); g_ = lc.groupby("share")[["acc", "train_acc"]].agg(["mean", "std"]); rows_ = lc.groupby("share").rows.mean().round().astype(int); g_.index = rows_.values
 fig, ax = plt.subplots(figsize=(7.5, 4.2)); ax.errorbar(g_.index, g_[("acc", "mean")], g_[("acc", "std")], marker="o", label="unseen blocks", capsize=3); ax.plot(g_.index, g_[("train_acc", "mean")], marker="s", label="training cells")
 ax.set_xscale("log"); ax.set_xlabel("training cells (log scale)"); ax.set_ylabel("accuracy (%)"); ax.legend()
 last, prev = g_[("acc", "mean")].iloc[-1], g_[("acc", "mean")].iloc[-2]
 rep.fig(fig, "learning_curve", f"From {g_.index[0]:,} to {g_.index[-1]:,} training cells, accuracy on unseen blocks goes {g_[('acc','mean')].iloc[0]:.1f}% to {last:.1f}%. The last step ({g_.index[-2]:,} to {g_.index[-1]:,} cells) adds {last-prev:+.2f} points. Training accuracy is {g_[('train_acc','mean')].iloc[-1]:.1f}%, a gap of {g_[('train_acc','mean')].iloc[-1]-last:.1f} points to the unseen score.", "7. Tuning and learning curve")
-vd("G7", "The last 30% more rows still lift accuracy by at least 0.5 points.", last - prev >= .5, f"The last step adds {last-prev:+.2f} points.")
+vd("G7", "Going from 70% to 100% of the training cells lifts accuracy by at least 0.5 points.", last - prev >= .5, f"The last step adds {last-prev:+.2f} points.")
 rep.result("learning curve last step gain (points)", round(float(last - prev), 3))
 
 # %% [markdown]
@@ -317,7 +317,7 @@ xx = np.arange(7); ax[0].bar(xx - .2, auc, .4, label="AUC", color="#4c78a8"); ax
 f1k = f1_score(yt, Pf.argmax(1), average=None, labels=range(7)); ax[1].scatter(sz, f1k * 100, s=80, c=COLORS)
 for k in range(7): ax[1].annotate(CLASSES[k], (sz[k], f1k[k] * 100), fontsize=7, xytext=(4, 4), textcoords="offset points")
 ax[1].set_xscale("log"); ax[1].set_xlabel("type's share of cells (%, log scale)"); ax[1].set_ylabel("F1 (%)")
-rep.fig(fig, "one_vs_rest_scores", f"Ranking quality is high for every type: AUC runs {min(auc):.3f} ({CLASSES[int(np.argmin(auc))]}) to {max(auc):.3f}. Average precision is lowest for {CLASSES[int(np.argmin(ap))]} ({min(ap):.2f}). Right panel: F1 against type size has rank correlation {pd.Series(sz).corr(pd.Series(f1k), method='spearman'):+.2f}.", "8. One type at a time")
+rep.fig(fig, "one_vs_rest_scores", f"AUC runs {min(auc):.3f} ({CLASSES[int(np.argmin(auc))]}) to {max(auc):.3f}. Average precision is lowest for {CLASSES[int(np.argmin(ap))]} ({min(ap):.2f}). Right panel: F1 against type size has rank correlation {pd.Series(sz).corr(pd.Series(f1k), method='spearman'):+.2f}.", "8. One type at a time")
 rep.result("block-fold accuracy, tuned (%)", round(float(tf.accuracy.mean() * 100), 2)); rep.result("block-fold macro F1, tuned (%)", round(float(tf.macro_f1.mean() * 100), 2))
 
 # %%
