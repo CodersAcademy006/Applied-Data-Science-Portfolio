@@ -23,17 +23,17 @@ Code is in `src/` (data and split, features, models, notebook helpers). `tests/t
 ## Results
 Every number is computed by the notebooks and stored in `reports/results.json`. The figures in `reports/figures/` each carry a takeaway built from computed values.
 
-TODO-after-run: fill this table from `reports/results.json` after the Kaggle run.
+Numbers below come from the full Kaggle run (581,012 cells; exam = whole blocks, about 19% of cells).
 
 | | Value |
 |---|---|
-| Always the biggest type, accuracy | TODO-after-run |
-| Elevation-only rule, exam accuracy | TODO-after-run |
-| Final model, exam accuracy and 95% range | TODO-after-run |
-| Final model, exam macro F1 and 95% range | TODO-after-run |
-| Random split against block split, same model | TODO-after-run |
-| Most confused pair of types | TODO-after-run |
-| Calibration error (ECE) | TODO-after-run |
+| Always the biggest type, accuracy | 48.79% on the tuning folds, 47.5% on the exam |
+| Elevation-only rule, exam accuracy | 70.0% |
+| Final model (tuned LightGBM), exam accuracy and 95% range | 77.67% (74.5 to 82.4). A plain random forest scored 82.5% on the same exam, so the tuned boosting model is not the accuracy winner |
+| Final model, exam macro F1 and 95% range | 67.78% (56.0 to 69.0). Macro F1 gives each tree type equal weight, and here the boosting model beats the forest (64.4%) on it |
+| Random split against block split, same model | 82.6% against 73.99%: neighbouring cells look alike, so a random split flatters the model by about 8.6 points |
+| Most confused pair of types | Spruce/Fir / Lodgepole Pine (50% of mistakes) |
+| Calibration error (ECE) | 3.44 points; the model is slightly under-confident |
 
 ## Limits
 Blocks are a stand-in for map areas, so the exam shows how well the model travels to nearby unseen areas of this forest. It says nothing about other forests. The soil and wilderness columns describe the place, so the model partly learns where it is.
