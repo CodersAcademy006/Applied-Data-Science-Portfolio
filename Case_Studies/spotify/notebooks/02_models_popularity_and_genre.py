@@ -323,7 +323,7 @@ for nm, c in (("nearest average sound", "#bab0ac"), ("logistic regression", "#f5
     ax.plot(ks_, [np.mean([topk(GOOF[nm][b], yg[b], k) for _, b in GF]) for k in ks_], "o-", label=nm, color=c, ms=3)
 ax.plot(ks_, [k / NG for k in ks_], ":", color="k", label="blind guess"); ax.set_xlabel("k (the true genre is among the k best guesses)"); ax.set_ylabel("accuracy"); ax.legend(fontsize=7)
 t10 = np.mean([topk(GOOF["boosted trees, flat"][b], yg[b], 10) for _, b in GF])
-rep.fig(fig, "topk_curves", f"Allowing more guesses helps a lot: the flat boosted model goes from {GR.loc['boosted trees, flat','top1']:.1%} at k = 1 to {t10:.1%} at k = 10 (blind guessing: {10/NG:.1%}). {'Half of the tracks have their true genre in the ten best guesses.' if t10 >= .5 else 'Even ten guesses leave the true genre out for ' + format(1-t10, '.0%') + ' of tracks.'}", SEC["g"])
+rep.fig(fig, "topk_curves", f"Allowing more guesses: the flat boosted model goes from {GR.loc['boosted trees, flat','top1']:.1%} at k = 1 to {t10:.1%} at k = 10 (blind guessing: {10/NG:.1%}). {'Half of the tracks have their true genre in the ten best guesses.' if t10 >= .5 else 'Even ten guesses leave the true genre out for ' + format(1-t10, '.0%') + ' of tracks.'}", SEC["g"])
 
 # %%
 fa = lambda nm: pd.Series({f: float(np.mean([(fam_of_idx[GOOF[nm][b].argmax(1)] == fam_of_idx[yg[b]])[fam_of_idx[yg[b]] == f].mean() for _, b in GF if (fam_of_idx[yg[b]] == f).any()])) for f in FAMILIES})
