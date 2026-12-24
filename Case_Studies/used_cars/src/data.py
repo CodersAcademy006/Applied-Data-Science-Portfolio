@@ -30,8 +30,8 @@ def price_reason(p):
     s = p.fillna(-1).astype("int64").astype(str)
     out = pd.Series("ok", index=p.index)
     out[p > PRICE_MAX] = "above 150,000 (not a real car price)"
-    out[(s.str.len() >= 3) & s.map(lambda x: len(set(x)) == 1 and x != "-1")] = "repeated digit (111, 9999999)"
-    out[(s.str.len() >= 3) & s.map(lambda x: x in LADDER)] = "ladder digits (123456789)"
+    out[(s.str.len() >= 6) & s.map(lambda x: len(set(x)) == 1)] = "repeated digit (111111, 9999999)"
+    out[s.map(lambda x: len(x) >= 6 and x in LADDER)] = "ladder digits (123456789)"
     out[(p > 0) & (p < PRICE_MIN)] = "1 to 499 (placeholder or fee)"
     out[p == 0] = "zero"
     out[p.isna()] = "missing"

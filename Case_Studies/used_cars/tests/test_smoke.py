@@ -9,8 +9,12 @@ from models import hgb, ridge, forest, MedianRule, BandRule, cv, score
 
 def test_junk_rules():
     p = price_reason([0, 1, 123456789, 1234567890, 111111, 400, 800, 15000, 200000, np.nan])
-    assert list(p) == ["zero", "1 to 499 (placeholder or fee)", "ladder digits (123456789)", "ladder digits (123456789)", "repeated digit (111, 9999999)",
+    assert list(p) == ["zero", "1 to 499 (placeholder or fee)", "ladder digits (123456789)", "ladder digits (123456789)", "repeated digit (111111, 9999999)",
                        "1 to 499 (placeholder or fee)", "ok", "ok", "above 150,000 (not a real car price)", "missing"]
+
+
+def test_real_looking_prices_survive():
+    assert (price_reason([9999, 1111, 2345, 12345, 4500]) == "ok").all()
 
 
 def test_date_parser():

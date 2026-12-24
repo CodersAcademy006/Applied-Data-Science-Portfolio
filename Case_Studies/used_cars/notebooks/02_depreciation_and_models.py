@@ -105,7 +105,7 @@ if "diesel" in effs["fuel"].index: verdict("Diesel cars carry a premium.", effs[
 if "manual" in effs["trans"].index: verdict("Manual gearboxes carry a discount.", effs["trans"].pct["manual"] < 0, f"Manual typical gap {effs['trans'].pct['manual']:+.0f}% at the same age and miles.")
 
 # %% [markdown]
-# **Note 2.1.** The verdict lines above are computed from the data. A wrong guess stays written down as wrong. The "same age and miles" gaps come from a plain curve fitted to log price (age, age squared, and miles), then the leftover is grouped. It is a quick check, not a causal claim: a diesel is often a heavier truck, so some of its gap is body type.
+# **Note 2.1.** The verdict lines above are computed from the data. A wrong guess stays written down as wrong. The "same age and miles" gaps come from a plain curve fitted to log price (age, age squared, and miles), then the leftover is grouped. It is a quick check with no causal claim behind it: a diesel is often a heavier truck, so some of its gap is body type.
 #
 # ## 2. Brand depreciation and the cost of miles
 
@@ -125,7 +125,7 @@ ax.set_xlabel("odometer (thousand miles)"); ax.set_ylabel("log of asking price")
 rep.fig(fig, "price_vs_odometer_hexbin", f"Price falls as miles rise (rank correlation {oo[['odometer','y']].corr(method='spearman').iloc[0,1]:+.2f}), and the cloud is fat: cars with {oo.odometer.median()/1000:.0f}k miles (the median) span {usd(np.exp(oo[oo.odometer.between(.9*oo.odometer.median(), 1.1*oo.odometer.median())].y.quantile(.1)))} to {usd(np.exp(oo[oo.odometer.between(.9*oo.odometer.median(), 1.1*oo.odometer.median())].y.quantile(.9)))} (10th to 90th percentile). Age explains part of that spread.", "2. Brand depreciation and the cost of miles")
 
 # %%
-bands = pd.cut(oo.age, [-1, 3, 7, 12, 20]); rows = []
+bands = pd.cut(oo.age, [-1, 3, 7, 12, 20], labels=["0-3", "4-7", "8-12", "13-20"]); rows = []
 for b, g in oo.groupby(bands, observed=True):
     if len(g) > 40: s_ = np.polyfit(g.odometer / 1e4, g.y, 1)[0]; rows.append((str(b), 100 * (1 - np.exp(s_)), len(g)))
 mc = pd.DataFrame(rows, columns=["age band", "pct", "n"])
@@ -193,10 +193,11 @@ with stage("junk x loss", 900):
             t = cv(hgb(loss=loss, **FAST), Xm, ym, gm, extra=(Xj, yj) if with_junk else None); combo[(loss, with_junk)] = t
 ct = pd.DataFrame({f"{'plain' if l == 'squared_error' else 'robust'} loss, {'with junk' if j else 'clean only'}": {"mdape": t.mdape.mean(), "sd": t.mdape.std(), "mae": t.mae.mean(), "within20": t.within20.mean()} for (l, j), t in combo.items()}).T
 fig, ax = plt.subplots(figsize=(9, 4.2)); ax.bar(ct.index, 100 * ct.mdape, yerr=100 * ct.sd, capsize=5, color=["#4c78a8", "#c0504d", "#54a24b", "#f58518"]); ax.set_ylabel("typical miss on clean listings (%)"); plt.setp(ax.get_xticklabels(), rotation=15, ha="right")
+pc_, rc_ = ct.loc["plain loss, clean only", "mdape"], ct.loc["robust loss, clean only", "mdape"]
 hurt = ct.loc["plain loss, with junk", "mdape"] - ct.loc["plain loss, clean only", "mdape"]; saved = ct.loc["plain loss, with junk", "mdape"] - ct.loc["robust loss, with junk", "mdape"]
-rep.fig(fig, "plain_vs_robust_loss_with_junk", f"Adding {len(junk):,} junk rows to training moves the typical miss by {100*hurt:+.1f} points with plain loss. Switching to robust loss on the dirty data recovers {100*saved:+.1f} points of that. On clean data alone, plain loss gives {100*ct.iloc[0].mdape:.1f}% and robust loss {100*ct.iloc[1].mdape:.1f}%.", "4. Plain loss, robust loss and the cost of junk")
-best_loss = "absolute_error" if ct.iloc[1].mdape < ct.iloc[0].mdape else "squared_error"
-say(f"**Decision.** On clean training data the better loss is **{best_loss.replace('_', ' ')}**. It goes into the final model. (If robust loss is not clearly better on clean rows, the decision is a tie-break on the typical miss, and I say so in the write-up.)")
+rep.fig(fig, "plain_vs_robust_loss_with_junk", f"Adding {len(junk):,} junk rows to training moves the typical miss by {100*hurt:+.1f} points with plain loss. Switching to robust loss on the dirty data recovers {100*saved:+.1f} points of that. On clean data alone, plain loss gives {100*pc_:.1f}% and robust loss {100*rc_:.1f}%.", "4. Plain loss, robust loss and the cost of junk")
+best_loss = "absolute_error" if ct.loc["robust loss, clean only", "mdape"] < ct.loc["plain loss, clean only", "mdape"] else "squared_error"
+say(f"**Decision.** On clean training data the better loss is **{best_loss.replace('_', ' ')}**. It goes into the final model. (The decision is the lower typical miss on clean rows; a gap smaller than the fold spread is a tie.)")
 rep.result("final loss", best_loss); ct.round(4)
 
 # %%
@@ -227,8 +228,8 @@ zt.round(3)
 # %% [markdown]
 # ## 7. Experiments: one change at a time
 # Each experiment changes one thing against the same fast boosting setup and the same 3 folds. A change helps only if it beats the spread between folds.
-# * **E1.** Learn the dollar price directly instead of its log.
-# * **E2.** Read categories (brand, state, ...) as numbers in alphabetical order instead of as labels.
+# * **E1.** Learn the dollar price directly, with no log.
+# * **E2.** Read categories (brand, state, ...) as plain numbers in alphabetical order, with no label handling.
 # * **E3.** Leave out the model name (the messy text field).
 
 # %%
