@@ -128,7 +128,7 @@
  "mutual_information": {
   "n": 22,
   "file": "22_mutual_information.png",
-  "takeaway": "The three most informative columns are deposit_type, log_lead, lead_time; the least informative is children. The top column has 21 times the signal of the median column.",
+  "takeaway": "The three most informative columns are deposit_type, log_lead, lead_time; the least informative is adr_zero. The top column has 21 times the signal of the median column.",
   "section": "1. Cleaning and exploring"
  },
  "baselines": {
@@ -140,7 +140,7 @@
  "model_zoo": {
   "n": 24,
   "file": "24_model_zoo.png",
-  "takeaway": "On the same five time-ordered folds, logistic scores AUC 0.830 (sd 0.048), random forest 0.816 (sd 0.069) and LightGBM 0.832 (sd 0.061). The best model is LightGBM; the gap between best and worst is 0.016 AUC, against a fold-to-fold spread of up to 0.069.",
+  "takeaway": "On the same five time-ordered folds, logistic scores AUC 0.830 (sd 0.048), random forest 0.815 (sd 0.069) and LightGBM 0.832 (sd 0.061). The best model is LightGBM; the gap between best and worst is 0.017 AUC, against a fold-to-fold spread of up to 0.069.",
   "section": "2. Baselines, models and experiments"
  },
  "folds_over_time": {
@@ -248,7 +248,7 @@
  "subgroup_gap": {
   "n": 42,
   "file": "42_subgroup_gap.png",
-  "takeaway": "Average predicted rate minus real rate is -2.8 points for the City Hotel and -9.4 for the Resort. The largest gap among all groups shown is -12.3 points for lead time 181+ days (n=8,402). Positive (red) means predictions run higher than what happened, negative (blue) lower.",
+  "takeaway": "Average predicted rate minus real rate is -2.8 points for the City Hotel and -9.4 for the Resort. The largest gap among all groups shown is -12.3 points for lb = 181+ (n=8,402). Positive (red) means predictions run higher than what happened, negative (blue) lower.",
   "section": "3. The exam, costs and interpretation"
  },
  "worst_errors": {
