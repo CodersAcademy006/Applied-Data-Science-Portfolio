@@ -1,6 +1,7 @@
 """Shared helper for case-study notebooks: save figures with a one-line takeaway,
 record headline results, enforce stage timeouts, and build the PDF report."""
-import json, signal, time
+import json, platform, signal, time
+from importlib import metadata
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -11,10 +12,35 @@ STYLE = {"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False
 plt.rcParams.update(STYLE)
 
 
+def environment():
+    """Where this run happened and with which library versions, so a reader can tell why numbers or errors may differ on another machine."""
+    libs = {}
+    for name in ["numpy", "pandas", "scipy", "scikit-learn", "lightgbm", "xgboost", "statsmodels", "lifelines", "shap", "matplotlib", "torch"]:
+        try:
+            libs[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            pass
+    return {"where": "kaggle" if Path("/kaggle").exists() else "local", "python": platform.python_version(),
+            "platform": platform.platform(), "libraries": libs}
+
+def wrap_long_labels(fig):
+    """Break axis labels that are longer than their axis onto two lines, so they are not cut at the picture edge."""
+    import textwrap
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        box = ax.get_window_extent(r)
+        for lab, room, side in ((ax.xaxis.label, box.width, "width"), (ax.yaxis.label, box.height, "height")):
+            t = lab.get_text()
+            if t and "\n" not in t and getattr(lab.get_window_extent(r), side) > room:
+                lab.set_text(textwrap.fill(t, max(12, len(t) // 2 + 4)))
+
+
 class Report:
     def __init__(self, project_dir, seed=42):
         self.dir = Path(project_dir) / "reports"
         (self.dir / "figures").mkdir(parents=True, exist_ok=True)
+        (self.dir / "environment.json").write_text(json.dumps(environment(), indent=1))
         self.cap_f, self.res_f = self.dir / "captions.json", self.dir / "results.json"
         self.caps = json.loads(self.cap_f.read_text()) if self.cap_f.exists() else {}
         self.res = json.loads(self.res_f.read_text()) if self.res_f.exists() else {}
@@ -27,6 +53,7 @@ class Report:
         else:
             n = len(self.caps) + 1
         path = self.dir / "figures" / f"{n:02d}_{name}.png"
+        wrap_long_labels(fig)
         fig.savefig(path, dpi=150, bbox_inches="tight", facecolor="white")
         self.caps[name] = {"n": n, "file": path.name, "takeaway": takeaway, "section": section}
         self.cap_f.write_text(json.dumps(self.caps, indent=1))
