@@ -1,0 +1,2 @@
+Sealed hospitals and the 2020 file were first opened by notebook 3 on 2026-12-25.
+Settings read from notebook 2: num_leaves=15, min_child_samples=20, k=100.
