@@ -1,0 +1,398 @@
+{
+ "class_fold_counts": {
+  "n": 1,
+  "file": "01_class_fold_counts.png",
+  "takeaway": "Cells run from 8 to 8 clips; classes have 40 to 40 clips in total (2000 clips, 50 classes), so a random guess scores about 2.0% and plain accuracy is a fair score because every cell is equal.",
+  "section": "What is in the folder"
+ },
+ "waveform_gallery_1": {
+  "n": 2,
+  "file": "02_waveform_gallery_1.png",
+  "takeaway": "Classes dog to coughing: some look like single bursts and some like steady bands. The quietest of these panels peaks at 0.10 of full scale and the loudest at 1.00.",
+  "section": "What is in the folder"
+ },
+ "waveform_gallery_2": {
+  "n": 3,
+  "file": "03_waveform_gallery_2.png",
+  "takeaway": "Classes footsteps to hand saw: some look like single bursts and some like steady bands. The quietest of these panels peaks at 0.13 of full scale and the loudest at 1.00.",
+  "section": "What is in the folder"
+ },
+ "peak_loudness_silence": {
+  "n": 4,
+  "file": "04_peak_loudness_silence.png",
+  "takeaway": "29% of clips reach full scale at their highest point, yet the typical loudness of the middle 90% of clips still spans 30 dB; 19% of clips are more than a quarter silence.",
+  "section": "What is in the folder"
+ },
+ "silence_by_class": {
+  "n": 5,
+  "file": "05_silence_by_class.png",
+  "takeaway": "Padding is a property of the class: glass breaking, sneezing and coughing average 58% to 44% silence while train, airplane and wind are close to 0%. A model that just measured 'how much silence' would already know something about the class, which is why part 1 tests it.",
+  "section": "What is in the folder"
+ },
+ "clips_per_source": {
+  "n": 6,
+  "file": "06_clips_per_source.png",
+  "takeaway": "1524 source recordings give 2000 clips (79% of sources give a single clip, the busiest gives 8). 4 sources appear in more than one fold (9 clips): the folds are close to source-clean with exceptions, so I keep every error bar clustered by source.",
+  "section": "What is in the folder"
+ },
+ "take_letters": {
+  "n": 7,
+  "file": "07_take_letters.png",
+  "takeaway": "Take A is 76% of all clips; later letters mean the same source recording gave several clips (473 clips are take B or later). A source recording belongs to one class only in 100% of cases, so the class label is a property of the source.",
+  "section": "What is in the folder"
+ },
+ "mel_gallery_1": {
+  "n": 8,
+  "file": "08_mel_gallery_1.png",
+  "takeaway": "Each of the 25 panels is the first fold-1 clip of a class; their average brightness runs from 109 Hz to 8882 Hz, and the shapes differ between stripes, lines and haze.",
+  "section": "Spectrograms"
+ },
+ "mel_gallery_2": {
+  "n": 9,
+  "file": "09_mel_gallery_2.png",
+  "takeaway": "Each of the 25 panels is the first fold-1 clip of a class; their average brightness runs from 118 Hz to 3558 Hz, and the shapes differ between stripes, lines and haze.",
+  "section": "Spectrograms"
+ },
+ "h1_silence_share": {
+  "n": 10,
+  "file": "10_h1_silence_share.png",
+  "takeaway": "19.2% of clips are more than a quarter silence (guess was over 10%): padding is common, so averages over time must ignore it.",
+  "section": "Hypotheses"
+ },
+ "h2_same_source_distance": {
+  "n": 11,
+  "file": "11_h2_same_source_distance.png",
+  "takeaway": "Clips from one recording sit at a median distance of 7.4 from each other against 13.6 for two same-class clips from different recordings (46% closer, 757 pairs, p=0): mixing one recording across train and test would flatter any model.",
+  "section": "Hypotheses"
+ },
+ "h3_sources_across_folds": {
+  "n": 12,
+  "file": "12_h3_sources_across_folds.png",
+  "takeaway": "4 source recordings (9 clips, 0.4% of the data) appear in more than one fold: the folds are close to source-clean but not perfect, so I use clustered intervals in notebook 03 and report the size of the effect.",
+  "section": "Hypotheses"
+ },
+ "h4_peak_by_class": {
+  "n": 13,
+  "file": "13_h4_peak_by_class.png",
+  "takeaway": "Class explains 31% of the variation in peak level and 46% of the variation in average loudness. My guess was that the peak would say almost nothing (below 10%): wrong, so loudness-type numbers are real clues and a model must be checked for leaning on them.",
+  "section": "Hypotheses"
+ },
+ "h5_clipping": {
+  "n": 14,
+  "file": "14_h5_clipping.png",
+  "takeaway": "9.75% of clips have more than 0.1% of their samples stuck at full scale (guess: under 1%); the worst clip has 22.6% of its samples clipped.",
+  "section": "Hypotheses"
+ },
+ "h6_centroid_by_group": {
+  "n": 15,
+  "file": "15_h6_centroid_by_group.png",
+  "takeaway": "Median brightness: exterior/urban 705 Hz, animals 952 Hz (exterior is lower as guessed, p=2.5e-10); the five groups overlap a lot, so brightness alone cannot name the group.",
+  "section": "Hypotheses"
+ },
+ "h7_activity_by_class": {
+  "n": 16,
+  "file": "16_h7_activity_by_class.png",
+  "takeaway": "Steady classes (green labels) are non-silent 99% of the clip, burst classes (red labels) 69%: bursts leave more padding, as guessed.",
+  "section": "Hypotheses"
+ },
+ "h8_duplicates": {
+  "n": 17,
+  "file": "17_h8_duplicates.png",
+  "takeaway": "Smallest nearest-neighbour distance is 1.478 against a median of 6.4; 0 clips sit within the duplicate line: no copies found.",
+  "section": "Hypotheses"
+ },
+ "h9_dc_offset": {
+  "n": 18,
+  "file": "18_h9_dc_offset.png",
+  "takeaway": "19 clips have a DC offset above 1% of full scale; the largest is 0.1849: some clips are shifted and a high-pass filter would be worth testing.",
+  "section": "Hypotheses"
+ },
+ "h10_active_vs_all": {
+  "n": 19,
+  "file": "19_h10_active_vs_all.png",
+  "takeaway": "Median change from using active frames only is 0.0% (guess: below 5%); it grows with the silent share (rank correlation 0.99), and 20% of clips change by more than 20%.",
+  "section": "Hypotheses"
+ },
+ "mean_spectrum_by_group": {
+  "n": 20,
+  "file": "20_mean_spectrum_by_group.png",
+  "takeaway": "The group with the steepest fall from below 1 kHz to above 4 kHz is exterior / urban (27 dB), the flattest is interior / domestic (13 dB): groups differ in pitch balance, but the curves are close to each other relative to clip-to-clip spread.",
+  "section": "Spectrograms"
+ },
+ "loudness_over_time_by_group": {
+  "n": 21,
+  "file": "21_loudness_over_time_by_group.png",
+  "takeaway": "Average level over the 5 seconds: human non-speech has the biggest drop from the first second to the last (10.5 dB), which is what you expect when short sounds start at the beginning and are padded with silence.",
+  "section": "Spectrograms"
+ },
+ "class_band_heatmap": {
+  "n": 22,
+  "file": "22_class_band_heatmap.png",
+  "takeaway": "Classes sorted by brightness: from door wood knock (234 Hz) to glass breaking (4055 Hz). The bright ridge moves with that order, so average pitch alone already orders the classes.",
+  "section": "Spectrograms"
+ },
+ "centroid_vs_flatness": {
+  "n": 23,
+  "file": "23_centroid_vs_flatness.png",
+  "takeaway": "Bright sounds are also noisier: rank correlation between brightness and flatness is 0.67. Tonal sounds (low flatness) are spread across groups, so tone versus noise is a clue but not a group label.",
+  "section": "Spectrograms"
+ },
+ "feature_information": {
+  "n": 24,
+  "file": "24_feature_information.png",
+  "takeaway": "The most informative single number is mfcc_delta_0 (MI 0.64); by group the highest average is mfcc_std (0.51) and the lowest mfcc_mean (0.25).",
+  "section": "Features"
+ },
+ "mfcc_correlation": {
+  "n": 25,
+  "file": "25_mfcc_correlation.png",
+  "takeaway": "MFCCs are built to be close to uncorrelated: the average absolute correlation off the diagonal is 0.17 and the largest is 0.49, so they add little duplicate information.",
+  "section": "Features"
+ },
+ "pca_by_group": {
+  "n": 26,
+  "file": "26_pca_by_group.png",
+  "takeaway": "The first two components hold 56% of all spread and the five groups overlap heavily, so two directions are far from enough.",
+  "section": "The sound-alike map"
+ },
+ "tsne_by_group": {
+  "n": 27,
+  "file": "27_tsne_by_group.png",
+  "takeaway": "In the t-SNE map, 56% of each clip's 5 nearest neighbours are in the same group and 39% are in the same class (a random pick would give about 20% and 2%).",
+  "section": "The sound-alike map"
+ },
+ "tsne_esc10": {
+  "n": 28,
+  "file": "28_tsne_esc10.png",
+  "takeaway": "Only the ESC-10 classes (the authors' easier 10-class subset), same map: 320 clips. These are the classes chosen for being clearly different, and they form tighter neighbourhoods than the full set (40% same-class neighbours).",
+  "section": "The sound-alike map"
+ },
+ "class_dendrogram": {
+  "n": 29,
+  "file": "29_class_dendrogram.png",
+  "takeaway": "Sound-alike tree built from class averages only. The closest pair of classes is the merge at distance 2.58; the whole tree ends at 16.18. Classes that join early are the ones I expect the model to mix up.",
+  "section": "The sound-alike map"
+ },
+ "closest_class_pairs": {
+  "n": 30,
+  "file": "30_closest_class_pairs.png",
+  "takeaway": "The 15 closest class pairs by their average numbers, starting with helicopter and train (distance 2.58); the median distance over all pairs is 12.94.",
+  "section": "The sound-alike map"
+ },
+ "baselines": {
+  "n": 31,
+  "file": "31_baselines.png",
+  "takeaway": "Chance is 2.0%. The nearest class average gets 38.6% and a tree on loudness and brightness alone gets 7.7%; the best dumb rule is nearest class centroid at 38.6%, which every real model must beat.",
+  "section": "Baselines and validation"
+ },
+ "leak_split_types": {
+  "n": 32,
+  "file": "32_leak_split_types.png",
+  "takeaway": "With the same models, a plain random split scores 12.2 points (SVM) and 11.2 points (extra trees) above the official folds; grouping by recording gives 4.5 points above for the SVM. Hypothesis B (more than 3 points) is confirmed.",
+  "section": "Baselines and validation"
+ },
+ "leak_nearest_same_source": {
+  "n": 33,
+  "file": "33_leak_nearest_same_source.png",
+  "takeaway": "For 20.1% of test clips under a random split the closest training clip is from the same recording, against 0.0% with the official folds: this is the direct measure of how much a random split lets a model look the answer up.",
+  "section": "Baselines and validation"
+ },
+ "silence_aware": {
+  "n": 34,
+  "file": "34_silence_aware.png",
+  "takeaway": "Active-frame averages score 60.2% against 57.8% for plain averages (gain 2.5 points, better in 4 of 4 folds). Hypothesis A (at least 1 point) is confirmed.",
+  "section": "Baselines and validation"
+ },
+ "model_zoo": {
+  "n": 35,
+  "file": "35_model_zoo.png",
+  "takeaway": "Default settings, mean over 4 folds: best is Logistic regression at 62.6%, worst is k nearest neighbours (k=5) at 40.6%. The best model's folds vary by 8.8 points between easiest and hardest fold, which is the size of difference I should not trust. SVM against the best forest (Random forest): 6.6 points, hypothesis C confirmed.",
+  "section": "Models"
+ },
+ "svm_tuning_grid": {
+  "n": 36,
+  "file": "36_svm_tuning_grid.png",
+  "takeaway": "On the 40% sample the best SVM setting is C=100, gamma=0.25/features at 51.2%; the worst corner scores 27.8%, so settings matter by 23.4 points here and the top settings are close.",
+  "section": "Models"
+ },
+ "lr_knn_tuning": {
+  "n": 37,
+  "file": "37_lr_knn_tuning.png",
+  "takeaway": "Logistic regression peaks at C=1 (53.0%) and k nearest neighbours at k=5 (35.3%); the nearest-neighbour curve falls for larger k.",
+  "section": "Models"
+ },
+ "tuned_models": {
+  "n": 38,
+  "file": "38_tuned_models.png",
+  "takeaway": "After tuning: best is Logistic regression at 62.6% (+-3.2% across folds). Tuning moved the SVM by 1.3 points and logistic regression by 0.0%.",
+  "section": "Models"
+ },
+ "feature_group_ablation": {
+  "n": 39,
+  "file": "39_feature_group_ablation.png",
+  "takeaway": "Strongest group alone: mel_bands (43.5%); removing mfcc_delta costs the most (4.5 points). Hypothesis D (no single group costs 2 points or more) is rejected: some group is carrying real weight.",
+  "section": "Ablations"
+ },
+ "learning_curve": {
+  "n": 40,
+  "file": "40_learning_curve.png",
+  "takeaway": "Going from 25% to 100% of the training clips moves accuracy from 42.8% to 61.6%; the last quarter added 3.6 points, so more recordings would still help.",
+  "section": "Ablations"
+ },
+ "augmentation_clean": {
+  "n": 41,
+  "file": "41_augmentation_clean.png",
+  "takeaway": "On clean test clips the best variant is 'shift+gain' with a gain of 1.0 points (positive in 4 of 4 folds); 'all three' gives 0.0%. Hypothesis E (gain of at least 1 point) is confirmed. The spread between folds (one standard deviation) is 3.9 points, so gains below that are within noise.",
+  "section": "Augmentation"
+ },
+ "noise_robustness": {
+  "n": 42,
+  "file": "42_noise_robustness.png",
+  "takeaway": "With 0 dB noise the model without augmentation scores 4.5% and with noise copies 17.0% (gain 12.5 points; clean: 67.2% against 65.0%). Hypothesis F (noise copies help in noise) is confirmed; this is one test fold of 400 clips, so one extra correct clip is worth 0.2 points.",
+  "section": "Augmentation"
+ },
+ "dev_per_class_accuracy": {
+  "n": 43,
+  "file": "43_dev_per_class_accuracy.png",
+  "takeaway": "Per-class accuracy runs from 25% (door wood creaks) to 91% (toilet flush); 0 classes are never right and 9 are right at least 80% of the time.",
+  "section": "Error preview"
+ },
+ "dev_group_confusion": {
+  "n": 44,
+  "file": "44_dev_group_confusion.png",
+  "takeaway": "On average 21% of the clips of a group are predicted as a class of that group. The biggest leak between groups is animals read as interior / domestic (41%).",
+  "section": "Error preview"
+ },
+ "exam_scoreboard": {
+  "n": 45,
+  "file": "45_exam_scoreboard.png",
+  "takeaway": "The chosen model scores 62.0% (range 56.9% to 67.4%) on 400 unseen clips, against 2.0% for guessing and 39.2% for the best dumb rule (nearest class centroid); it is 22.7 points ahead of the rule.",
+  "section": "Final exam"
+ },
+ "dev_vs_exam": {
+  "n": 46,
+  "file": "46_dev_vs_exam.png",
+  "takeaway": "Development accuracy was 62.6% (spread across folds 3.2%); the exam says 62.0%. The difference is -0.6 points and the development number is inside the exam's range, so the choice held up.",
+  "section": "Final exam"
+ },
+ "paired_differences": {
+  "n": 47,
+  "file": "47_paired_differences.png",
+  "takeaway": "Head to head on the same clips: the final model is clearly ahead (range stays above zero) of 3 of 5 others and clearly behind 0; the ones I cannot separate from it are Logistic regression, SVM.",
+  "section": "Final exam"
+ },
+ "topk_accuracy": {
+  "n": 48,
+  "file": "48_topk_accuracy.png",
+  "takeaway": "Allowing the model 3 guesses lifts accuracy from 62.0% to 83.8%, and 5 guesses to 89.5%: a good share of the wrong answers are far off.",
+  "section": "Final exam"
+ },
+ "confusion_matrix": {
+  "n": 49,
+  "file": "49_confusion_matrix.png",
+  "takeaway": "152 of 400 exam clips are wrong; 27% of those mistakes land in a class of the same group (a random wrong guess would give about 18%): the groups carry real meaning, errors stay among similar sounds.",
+  "section": "Errors"
+ },
+ "group_confusion_exam": {
+  "n": 50,
+  "file": "50_group_confusion_exam.png",
+  "takeaway": "At group level the easiest group is animals (85% of its clips land in a class of the same group) and the hardest is human non-speech (64%).",
+  "section": "Errors"
+ },
+ "top_confusion_pairs": {
+  "n": 51,
+  "file": "51_top_confusion_pairs.png",
+  "takeaway": "The most mixed-up pair is door wood creaks and fireworks (5 clips either way); the top 12 pairs hold 35 of the 152 mistakes.",
+  "section": "Errors"
+ },
+ "alike_vs_confused": {
+  "n": 52,
+  "file": "52_alike_vs_confused.png",
+  "takeaway": "Rank correlation between how alike two classes are and how often they are mixed up is -0.29 (p=3.2e-25); the 10% closest pairs are confused 0.46 times on average against 0.12 for all pairs (3.7 times as often). Alike-sounding classes are the ones that get mixed up.",
+  "section": "Errors"
+ },
+ "per_class_exam": {
+  "n": 53,
+  "file": "53_per_class_exam.png",
+  "takeaway": "Hardest: fireworks, mouse click, washing machine (0% to 12%); easiest: hand saw, rain, crow. With only 8 exam clips per class one clip is worth 12%, so class bars are rough.",
+  "section": "Errors"
+ },
+ "esc10_subset": {
+  "n": 54,
+  "file": "54_esc10_subset.png",
+  "takeaway": "The 50-way model gets 58.8% on the 80 exam clips of the authors' easier ESC-10 classes and 62.8% on the other 320: the easy subset is not easier for this model.",
+  "section": "Errors"
+ },
+ "accuracy_by_activity": {
+  "n": 55,
+  "file": "55_accuracy_by_activity.png",
+  "takeaway": "Accuracy by how much of the clip is sound: 64.4% for the most padded quarter against 61.2% for the least padded; short, padded sounds are not harder.",
+  "section": "Errors"
+ },
+ "accuracy_by_loudness": {
+  "n": 56,
+  "file": "56_accuracy_by_loudness.png",
+  "takeaway": "Accuracy by recording level: quietest quarter 55.0%, loudest quarter 61.0%; quiet clips are harder.",
+  "section": "Errors"
+ },
+ "source_leak_check": {
+  "n": 57,
+  "file": "57_source_leak_check.png",
+  "takeaway": "3 exam clips come from a recording that also supplied training clips: they score 66.7% against 62.0% for the 397 clips from recordings the model never heard. Shared recordings inflate the exam score a little, so the clean number is the second bar.",
+  "section": "Errors"
+ },
+ "mistake_gallery": {
+  "n": 58,
+  "file": "58_mistake_gallery.png",
+  "takeaway": "Ten wrong exam answers (the ones the logistic regression was most sure about), as spectrograms; the true and heard classes are in the titles. 10 shown of 152 mistakes in all.",
+  "section": "Errors"
+ },
+ "calibration": {
+  "n": 59,
+  "file": "59_calibration.png",
+  "takeaway": "Logistic regression says it is on average 73.4% sure and is right 63.7% of the time, so it is overconfident by 9.7 points; the average gap between stated and real accuracy across confidence bins is 10.1 points. I did not recalibrate, because that would need a held-out set and the exam is closed.",
+  "section": "Honesty checks"
+ },
+ "exam_noise": {
+  "n": 60,
+  "file": "60_exam_noise.png",
+  "takeaway": "At 20 dB of noise the final model keeps 60% of its clean accuracy; at 0 dB (noise as loud as the sound) it falls to 2.2%, above the 2.0% of guessing. Only white noise was tried, so the result says nothing about wind, traffic or speech in the background.",
+  "section": "Honesty checks"
+ },
+ "permutation_groups": {
+  "n": 61,
+  "file": "61_permutation_groups.png",
+  "takeaway": "Shuffling mel_bands costs the most (41.2 points, spread 2.6 points over shuffles), mfcc_mean the least (7.4 points); groups whose loss is smaller than their spread (none) are not clearly used.",
+  "section": "Interpretation"
+ },
+ "permutation_features": {
+  "n": 62,
+  "file": "62_permutation_features.png",
+  "takeaway": "Single numbers matter little on their own: the best one, mfcc_delta_0, costs 4.3 points, and 57 of 207 numbers cost more than half a point. Numbers that overlap in what they say cover for each other, so single shuffles understate their joint value.",
+  "section": "Interpretation"
+ },
+ "shap_groups": {
+  "n": 63,
+  "file": "63_shap_groups.png",
+  "takeaway": "SHAP ranks mel_bands first and spectral last. These are summed over a group, so groups with many numbers (mel bands: 128) have a head start.",
+  "section": "Interpretation"
+ },
+ "permutation_vs_shap": {
+  "n": 64,
+  "file": "64_permutation_vs_shap.png",
+  "takeaway": "The two methods agree on the group order with rank correlation -0.37 (6 groups, so anything under about 0.8 is weak evidence). They disagree: a group can push predictions without the final model needing it, or the final model uses it in a way the linear model does not.",
+  "section": "Interpretation"
+ },
+ "shap_by_class": {
+  "n": 65,
+  "file": "65_shap_by_class.png",
+  "takeaway": "What pushes toward single classes (best, worst and a middle class). Each class leans on different numbers; for the best class the top number is mfcc_std_11, for the worst class flux_std.",
+  "section": "Interpretation"
+ },
+ "partial_dependence_brightness": {
+  "n": 66,
+  "file": "66_partial_dependence_brightness.png",
+  "takeaway": "Raising brightness from its low to its high end changes the average score of door wood knock (lowest-pitched class) by -0.002 and of clock alarm (brightest class) by +0.012: the two move in opposite directions as brightness suggests. Other numbers keep their real values, so some combinations are unrealistic; for non-probability models the score is a decision value and only the shape counts.",
+  "section": "Interpretation"
+ }
+}
