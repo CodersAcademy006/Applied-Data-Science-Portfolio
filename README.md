@@ -30,25 +30,31 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | Case study | Task | Pull request | Status |
 |---|---|---|---|
 | [Diamond price prediction](Featured%20Projects/Diamond_Price_Prediction/) | Regression | [#30](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/30) | Ready |
-| Credit card fraud | Rare-event classification | [#33](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/33) | Ready, in review |
-| Hotel booking cancellations | Classification | [#34](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/34) | Ready, in review |
-| Household power consumption | Time series | [#35](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/35) | Ready, in review |
-| Phishing websites | Classification | [#36](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/36) | Ready, in review |
-| Online retail customers | Repeat purchase | [#31](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/31) | Ready, in review |
-| Hospital readmission | Classification | [#32](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/32) | Ready, in review |
-| Forest cover type | Multiclass | [#37](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/37) | Ready, in review |
-| Census income | Classification, fairness | [#38](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/38) | Ready, in review |
-| US flight delays | Classification | [#39](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/39) | Ready, in review |
-| Spotify tracks | Popularity and genre | [#40](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/40) | Ready, in review |
-| NYC taxi trips | Duration and tips | [#41](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/41) | Ready, in review |
-| Amazon reviews | Text classification | [#42](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/42) | Ready, in review |
-| PaySim mobile money | Fraud detection | [#43](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/43) | Ready, in review |
-| Retailrocket | Recommendation | [#44](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/44) | Ready, in review |
-| Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Ready, in review |
-| Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Ready, in review |
-| Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Ready, in review |
-| ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Draft |
-| Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Draft |
+| Credit card fraud | Rare-event classification | [#33](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/33) | Ready, merged |
+| Hotel booking cancellations | Classification | [#34](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/34) | Ready, merged |
+| Household power consumption | Time series | [#35](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/35) | Ready, merged |
+| Phishing websites | Classification | [#36](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/36) | Ready, merged |
+| Online retail customers | Repeat purchase | [#31](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/31) | Ready, merged |
+| Hospital readmission | Classification | [#32](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/32) | Ready, merged |
+| Forest cover type | Multiclass | [#37](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/37) | Ready, merged |
+| Census income | Classification, fairness | [#38](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/38) | Ready, merged |
+| US flight delays | Classification | [#39](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/39) | Ready, merged |
+| Spotify tracks | Popularity and genre | [#40](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/40) | Ready, merged |
+| NYC taxi trips | Duration and tips | [#41](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/41) | Ready, merged |
+| Amazon reviews | Text classification | [#42](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/42) | Ready, merged |
+| PaySim mobile money | Fraud detection | [#43](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/43) | Ready, merged |
+| Retailrocket | Recommendation | [#44](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/44) | Ready, merged |
+| Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Ready, merged |
+| Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Ready, merged |
+| Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Ready, merged |
+| ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Ready, merged |
+| Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Ready, merged |
+| Ethereum price forecasting | Time series, leak audit | [#59](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/59) | Ready, merged |
+| Book recommender | Recommendation, popularity trap | [#60](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/60) | Ready, merged |
+| SMS spam red team vs blue team | Text classification | [#61](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/61) | Ready, merged |
+| Car insurance claim frequency | Count regression, price-war simulation | [#62](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/62) | Ready, merged |
+| Genshin review sentiment | Text classification, drift | [#63](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/63) | Ready, merged |
+| Loan default with refer-to-a-human option | Classification, conformal sets | [#64](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/64) | Ready, merged |
 
 Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
@@ -57,8 +63,8 @@ Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a 
 ### Featured
 | Project | Task | Status |
 |---|---|---|
-| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuild. Only ~2 months of 2018 data |
-| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuild. README accuracy (85%) not yet backed by saved outputs |
+| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuilt as a case study, merged in PR #59 |
+| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuilt as a case study, merged in PR #63 |
 
 ### Domain projects
 | Project | Domain | Status |
