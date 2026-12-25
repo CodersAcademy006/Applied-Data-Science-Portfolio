@@ -1,0 +1,368 @@
+{
+ "hospitals_per_year": {
+  "n": 1,
+  "file": "01_hospitals_per_year.png",
+  "takeaway": "Each year lists about 4,785 hospitals but only 86% of hospital-years have a top score, the rest are mostly small, critical access or children's hospitals.",
+  "section": "0. What we have"
+ },
+ "survey_windows": {
+  "n": 2,
+  "file": "02_survey_windows.png",
+  "takeaway": "Consecutive files overlap in survey window by 2016-2017: 90 days, 2017-2018: 0 days, 2018-2019: 0 days, 2019-2020: 183 days. The 2020 file reuses 50% of the 2019 window.",
+  "section": "0. What we have"
+ },
+ "panel_completeness": {
+  "n": 3,
+  "file": "03_panel_completeness.png",
+  "takeaway": "94% of hospitals (4,633) appear in all five files, so most hospitals can be followed through time.",
+  "section": "0. What we have"
+ },
+ "missing_by_column": {
+  "n": 4,
+  "file": "04_missing_by_column.png",
+  "takeaway": "The target `top` is missing in 14% of rows; the CMS quality comparisons are missing in 20% to 45% of rows.",
+  "section": "0. What we have"
+ },
+ "who_has_target": {
+  "n": 5,
+  "file": "05_who_has_target.png",
+  "takeaway": "Children's hospitals have a top score in 0% of rows (so they drop out of every model here), critical access hospitals in 71% and big acute care hospitals in 94%.",
+  "section": "0. What we have"
+ },
+ "surveys_per_hospital": {
+  "n": 6,
+  "file": "06_surveys_per_hospital.png",
+  "takeaway": "The median hospital-year has 443 completed surveys, the smallest 10% have 72 or fewer and the largest 10% have 1,727 or more.",
+  "section": "0. What we have"
+ },
+ "response_rate": {
+  "n": 7,
+  "file": "07_response_rate.png",
+  "takeaway": "Few surveyed patients answer: the median response rate is 25% in acute care and 31% in critical access hospitals.",
+  "section": "0. What we have"
+ },
+ "states_and_owners": {
+  "n": 8,
+  "file": "08_states_and_owners.png",
+  "takeaway": "The file covers 55 states and territories; TX has the most hospitals (340), and Voluntary non-profit - Private is the most common owner type (42% of hospitals).",
+  "section": "0. What we have"
+ },
+ "sealed_split": {
+  "n": 9,
+  "file": "09_sealed_split.png",
+  "takeaway": "974 of 4,944 hospitals (20%) are sealed for good, and all 4,759 rows of 2020 are sealed too.",
+  "section": "0. What we have"
+ },
+ "target_by_year": {
+  "n": 10,
+  "file": "10_target_by_year.png",
+  "takeaway": "The share of 9 and 10 ratings averages 71.8% in 2016 and 72.5% in 2019 with a spread (standard deviation) of about 8.6 points, so hospitals differ far more than years do.",
+  "section": "0. What we have"
+ },
+ "funnel_plot": {
+  "n": 11,
+  "file": "11_funnel_plot.png",
+  "takeaway": "57% of hospital-years fall outside the range that sampling luck alone would give around the national average (72.4%), so hospitals really differ, and the funnel narrows from +-12 points at 50 surveys to +-1.6 at 3,000.",
+  "section": "1. Noise and size"
+ },
+ "sd_by_size": {
+  "n": 12,
+  "file": "12_sd_by_size.png",
+  "takeaway": "Hospitals with under 150 surveys have an sd of 9.7 points, those over 3,000 only 5.8; luck alone would give 0.7 for the biggest group.",
+  "section": "1. Noise and size"
+ },
+ "by_type": {
+  "n": 13,
+  "file": "13_by_type.png",
+  "takeaway": "Critical access hospitals average 76.8% against 71.1% for acute care, a gap of 5.7 points.",
+  "section": "2. Type, owner and place"
+ },
+ "by_owner": {
+  "n": 14,
+  "file": "14_by_owner.png",
+  "takeaway": "Non-profit hospitals average 72.8%, government 72.6% and for-profit 71.4%; the highest owner type is Physician (84.0%).",
+  "section": "2. Type, owner and place"
+ },
+ "by_state": {
+  "n": 15,
+  "file": "15_by_state.png",
+  "takeaway": "State averages run from NY at 64.1% to NE at 79.4%, a spread of 15.3 points.",
+  "section": "2. Type, owner and place"
+ },
+ "response_and_size": {
+  "n": 16,
+  "file": "16_response_and_size.png",
+  "takeaway": "Rank correlation of top with response rate is +0.45 and with log survey count -0.17: hospitals with more answered surveys score lower.",
+  "section": "3. Response rate and size"
+ },
+ "persistence_scatter": {
+  "n": 17,
+  "file": "17_persistence_scatter.png",
+  "takeaway": "A hospital's top in two files that share no patients correlates 0.84 (n=3,213 hospitals), so about 71% of the variation in one year is repeated in the next.",
+  "section": "4. Persistence"
+ },
+ "year_correlations": {
+  "n": 18,
+  "file": "18_year_correlations.png",
+  "takeaway": "Correlation between years falls from 0.89 for neighbours with shared patients to 0.80 for 2016 and 2019 (windows three years apart).",
+  "section": "4. Persistence"
+ },
+ "yearly_mean": {
+  "n": 19,
+  "file": "19_yearly_mean.png",
+  "takeaway": "The national average top moved from 71.82% to 72.49% between 2016 and 2019, a change of +0.66 points.",
+  "section": "4. Persistence"
+ },
+ "variance_split": {
+  "n": 20,
+  "file": "20_variance_split.png",
+  "takeaway": "Of the spread in one year's score, 84% is stable hospital difference; at least 12% is plain sampling luck and 5% is other change.",
+  "section": "5. Signal versus luck"
+ },
+ "change_vs_luck": {
+  "n": 21,
+  "file": "21_change_vs_luck.png",
+  "takeaway": "A hospital's score changes by an sd of 4.7 points from 2017 to 2018, luck alone would give 4.0, so 27% of the change variance is not binomial luck.",
+  "section": "5. Signal versus luck"
+ },
+ "question_correlations": {
+  "n": 22,
+  "file": "22_question_correlations.png",
+  "takeaway": "'care_transition' tracks top most (0.79) and 'discharge' least (0.55).",
+  "section": "6. The survey questions"
+ },
+ "recommend_vs_top": {
+  "n": 23,
+  "file": "23_recommend_vs_top.png",
+  "takeaway": "The 9-or-10 share and the 'definitely recommend' share are two views of the same answers (rank correlation 0.88), so neither is an independent check of the other.",
+  "section": "6. The survey questions"
+ },
+ "clinical_vs_top": {
+  "n": 24,
+  "file": "24_clinical_vs_top.png",
+  "takeaway": "Patient score by CMS clinical comparison: mortality +1.3, safety +1.9, readmit +4.5, effective +4.8, timely +6.3, imaging -0.1 points (above minus below average).",
+  "section": "7. Clinical quality and the survey"
+ },
+ "star_vs_top": {
+  "n": 25,
+  "file": "25_star_vs_top.png",
+  "takeaway": "The star rating and top have rank correlation 0.80; star 5 hospitals average 86.3% and star 1 hospitals 51.7%, so stars are a restated version of the target and are kept out of every feature list.",
+  "section": "8. Traps in the file"
+ },
+ "validation_schemes": {
+  "n": 26,
+  "file": "26_validation_schemes.png",
+  "takeaway": "The same model scores R squared 0.48 with a random row split and 0.40 when whole hospitals and a later year are held out: a random split inflates the score by 0.07.",
+  "section": "1. Validation schemes"
+ },
+ "fingerprint_test": {
+  "n": 27,
+  "file": "27_fingerprint_test.png",
+  "takeaway": "Two columns, survey count and response rate, reach R squared 0.29 under a random split and 0.27 when hospitals are held out, so memorising hospitals explains little of the random-split gain (difference +0.02).",
+  "section": "1. Validation schemes"
+ },
+ "ladder_new_hospitals": {
+  "n": 28,
+  "file": "28_ladder_new_hospitals.png",
+  "takeaway": "For a hospital never seen, the global average misses by 6.86 points; the best context model (LightGBM, no local average) misses by 5.24 and explains 40% of the spread.",
+  "section": "2. Baselines for new hospitals"
+ },
+ "pred_vs_actual_new": {
+  "n": 29,
+  "file": "29_pred_vs_actual_new.png",
+  "takeaway": "Context alone puts predictions in a narrow band (5.7 point sd) while actual scores spread 8.8 points: R squared 0.40.",
+  "section": "2. Baselines for new hospitals"
+ },
+ "shrinkage_k": {
+  "n": 30,
+  "file": "30_shrinkage_k.png",
+  "takeaway": "The average miss is lowest (3.21 points) at k = 100: the context guess is worth about 100 extra answers, so a hospital with that many surveys is trusted half-and-half.",
+  "section": "3. Known hospitals and shrinkage"
+ },
+ "ladder_known_hospitals": {
+  "n": 31,
+  "file": "31_ladder_known_hospitals.png",
+  "takeaway": "With a hospital's own history the average miss falls from 5.22 (context only) to 3.21 (shrunk history), a cut of 38%.",
+  "section": "3. Known hospitals and shrinkage"
+ },
+ "shrinkage_by_size": {
+  "n": 32,
+  "file": "32_shrinkage_by_size.png",
+  "takeaway": "Shrinking history cuts the miss by 0.36 points in the fewest-answers group and 0.01 in the most-answers group.",
+  "section": "3. Known hospitals and shrinkage"
+ },
+ "ranking_quality": {
+  "n": 33,
+  "file": "33_ranking_quality.png",
+  "takeaway": "Picking the best 10% of hospitals for 2019: shrunk history finds 65% of them, the raw history average 66% and last year alone 67%.",
+  "section": "3. Known hospitals and shrinkage"
+ },
+ "shrinkage_arrows": {
+  "n": 34,
+  "file": "34_shrinkage_arrows.png",
+  "takeaway": "For the 30 hospitals with the thinnest history the shrunk score lands closer to the real 2019 result than the raw average for 57% of them.",
+  "section": "3. Known hospitals and shrinkage"
+ },
+ "tuning_grid": {
+  "n": 35,
+  "file": "35_tuning_grid.png",
+  "takeaway": "All nine settings land between 5.133 and 5.197 points; the best is num_leaves 15 with min_child_samples 20, so tuning matters little (0.064 points).",
+  "section": "4. Tuning, data size and feature groups"
+ },
+ "learning_curve": {
+  "n": 36,
+  "file": "36_learning_curve.png",
+  "takeaway": "With 10% of the training hospitals the model reaches R squared 0.28; with all of them 0.40, so more hospitals of the same kind add +0.023 over the last doubling.",
+  "section": "4. Tuning, data size and feature groups"
+ },
+ "feature_group_ablation": {
+  "n": 37,
+  "file": "37_feature_group_ablation.png",
+  "takeaway": "Removing 'size and response rate' costs the most (0.090 R squared); that group alone reaches 0.258, against 0.404 for all columns together.",
+  "section": "4. Tuning, data size and feature groups"
+ },
+ "rank_lottery": {
+  "n": 38,
+  "file": "38_rank_lottery.png",
+  "takeaway": "73% of the top fifth in 2017 are still in the top fifth in 2018; if hospital levels were frozen, luck alone would keep 74% there.",
+  "section": "5. Rank lottery and star flips"
+ },
+ "stay_rates": {
+  "n": 39,
+  "file": "39_stay_rates.png",
+  "takeaway": "The middle fifth is the least stable: 44% stay put observed against 50% in a luck-only world; the top fifth is the most stable at 73%.",
+  "section": "5. Rank lottery and star flips"
+ },
+ "star_transitions": {
+  "n": 40,
+  "file": "40_star_transitions.png",
+  "takeaway": "Only 71% of hospitals keep the same summary star rating from 2017 to 2018, 100% stay within one star.",
+  "section": "5. Rank lottery and star flips"
+ },
+ "star_flips_by_size": {
+  "n": 41,
+  "file": "41_star_flips_by_size.png",
+  "takeaway": "Star ratings change for 34% of hospitals with the fewest answers and 25% of those with the most, so the thinner the survey, the less a star can be trusted.",
+  "section": "5. Rank lottery and star flips"
+ },
+ "calibration": {
+  "n": 42,
+  "file": "42_calibration.png",
+  "takeaway": "Predicted and actual 2019 scores sit on the diagonal across ten groups; the fitted slope is 1.01 (1.00 is perfect).",
+  "section": "6. Model checks"
+ },
+ "residual_vs_size": {
+  "n": 43,
+  "file": "43_residual_vs_size.png",
+  "takeaway": "The miss shrinks from sd 6.9 (smallest hospitals) to 2.4 (largest) and tracks luck-only noise (5.7 to 1.0), so luck-only noise accounts for about 69% of the miss variance for the smallest hospitals and 18% for the largest.",
+  "section": "6. Model checks"
+ },
+ "residual_by_group": {
+  "n": 44,
+  "file": "44_residual_by_group.png",
+  "takeaway": "The largest group-level bias is +0.73 points for 'Critical Access Hospitals'; the model is close to unbiased for owners and hospital types.",
+  "section": "6. Model checks"
+ },
+ "context_vs_hospital_vs_luck": {
+  "n": 45,
+  "file": "45_context_vs_hospital_vs_luck.png",
+  "takeaway": "For a known hospital, context explains 40% of the spread in its score, its own history adds 35%, 9% is stable but unexplained and about 16% is luck or change.",
+  "section": "7. Putting it together"
+ },
+ "exam_new_hospitals": {
+  "n": 46,
+  "file": "46_exam_new_hospitals.png",
+  "takeaway": "On 805 sealed hospitals the context model misses by 5.34 points (range 5.08 to 5.63) against 6.85 for the global average: skill 22%, R squared 0.40.",
+  "section": "1. Sealed exam: new hospitals"
+ },
+ "exam_new_scatter": {
+  "n": 47,
+  "file": "47_exam_new_scatter.png",
+  "takeaway": "Predictions for never-seen hospitals span 53 to 90% while real scores span 39 to 100%: context sorts hospitals but leaves wide scatter around the line.",
+  "section": "1. Sealed exam: new hospitals"
+ },
+ "exam_known_hospitals": {
+  "n": 48,
+  "file": "48_exam_known_hospitals.png",
+  "takeaway": "For 3,974 known hospitals the average miss is 6.87 (global average), 5.30 (context only), 3.48 (history average) and 3.40 (shrunk history).",
+  "section": "2. Sealed exam: known hospitals"
+ },
+ "exam_shrinkage_by_size": {
+  "n": 49,
+  "file": "49_exam_shrinkage_by_size.png",
+  "takeaway": "On the exam, shrinking saves 0.18 points of miss for the fewest-answers quarter and 0.02 for the most-answers quarter.",
+  "section": "2. Sealed exam: known hospitals"
+ },
+ "exam_overlap_trap": {
+  "n": 50,
+  "file": "50_exam_overlap_trap.png",
+  "takeaway": "Copying the 2019 score misses by 2.29 points and copying 2018 by 3.67: sharing half the patients makes the naive forecast look 38% better; shrunk history from clean years misses by 3.36.",
+  "section": "2. Sealed exam: known hospitals"
+ },
+ "exam_top_decile": {
+  "n": 51,
+  "file": "51_exam_top_decile.png",
+  "takeaway": "Shrunk history finds 63% of the true top 10% of hospitals, the raw history average 67% and context alone 52%; a random pick would find 10%.",
+  "section": "2. Sealed exam: known hospitals"
+ },
+ "exam_calibration": {
+  "n": 52,
+  "file": "52_exam_calibration.png",
+  "takeaway": "In ten groups of known hospitals the predicted and actual 2020 scores line up; the fitted slope is 1.00 (range 0.98 to 1.02, 1.00 is perfect).",
+  "section": "3. Calibration and subgroup errors"
+ },
+ "exam_bias_owner_type": {
+  "n": 53,
+  "file": "53_exam_bias_owner_type.png",
+  "takeaway": "Average error by owner and by hospital type stays within 0.85 points of zero.",
+  "section": "3. Calibration and subgroup errors"
+ },
+ "exam_error_by_size": {
+  "n": 54,
+  "file": "54_exam_error_by_size.png",
+  "takeaway": "The miss is 5.6 points for the smallest fifth and 2.1 for the largest, while the luck-only noise of the 2020 reading alone is 5.6 and 1.1.",
+  "section": "3. Calibration and subgroup errors"
+ },
+ "exam_bias_state": {
+  "n": 55,
+  "file": "55_exam_bias_state.png",
+  "takeaway": "Among the 29 states with 60+ known hospitals the largest state-level bias is 1.10 points (AR).",
+  "section": "3. Calibration and subgroup errors"
+ },
+ "exam_raw_vs_adjusted": {
+  "n": 56,
+  "file": "56_exam_raw_vs_adjusted.png",
+  "takeaway": "Adjusting for type, owner, state and local average keeps 57% of the raw top decile in the adjusted top decile; the rank correlation between the two tables is 0.86.",
+  "section": "4. Raw versus context-adjusted league table"
+ },
+ "exam_top_decile_makeup": {
+  "n": 57,
+  "file": "57_exam_top_decile_makeup.png",
+  "takeaway": "Critical access hospitals are 59% of the raw top decile and 38% of the adjusted one (24% of all sealed hospitals): a large part of 'top hospital' status is the kind of hospital.",
+  "section": "4. Raw versus context-adjusted league table"
+ },
+ "perm_importance": {
+  "n": 58,
+  "file": "58_perm_importance.png",
+  "takeaway": "Shuffling 'resp' raises the miss by 1.33 points, more than any other column; the three most useful are resp, state, mortality.",
+  "section": "5. Interpretation"
+ },
+ "shap_importance": {
+  "n": 59,
+  "file": "59_shap_importance.png",
+  "takeaway": "On 2,000 training rows the biggest average push on a prediction comes from 'resp' (2.30 points), then 'state' (1.91).",
+  "section": "5. Interpretation"
+ },
+ "partial_dependence": {
+  "n": 60,
+  "file": "60_partial_dependence.png",
+  "takeaway": "Moving the response rate from its 2nd to its 98th percentile alone shifts the average prediction by +12.3 points; survey count and the state average are the other two curves.",
+  "section": "5. Interpretation"
+ },
+ "exam_context_vs_hospital_vs_luck": {
+  "n": 61,
+  "file": "61_exam_context_vs_hospital_vs_luck.png",
+  "takeaway": "In 2020, context explains 41% of the spread in a hospital's score, its own history adds 31%, 12% is stable but unexplained and about 16% is luck or change.",
+  "section": "6. The answer"
+ }
+}

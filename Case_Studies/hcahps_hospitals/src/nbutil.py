@@ -1,0 +1,25 @@
+"""Small helpers for the notebooks: output folder, text computed from the data, a results store."""
+import pathlib
+from IPython.display import Markdown, display
+from hc import SMOKE
+
+
+def paths(here):
+    proj = here.parent if here.name == "notebooks" else here
+    return proj, (pathlib.Path("/tmp/hc_smoke") if SMOKE else proj)
+
+
+def say(md):
+    display(Markdown(md))
+
+
+def verdict(guess, ok, why):
+    """Prints a verdict whose words come from a computed check, so the text cannot drift from the data."""
+    say(f"**Guess:** {guess}  \n**Verdict: {'RIGHT' if ok else 'WRONG'}.** {why}")
+
+
+class Results:
+    def __init__(self, rep): self.rep = rep
+    def __getitem__(self, k): return self.rep.res[k]
+    def __setitem__(self, k, v): self.rep.result(k, v)
+    def get(self, k, default=None): return self.rep.res.get(k, default)
