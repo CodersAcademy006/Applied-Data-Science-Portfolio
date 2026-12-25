@@ -1,0 +1,2 @@
+{"id": "srijan1upadhyay/hotel-cancel-full", "title": "hotel cancel full", "code_file": "run_all.py", "language": "python", "kernel_type": "script",
+ "is_private": true, "enable_gpu": false, "enable_internet": true, "dataset_sources": ["jessemostipak/hotel-booking-demand"], "competition_sources": [], "kernel_sources": []}
