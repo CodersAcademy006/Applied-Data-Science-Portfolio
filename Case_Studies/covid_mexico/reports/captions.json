@@ -1,0 +1,332 @@
+{
+ "missing_codes_by_column": {
+  "n": 1,
+  "file": "01_missing_codes_by_column.png",
+  "takeaway": "Codes 97 to 99 fill 100% of the worst column (MIGRANTE). Intubation and ICU are 97 for 76% of rows because they only exist for people kept in hospital; the ten illness columns are missing for 0.4% to 0.5% of rows each.",
+  "section": "0. What we have"
+ },
+ "rows_per_record_day": {
+  "n": 2,
+  "file": "02_rows_per_record_day.png",
+  "takeaway": "Rows were written on 53 days from 12 Apr to 03 Jun 2020. The first day alone holds 27,728 rows (11% of the file), the usual day 4,478.",
+  "section": "0. What we have"
+ },
+ "onset_per_week": {
+  "n": 3,
+  "file": "03_onset_per_week.png",
+  "takeaway": "Symptom starts run from Jan 2020 and peak in the week of 18 May with 41,613 people. The red weeks (from 11 May) are the sealed exam: 101,477 people (39% of the file).",
+  "section": "0. What we have"
+ },
+ "death_to_record_gap": {
+  "n": 4,
+  "file": "04_death_to_record_gap.png",
+  "takeaway": "All 4,542 deaths fall on or before the record day (0 fall after it). The median death was 5 days before the row was written, so a person who dies after their row was written shows as alive for good.",
+  "section": "0. What we have"
+ },
+ "follow_up_days": {
+  "n": 5,
+  "file": "05_follow_up_days.png",
+  "takeaway": "Half the rows were written within 8 days of first symptoms and 79% within 14 days. For a person with a row written on day 5, any death on day 9 is invisible. Notebook 1 measures how much that matters.",
+  "section": "0. What we have"
+ },
+ "age_mix_and_positivity": {
+  "n": 6,
+  "file": "06_age_mix_and_positivity.png",
+  "takeaway": "The median person tested is 41 years old and 16% are 60 or older. Share testing positive runs from 17% to 53% across age bands ((59, 69] is the highest).",
+  "section": "0. What we have"
+ },
+ "rows_by_state": {
+  "n": 7,
+  "file": "07_rows_by_state.png",
+  "takeaway": "Ciudad de Mexico has the most rows (61,725, 23% of the file); the top 12 states hold 74%. State is a testing-capacity question as much as an illness question.",
+  "section": "0. What we have"
+ },
+ "distinct_values_per_column": {
+  "n": 8,
+  "file": "08_distinct_values_per_column.png",
+  "takeaway": "1 column has a single value (DELAY). Columns like id and ID_REGISTRO are row labels with 263,007 distinct values; the study never uses them as inputs.",
+  "section": "0. What we have"
+ },
+ "dev_vs_exam_basics": {
+  "n": 9,
+  "file": "09_dev_vs_exam_basics.png",
+  "takeaway": "Development has 161,530 people and 3,244 deaths seen; the exam has 101,477 people and 1,298. Exam rows were written sooner after onset (median 7 days against 9), so fewer deaths have shown up yet.",
+  "section": "0. What we have"
+ },
+ "positive_share_by_week": {
+  "n": 10,
+  "file": "10_positive_share_by_week.png",
+  "takeaway": "The share positive goes from 11% in the week of 02 Mar to 43% in the week of 04 May (highest: 43%), while the number tested grows 50 times.",
+  "section": "1. The door"
+ },
+ "door_mix_by_week": {
+  "n": 11,
+  "file": "11_door_mix_by_week.png",
+  "takeaway": "Hospital share was 29% for 6 to 19 April and 24% from 4 May. Sentinel share moved between 20% and 46%, median age between 35 and 43.",
+  "section": "1. The door"
+ },
+ "sentinel_vs_other": {
+  "n": 12,
+  "file": "12_sentinel_vs_other.png",
+  "takeaway": "Sentinel clinics keep 40% of their tested people in hospital against 19% elsewhere, and 3.1% of them have a death date against 1.4%. Sentinel makes up 37% of the file.",
+  "section": "1. The door"
+ },
+ "admission_by_age_and_epoch": {
+  "n": 13,
+  "file": "13_admission_by_age_and_epoch.png",
+  "takeaway": "For people 80 and over the hospital share was 73% up to 31 March and 59% in early May. For ages 18 to 29 it went from 12% to 8%.",
+  "section": "1. The door"
+ },
+ "positive_by_age_and_stay": {
+  "n": 14,
+  "file": "14_positive_by_age_and_stay.png",
+  "takeaway": "53% of people kept in hospital test positive against 30% of people sent home. The test result and the stay are linked, so 'risk if positive' also contains 'who was sick enough to be admitted'.",
+  "section": "1. The door"
+ },
+ "death_share_by_follow_up": {
+  "n": 15,
+  "file": "15_death_share_by_follow_up.png",
+  "takeaway": "Among people kept in hospital the naive death share is 3.0% when the row was written within 2 days of onset and 16.4% at 22 or more days (5.5 times). Rows written later simply had more time to show a death.",
+  "section": "2. The clock"
+ },
+ "km_death_curves": {
+  "n": 16,
+  "file": "16_km_death_curves.png",
+  "takeaway": "Counting people who are still in view as 'at risk' (Kaplan-Meier), the chance of death by day 14 is 10.5% for positive people kept in hospital, 6.1% for negative people kept in hospital, 0.68% for positive people sent home and 0.12% for negative people sent home.",
+  "section": "2. The clock"
+ },
+ "death_trend_naive_vs_weighted": {
+  "n": 17,
+  "file": "17_death_trend_naive_vs_weighted.png",
+  "takeaway": "From the weeks of 23 and 30 March to the week of 04 May, the naive death share changes by -41% while the 14-day weighted share changes by -17%. Peak to last week: naive -43% (peak week of 23 Mar), weighted -30% (peak week of 13 Apr). Shaded: 95% range of the weighted line.",
+  "section": "2. The clock"
+ },
+ "weights_and_labelled_share": {
+  "n": 18,
+  "file": "18_weights_and_labelled_share.png",
+  "takeaway": "Only 31% of development people can be labelled for the 14-day outcome. Their weights run from 1.0 to 9.9 (mean 3.9); the weighting behaves like 33,977 fully independent people.",
+  "section": "2. The clock"
+ },
+ "negative_control_by_age": {
+  "n": 19,
+  "file": "19_negative_control_by_age.png",
+  "takeaway": "Overall 14-day death share is 3.6% for positives and 1.3% for negatives. In the 80+ band the negatives' share is 9.5% against 12.6% for positives, so negatives reach 76% of the positives' share there.",
+  "section": "3. Negative control"
+ },
+ "negative_to_positive_ratio": {
+  "n": 20,
+  "file": "20_negative_to_positive_ratio.png",
+  "takeaway": "Negatives die at 0.29 to 0.82 times the positives' rate depending on age band (80 and over: 0.76). A ratio near 1 means a positive result adds little over what the person already carries.",
+  "section": "3. Negative control"
+ },
+ "single_column_auc": {
+  "n": 21,
+  "file": "21_single_column_auc.png",
+  "takeaway": "Age alone scores 0.760, kept in hospital 0.825, pneumonia 0.766; the best illness flag is diabetes at 0.634. Test positive alone: 0.624.",
+  "section": "4. Usual patterns"
+ },
+ "illness_and_sex_risk": {
+  "n": 22,
+  "file": "22_illness_and_sex_risk.png",
+  "takeaway": "Raw risk ratios (not adjusted for age): kidney disease 4.1 (positives) and 6.5 (negatives); diabetes 3.1 and 5.5. Right: men to women ratio at 60-69 is 1.53.",
+  "section": "4. Usual patterns"
+ },
+ "icu_and_death_by_age_in_hospital": {
+  "n": 23,
+  "file": "23_icu_and_death_by_age_in_hospital.png",
+  "takeaway": "Among people kept in hospital, 8.3% aged 50 to 69 were sent to ICU and 6.8% aged 80 and over, while the naive death share rises from 7.8% to 11.4%. Older patients die more and enter ICU less.",
+  "section": "4. Usual patterns"
+ },
+ "states_door_scatter": {
+  "n": 24,
+  "file": "24_states_door_scatter.png",
+  "takeaway": "Across 30 states with 1,000+ rows, hospital share runs from 9% to 50% and positive share from 9% to 61%; correlation between the two is 0.79. Bubble size is people tested.",
+  "section": "5. More door"
+ },
+ "sector_door": {
+  "n": 25,
+  "file": "25_sector_door.png",
+  "takeaway": "The 6 biggest institution types differ a lot: share kept in hospital from 18% to 58%, naive death share from 1.4% to 2.9%. Sector 12 (the biggest, 57% of rows) has 18% in hospital.",
+  "section": "5. More door"
+ },
+ "death_by_delay_to_clinic": {
+  "n": 26,
+  "file": "26_death_by_delay_to_clinic.png",
+  "takeaway": "People who reach a clinic on the day symptoms start have a 14-day death share of 3.5%; those who arrive after 8 or more days have 1.4%. A late arrival can mean a sicker person, or a different kind of clinic.",
+  "section": "5. More door"
+ },
+ "record_lag_by_result": {
+  "n": 27,
+  "file": "27_record_lag_by_result.png",
+  "takeaway": "Positive people have a median of 10 days between onset and record day, negatives 9. Different result groups sit on different clocks, so comparing their naive death shares mixes two effects.",
+  "section": "5. More door"
+ },
+ "simple_rules": {
+  "n": 28,
+  "file": "28_simple_rules.png",
+  "takeaway": "Mean AUC over the three folds: age-60 rule 0.666, points score 0.875. The average-risk rule scores 0.5 by construction. The points score predicts 2.05% against 2.58% observed.",
+  "section": "1. Simple rules"
+ },
+ "models_by_feature_set": {
+  "n": 29,
+  "file": "29_models_by_feature_set.png",
+  "takeaway": "Boosted trees: AUC 0.790 with People, 0.896 with Door, 0.912 with Queue. Logistic: 0.787, 0.887, 0.891. The riskiest 10% hold 63% of all 14-day deaths (Queue, boosted).",
+  "section": "2. Models"
+ },
+ "auc_by_fold": {
+  "n": 30,
+  "file": "30_auc_by_fold.png",
+  "takeaway": "The boosted Queue model's AUC moves by 0.032 across the three folds (0.900 to 0.932). Folds are the length of the future the model has to cope with, so this spread is the honest uncertainty.",
+  "section": "2. Models"
+ },
+ "random_vs_time_split": {
+  "n": 31,
+  "file": "31_random_vs_time_split.png",
+  "takeaway": "Same model, same rows: AUC 0.905 with a random split against 0.896 with the time split (+0.009); Brier skill 0.084 against 0.079 (+0.005).",
+  "section": "3. Experiments"
+ },
+ "clock_trained_models": {
+  "n": 32,
+  "file": "32_clock_trained_models.png",
+  "takeaway": "On held-out people from the same period, a model trained on the naive label predicts on average 93% of the observed 14-day death share; the 14-day-trained model predicts 102%. Mean AUC gap (14-day minus naive): +0.017.",
+  "section": "3. Experiments"
+ },
+ "queue_column_ablation": {
+  "n": 33,
+  "file": "33_queue_column_ablation.png",
+  "takeaway": "Full Queue model 0.912. Dropping the test result changes AUC by +0.0000, sentinel +0.0014, sector and state -0.0128; dropping all four -0.0158. Removing the Door extras too gives -0.122.",
+  "section": "3. Experiments"
+ },
+ "negative_control_transfer": {
+  "n": 34,
+  "file": "34_negative_control_transfer.png",
+  "takeaway": "On test-positive people, a model trained on negatives only scores AUC 0.869, one trained on positives only 0.869, both together 0.872. The negatives-only model keeps 100% of the positives-only model's edge over a coin flip.",
+  "section": "3. Experiments"
+ },
+ "sentinel_policy_switch": {
+  "n": 35,
+  "file": "35_sentinel_policy_switch.png",
+  "takeaway": "A Door model trained on sentinel clinics and tested on other clinics scores 0.909, against 0.909 when trained on the other clinics themselves. Within sentinel: 0.851; other-trained, sentinel-tested: 0.846.",
+  "section": "3. Experiments"
+ },
+ "drift_and_retraining": {
+  "n": 36,
+  "file": "36_drift_and_retraining.png",
+  "takeaway": "A model frozen at 31 March ends at AUC 0.909 and predicts 0.79 times the observed risk in the week of 04 May; the growing refit ends at 0.914 and 1.03; the 3-week refit at 0.912 and 1.16.",
+  "section": "3. Experiments"
+ },
+ "population_shift": {
+  "n": 37,
+  "file": "37_population_shift.png",
+  "takeaway": "The biggest shift between the early and the late crowd is in test positive (index 0.37), then age (0.08). 1 of 7 checked columns are above the 0.1 mark.",
+  "section": "3. Experiments"
+ },
+ "tuning_grid": {
+  "n": 38,
+  "file": "38_tuning_grid.png",
+  "takeaway": "Best setting: 4 leaves, 80 trees (Brier skill 0.100) at the edge of the grid, so a wider grid might do better. The grid spans 0.087, the two folds differ by 0.035.",
+  "section": "3. Experiments"
+ },
+ "error_by_age_fold3": {
+  "n": 39,
+  "file": "39_error_by_age_fold3.png",
+  "takeaway": "In the last fold the predicted risk sits outside the observed 95% range in 3 of 8 age bands. The 80+ band: predicted 7.5%, observed 12.4%.",
+  "section": "3. Experiments"
+ },
+ "error_by_stay_fold3": {
+  "n": 40,
+  "file": "40_error_by_stay_fold3.png",
+  "takeaway": "Kept in hospital: observed 8.1%, predicted 8.4%. Sent home: observed 0.34%, predicted 0.34%.",
+  "section": "3. Experiments"
+ },
+ "hospital_death_or_icu": {
+  "n": 41,
+  "file": "41_hospital_death_or_icu.png",
+  "takeaway": "Among hospitalised people the same model scores AUC 0.682 for death within 14 days and 0.627 for death or ICU. 7.8% of labelled hospital stays include an ICU stay.",
+  "section": "3. Experiments"
+ },
+ "exam_scores": {
+  "n": 42,
+  "file": "42_exam_scores.png",
+  "takeaway": "Exam (symptoms 11-16 May, 4,532 labelled people, 532 14-day deaths): boosted Queue AUC 0.932 (range 0.919 to 0.943), boosted Door 0.920, logistic Door 0.910, points score 0.894, age-60 rule 0.703.",
+  "section": "1. Exam"
+ },
+ "exam_paired_differences": {
+  "n": 43,
+  "file": "43_exam_paired_differences.png",
+  "takeaway": "Paired AUC differences: boosted Queue minus points score +0.037 (+0.026 to +0.048); boosted Queue minus logistic Door +0.022 (+0.016 to +0.029); boosted Door minus logistic Door +0.010 (+0.006 to +0.015); boosted Queue minus boosted Door +0.012 (+0.007 to +0.017); boosted Door minus boosted People +0.105 (+0.082 to +0.125). 5 of 5 ranges stay above zero.",
+  "section": "1. Exam"
+ },
+ "exam_roc": {
+  "n": 44,
+  "file": "44_exam_roc.png",
+  "takeaway": "Flagging the riskiest people until 10% of survivors are flagged catches 78% of the 14-day deaths with the boosted Queue model. Numbers in the legend are AUC.",
+  "section": "1. Exam"
+ },
+ "exam_calibration": {
+  "n": 45,
+  "file": "45_exam_calibration.png",
+  "takeaway": "Overall the boosted Queue model predicts 1.13 times the observed share (observed 1.97%); logistic 0.97, points score 1.08. Recalibration slope for boosted Queue is 1.16 (1 means the spread of predictions is right).",
+  "section": "2. Calibration"
+ },
+ "exam_calibration_tenths": {
+  "n": 46,
+  "file": "46_exam_calibration_tenths.png",
+  "takeaway": "In 3 of 10 risk tenths the predicted risk lies outside the observed 95% range. Top tenth: predicted 22.9%, observed 22.9%; bottom tenth: predicted 0.16%, observed 0.03%.",
+  "section": "2. Calibration"
+ },
+ "three_ways_to_report": {
+  "n": 47,
+  "file": "47_three_ways_to_report.png",
+  "takeaway": "Same boosted Queue model. AUC: 0.920 on a random development split, 0.921 (range 0.916 to 0.925) on all later rows against the naive label, 0.932 (range 0.919 to 0.943) on the one-week cohort against the 14-day label. Level: predicted / observed is 2.30 against the naive label and 1.13 against the 14-day label.",
+  "section": "3. The usual way against the clock"
+ },
+ "exam_subgroups": {
+  "n": 48,
+  "file": "48_exam_subgroups.png",
+  "takeaway": "7 of 20 scored groups have a predicted/observed range that misses 1 (age 40-49, age 60-69, age 80+, men, sent home...). Lowest ranking score inside a group: age 80+ with AUC 0.765.",
+  "section": "4. Subgroups"
+ },
+ "exam_by_test_result": {
+  "n": 49,
+  "file": "49_exam_by_test_result.png",
+  "takeaway": "Boosted Queue scores AUC 0.913 on positives and 0.956 on negatives. A model trained only on negatives and scored on exam positives reaches 0.898, so most of the ranking skill carries over to people with the other test result.",
+  "section": "4. Subgroups"
+ },
+ "exam_capture_curve": {
+  "n": 50,
+  "file": "50_exam_capture_curve.png",
+  "takeaway": "The riskiest 5% hold 53% of 14-day deaths, the riskiest 10% hold 75% and the riskiest 20% hold 92% with the boosted Queue model.",
+  "section": "5. Using the score"
+ },
+ "exam_decision_curve": {
+  "n": 51,
+  "file": "51_exam_decision_curve.png",
+  "takeaway": "Across cut-offs from 0.5% to 30%, the boosted Queue model has higher net benefit than the points score at 98% of the cut-offs. At t = 5% its net benefit is 0.0102 per person against 0.0075.",
+  "section": "5. Using the score"
+ },
+ "exam_death_dates_by_onset_day": {
+  "n": 52,
+  "file": "52_exam_death_dates_by_onset_day.png",
+  "takeaway": "From 11 May to 31 May the share with a death date falls from 1.62% to 0.37% while the model's mean 14-day risk goes from 3.00% to 1.71% (the crowd changes a little as well). Each later day has had less time to collect deaths. Dashed line: end of the scored cohort.",
+  "section": "3. The usual way against the clock"
+ },
+ "exam_follow_up_by_onset_day": {
+  "n": 53,
+  "file": "53_exam_follow_up_by_onset_day.png",
+  "takeaway": "Median follow-up goes from 8 days (symptoms on 11 May) to 3 days (31 May); the dashed line is the 14-day horizon.",
+  "section": "3. The usual way against the clock"
+ },
+ "exam_importance_two_methods": {
+  "n": 54,
+  "file": "54_exam_importance_two_methods.png",
+  "takeaway": "Shuffling ranks kept in hospital, age, days to clinic first; the partial-dependence range ranks kept in hospital, state, age first. Rank correlation between the two methods is 0.89. The test result is worth +0.0014 AUC when shuffled.",
+  "section": "6. Interpretation"
+ },
+ "exam_logistic_odds": {
+  "n": 55,
+  "file": "55_exam_logistic_odds.png",
+  "takeaway": "In the logistic Door model one standard deviation more age multiplies the odds of death by 1.43 (a separate square term bends the curve), being kept in hospital by 2.90 and pneumonia by 1.39.",
+  "section": "6. Interpretation"
+ }
+}
