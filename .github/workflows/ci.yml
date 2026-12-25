@@ -104,14 +104,14 @@ jobs:
         echo "Checking for README files in all project directories..."
         required_readmes=(
           "README.md"
-          "Domain_Projects/README.md"
-          "Domain_Projects/Healthcare/README.md"
-          "Domain_Projects/Finance/README.md"
-          "Domain_Projects/Retail_Ecommerce/README.md"
-          "Domain_Projects/Education/README.md"
-          "Domain_Projects/Energy_Sustainability/README.md"
-          "Domain_Projects/Technology_Consumer/README.md"
-          "Core_ML_Projects/README.md"
+          "projects/domain/README.md"
+          "projects/domain/healthcare/README.md"
+          "projects/domain/finance/README.md"
+          "projects/domain/retail_ecommerce/README.md"
+          "projects/domain/education/README.md"
+          "projects/domain/energy_sustainability/README.md"
+          "projects/domain/technology_consumer/README.md"
+          "projects/core_ml/README.md"
         )
         
         missing=0

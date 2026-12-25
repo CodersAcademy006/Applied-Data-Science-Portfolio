@@ -13,23 +13,24 @@ Legend: **Ready** = runs top to bottom with saved outputs. **Draft** = runs but 
 ## Layout
 
 ```
-Featured Projects/      Diamond Price Prediction (rebuilt) and 2 projects queued for rebuild
-Case_Studies/           Full case studies, one folder each (arrive with the case-study pull requests below)
+case_studies/           Full case studies, one folder each (snake_case names)
+projects/
+  core_ml/              EDA, regression, NLP, recommender, general analysis
+  domain/               Healthcare, finance, retail, energy, education, consumer tech
+  learning/             Small exercises and raw datasets
+  archive/              Old experiments and tutorials (not maintained)
 reportkit/              Shared helper: saves each figure with its caption and builds the HTML and PDF report
-Domain_Projects/        Healthcare, Finance, Retail, Energy, Education, Consumer tech
-Core_ML_Projects/       EDA, Regression, NLP, Recommender, general analysis
-Learning_Projects/      Small exercises and raw datasets
-Archived/               Old experiments and tutorials (not maintained)
 tests/                  Smoke tests for the shared helper
+docs/                   Plan and project notes
 ```
 
 ## Case studies
 
-Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/` (figures, captions, results, HTML, PDF), a README and plain-words NOTES. Each one is a pull request that is reviewed before it is merged. Draft means the final rerun on the full data is still in progress.
+Every study lives in `case_studies/<name>/` with `notebooks/`, `src/`, `reports/` (figures, captions, results, HTML, PDF), a README and plain-words NOTES. Each one is a pull request that is reviewed before it is merged. Draft means the final rerun on the full data is still in progress.
 
 | Case study | Task | Pull request | Status |
 |---|---|---|---|
-| [Diamond price prediction](Featured%20Projects/Diamond_Price_Prediction/) | Regression | [#30](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/30) | Ready |
+| [Diamond price prediction](case_studies/diamond/) | Regression | [#30](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/30) | Ready |
 | Credit card fraud | Rare-event classification | [#33](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/33) | Ready, merged |
 | Hotel booking cancellations | Classification | [#34](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/34) | Ready, merged |
 | Household power consumption | Time series | [#35](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/35) | Ready, merged |
@@ -71,35 +72,29 @@ Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a 
 
 ## Projects
 
-### Featured
-| Project | Task | Status |
-|---|---|---|
-| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuilt as a case study, merged in PR #59 |
-| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuilt as a case study, merged in PR #63 |
-
 ### Domain projects
 | Project | Domain | Status |
 |---|---|---|
-| [MIMIC-IV ICU mortality](Domain_Projects/Healthcare/mimic-iv-clinical-analysis/) | Healthcare | Modular `src/` and tests exist; compiled notebook is Broken |
-| [Home Credit default risk](Domain_Projects/Finance/home-credit-risk/) | Finance | Draft |
-| [Bitcoin AML graph](Domain_Projects/Finance/Finance_Advanced_Projects/02_Financial_Crime_Graph/) | Finance | Draft |
-| [Real estate pricing](Domain_Projects/Finance/Finance_Advanced_Projects/04_Real_Estate_Pricing/) | Finance | Draft |
-| [Optiver volatility](Domain_Projects/Finance/Finance_Advanced_Projects/optiver-realized-volatility-prediction/) | Finance | Draft |
-| [Financial sentiment (FinBERT)](Domain_Projects/Finance/Finance_Advanced_Projects/archive%20(3)/) | Finance | Draft |
-| [Olist e-commerce](Domain_Projects/Retail_Ecommerce/Ecommerce/) | Retail | Draft, most charts of any project |
-| [Solar panel efficiency](Domain_Projects/Energy_Sustainability/Solar%20Panel%20Efficiency/) | Energy | Broken (1 error cell) |
-| [Study abroad](Domain_Projects/Education/Study%20Abroad/) | Education | Draft |
-| [Laptop data India](Domain_Projects/Technology_Consumer/Laptop%20Data/) | Consumer tech | Ready |
-| [Olympics and economics](Domain_Projects/Technology_Consumer/Olympics%20Medal/) | Consumer tech | Ready |
+| [MIMIC-IV ICU mortality](projects/domain/healthcare/mimic-iv-clinical-analysis/) | Healthcare | Modular `src/` and tests exist; compiled notebook is Broken |
+| [Home Credit default risk](projects/domain/finance/home-credit-risk/) | Finance | Draft |
+| [Bitcoin AML graph](projects/domain/finance/Finance_Advanced_Projects/02_Financial_Crime_Graph/) | Finance | Draft |
+| [Real estate pricing](projects/domain/finance/Finance_Advanced_Projects/04_Real_Estate_Pricing/) | Finance | Draft |
+| [Optiver volatility](projects/domain/finance/Finance_Advanced_Projects/optiver-realized-volatility-prediction/) | Finance | Draft |
+| [Financial sentiment (FinBERT)](projects/domain/finance/Finance_Advanced_Projects/archive%20(3)/) | Finance | Draft |
+| [Olist e-commerce](projects/domain/retail_ecommerce/Ecommerce/) | Retail | Draft, most charts of any project |
+| [Solar panel efficiency](projects/domain/energy_sustainability/Solar%20Panel%20Efficiency/) | Energy | Broken (1 error cell) |
+| [Study abroad](projects/domain/education/Study%20Abroad/) | Education | Draft |
+| [Laptop data India](projects/domain/technology_consumer/Laptop%20Data/) | Consumer tech | Ready |
+| [Olympics and economics](projects/domain/technology_consumer/Olympics%20Medal/) | Consumer tech | Ready |
 
 ### Core ML
 | Area | Notebooks | Status |
 |---|---|---|
-| [EDA](Core_ML_Projects/EDA/) | DebtPenny, car data, main | Ready |
-| [Regression](Core_ML_Projects/Regression/) | Diabetes, Loan approval, Finance | Finance is Broken (18 error cells) |
-| [NLP](Core_ML_Projects/NLP_Projects/) | Language ID, resume screening, SMS spam, summarization, election and WhatsApp sentiment | Resume screening and SMS spam are Broken (1 error cell each) |
-| [Recommender](Core_ML_Projects/Recommender_Systems/) | Book recommendation | Draft |
-| [Analysis](Core_ML_Projects/Analysis_Projects/) | COVID vaccines, Google search, billionaires | Draft |
+| [EDA](projects/core_ml/eda/) | DebtPenny, car data, main | Ready |
+| [Regression](projects/core_ml/regression/) | Diabetes, Loan approval, Finance | Finance is Broken (18 error cells) |
+| [NLP](projects/core_ml/nlp/) | Language ID, resume screening, SMS spam, summarization, election and WhatsApp sentiment | Resume screening and SMS spam are Broken (1 error cell each) |
+| [Recommender](projects/core_ml/recommender_systems/) | Book recommendation | Draft |
+| [Analysis](projects/core_ml/analysis/) | COVID vaccines, Google search, billionaires | Draft |
 
 ## Run
 
