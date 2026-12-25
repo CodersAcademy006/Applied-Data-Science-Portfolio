@@ -1,0 +1,38 @@
+{
+ "hp": {
+  "max_depth": 5,
+  "max_iter": 150
+ },
+ "tau_stranger": 0.5,
+ "tau_lag": 80.0,
+ "features_lag": [
+  "lag1",
+  "lag2",
+  "m3",
+  "m7",
+  "n7",
+  "sw",
+  "dow",
+  "wkend",
+  "moving1"
+ ],
+ "features_stranger": [
+  "dow",
+  "wkend"
+ ],
+ "ks": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  7,
+  10,
+  14,
+  21
+ ],
+ "dev_resid_q90_lag14": 0.7831970241465918,
+ "dev_resid_q90_lag0": 0.7727370878566275,
+ "dev_resid_q90_stranger0": 0.9883486546446791,
+ "dev_resid_q90_stranger14": 0.7369452373393912
+}
