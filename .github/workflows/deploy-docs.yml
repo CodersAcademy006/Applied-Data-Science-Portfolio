@@ -38,15 +38,16 @@ jobs:
     
     - name: Collect pages into docs folder
       run: |
-        mkdir docs
-        rsync -a --include='*/' --include='*.md' --exclude='*' README.md Domain_Projects Core_ML_Projects "Featured Projects" Case_Studies docs/ 2>/dev/null || true
-        cp README.md docs/README.md
-        find docs -type d -empty -delete
+        mkdir docs_build
+        rsync -a --include='*/' --include='*.md' --exclude='*' README.md projects case_studies docs_build/ 2>/dev/null || true
+        cp README.md docs_build/README.md
+        find docs_build -type d -empty -delete
 
     - name: Create MkDocs Configuration
       run: |
         cat > mkdocs.yml << 'EOF'
         site_name: Applied Data Science Portfolio
+        docs_dir: docs_build
         site_description: Institutional-Grade Data Science & ML Portfolio by Srijan Upadhyay
         site_author: Srijan Upadhyay
         repo_url: https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio
@@ -89,16 +90,15 @@ jobs:
         nav:
           - Home: README.md
           - Domain Projects:
-            - Overview: Domain_Projects/README.md
-            - Healthcare: Domain_Projects/Healthcare/README.md
-            - Finance: Domain_Projects/Finance/README.md
-            - Retail & E-Commerce: Domain_Projects/Retail_Ecommerce/README.md
-            - Education: Domain_Projects/Education/README.md
-            - Energy & Sustainability: Domain_Projects/Energy_Sustainability/README.md
-            - Technology & Consumer: Domain_Projects/Technology_Consumer/README.md
+            - Overview: projects/domain/README.md
+            - Healthcare: projects/domain/healthcare/README.md
+            - Finance: projects/domain/finance/README.md
+            - Retail & E-Commerce: projects/domain/retail_ecommerce/README.md
+            - Education: projects/domain/education/README.md
+            - Energy & Sustainability: projects/domain/energy_sustainability/README.md
+            - Technology & Consumer: projects/domain/technology_consumer/README.md
           - Core ML Projects:
-            - Overview: Core_ML_Projects/README.md
-          - Featured Projects: Featured Projects/README.md
+            - Overview: projects/core_ml/README.md
         EOF
     
     - name: Build Documentation
