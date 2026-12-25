@@ -1,0 +1,440 @@
+{
+ "timeline": {
+  "n": 1,
+  "file": "01_timeline.png",
+  "takeaway": "The prediction moment is 120 minutes before scheduled departure. Left of the dashed line: the schedule, earlier legs of the same plane that had already landed, and delays already seen at the airport. Right of it: pushback, taxi, take-off, landing and the delay causes. None of those may reach a model.",
+  "section": "0. The moment of prediction"
+ },
+ "hhmm_check": {
+  "n": 2,
+  "file": "02_hhmm_check.png",
+  "takeaway": "The largest minute value is 59, so the digits are clock time (hours then minutes). 28% of scheduled departures sit exactly on :00, :15, :30 or :45, because schedules are written on round numbers. Only 0.4% of flights are scheduled between midnight and 4:59.",
+  "section": "1. First look"
+ },
+ "empty_cells": {
+  "n": 3,
+  "file": "03_empty_cells.png",
+  "takeaway": "Delay and time columns are empty for about 1.8% of rows (cancellations) plus diversions. The delay-cause columns are empty for 80% of landed flights because they are only filled for flights 15+ minutes late (filled for 100% of late flights and 0.0% of the rest). 0.22% of rows have no tail number, so those flights cannot be chained.",
+  "section": "1. First look"
+ },
+ "junk_codes": {
+  "n": 4,
+  "file": "04_junk_codes.png",
+  "takeaway": "Numbers in place of letter codes first appear in month 10. Of 303 different numbers, 302 (100%) were matched to an airport letter code by letting the same scheduled flights from earlier months vote (at least 90% agreement and 5 votes). After repair, 0.00% of rows still have a numeric origin.",
+  "section": "2. Airport code repair"
+ },
+ "weights_month_totals": {
+  "n": 5,
+  "file": "05_weights_month_totals.png",
+  "takeaway": "The weighted sample matches the true monthly flight counts to within 1.3% in every month (average miss 0.48%). The raw sample alone is 79% smaller than the real file, so the weights are what put the totals back.",
+  "section": "3. The sample and its weights"
+ },
+ "weights_airport_totals": {
+  "n": 6,
+  "file": "06_weights_airport_totals.png",
+  "takeaway": "For the three hubs the weighted count is exact by construction (average miss 0.00%). For the other top-40 airports the average miss is 1.1% and the smallest of them hold only 2,016 sample rows. That sampling noise is why airport-level results for small airports are shown with caution later.",
+  "section": "3. The sample and its weights"
+ },
+ "weights_delay_rate": {
+  "n": 7,
+  "file": "07_weights_delay_rate.png",
+  "takeaway": "Average miss against the true monthly late rate: 0.15 points with weights, 1.06 points without (weights bring the sample closer to the truth). Hub departures run at 19.9% and all other departures at 18.6% in these months, which is why unweighted counts lean toward hub behaviour.",
+  "section": "3. The sample and its weights"
+ },
+ "splits": {
+  "n": 8,
+  "file": "08_splits.png",
+  "takeaway": "Train (Jan-Sep) holds 75% of all flights, tune (Oct) 8%, exam (Nov-Dec) 16%. Whole months go to one side, so the exam asks the question the airline really faces: how well does last year's behaviour predict the coming weeks? Thanksgiving and the December holidays sit in the exam.",
+  "section": "3. The sample and its weights"
+ },
+ "leak_auc": {
+  "n": 9,
+  "file": "09_leak_auc.png",
+  "takeaway": "The strongest single leak is DEPARTURE_DELAY with AUC 0.92; 1 of 13 late columns exceed 0.90 alone. For comparison a coin flip is 0.50. A model allowed to read any of these would look excellent in a test and be useless at T-2h, because none of them exist yet.",
+  "section": "4. Leaks"
+ },
+ "cause_fill": {
+  "n": 10,
+  "file": "10_cause_fill.png",
+  "takeaway": "Cause columns are filled for 100% of flights 15-29 minutes late on average and 0.0% of flights 0-14 minutes late. Being filled is itself the signal of lateness, which is why no cause column ever enters a model.",
+  "section": "4. Leaks"
+ },
+ "audit_log": {
+  "n": 11,
+  "file": "11_audit_log.png",
+  "takeaway": "1.94% of training rows are cancelled and 0.25% diverted, which leaves 97.8% of rows as landed flights. Arrival delays above 600 minutes affect 0.02% of rows and were kept: they are real long delays and the model must face them. 0.24% have no tail number.",
+  "section": "1. Audit"
+ },
+ "target_shape": {
+  "n": 12,
+  "file": "12_target_shape.png",
+  "takeaway": "The median flight lands -4 minutes relative to schedule (negative means early); 19.5% land 15+ minutes late. The worst 5% of flights hold 53% of all late minutes. The 10th, 50th and 90th percentiles are -19, -4 and 40 minutes, a spread wide enough that a single number for 'minutes late' would hide most of the story, which is why I predict a range.",
+  "section": "2. Shape of the target"
+ },
+ "hour_curve": {
+  "n": 13,
+  "file": "13_hour_curve.png",
+  "takeaway": "The late rate goes from 11% in the early morning to a peak of 28% at 19:00. Rank correlation of hour and rate between 06:00 and 21:59 is 0.96. At 20:00 the rate is 2.5 times the 07:00 rate.",
+  "section": "3. Time of day"
+ },
+ "dow_hour_heat": {
+  "n": 14,
+  "file": "14_dow_hour_heat.png",
+  "takeaway": "Worst cell: Thu at 20:00 with 32% late. Best cell: Thu at 5:00 with 6%. Best-to-worst gap across hours (averaged over days) is 21 points, across days 4 points, so the hour of day moves the rate more.",
+  "section": "3. Time of day"
+ },
+ "hour_quantiles": {
+  "n": 15,
+  "file": "15_hour_quantiles.png",
+  "takeaway": "The median stays near -8 to -2 minutes all day, but the 90th percentile grows from 19 minutes in the early morning to 59 in the evening. The 10th-to-90th spread changes by +36 minutes between early morning and evening while the median changes by +5; a range carries that information and a single number cannot.",
+  "section": "3. Time of day"
+ },
+ "chain_known": {
+  "n": 16,
+  "file": "16_chain_known.png",
+  "takeaway": "A previous leg exists for 89% of flights (the rest are the first flight of a plane's day or have a broken chain). By T-2h that leg had landed for only 15% of all flights and had at least left for 74%. At the longest slack the earlier leg had landed for 99% of flights, at the shortest slack for 0%.",
+  "section": "4. Aircraft cascades"
+ },
+ "cascade_prev_arr": {
+  "n": 17,
+  "file": "17_cascade_prev_arr.png",
+  "takeaway": "When the previous leg had landed 15+ minutes late, this flight is late 13% of the time, against 10% after an on-time previous leg (ratio 1.31). The curve goes from 10% after an early arrival to 16% after 120+ minutes (rising at every step). Based on 132,623 sample rows where the previous leg was known.",
+  "section": "4. Aircraft cascades"
+ },
+ "cascade_prev_dep": {
+  "n": 18,
+  "file": "18_cascade_prev_dep.png",
+  "takeaway": "A previous leg that left 60 to 120 minutes late while still airborne at T-2h is followed by a late arrival 75% of the time, against 11% when it left on time. This is the signal available earliest: it only needs the previous leg to have taken off.",
+  "section": "4. Aircraft cascades"
+ },
+ "slack_protects": {
+  "n": 19,
+  "file": "19_slack_protects.png",
+  "takeaway": "After a previous leg 30+ minutes late, flights with under 60 minutes of slack are late 79% of the time, flights with 60 to 120 minutes 50%, and flights with more than 120 minutes 16%. Sample rows per bar: 11446, 12424, 30143.",
+  "section": "4. Aircraft cascades"
+ },
+ "chain_position": {
+  "n": 20,
+  "file": "20_chain_position.png",
+  "takeaway": "The late rate is 13% for a plane's first flight of the day and 28% from the fifth leg on. The position is known from the schedule weeks ahead, so it is available at T-2h at no cost.",
+  "section": "4. Aircraft cascades"
+ },
+ "airline_rates": {
+  "n": 21,
+  "file": "21_airline_rates.png",
+  "takeaway": "Among airlines with over 2% of flights the late rate runs from 13% (Alaska Airlines Inc.) to 24% (American Eagle Airlines Inc.), a gap of 10.9 points. Bars show 95% ranges.",
+  "section": "5. Airports and airlines"
+ },
+ "airline_hour_rule": {
+  "n": 22,
+  "file": "22_airline_hour_rule.png",
+  "takeaway": "This grid is the baseline rule: predict each cell's average. Its cells run from 3% to 50% late. White gaps are airline-hour pairs with too few flights. Any model has to beat this lookup table before it is worth building.",
+  "section": "5. Airports and airlines"
+ },
+ "airport_rates": {
+  "n": 23,
+  "file": "23_airport_rates.png",
+  "takeaway": "Among the 30 busiest airports the late rate runs from 12% (SLC) to 26% (LGA). The three hubs together run 20.8% against 19.2% for all other departures.",
+  "section": "5. Airports and airlines"
+ },
+ "airport_map": {
+  "n": 24,
+  "file": "24_airport_map.png",
+  "takeaway": "Mapped busy airports east of 90 degrees west average 19% late and those west of it 18%. Airports with missing coordinates in the airports file are left out (3 of 322).",
+  "section": "5. Airports and airlines"
+ },
+ "volume_concentration": {
+  "n": 25,
+  "file": "25_volume_concentration.png",
+  "takeaway": "Across 225 busy airports, rank correlation of yearly volume and late rate is 0.24. For airlines' dominance of an airport (share held by its biggest carrier) the rank correlation with late rate is -0.11. Correlation of this kind cannot show a cause.",
+  "section": "5. Airports and airlines"
+ },
+ "airline_hub_dumbbell": {
+  "n": 26,
+  "file": "26_airline_hub_dumbbell.png",
+  "takeaway": "For the same airline, a departure from one of the three hubs is late +2.7 points more than a departure elsewhere on average (range -2.5 to +9.6 across the 13 airlines with enough flights in both groups). Comparing within an airline removes the difference between airlines.",
+  "section": "5. Airports and airlines"
+ },
+ "route_heat": {
+  "n": 27,
+  "file": "27_route_heat.png",
+  "takeaway": "On the 208 routes with enough flights between the 15 busiest airports the late rate runs from 10% (PHX-MCO) to 35% (IAH-ORD). Blank cells have fewer than 25 sample rows. The spread of the origin (row) averages is 3.0 points against 2.4 for the destination (column) averages, so origin varies more.",
+  "section": "5. Airports and airlines"
+ },
+ "month_profile": {
+  "n": 28,
+  "file": "28_month_profile.png",
+  "takeaway": "Late rate by month runs from 13% (month 9) to 24% (month 6). Cancellations peak in month 2 at 4.6% of flights and fall to 0.39% in month 9.",
+  "section": "6. Season and calendar"
+ },
+ "calendar_heat": {
+  "n": 29,
+  "file": "29_calendar_heat.png",
+  "takeaway": "Day by day the late rate runs from 6% to 49%; the worst day is 04 Jan (49%). Neighbouring days look alike, so a random split of flights would put the same bad day on both sides of the train-test line.",
+  "section": "6. Season and calendar"
+ },
+ "weekday_holiday": {
+  "n": 30,
+  "file": "30_weekday_holiday.png",
+  "takeaway": "Lowest weekday: Sat (16.6%), highest: Thu (21.2%). On a holiday itself the rate is 14.7% against 20.9% a week away.",
+  "section": "6. Season and calendar"
+ },
+ "cancel_daily": {
+  "n": 31,
+  "file": "31_cancel_daily.png",
+  "takeaway": "The five worst days hold 17% of all cancellations in January to September (05 Mar, 27 Jan, 02 Feb, 01 Feb, 26 Jan), while there are 273 days. Cancellations arrive in a handful of storm events.",
+  "section": "7. Cancellations"
+ },
+ "cancel_reasons": {
+  "n": 32,
+  "file": "32_cancel_reasons.png",
+  "takeaway": "In January and February weather is 68% of cancellations on average. In June to September the most common reason is 'airline' (47% on average).",
+  "section": "7. Cancellations"
+ },
+ "cancel_airports_signal": {
+  "n": 33,
+  "file": "33_cancel_airports_signal.png",
+  "takeaway": "In January and February the worst airport is LGA with 12.3% of departures cancelled. Where 15% or more of the airport's earlier flights that day were already cancelled, this flight is cancelled 22% of the time, against 0.71% when none were.",
+  "section": "7. Cancellations"
+ },
+ "air_recovery": {
+  "n": 34,
+  "file": "34_air_recovery.png",
+  "takeaway": "Flights under 300 miles land -2.2 minutes relative to their departure delay and flights over 1,500 miles -8.0 minutes.",
+  "section": "8. Distance and causes"
+ },
+ "causes": {
+  "n": 35,
+  "file": "35_causes.png",
+  "takeaway": "Reported causes (read only to describe the past, they are leaks for modelling): late aircraft is the largest single cause with 40% of late minutes. Late aircraft takes 40% overall and 9% in the early morning against 50% in the evening.",
+  "section": "8. Distance and causes"
+ },
+ "feature_auc": {
+  "n": 36,
+  "file": "36_feature_auc.png",
+  "takeaway": "The strongest single feature is prev_dep_delay (AUC 0.64, known for 74% of flights). The best airport-state feature is airline_delay_2h (0.64); the best aircraft-chain feature is prev_dep_delay (0.64). Schedule columns alone reach at most 0.61.",
+  "section": "9. Feature screening"
+ },
+ "feature_mi_corr": {
+  "n": 37,
+  "file": "37_feature_mi_corr.png",
+  "takeaway": "By mutual information the top features are origin_delay_2h, airline_delay_2h, origin_late_share_2h. The most tightly linked pair is distance and sched_time (rank correlation +0.99).",
+  "section": "9. Feature screening"
+ },
+ "rule_baselines": {
+  "n": 38,
+  "file": "38_rule_baselines.png",
+  "takeaway": "The best simple rule is 'R6 airline-hour + late previous leg' with AUC 0.626 on October (CV mean 0.637). The overall-rate rule sits at 0.50 as expected. Hour alone gives 0.589, airline alone 0.551, airport alone 0.535. This is the number a model has to beat.",
+  "section": "10. Baselines"
+ },
+ "random_vs_time": {
+  "n": 39,
+  "file": "39_random_vs_time.png",
+  "takeaway": "The same model scores AUC 0.765 on random held-out flights and 0.735 on October, a gap of +0.029. The random split is the more generous test, and October is the question an airline actually asks.",
+  "section": "11. Validation"
+ },
+ "ladder": {
+  "n": 40,
+  "file": "40_ladder.png",
+  "takeaway": "Schedule alone gives AUC 0.634. Adding the airport state changes it by +0.032, adding the aircraft chain by +0.098, and all three groups by +0.111. The best simple rule scores 0.637 on the same folds. Dots are the three folds; bars show the average with its spread.",
+  "section": "12. Feature groups"
+ },
+ "drop_one": {
+  "n": 41,
+  "file": "41_drop_one.png",
+  "takeaway": "Removing a group costs the full model: without schedule +0.0124, without airport state +0.0131, without aircraft chain +0.0795 AUC. The group the model misses most is 'without aircraft chain'. Compare with the gains in the ladder above (airport state +0.0320, aircraft chain +0.0984): where the drop-one cost is smaller than the ladder gain, another group carries part of the same information.",
+  "section": "12. Feature groups"
+ },
+ "cheat_run": {
+  "n": 42,
+  "file": "42_cheat_run.png",
+  "takeaway": "Adding the departure delay, a column that only exists after pushback, lifts October AUC from 0.735 to 0.926. That jump is what a leak looks like in a report; nothing built on it would work at T-2h. All later results use only the honest feature set.",
+  "section": "12. Feature groups"
+ },
+ "model_compare": {
+  "n": 43,
+  "file": "43_model_compare.png",
+  "takeaway": "On October: best simple rule AUC 0.626, logistic regression 0.698, gradient boosting 0.735. Brier score (the average squared error of the predicted chance; lower is better) is 0.118, 0.103 and 0.095. Boosting beats the best rule by +0.109 AUC.",
+  "section": "13. Models"
+ },
+ "trees_curve": {
+  "n": 44,
+  "file": "44_trees_curve.png",
+  "takeaway": "Log loss on October is lowest at 156 trees (0.3280), against 0.3310 after all 400 trees. AUC at the best point is 0.7356 and at the end 0.7301. I use 156 trees from here on.",
+  "section": "14. Tuning"
+ },
+ "tuning_grid": {
+  "n": 45,
+  "file": "45_tuning_grid.png",
+  "takeaway": "Best setting: 63 leaves, at least 40 flights per leaf, AUC 0.7368. The worst setting scores 0.7327, so tuning moves AUC by 0.0041 in total. A gap this small means the model is not very sensitive to these settings.",
+  "section": "14. Tuning"
+ },
+ "learning_curve": {
+  "n": 46,
+  "file": "46_learning_curve.png",
+  "takeaway": "With 3,000 training rows the October AUC is 0.6730; with 400,000 rows it is 0.7459. The last step (60,000 to 400,000 rows) changes AUC by +0.0131, which says more rows would still help a little.",
+  "section": "14. Tuning"
+ },
+ "weights_fit": {
+  "n": 47,
+  "file": "47_weights_fit.png",
+  "takeaway": "Scored over all US flights the weighted fit gives AUC 0.7058 and the unweighted fit 0.7368. On hub departures: 0.7459 against 0.7550. On other departures: 0.7045 against 0.7329. I use the unweighted fit from here on.",
+  "section": "15. Sample weights"
+ },
+ "chain_slices": {
+  "n": 48,
+  "file": "48_chain_slices.png",
+  "takeaway": "The model's edge over the rule is largest when 'no previous leg known' (+0.100 AUC) and smallest when 'previous leg landed' (-0.014). The cascade only helps where the previous leg's state is visible by T-2h.",
+  "section": "16. Where the model helps"
+ },
+ "quantile_scores": {
+  "n": 49,
+  "file": "49_quantile_scores.png",
+  "takeaway": "On 1-15 October the boosting percentiles have lower pinball loss than the rule table in 3 of 3 cases (median: 6.83 against 7.52). The 10th-90th range covers 73.8% of flights for boosting (average width 36 minutes) and 81.0% for the rule table (58 minutes); the target is 80%.",
+  "section": "17. Minutes late"
+ },
+ "conformal": {
+  "n": 50,
+  "file": "50_conformal.png",
+  "takeaway": "The calibration set says the ranges need to move by +2.1 minutes on each side to reach 80% coverage (widen). On the other half of October, coverage goes from 73.8% to 80.0% and the average width from 36 to 40 minutes. The model is fit on January-September only; the offset uses 16-31 October, which the evaluation half never sees.",
+  "section": "17. Minutes late"
+ },
+ "coverage_by_hour": {
+  "n": 51,
+  "file": "51_coverage_by_hour.png",
+  "takeaway": "After calibration, coverage by hour of day runs from 77% to 84% (target 80%). Ranges average 29 minutes wide at their narrowest hour and 47 at their widest.",
+  "section": "17. Minutes late"
+ },
+ "fan_chart": {
+  "n": 52,
+  "file": "52_fan_chart.png",
+  "takeaway": "In this random draw of 70 flights, 58 (83%) landed inside their predicted range. Rank correlation of predicted median and range width in this draw is +0.43.",
+  "section": "17. Minutes late"
+ },
+ "cancel_scores": {
+  "n": 53,
+  "file": "53_cancel_scores.png",
+  "takeaway": "Event rate in the held-out months: 1.97%. The best method by PR-AUC is 'boosting (all features)' (0.494); watching its riskiest 1% of flights catches 38% of cancellations, and the riskiest 5% catches 66%. A random pick of 1% would catch about 1%. Model without airport state: PR-AUC 0.432.",
+  "section": "18. Cancellations"
+ },
+ "cancel_pr_deciles": {
+  "n": 54,
+  "file": "54_cancel_pr_deciles.png",
+  "takeaway": "In the riskiest tenth of flights 16.39% were cancelled, against 0.022% in the safest tenth. The riskiest decile holds 82% of the sum of decile rates, so the ranking concentrates cancellations strongly.",
+  "section": "18. Cancellations"
+ },
+ "cancel_importance": {
+  "n": 55,
+  "file": "55_cancel_importance.png",
+  "takeaway": "The seven airport-state features take 35% of the gain; schedule features 27%; chain features 38%. The single largest is slack (21%).",
+  "section": "18. Cancellations"
+ },
+ "exam_auc": {
+  "n": 56,
+  "file": "56_exam_auc.png",
+  "takeaway": "Exam AUC is 0.758 (95% range 0.747 to 0.771) for the model and 0.622 (0.613 to 0.631) for 'R6 airline-hour + late previous leg'. The gain is +0.137 with a 95% range of +0.125 to +0.148; the model came out ahead in 100% of the 200 redraws. Zero is outside the range, so the gain is real by this test.",
+  "section": "19. Exam: late 15+"
+ },
+ "roc_gain": {
+  "n": 57,
+  "file": "57_roc_gain.png",
+  "takeaway": "Flagging the riskiest 20% of flights finds 51% of the late ones with the model and 31% with the best rule (random flagging would find 20%). Riskiest 40%: 70% against 53%.",
+  "section": "19. Exam: late 15+"
+ },
+ "exam_calibration": {
+  "n": 58,
+  "file": "58_exam_calibration.png",
+  "takeaway": "Averaged over deciles the predicted and actual late rates differ by 1.5 points; overall predicted 16.8% against actual 18.2% (the model is too optimistic on average). Safest decile: predicted 3%, actual 6%. Riskiest: predicted 62%, actual 65%.",
+  "section": "19. Exam: late 15+"
+ },
+ "exam_daily": {
+  "n": 59,
+  "file": "59_exam_daily.png",
+  "takeaway": "Across the 61 exam days the correlation of daily predicted and actual late rate is 0.94 for the model and 0.83 for the best rule; the average daily miss is 2.8 points for the model and 7.0 for the rule. The day the model misses most is 23 Dec (actual 42%, predicted 29%).",
+  "section": "19. Exam: late 15+"
+ },
+ "exam_slices": {
+  "n": 60,
+  "file": "60_exam_slices.png",
+  "takeaway": "Inside slices the model's gain over the rule ranges from +0.022 ('previous leg landed') to +0.182 ('15:00 or later'). Month 11 AUC 0.749, month 12 0.762.",
+  "section": "19. Exam: late 15+"
+ },
+ "exam_quantiles": {
+  "n": 61,
+  "file": "61_exam_quantiles.png",
+  "takeaway": "Exam pinball loss at the median: 8.85 for boosting and 9.77 for the rule table. The calibrated 10th-90th range covers 77.6% of exam flights (95% range from day bootstrap 76.9% to 78.4%) at an average width of 48 minutes; the uncalibrated range covers 71.7%, the rule table 77.5%. The target is 80%.",
+  "section": "20. Exam: minutes late"
+ },
+ "exam_coverage_groups": {
+  "n": 62,
+  "file": "62_exam_coverage_groups.png",
+  "takeaway": "By hour, exam coverage runs from 72% to 82%; by airline from 70% (Alaska Airlines Inc.) to 85% (Hawaiian Airlines Inc.). The predicted 10th, 50th and 90th percentiles have 14.9%, 50.9% and 86.6% of exam flights below them (promised: 10, 50, 90).",
+  "section": "20. Exam: minutes late"
+ },
+ "airport_error": {
+  "n": 63,
+  "file": "63_airport_error.png",
+  "takeaway": "The model's average bias across the 25 busiest airports is -1.3 points; the largest miss is SLC at -8.1 points. Inside the airport the model ranks flights better than the rule at 25 of 25 airports. Hubs average an AUC of 0.782 against 0.755 for the others.",
+  "section": "21. Airport error table"
+ },
+ "airport_coverage_mae": {
+  "n": 64,
+  "file": "64_airport_coverage_mae.png",
+  "takeaway": "Range coverage across the 25 airports runs from 70% (LGA) to 82% (CLT). The airport's average miss of the median runs from 14.4 to 22.8 minutes; rank correlation between that miss and the airport's late rate is +0.60.",
+  "section": "21. Airport error table"
+ },
+ "airline_exam": {
+  "n": 65,
+  "file": "65_airline_exam.png",
+  "takeaway": "The model beats the rule table inside 13 of 13 airlines; the largest gain is +0.226 (Frontier Airlines Inc.) and the smallest +0.078 (Hawaiian Airlines Inc.). The full airline-by-hour table is saved as reports/rule_table_airline_hour.csv.",
+  "section": "22. Rule table"
+ },
+ "exam_cancel": {
+  "n": 66,
+  "file": "66_exam_cancel.png",
+  "takeaway": "On the exam 1.34% of flights were cancelled. The boosting model has PR-AUC 0.542 (airport rate 0.022, today's-share rule 0.132). Watching its riskiest 1% of flights catches 41% of cancellations (95% range 31% to 52%); the today's-share rule catches 29% (16% to 36%).",
+  "section": "23. Exam: cancellations"
+ },
+ "exam_cancel_daily": {
+  "n": 67,
+  "file": "67_exam_cancel_daily.png",
+  "takeaway": "The worst exam day is 28 Dec with 13.2% cancelled; the model's average predicted risk that day is 9.18%. The correlation of daily actual and predicted cancellation rates is 0.97.",
+  "section": "23. Exam: cancellations"
+ },
+ "perm_importance": {
+  "n": 68,
+  "file": "68_perm_importance.png",
+  "takeaway": "Shuffling prev_dep_delay costs the most AUC (0.1128), then slack (0.0435) and chain_pos (0.0166). By group: schedule 0.0347, airport state 0.0806, aircraft chain 0.1316. The unshuffled exam-sample AUC is 0.7741.",
+  "section": "24. Interpretation"
+ },
+ "shap_summary": {
+  "n": 69,
+  "file": "69_shap_summary.png",
+  "takeaway": "Mean absolute SHAP push (in log-odds): prev_dep_delay 0.530, slack 0.252, month 0.171, dest 0.158. Features with the widest horizontal spread move predictions most; dots to the right raise the predicted chance of being late.",
+  "section": "24. Interpretation"
+ },
+ "perm_vs_shap": {
+  "n": 70,
+  "file": "70_perm_vs_shap.png",
+  "takeaway": "The two rankings have rank correlation 0.68. 3 of the top 5 features agree between the methods (airline_delay_2h, prev_dep_delay, slack). The methods disagree on part of the ranking, which usually happens when features overlap: shuffling one leaves a close cousin to take over, while SHAP shares the credit. Month is the clearest example: rank 3 by SHAP and 19 by shuffling. The model trained on January to October, so every exam row (November or December) lands on the same side of every month split and shuffling one against the other changes nothing.",
+  "section": "24. Interpretation"
+ },
+ "shap_dependence": {
+  "n": 71,
+  "file": "71_shap_dependence.png",
+  "takeaway": "SHAP dependence for the four strongest numeric features (prev_dep_delay, slack, airline_delay_2h, origin_late_share_2h): each dot is one flight, height above zero means the feature pushes the chance of lateness up. The vertical spread at one x value shows other features modifying the effect.",
+  "section": "24. Interpretation"
+ },
+ "pdp_ice": {
+  "n": 72,
+  "file": "72_pdp_ice.png",
+  "takeaway": "Average response of the predicted late chance to each feature (blue), with 40 individual flights (grey). Total swing of the average line: sched_hour 5.6 points, prev_dep_delay 52.5 points, slack 6.8 points, origin_delay_2h 3.6 points, distance 1.4 points, days_to_holiday 3.1 points. The hour curve peaks at 16:00.",
+  "section": "24. Interpretation"
+ },
+ "pdp_2d": {
+  "n": 73,
+  "file": "73_pdp_2d.png",
+  "takeaway": "At 06:00 with a calm airport (0 minutes) the predicted late chance is 14%; at 21:00 with 80 minutes of delay at the airport it is 16%. Raising the airport delay from 0 to 80 minutes changes the predicted chance by +0.5 points on average across the hours shown. The row average is highest at 10 minutes (18.2%) and 15.9% at 0 minutes, so the effect is a bump that rises and then falls.",
+  "section": "24. Interpretation"
+ }
+}
