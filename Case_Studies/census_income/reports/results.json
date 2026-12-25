@@ -1,0 +1,134 @@
+{
+ "high-cardinality columns (20+ answers)": 8,
+ "share of cells with ?": 0.0744126527482331,
+ "capital gains at the 99999 cap": 390,
+ "train share above 50k (unweighted)": 0.06205800834991455,
+ "train share above 50k (weighted)": 0.06405041998278356,
+ "audit of the raw training file": {
+  "rows": 199523,
+  "columns": 42,
+  "cells equal to '?'": 415717,
+  "columns with any '?'": 8,
+  "rows identical to another row in every column but the weight": 46716,
+  "rows identical in every column including the weight": 3229,
+  "age equal to the maximum": 725,
+  "capital gains equal to 99999 (a top code)": 390,
+  "wage per hour above zero": 11304
+ },
+ "effective sample size": 150464.5464598532,
+ "max weight / median weight": 11.528260963597827,
+ "largest share move from weighting (points)": 2.5788738114942955,
+ "largest sex-rate move from weighting (points)": 0.14934312393807964,
+ "rows with a twin (share)": 0.2700340311643269,
+ "twin groups with both labels (share)": 0.012426696453504608,
+ "best possible accuracy on twin rows (lookup ceiling)": 0.9983109989234938,
+ "test rows with a twin in train (share)": 0.26915057837653616,
+ "sex gap, everyone (points)": 7.6500316738478515,
+ "sex gap, 25-64 full-year bachelors+ (points)": 27.53459223500212,
+ "sex rate ratio, everyone": 3.8629067395341217,
+ "sex rate ratio, narrowest group": 2.413777255852933,
+ "White-Black gap, everyone (points)": 4.554978287557676,
+ "White-Black gap, narrowest group (points)": 14.642591974649436,
+ "man vs woman odds ratio, no controls": 4.656291185118461,
+ "man vs woman odds ratio, all controls": 3.8162598234133664,
+ "sex proxy candidates": [
+  "occupation_code",
+  "major_occupation",
+  "household_detail"
+ ],
+ "race proxy candidates": [
+  "occupation_code",
+  "education",
+  "tax_filer_status"
+ ],
+ "best single-column AUC": 0.8662921275432143,
+ "best single column": "occupation_code",
+ "ladder AUC: points rule": 0.8929750647682493,
+ "ladder AUC: logistic": 0.9443372929695628,
+ "ladder AUC: boosted (dev)": 0.9492975747493961,
+ "depth-3 tree root question": "edu_rank <= 11.5",
+ "threshold (dev, best F1, boosted)": 0.2803954067724462,
+ "best encoding": "onehot",
+ "encoding spread (AUC)": 0.0005338004136350438,
+ "target-encoding leak inflation (AUC)": 0.006091980175993772,
+ "fit-with-weights effect on weighted AUC": -0.0011456922881579734,
+ "dedupe-training effect on AUC": -0.0003348323656598984,
+ "tuned boosted params": {
+  "num_leaves": 15,
+  "learning_rate": 0.05,
+  "min_child_samples": 100,
+  "reg_lambda": 1.0
+ },
+ "AUC lost by dropping sensitive columns": 0.0029913954125487807,
+ "sex selection gap with sex column (points)": 9.0685451711009,
+ "sex selection gap without (points)": 6.669976339185622,
+ "proxy AUC sex = Male": 0.8329309222407851,
+ "proxy AUC race = Black": 0.7850119034707991,
+ "proxy AUC race = Asian or Pacific Islander": 0.9553287569119413,
+ "top sex-proxy columns": [
+  "household_detail",
+  "occupation_code",
+  "marital_status"
+ ],
+ "final settings": {
+  "encoding": "native",
+  "drop_sensitive": true,
+  "params": {
+   "num_leaves": 15,
+   "learning_rate": 0.05,
+   "min_child_samples": 100,
+   "reg_lambda": 1.0
+  },
+  "threshold_with": 0.2902075919947805,
+  "threshold_without": 0.3052999322736155
+ },
+ "EXAM auc (final)": 0.9530029754839164,
+ "EXAM ap (final)": 0.6725610016237342,
+ "EXAM brier (final)": 0.032583698022693904,
+ "EXAM threshold metrics (final)": {
+  "selected": 0.06382189611274834,
+  "tpr": 0.6252828968638862,
+  "fpr": 0.02670556552962298,
+  "ppv": 0.6075074603423904,
+  "accuracy": 0.9517150818949098,
+  "f1": 0.6162670278021191
+ },
+ "EXAM weighted threshold metrics (final)": {
+  "selected": 0.06514486666392703,
+  "tpr": 0.6317569858589211,
+  "fpr": 0.026793415593822718,
+  "ppv": 0.6147838226409964,
+  "accuracy": 0.9515605081542576,
+  "f1": 0.6231548491603628
+ },
+ "EXAM AUC best baseline rule": 0.8973048771061389,
+ "EXAM AUC 95% range": [
+  0.9508780773365508,
+  0.9553323688848175
+ ],
+ "EXAM AUC gain over logistic, 95% range": [
+  0.003514394048296618,
+  0.00539480244289102
+ ],
+ "EXAM AUC, rows without a training twin": 0.9377150546050479,
+ "EXAM calibration gap (points)": 0.17982746045459996,
+ "EXAM TPR gap men minus women (points)": 17.09184334282357,
+ "EXAM FPR gap men minus women (points)": 2.457246315408107,
+ "EXAM sex selection gap with / without (points)": [
+  9.87513401174209,
+  7.5827376335409715
+ ],
+ "EXAM AUC with / without sensitive columns": [
+  0.9553402873465667,
+  0.9530029754839164
+ ],
+ "permutation vs SHAP rank correlation": 0.7997557997557998,
+ "top columns (SHAP)": [
+  "age",
+  "tax_filer_status",
+  "weeks_worked",
+  "occupation_code",
+  "edu_rank"
+ ],
+ "what-if flip female to male, average change (points)": 3.4490423196768036
+}

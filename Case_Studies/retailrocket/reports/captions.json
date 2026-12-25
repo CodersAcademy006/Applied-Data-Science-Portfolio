@@ -1,0 +1,398 @@
+{
+ "events_per_day": {
+  "n": 1,
+  "file": "01_events_per_day.png",
+  "takeaway": "2,756,101 events over 139 calendar days. The busiest day has 32,703 events (26 Jul), the median day 20,621. 1 day(s) have less than a quarter of the median volume (18 Sep), which is a partial day at the edge of the log or a logging gap.",
+  "section": "0. What we have"
+ },
+ "event_type_counts": {
+  "n": 2,
+  "file": "02_event_type_counts.png",
+  "takeaway": "Views outnumber cart adds 38 to 1 and purchases 119 to 1. So views carry the volume and purchases carry the value, and a recommender trained mostly on views has to be checked on purchases separately.",
+  "section": "0. What we have"
+ },
+ "hour_weekday": {
+  "n": 3,
+  "file": "03_hour_weekday.png",
+  "takeaway": "Activity peaks at 20:00 UTC (6.8% of events) and is lowest at 10:00 UTC (0.6%). Across the week the busiest day is Tue and the quietest Sat, a spread of 36% of the average day.",
+  "section": "0. What we have"
+ },
+ "file_order": {
+  "n": 4,
+  "file": "04_file_order.png",
+  "takeaway": "50.0% of rows have a timestamp earlier than the row before them, so the file is roughly ordered but with many out-of-order rows. I sort by time myself before anything else, because a recommender must never see an event from after the moment it is asked.",
+  "section": "0. What we have"
+ },
+ "basket_size": {
+  "n": 5,
+  "file": "05_basket_size.png",
+  "takeaway": "17,672 transactions. 85% contain a single item and the largest has 31 items. Most purchases are small baskets, so there are few 'bought together' pairs to learn from, and I will have to lean on views.",
+  "section": "0. What we have"
+ },
+ "events_per_visitor_first_look": {
+  "n": 6,
+  "file": "06_events_per_visitor_first_look.png",
+  "takeaway": "The median visitor has 1 event(s), 71% of visitors appear exactly once, and the busiest visitor has 7,757 events (7,757 times the median). A person cannot plausibly browse like that over a few months, so part 1 looks at these abnormal visitors closely.",
+  "section": "0. What we have"
+ },
+ "category_tree": {
+  "n": 7,
+  "file": "07_category_tree.png",
+  "takeaway": "The tree has 1,669 categories over 6 levels and 25 top-level categories. 78.8% of the items in the events have a category, and the biggest category holds 2.5% of them. Categories are anonymous numbers, so I can compare them and have no names for them.",
+  "section": "0. What we have"
+ },
+ "property_names": {
+  "n": 8,
+  "file": "08_property_names.png",
+  "takeaway": "The two item-property files have 20,275,902 rows. The most common property name is '888' with 3,000,398 rows. Property names and values are hashed, so only `categoryid` and `available` are readable; I use `categoryid` and leave the hashed text properties alone.",
+  "section": "0. What we have"
+ },
+ "audit_scoreboard": {
+  "n": 9,
+  "file": "09_audit_scoreboard.png",
+  "takeaway": "Out of 2,756,101 rows the largest count is 'rows out of time order in the file' (1,377,377). Exact duplicate rows number 460 and rows belonging to very heavy visitors 93,063. Each of these needs a decision.",
+  "section": "1. Auditing and cleaning"
+ },
+ "cleaning_rules": {
+  "n": 10,
+  "file": "10_cleaning_rules.png",
+  "takeaway": "Cleaning keeps 2,662,581 of 2,756,101 rows (96.6%). The abnormal-visitor rule removes 93,060 rows (3.4%) and 4,736 of 22,457 purchase rows (21.1%).",
+  "section": "1. Auditing and cleaning"
+ },
+ "funnel": {
+  "n": 11,
+  "file": "11_funnel.png",
+  "takeaway": "Of 1,404,104 visitors who viewed something, 2.7% added to the cart and 0.8% bought. Per session the rates are 2.4% and 0.7%. Purchases are rare, so evaluation on purchases rests on few visitors and needs wide error ranges.",
+  "section": "2. Funnel and long tails"
+ },
+ "weekly_conversion": {
+  "n": 12,
+  "file": "12_weekly_conversion.png",
+  "takeaway": "Purchases per 100 views run between 0.58 and 0.76 across weeks (average 0.69); the spread is 27% of the average, so the buy rate is fairly steady week to week. A model fitted on old weeks and tested on new ones faces that drift.",
+  "section": "2. Funnel and long tails"
+ },
+ "item_long_tail": {
+  "n": 13,
+  "file": "13_item_long_tail.png",
+  "takeaway": "232,371 items were viewed. The top 1% of items take 23% of views and the top 10% take 63%; half of all views land on only 12,424 items (5.3% of the catalogue). 72,873 items were viewed exactly once.",
+  "section": "2. Funnel and long tails"
+ },
+ "visitor_long_tail": {
+  "n": 14,
+  "file": "14_visitor_long_tail.png",
+  "takeaway": "1,407,505 visitors remain after cleaning: 71% have one event and 5.8% have five or more, which is the group a history-based model can learn from or serve well. The top 1% of visitors hold 15% of the events.",
+  "section": "2. Funnel and long tails"
+ },
+ "bot_threshold": {
+  "n": 15,
+  "file": "15_bot_threshold.png",
+  "takeaway": "At the chosen threshold of 500 events, 75 visitors (0.005% of visitors) are set aside. They own 3.4% of events and 21.1% of purchase rows, so the rule removes more purchases than events (they buy a lot). The curves keep rising as the threshold falls, so there is no sharp cliff and the threshold is a judgement call; part 2 tests the choice.",
+  "section": "3. Abnormal visitors"
+ },
+ "bot_vs_rest": {
+  "n": 16,
+  "file": "16_bot_vs_rest.png",
+  "takeaway": "The heaviest group (500+ events) adds 7.8 items to the cart and buys 5.8 per 100 views, against 4.4 and 1.3 for the other groups (median of group rates). Their distinct items per event is 0.59 against 0.63. They behave differently from ordinary shoppers, which supports treating heavy visitors separately.",
+  "section": "3. Abnormal visitors"
+ },
+ "gap_by_visitor_type": {
+  "n": 17,
+  "file": "17_gap_by_visitor_type.png",
+  "takeaway": "The median pause between a visitor's events is 140 s for ordinary visitors and 100 s for the heavy group, not much shorter.",
+  "section": "3. Abnormal visitors"
+ },
+ "session_gap_choice": {
+  "n": 18,
+  "file": "18_session_gap_choice.png",
+  "takeaway": "72% of pauses are 30 minutes or shorter. Moving the rule from 15 to 60 minutes changes the number of sessions from 1,795,239 to 1,721,248 (4% fewer), so the answer is fairly stable to that choice. I use 30 minutes, a common web-analytics default.",
+  "section": "4. Sessions"
+ },
+ "session_shapes": {
+  "n": 19,
+  "file": "19_session_shapes.png",
+  "takeaway": "1,752,870 sessions. The median session has 1 event(s) and 1 distinct item(s); 90% have 2 events or fewer and the longest has 310. 15% of sessions touch two or more different items, and only those can teach a model which items go together.",
+  "section": "4. Sessions"
+ },
+ "session_size_vs_conversion": {
+  "n": 20,
+  "file": "20_session_size_vs_conversion.png",
+  "takeaway": "Sessions with 10 or more items have a cart add 28.0% of the time against 1.5% for single-item sessions. The rank correlation between items per session and having a cart add is 0.15.",
+  "section": "4. Sessions"
+ },
+ "view_before_buy": {
+  "n": 21,
+  "file": "21_view_before_buy.png",
+  "takeaway": "87% of 16,744 (visitor, item) purchases follow an earlier view of the same item. Among those, the median wait from first view to purchase is 0.01 days and 90% buy within a day. For a purchase test I should therefore check how much of the score comes from items the visitor already saw.",
+  "section": "5. Behaviour before buying"
+ },
+ "repeat_views": {
+  "n": 22,
+  "file": "22_repeat_views.png",
+  "takeaway": "14.0% of (visitor, item) view pairs are repeats, and the most any visitor viewed one item is 233 times. Part 2 therefore decides carefully whether to recommend items a visitor has already seen.",
+  "section": "5. Behaviour before buying"
+ },
+ "churn_over_time": {
+  "n": 23,
+  "file": "23_churn_over_time.png",
+  "takeaway": "In a typical week 13% of events are on items first seen that week and 86% are by visitors first seen that week. In the last 3 weeks, 16% of the viewed items and 91% of the active visitors are new. A model trained on the past cannot say anything about these.",
+  "section": "6. Change over time"
+ },
+ "item_age_at_event": {
+  "n": 24,
+  "file": "24_item_age_at_event.png",
+  "takeaway": "The median item is 49 days old when viewed and 49 days old when bought, measured from its first appearance in this log (items already alive when the log starts look young). 11% of views happen on the item's first day in the log.",
+  "section": "6. Change over time"
+ },
+ "weekday_buy_rate": {
+  "n": 25,
+  "file": "25_weekday_buy_rate.png",
+  "takeaway": "The buying rate ranges from 0.49 (Sat) to 0.78 (Wed) purchases per 100 views, a spread of 43% of the average. A 21-day window contains every weekday three times, so weekday effects average out in the exam.",
+  "section": "6. Change over time"
+ },
+ "root_categories": {
+  "n": 26,
+  "file": "26_root_categories.png",
+  "takeaway": "23 top-level categories cover the events; the 12 biggest hold 98% of them and 9.4% of events are on items with no category. Buying rates in the 12 biggest range from 0.36 to 1.46 per 100 events. ",
+  "section": "6. Change over time"
+ },
+ "time_split": {
+  "n": 27,
+  "file": "27_time_split.png",
+  "takeaway": "Train covers 95 days (1,947,084 events), validation 21 days (357,532 events) and the sealed exam the last 21 days (357,965 events). The validation and exam windows hold 13% and 13% of the cleaned log.",
+  "section": "7. Time split and cold start"
+ },
+ "cold_start_ceiling": {
+  "n": 28,
+  "file": "28_cold_start_ceiling.png",
+  "takeaway": "For views, 93% of the (visitor, item) pairs in the validation window are on items that existed in training, so no model can score above that ceiling; for purchases the figure is 96%. Only 9% of the visitors who viewed something had been seen before, and 16% of the buyers. Everyone else is a cold start and gets only the fallback list.",
+  "section": "7. Time split and cold start"
+ },
+ "seen_share": {
+  "n": 29,
+  "file": "29_seen_share.png",
+  "takeaway": "Among warm visitors, 14% of what they view, 18% of what they add to the cart and 25% of what they buy is an item they had already touched before the window. Purchases lean on earlier interest far more than views do, which is why I keep the strict 'new item' rule for the headline and test the relaxed rule separately.",
+  "section": "8. What counts as a hit"
+ },
+ "baselines_hit": {
+  "n": 30,
+  "file": "30_baselines_hit.png",
+  "takeaway": "On 1,404 warm visitors the best simple rule is 'Popular last 7 days' with hit@10 0.007 (random items score 0.000). Counting popularity over the recent days beats all-time popularity (0.007 against 0.004).",
+  "section": "9. Baselines"
+ },
+ "recent_popular_window": {
+  "n": 31,
+  "file": "31_recent_popular_window.png",
+  "takeaway": "Best window is 1 day(s) with hit@10 0.009; the worst is 3 day(s) at 0.005. The gap of 0.004 is smaller than the typical half-width of a 95% range (0.005), so the window choice may not matter.",
+  "section": "9. Baselines"
+ },
+ "models_hit_at_k": {
+  "n": 32,
+  "file": "32_models_hit_at_k.png",
+  "takeaway": "On 1,404 warm visitors the best model at k = 10 is 'Co-visit (also viewed)' (hit@10 0.051); the runner-up is 'Item-item cosine' (0.044). Their 95% ranges overlap, so the order may be luck. The best simple baseline scores 0.007.",
+  "section": "10. Model comparison"
+ },
+ "models_recall_mrr": {
+  "n": 33,
+  "file": "33_models_recall_mrr.png",
+  "takeaway": "Best recall@10 is 'Co-visit (also viewed)' at 0.036, best MRR is 'Co-visit (also viewed)' at 0.027. Both metrics crown the same model. MRR is averaged over every visitor, including those with no hit in the top 20 (they score 0), so a value like 0.027 is small mainly because most visitors have no hit.",
+  "section": "10. Model comparison"
+ },
+ "coverage_and_popularity_bias": {
+  "n": 34,
+  "file": "34_coverage_and_popularity_bias.png",
+  "takeaway": "'Item-item cosine' reaches the widest coverage among the non-random models (4.56% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so this scale hardly separates them; coverage tells them apart better. The most accurate model, 'Co-visit (also viewed)', covers 3.45% of the catalogue (average popularity percentile 1.00).",
+  "section": "10. Model comparison"
+ },
+ "views_vs_buys": {
+  "n": 35,
+  "file": "35_views_vs_buys.png",
+  "takeaway": "The winner on views is 'Co-visit (also viewed)' and the winner on purchases is 'Co-visit (also viewed)' (hit@10 0.096 on 197 buying visitors). It is the same model. The rank correlation between the two model orderings is 1.00. Purchases give much wider ranges because few visitors buy, so a purchase gap needs the bootstrap range before it is believed.",
+  "section": "8. What counts as a hit"
+ },
+ "seen_allowed": {
+  "n": 36,
+  "file": "36_seen_allowed.png",
+  "takeaway": "With seen items allowed, 'own recent items' (a reminder of what the visitor looked at) scores hit@10 0.208 on views, 0.287 on buys against 0.009, 0.056 for last-7-days popularity. The reminder wins by a wide margin, so any score that allows repeats is mostly measuring memory of earlier behaviour.",
+  "section": "8. What counts as a hit"
+ },
+ "tune_covisit_alpha": {
+  "n": 37,
+  "file": "37_tune_covisit_alpha.png",
+  "takeaway": "Best value 0.0 gives hit@10 0.052; the worst gives 0.028. The gap of 0.023 is larger than a typical 95% half-width (0.018), so the default is also the best. Coverage ranges 1.23% to 1.35%.",
+  "section": "11. Tuning"
+ },
+ "tune_cosine_shrink": {
+  "n": 38,
+  "file": "38_tune_cosine_shrink.png",
+  "takeaway": "Best value 50 gives hit@10 0.046; the worst gives 0.026. The gap of 0.021 is larger than a typical 95% half-width (0.019), so I switch to 50. Coverage ranges 1.46% to 1.51%.",
+  "section": "11. Tuning"
+ },
+ "tune_svd_factors": {
+  "n": 39,
+  "file": "39_tune_svd_factors.png",
+  "takeaway": "Best value 32 gives hit@10 0.018; the worst gives 0.008. The gap of 0.010 is smaller than a typical 95% half-width (0.010), so the default stays. Coverage ranges 0.06% to 0.27%.",
+  "section": "11. Tuning"
+ },
+ "tune_history_length": {
+  "n": 40,
+  "file": "40_tune_history_length.png",
+  "takeaway": "Best value 3 gives hit@10 0.049; the worst gives 0.039. The gap of 0.010 is smaller than a typical 95% half-width (0.021), so the default stays. Coverage ranges 1.37% to 1.46%.",
+  "section": "11. Tuning"
+ },
+ "tune_history_decay": {
+  "n": 41,
+  "file": "41_tune_history_decay.png",
+  "takeaway": "Best value 0.8 gives hit@10 0.049; the worst gives 0.046. The gap of 0.003 is smaller than a typical 95% half-width (0.020), so the default stays. Coverage ranges 1.46% to 1.47%.",
+  "section": "11. Tuning"
+ },
+ "training_weights": {
+  "n": 42,
+  "file": "42_training_weights.png",
+  "takeaway": "On views the best training weights are 1/1/1 (Item-item cosine, hit@10 0.052); on purchases they are 1/1/1 (Item-item cosine, 0.086). The same weighting wins on both targets here. The buy panel has wide ranges.",
+  "section": "8. What counts as a hit"
+ },
+ "ablation_session_gap": {
+  "n": 43,
+  "file": "43_ablation_session_gap.png",
+  "takeaway": "Changing the session pause between 10 and 60 minutes moves hit@10 by at most 0.003 (Co-visit), against a typical 95% half-width of 0.020. The session rule does not matter beyond noise, so 30 minutes stays.",
+  "section": "12. Ablations"
+ },
+ "ablation_abnormal_visitors": {
+  "n": 44,
+  "file": "44_ablation_abnormal_visitors.png",
+  "takeaway": "Scored on ordinary visitors, removing the abnormal visitors from training changes hit@10 by -0.006 to +0.006 depending on the model (typical 95% half-width 0.018). The rule does not move the score beyond noise; I keep it because it removes visitors who are not shoppers.",
+  "section": "12. Ablations"
+ },
+ "learning_curve": {
+  "n": 45,
+  "file": "45_learning_curve.png",
+  "takeaway": "Item cosine scores 0.057 with 14 days of history and 0.046 with 95 days. The change of -0.011 is smaller than the typical 95% half-width (0.025), so extra history is not clearly worth it.",
+  "section": "12. Ablations"
+ },
+ "rolling_folds": {
+  "n": 46,
+  "file": "46_rolling_folds.png",
+  "takeaway": "Over 3 time-ordered folds the top model is 'Co-visit' (mean hit@10 0.055, spread 0.009). The same model wins in every fold.",
+  "section": "12. Ablations"
+ },
+ "fit_time": {
+  "n": 47,
+  "file": "47_fit_time.png",
+  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (9.4 s in total) and the quickest 'Own recent items' (0.00 s). All fits together took 36 s on this machine.",
+  "section": "12. Ablations"
+ },
+ "exam_hit_at_k": {
+  "n": 48,
+  "file": "48_exam_hit_at_k.png",
+  "takeaway": "On 1,566 warm exam visitors the best model at k = 10 is 'Co-visit (also viewed)' (hit@10 0.052, range 0.042 to 0.061); runner-up 'Item-item cosine (1/1/1)' 0.052. The model picked on validation was 'Co-visit (also viewed)' (0.052), the same as the exam winner.",
+  "section": "13. Final exam"
+ },
+ "exam_recall_mrr": {
+  "n": 49,
+  "file": "49_exam_recall_mrr.png",
+  "takeaway": "Exam recall@10 is best for 'Item-item cosine (1/1/1)' (0.038) and MRR for 'Item-item cosine (1/1/1)' (0.024); one model leads both.",
+  "section": "13. Final exam"
+ },
+ "exam_hit_curve": {
+  "n": 50,
+  "file": "50_exam_hit_curve.png",
+  "takeaway": "Doubling the list from 10 to 20 raises 'Co-visit (also viewed)' from 0.052 to 0.071. Random items reach 0.000 at k = 20, which marks the floor.",
+  "section": "13. Final exam"
+ },
+ "exam_paired_gaps": {
+  "n": 51,
+  "file": "51_exam_paired_gaps.png",
+  "takeaway": "'Co-visit (also viewed)' is clearly ahead (range above zero) of 4 of 5 models; it is not clearly ahead of Item-item cosine (1/1/1).",
+  "section": "13. Final exam"
+ },
+ "validation_vs_exam": {
+  "n": 52,
+  "file": "52_validation_vs_exam.png",
+  "takeaway": "Exam minus validation hit@10 ranges from -0.006 to +0.003 across models (mean -0.001). Exam models saw 21 more days of training and validation used the default settings and a sample of visitors, so small shifts are expected.",
+  "section": "13. Final exam"
+ },
+ "exam_views_carts_buys": {
+  "n": 53,
+  "file": "53_exam_views_carts_buys.png",
+  "takeaway": "Winners at hit@10: view: 'Co-visit (also viewed)' (0.052), cart: 'Co-visit (also viewed)' (0.075), buy: 'Co-visit (also viewed)' (0.035). The rank correlation between the view and buy orderings is 0.94. The same model wins views and purchases.",
+  "section": "14. What counts as a hit"
+ },
+ "exam_seen_allowed": {
+  "n": 54,
+  "file": "54_exam_seen_allowed.png",
+  "takeaway": "With already-seen items allowed, 'own recent items' scores 0.193 on views, 0.281 on buys against Co-visit (also viewed) at 0.071, 0.100. A plain reminder beats the headline model, so how repeats are treated decides the scoreboard.",
+  "section": "14. What counts as a hit"
+ },
+ "exam_cold_vs_warm": {
+  "n": 55,
+  "file": "55_exam_cold_vs_warm.png",
+  "takeaway": "Cold visitors are 92% of the exam visitors who viewed a new item (with no history to use). Their best hit@10 is 0.010 against 0.052 for warm visitors. All personalised models score the same for cold visitors because they all fall back to the popular list.",
+  "section": "15. Cold start and sessions"
+ },
+ "exam_session_task": {
+  "n": 56,
+  "file": "56_exam_session_task.png",
+  "takeaway": "On 10,974 exam sessions with 3 or more items, the best model is 'Co-visit (also viewed)' (hit@10 0.411). The session-based next-item model scores 0.328. It is the same winner as in the visitor-level test.",
+  "section": "15. Cold start and sessions"
+ },
+ "error_by_activity": {
+  "n": 57,
+  "file": "57_error_by_activity.png",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 goes from 0.045 for the least active group (1 item) to 0.091 for the most active (20+). The ranges of the first and last group overlap, so the rise may be noise. The last group is small (n=33), so its range is wide.",
+  "section": "16. Error analysis"
+ },
+ "error_by_item_popularity": {
+  "n": 58,
+  "file": "58_error_by_item_popularity.png",
+  "takeaway": "For 'Co-visit (also viewed)' the share of wanted pairs found is 0.009 for tail (bottom 50%) items and 0.099 for top 1% items. The model finds popular items far more easily than unpopular ones, the usual popularity bias. Pairs are treated as independent in the ranges.",
+  "section": "16. Error analysis"
+ },
+ "error_by_category": {
+  "n": 59,
+  "file": "59_error_by_category.png",
+  "takeaway": "Across the 10 biggest top-level categories the share of wanted items found ranges from 0.011 (category 1532) to 0.074 (category 1490); the spread is wider than a typical 95% half-width (0.027).",
+  "section": "16. Error analysis"
+ },
+ "response_recency": {
+  "n": 60,
+  "file": "60_response_recency.png",
+  "takeaway": "For 'Co-visit (also viewed)' hit@10 is 0.176 when the last event was <1 day ago and 0.031 when it was 14+ ago. Fresher history works better.",
+  "section": "16. Error analysis"
+ },
+ "exam_coverage_popularity": {
+  "n": 61,
+  "file": "61_exam_coverage_popularity.png",
+  "takeaway": "'Item-item cosine (1/1/1)' has the widest coverage among non-random models (4.50%), and every non-random model recommends items from the very top of the popularity ranking (average percentile 0.99 to 1.00), so that scale hardly separates them. The exam winner 'Co-visit (also viewed)' covers 3.54% of the catalogue.",
+  "section": "16. Error analysis"
+ },
+ "interpretation_two_methods": {
+  "n": 62,
+  "file": "62_interpretation_two_methods.png",
+  "takeaway": "Hiding the newest item costs +0.027 hit@10 and the 5th newest +0.000, so recent items carry the most signal. Shuffling histories across visitors moves hit@10 from 0.052 to 0.001 (spread 0.001), so personal history does matter. Both methods agree: yes.",
+  "section": "17. Interpretation"
+ },
+ "example_recommendations": {
+  "n": 63,
+  "file": "63_example_recommendations.png",
+  "takeaway": "1 of 4 example visitors got at least one wanted item in their top 5 from 'Item-item cosine (1/1/1)' (a * marks a found item). Items are anonymous ids with their category, so the table shows the mechanics, and the evidence for each pick is on the next figures.",
+  "section": "17. Interpretation"
+ },
+ "why_this_recommendation": {
+  "n": 64,
+  "file": "64_why_this_recommendation.png",
+  "takeaway": "For visitor 21690, recommendation 1 (244252 (cat 1205)) gets 59% of its score from a single history item, and its best-matching history item shares 42 session(s) with it in the training data. Larger counts mean more sessions agree; small counts mean the pick rests on thin evidence.",
+  "section": "17. Interpretation"
+ },
+ "evidence_strength": {
+  "n": 65,
+  "file": "65_evidence_strength.png",
+  "takeaway": "For 39 warm exam visitors, the median top pick shares 1 session(s) with the newest history item; 62% rest on fewer than 3 sessions. Picks with so little support are the first place to look when a recommendation seems odd.",
+  "section": "17. Interpretation"
+ },
+ "exam_scoreboard": {
+  "n": 66,
+  "file": "66_exam_scoreboard.png",
+  "takeaway": "Exam scoreboard on 1,566 warm visitors. Best hit@10 0.052 ('Co-visit (also viewed)') against 0.010 for the best simple baseline ('Popular last 1 day'); the paired gap is +0.042 (95% range +0.030 to +0.053), which is clearly above zero.",
+  "section": "13. Final exam"
+ }
+}

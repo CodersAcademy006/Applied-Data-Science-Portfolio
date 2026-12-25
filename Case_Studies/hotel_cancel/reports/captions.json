@@ -1,0 +1,326 @@
+{
+ "target_and_status": {
+  "n": 1,
+  "file": "01_target_and_status.png",
+  "takeaway": "37.0% of the 119,390 bookings were cancelled. The column reservation_status matches the target perfectly: every Canceled (43,017) and No-Show (1,207) row is a 1 and every Check-Out (75,166) row is a 0, with 0 statuses mixed. It is a copy of the answer.",
+  "section": "0. What we have"
+ },
+ "status_date_leak": {
+  "n": 2,
+  "file": "02_status_date_leak.png",
+  "takeaway": "For 95% of cancelled bookings the status date is before the arrival date (it is the day they cancelled) and for 0% of kept bookings (their date is the day the guest checked out, on or after arrival). Knowing this date separates the two groups almost perfectly, so it leaks the answer too.",
+  "section": "0. What we have"
+ },
+ "adr_traps": {
+  "n": 3,
+  "file": "03_adr_traps.png",
+  "takeaway": "adr has 1,959 zeros, 1 negative value (minimum -6.38) and 1 value above 1000 (the maximum is 5,400, while the median is 95). The zeros are concentrated in the Complementary segment (92% of its bookings), which fits free stays.",
+  "section": "0. What we have"
+ },
+ "missing_and_adults": {
+  "n": 4,
+  "file": "04_missing_and_adults.png",
+  "takeaway": "The text NULL hides 94% of company cells, 14% of agent cells and 488 country cells; children has 4 NA cells. Bookings with 0 adults number 403, and 180 of them have no guests at all.",
+  "section": "0. What we have"
+ },
+ "country_leadtime": {
+  "n": 5,
+  "file": "05_country_leadtime.png",
+  "takeaway": "Portugal (PRT) alone is 41% of bookings, and the top 5 countries make up 73%, out of 178 codes. Lead time runs from 0 to 737 days (median 69); 3,148 bookings (2.6%) were made more than a year ahead.",
+  "section": "0. What we have"
+ },
+ "volume_by_month": {
+  "n": 6,
+  "file": "06_volume_by_month.png",
+  "takeaway": "Arrivals run from Jul 2015 to Aug 2017 (26 months). The first year covers only 6 months (July to December 2015), so seasons are not equally represented; the busiest month is 2017-05 with 6,313 bookings.",
+  "section": "0. What we have"
+ },
+ "cleaning_log": {
+  "n": 7,
+  "file": "07_cleaning_log.png",
+  "takeaway": "Rows dropped (red): 182 out of 119,390 (0.15%). Gaps filled with a label or a flag (purple): the large ones are company (112,440) and agent (16,280). Cleaning barely shrinks the data.",
+  "section": "1. Cleaning and exploring"
+ },
+ "duplicates": {
+  "n": 8,
+  "file": "08_duplicates.png",
+  "takeaway": "31,994 rows repeat an earlier row exactly (27% of the file); they are most common in Groups (84% of its rows). Rows with a twin cancel 58% of the time against 26% for the rest, so they are not a harmless extra.",
+  "section": "1. Cleaning and exploring"
+ },
+ "single_column_auc": {
+  "n": 9,
+  "file": "09_single_column_auc.png",
+  "takeaway": "Alone, reservation_status reaches AUC 1.00 and the status-date gap 1.00 (red, the leaks). Of the late columns (orange), special requests (0.36) sits furthest from 0.5, then room changes (0.40), booking changes (0.43) and parking spaces (0.45). Blue columns known at booking time are weaker: lead time 0.71, adr 0.51.",
+  "section": "1. Cleaning and exploring"
+ },
+ "late_columns": {
+  "n": 10,
+  "file": "10_late_columns.png",
+  "takeaway": "Among cancelled bookings 0.0% asked for parking and 1.9% had a different room, against 10.4% and 21.6% of kept bookings. Special requests average 0.27 for cancelled and 0.66 for kept.",
+  "section": "1. Cleaning and exploring"
+ },
+ "lead_time": {
+  "n": 11,
+  "file": "11_lead_time.png",
+  "takeaway": "Cancellation climbs with lead time: 10% for bookings made within a week of arrival, 38% at 61-90 days and 78% beyond a year. The median lead time is 113 days for cancelled and 41 for kept bookings.",
+  "section": "1. Cleaning and exploring"
+ },
+ "deposit_type": {
+  "n": 12,
+  "file": "12_deposit_type.png",
+  "takeaway": "Non Refund bookings cancel 99% of the time, the highest of all, against 27% with No Deposit. 96% of Non Refund bookings are Portuguese and 98% come through Groups or Offline agents.",
+  "section": "1. Cleaning and exploring"
+ },
+ "segment_deposit": {
+  "n": 13,
+  "file": "13_segment_deposit.png",
+  "takeaway": "Inside the same segment, Non Refund cancels 85% to 100% of the time, and No Deposit ranges 11% to 34%. Non Refund only has 4 segments with 50 or more bookings (Corporate, Groups, Offline TA/TO, Online TA), and it cancels about the same share in each. So the pattern shows up in two segments and cannot be checked in the rest.",
+  "section": "1. Cleaning and exploring"
+ },
+ "hotel_rate": {
+  "n": 14,
+  "file": "14_hotel_rate.png",
+  "takeaway": "The City Hotel cancels 41.4% of bookings and the Resort Hotel 26.3%, a gap of 15.1 points.",
+  "section": "1. Cleaning and exploring"
+ },
+ "segment_channel": {
+  "n": 15,
+  "file": "15_segment_channel.png",
+  "takeaway": "By market segment the cancel rate runs from 11% (Complementary) to 62% (Groups); the dashed line is the overall 36%. Online TA is 34% and Direct 15%.",
+  "section": "1. Cleaning and exploring"
+ },
+ "guest_history": {
+  "n": 16,
+  "file": "16_guest_history.png",
+  "takeaway": "Repeat guests cancel 20% of the time against 37% for new guests. Guests with 1 earlier cancellation cancel 97% of the time, and with no earlier cancellation 31%.",
+  "section": "1. Cleaning and exploring"
+ },
+ "price_and_nights": {
+  "n": 17,
+  "file": "17_price_and_nights.png",
+  "takeaway": "Cancellation rate moves from 24% in the cheapest price group to 33% in the dearest. By nights booked it goes from 25% for 1 night to 33% for 8 or more.",
+  "section": "1. Cleaning and exploring"
+ },
+ "country_rate": {
+  "n": 18,
+  "file": "18_country_rate.png",
+  "takeaway": "Portugal cancels 56% of the time against 20% for everyone else combined. Among the ten biggest countries the rate runs from 13% (DEU) to 56% (PRT).",
+  "section": "1. Cleaning and exploring"
+ },
+ "drift_by_month": {
+  "n": 19,
+  "file": "19_drift_by_month.png",
+  "takeaway": "Month by month the City Hotel rate ranges from 24% to 67% and the Resort from 13% to 35% (2015-2016 only). The City Hotel is above the Resort in 18 of 18 months.",
+  "section": "1. Cleaning and exploring"
+ },
+ "season_and_year": {
+  "n": 20,
+  "file": "20_season_and_year.png",
+  "takeaway": "By calendar month the City Hotel peaks in June (44%) and is lowest in January (32%); the Resort peaks in September (32%). City Hotel 2015 versus 2016: 44% versus 40%.",
+  "section": "1. Cleaning and exploring"
+ },
+ "drift_mix": {
+  "n": 21,
+  "file": "21_drift_mix.png",
+  "takeaway": "The median lead time of City Hotel bookings ranges from 18 to 257 days across months, and the median price per night from $63 to $116. The inputs change with the season as well as the cancel rate.",
+  "section": "1. Cleaning and exploring"
+ },
+ "mutual_information": {
+  "n": 22,
+  "file": "22_mutual_information.png",
+  "takeaway": "The three most informative columns are deposit_type, log_lead, lead_time; the least informative is adr_zero. The top column has 21 times the signal of the median column.",
+  "section": "1. Cleaning and exploring"
+ },
+ "baselines": {
+  "n": 23,
+  "file": "23_baselines.png",
+  "takeaway": "The blind guess scores AUC 0.50. Lead time alone reaches 0.676 (sd 0.056), and adding hotel and market segment gives 0.693 (sd 0.063). These are the numbers any real model has to beat.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "model_zoo": {
+  "n": 24,
+  "file": "24_model_zoo.png",
+  "takeaway": "On the same five time-ordered folds, logistic scores AUC 0.830 (sd 0.048), random forest 0.815 (sd 0.069) and LightGBM 0.832 (sd 0.061). The best model is LightGBM; the gap between best and worst is 0.017 AUC, against a fold-to-fold spread of up to 0.069.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "folds_over_time": {
+  "n": 25,
+  "file": "25_folds_over_time.png",
+  "takeaway": "LightGBM's AUC runs from 0.728 (2016-07 to 2016-08) to 0.876 (2016-03 to 2016-04) across the five future blocks. LightGBM beats the logistic model in 2 of 5 blocks and the forest in 4 of 5.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "fold_sizes_and_rates": {
+  "n": 26,
+  "file": "26_fold_sizes_and_rates.png",
+  "takeaway": "Test blocks hold 8,280 to 11,587 bookings. Their cancel rate runs from 35% to 39% (overall 36%, dashed), so a model is asked to cope with a target that moves between blocks. That is the drift from part 1 showing up in the folds.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "one_change": {
+  "n": 27,
+  "file": "27_one_change.png",
+  "takeaway": "Adding the late-info columns moves AUC by +0.057. Among the other changes the largest is 'drop country' at -0.042; 3 of the 7 other changes are smaller than their own fold-to-fold spread. Dropping deposit_type changes AUC by -0.001, and training without duplicates by -0.006.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "late_info_flatter": {
+  "n": 28,
+  "file": "28_late_info_flatter.png",
+  "takeaway": "Giving the model parking, room change, booking changes and special requests lifts AUC from 0.832 to 0.888 and log loss from 0.591 to 0.496. That is a flattering number: those columns are filled in after the booking, so a hotel scoring a new booking would not have them. The main model keeps them out.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "group_ablation": {
+  "n": 29,
+  "file": "29_group_ablation.png",
+  "takeaway": "Removing hotel and country costs the most AUC (0.042), followed by deposit, segment, channel, agent (0.014). Removing dates changes AUC by +0.014. 2 of the 7 groups cost less than their own fold-to-fold spread, so the other columns cover for them.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "tuning_grid": {
+  "n": 30,
+  "file": "30_tuning_grid.png",
+  "takeaway": "Across the nine settings mean AUC runs from 0.8230 to 0.8401, a range of 0.0171, while the fold-to-fold spread is about 0.061. The best is 15 leaves with learning rate 0.03 at 0.8401. The setting matters less than the fold-to-fold spread.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "tuned_vs_default": {
+  "n": 31,
+  "file": "31_tuned_vs_default.png",
+  "takeaway": "Tuned settings beat the defaults in 5 of 5 folds, by +0.0081 on average (the spread of the difference is 0.0040). That is a real but tiny gain, which fits the flat grid above.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "learning_curve": {
+  "n": 32,
+  "file": "32_learning_curve.png",
+  "takeaway": "With 3,515 training rows the future-block AUC is 0.834; with 70,309 it is 0.852. Going from 42,185 rows to all 70,309 changes it by +0.003. The training score is 0.929, a gap of 0.078 above the future score, which is how much the model memorises its training rows.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "training_window": {
+  "n": 33,
+  "file": "33_training_window.png",
+  "takeaway": "Training on only the last 3 months of history gives AUC 0.859, the last 12 months 0.840 and everything 0.840. The 3-month window scores +0.019 against all history, which is inside the fold-to-fold spread of 0.057, so there is no clear winner and I keep all the history. A small hint that recent data matters, which fits the drift in part 1.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "oof_slices": {
+  "n": 34,
+  "file": "34_oof_slices.png",
+  "takeaway": "On out-of-fold rows AUC is 0.830 overall, 0.933 for rows with an identical twin (32% of them) and 0.726 for the rest. By hotel it is 0.813 for the City Hotel and 0.850 for the Resort. A twin of a test row can also sit in the training rows, which would let the model look better than it is, so I report the exam both with and without duplicates in part 3.",
+  "section": "2. Baselines, models and experiments"
+ },
+ "exam_vs_cv": {
+  "n": 35,
+  "file": "35_exam_vs_cv.png",
+  "takeaway": "On the 2017 exam the model scores AUC 0.837 against 0.840 (sd 0.057) in time-ordered practice CV, a gap of -0.003. PR-AUC is 0.787 (CV 0.788), Brier 0.159 (CV 0.167). The gap is inside two fold-spreads, so the practice estimate was about right.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "roc_pr": {
+  "n": 36,
+  "file": "36_roc_pr.png",
+  "takeaway": "On the exam the model reaches AUC 0.837 against 0.655 for lead time alone, and PR-AUC 0.787 against 0.509. Looking only at the 10% of bookings with the highest predicted probability, 100% of them did cancel (the overall exam cancel rate is 39%). 100% of that top tenth are Non Refund bookings, which cancel almost always in this data (section 7), so this number flatters the model.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "exam_duplicates": {
+  "n": 37,
+  "file": "37_exam_duplicates.png",
+  "takeaway": "Exam AUC is 0.837 on all 40,619 rows, 0.760 on the 27,118 rows with no twin inside the exam, and 0.836 on the 40,212 rows with no exact copy in the practice data. 1% of exam rows have an exact copy in the practice data (same booking-time columns, dates left out). The honest figure for a brand-new booking is the last one.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "drift_monthly": {
+  "n": 38,
+  "file": "38_drift_monthly.png",
+  "takeaway": "The monthly cancel rate was 21% to 45% overall; in the exam months it is 33% to 44% against an overall practice rate of 36%. In the exam months the average prediction sits -4.9 points from the real rate (worst month 6.3 points off). Months before 2016-03 have no out-of-fold prediction because they are the first training window.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "drift_inputs": {
+  "n": 39,
+  "file": "39_drift_inputs.png",
+  "takeaway": "The columns that changed most between practice and exam are adr, country_grp, market_segment (shift 0.18, 0.15, 0.14). 0 columns shift by more than 0.2. The least changed is has_company (0.000). The four date columns are left out because the exam covers only January to August, so they differ by construction. Shift is measured as the largest gap between the two cumulative curves (numbers) or half the total change in category shares.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "exam_by_month": {
+  "n": 40,
+  "file": "40_exam_by_month.png",
+  "takeaway": "Exam AUC by arrival month runs from 0.768 (2017-07) to 0.870 (2017-03). The median lead time moved from 65 days in the practice data to 80 days in the exam.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "subgroup_auc": {
+  "n": 41,
+  "file": "41_subgroup_auc.png",
+  "takeaway": "Exam AUC by hotel is 0.842 (City Hotel) and 0.830 (Resort Hotel). By market segment it runs from 0.668 (Online TA) to 0.988 (Groups), and by lead-time group from 0.726 (0-7 days) to 0.858 (181+ days). Groups with fewer than 100 bookings are left out.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "subgroup_gap": {
+  "n": 42,
+  "file": "42_subgroup_gap.png",
+  "takeaway": "Average predicted rate minus real rate is -2.8 points for the City Hotel and -9.4 for the Resort. The largest gap among all groups shown is -12.3 points for lb = 181+ (n=8,402). Positive (red) means predictions run higher than what happened, negative (blue) lower.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "worst_errors": {
+  "n": 43,
+  "file": "43_worst_errors.png",
+  "takeaway": "Among the 500 worst mistakes 100% are cancellations the model thought were safe, and 0% are stays it was sure would cancel. Online TA supplies 61% of those mistakes against 56% of all rows. The worst single miss was 0.99 off.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "calibration": {
+  "n": 44,
+  "file": "44_calibration.png",
+  "takeaway": "On the exam the raw model's calibration error is 0.051 (practice out-of-fold: 0.107). After the isotonic adjustment it is 0.044, and the Brier score goes from 0.1585 to 0.1607. The fix does not help on the exam.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "score_deciles": {
+  "n": 45,
+  "file": "45_score_deciles.png",
+  "takeaway": "The lowest tenth of scores cancelled 0% of the time and the highest tenth 100%, a very wide gap, but the top tenth is made up of Non Refund bookings, which cancel almost always (part 7), so read it with the AUC of 0.779 that leaves them out. 35% of exam bookings get a probability below 0.1 or above 0.9.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "cost_curves": {
+  "n": 46,
+  "file": "46_cost_curves.png",
+  "takeaway": "With the example costs (gain G = 80 per resold room, relocation C = 150) the best practice threshold is 0.66, worth 10,052 per 1,000 bookings on practice and 8,563 on the exam (the best possible exam threshold would give 8,796). If relocation were cheaper (C = 75) the best threshold falls to 0.36; if dearer (C = 300) it rises to 0.90. All money here is an assumption.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "cost_vs_rule": {
+  "n": 47,
+  "file": "47_cost_vs_rule.png",
+  "takeaway": "On the exam, with example costs, flagging nobody is worth 0, the best lead-time rule (over 300 days, picked on practice) -1,057 and the model at the practice threshold 8,563 per 1,000 bookings. With the Non Refund bookings left out, which are 10% of the exam and cancel almost every time, the same model and threshold are worth 515. At threshold 0.66 the model flags 11.7% of bookings, 97% of the flags really cancel and 29% of all cancellations are caught.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "cost_sensitivity": {
+  "n": 48,
+  "file": "48_cost_sensitivity.png",
+  "takeaway": "Across 16 cost combinations the best threshold ranges from 0.05 to 0.90 and the exam net value from 4,053 to 39,460 per 1,000 bookings; 16 of 16 are positive. The answer depends heavily on costs I had to assume, so the hotel's real G and C should replace these before anyone acts on a threshold.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "permutation_importance": {
+  "n": 49,
+  "file": "49_permutation_importance.png",
+  "takeaway": "Shuffling country_grp costs the most AUC (0.083), then market_segment (0.079) and deposit_type (0.077). 19 of the 29 columns cost more than twice their own spread; 11 change AUC by less than 0.0005.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "shap_summary": {
+  "n": 50,
+  "file": "50_shap_summary.png",
+  "takeaway": "By average push on the prediction (log-odds) the top columns are deposit_type, country_grp, market_segment (1.25, 0.82, 0.61). Each dot is one exam booking; colour shows its value of that column, position shows how much it moved the prediction. Computed on 3,000 exam bookings.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "shap_dependence": {
+  "n": 51,
+  "file": "51_shap_dependence.png",
+  "takeaway": "Bookings made less than 30 days ahead get an average push of -0.43 log-odds from lead time and those made over 200 days ahead +0.40. For deposit_type the Non Refund push is +5.23 against -0.79 for No Deposit. This is what the model uses. I make no claim that a deposit makes anyone cancel.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "perm_vs_shap": {
+  "n": 52,
+  "file": "52_perm_vs_shap.png",
+  "takeaway": "The two importance rankings have rank correlation 0.59. 4 of the top-5 columns appear in both top-5 lists (lead_time, country_grp, market_segment, deposit_type). Where they disagree the usual reason is overlap between columns: shuffling one column leaves its close relatives to cover for it, while SHAP shares the credit.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "deposit_by_year": {
+  "n": 53,
+  "file": "53_deposit_by_year.png",
+  "takeaway": "Non Refund bookings cancel 99% to 100% across arrival years while No Deposit runs 25% to 32%; Non Refund is 10.2% to 16.7% of bookings. A cancelled non-refundable guest loses their money, so a rate this high points to how these bookings are recorded. I do not read it as a deposit making people cancel.",
+  "section": "3. The exam, costs and interpretation"
+ },
+ "deposit_slice_auc": {
+  "n": 54,
+  "file": "54_deposit_slice_auc.png",
+  "takeaway": "The model's exam AUC is 0.779 on bookings without a non-refundable deposit (36,493 rows), the case that matters for most guests. For the 4,126 Non Refund bookings (cancel rate 100%) AUC is 0.999.",
+  "section": "3. The exam, costs and interpretation"
+ }
+}

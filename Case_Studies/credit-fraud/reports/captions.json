@@ -1,0 +1,272 @@
+{
+ "class_balance": {
+  "n": 1,
+  "file": "01_class_balance.png",
+  "takeaway": "Only 492 of 284,807 rows (0.173%) are fraud, about 578 normal rows for each fraud.",
+  "section": "0. What we have"
+ },
+ "traffic_vs_fraud_by_hour": {
+  "n": 2,
+  "file": "02_traffic_vs_fraud_by_hour.png",
+  "takeaway": "Hour 11 has the most frauds (43); quiet night hours like hour 2 still hold 21 frauds in only 1,576 transactions.",
+  "section": "0. What we have"
+ },
+ "amount_fraud_vs_normal": {
+  "n": 3,
+  "file": "03_amount_fraud_vs_normal.png",
+  "takeaway": "Median fraud Amount is 9.25 against 22.00 for normal rows, and 37% of frauds are 1 or less (113 are exactly 1.00).",
+  "section": "0. What we have"
+ },
+ "v_mean_gap": {
+  "n": 4,
+  "file": "04_v_mean_gap.png",
+  "takeaway": "V3, V14, V17, V12 show the biggest gaps between fraud and normal averages (largest gap -7.0); the columns have no readable meaning, only a direction.",
+  "section": "0. What we have"
+ },
+ "duplicates": {
+  "n": 5,
+  "file": "05_duplicates.png",
+  "takeaway": "100% of identical-row groups have their copies within 2 seconds of each other; 19 of the 1,081 extra copies are fraud (1.76%, against 0.17% overall).",
+  "section": "1. Audit and cleaning"
+ },
+ "accuracy_trap": {
+  "n": 6,
+  "file": "06_accuracy_trap.png",
+  "takeaway": "Saying 'never fraud' scores 99.83% accuracy and catches 0% of the 473 frauds, letting 58,591 currency units of fraud through.",
+  "section": "1. Audit and cleaning"
+ },
+ "v_correlation": {
+  "n": 7,
+  "file": "07_v_correlation.png",
+  "takeaway": "The V columns are almost independent of each other (largest pair 0.019), but V2 correlates -0.53 with Amount and V3 correlates -0.42 with Time.",
+  "section": "1. Audit and cleaning"
+ },
+ "single_column_signal": {
+  "n": 8,
+  "file": "08_single_column_signal.png",
+  "takeaway": "V14, V17, V12 each reach PR-AUC 0.60 to 0.56 alone, 9 columns beat 0.2 and 13 are within 0.02 of random guessing.",
+  "section": "1. Audit and cleaning"
+ },
+ "top_v_distributions": {
+  "n": 9,
+  "file": "09_top_v_distributions.png",
+  "takeaway": "For V14, the middle fraud value is -6.6 against 0.1 for normal rows, so the two groups barely overlap in the strongest columns.",
+  "section": "1. Audit and cleaning"
+ },
+ "fraud_rate_by_day_and_hour": {
+  "n": 10,
+  "file": "10_fraud_rate_by_day_and_hour.png",
+  "takeaway": "Day 1 rate 18.9 vs day 2 14.4 per 10,000; the first 8 hours of the day run at 41.8 per 10,000 against 13.1 for the other 16 hours (3.2 times higher).",
+  "section": "1. Audit and cleaning"
+ },
+ "time_split_view": {
+  "n": 11,
+  "file": "11_time_split_view.png",
+  "takeaway": "The time cut puts 399 frauds in training and only 74 in the sealed test, at 17.6 and 13.0 frauds per 10,000 rows.",
+  "section": "1. Audit and cleaning"
+ },
+ "amount_skew": {
+  "n": 12,
+  "file": "12_amount_skew.png",
+  "takeaway": "Raw Amount has skew 17.0 (a perfectly balanced shape scores 0); after a log it falls to 0.16, and 34% of rows are below 10.",
+  "section": "1. Audit and cleaning"
+ },
+ "fraud_rate_by_amount": {
+  "n": 13,
+  "file": "13_fraud_rate_by_amount.png",
+  "takeaway": "The 0-1 band holds 146 frauds at 51 per 10,000, against 17 overall; the 500+ band has 34 frauds in 9,109 rows.",
+  "section": "1. Audit and cleaning"
+ },
+ "special_amounts": {
+  "n": 14,
+  "file": "14_special_amounts.png",
+  "takeaway": "Amount 0 runs at 138 frauds per 10,000 and exactly 1.00 at 77, against 17 for all rows; whole-number amounts are 1.6 times as risky as amounts with cents.",
+  "section": "1. Audit and cleaning"
+ },
+ "forward_chaining_folds": {
+  "n": 15,
+  "file": "15_forward_chaining_folds.png",
+  "takeaway": "Each fold checks on 27,237 to 27,238 later rows holding only 24 to 70 frauds, so a single fold score is noisy.",
+  "section": "1. Audit and cleaning"
+ },
+ "baseline_floor": {
+  "n": 16,
+  "file": "16_baseline_floor.png",
+  "takeaway": "Random guessing scores PR-AUC 0.0029 (about the fraud rate 0.0018); the best single column (V17) reaches 0.551; logistic regression reaches 0.696 with fold sd 0.164.",
+  "section": "2. Models on training data"
+ },
+ "model_scores_by_fold": {
+  "n": 17,
+  "file": "17_model_scores_by_fold.png",
+  "takeaway": "Best model by fold: Logistic regression 2x, Random forest 3x; the per-fold PR-AUC of the strongest model runs from 0.61 to 0.83 (checking blocks hold 24 to 70 frauds).",
+  "section": "2. Models on training data"
+ },
+ "model_comparison": {
+  "n": 18,
+  "file": "18_model_comparison.png",
+  "takeaway": "Random forest leads with PR-AUC 0.742 (sd 0.103); next is Logistic regression at 0.696 (sd 0.164); the lead is 0.046, which is 0.4 fold sd.",
+  "section": "2. Models on training data"
+ },
+ "isolation_forest": {
+  "n": 19,
+  "file": "19_isolation_forest.png",
+  "takeaway": "Isolation forest gets PR-AUC 0.160 (random 0.0029, best supervised 0.742); 85% of frauds land in the oddest 5% of rows and its recall at precision 0.9 is 0.034.",
+  "section": "2. Models on training data"
+ },
+ "feature_sets": {
+  "n": 20,
+  "file": "20_feature_sets.png",
+  "takeaway": "Adding hour changes PR-AUC by +0.179 on average (better in 4 of 5 folds); adding the two flags on top changes it by -0.069 (better in 2 of 5 folds); fold sd is 0.114.",
+  "section": "2. Models on training data"
+ },
+ "oversampling_vs_weights": {
+  "n": 21,
+  "file": "21_oversampling_vs_weights.png",
+  "takeaway": "For gradient boosting, SMOTE minus class weights is +0.205 PR-AUC and random oversampling minus class weights is +0.210; for logistic regression SMOTE minus class weights is +0.024.",
+  "section": "2. Models on training data"
+ },
+ "oversampling_paired": {
+  "n": 22,
+  "file": "22_oversampling_paired.png",
+  "takeaway": "Fold by fold for gradient boosting, versus class weights: no fix wins 2 of 5 folds, random oversample 5 of 5, SMOTE 5 of 5.",
+  "section": "2. Models on training data"
+ },
+ "tuning": {
+  "n": 23,
+  "file": "23_tuning.png",
+  "takeaway": "Best of 8 settings reaches 0.690 against 0.557 for the defaults (+0.133); the spread across all 8 settings is 0.415, with fold sd about 0.173.",
+  "section": "2. Models on training data"
+ },
+ "learning_curve": {
+  "n": 24,
+  "file": "24_learning_curve.png",
+  "takeaway": "With 85 frauds to learn from PR-AUC is 0.76; with 367 it is 0.79; the last step (from 338 frauds) changes it by +0.023 on a block with only 32 frauds.",
+  "section": "2. Models on training data"
+ },
+ "careless_split": {
+  "n": 25,
+  "file": "25_careless_split.png",
+  "takeaway": "Random shuffle reads 0.655 against 0.557 for the time split (+0.098); keeping the 865 duplicate training rows reads 0.579 (-0.076 more).",
+  "section": "2. Models on training data"
+ },
+ "pooled_pr_curves": {
+  "n": 26,
+  "file": "26_pooled_pr_curves.png",
+  "takeaway": "On 188 pooled frauds the best curve is Random forest (AP 0.765); at recall 0.8 its precision is 0.63.",
+  "section": "2. Models on training data"
+ },
+ "model_agreement": {
+  "n": 27,
+  "file": "27_model_agreement.png",
+  "takeaway": "The models' row rankings agree at rank correlation 0.24 (logistic vs forest), 0.10 (forest vs boosting) and 0.18 (logistic vs boosting); isolation forest agrees least with boosting at 0.02.",
+  "section": "2. Models on training data"
+ },
+ "test_pr_auc_intervals": {
+  "n": 28,
+  "file": "28_test_pr_auc_intervals.png",
+  "takeaway": "Random forest scores PR-AUC 0.816 (95% interval 0.73 to 0.90, width 0.17); 3 other model(s) have a point score inside that interval: Logistic regression, Boosting + random oversample, Boosting + SMOTE.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "test_recall_at_p90_intervals": {
+  "n": 29,
+  "file": "29_test_recall_at_p90_intervals.png",
+  "takeaway": "At 90% precision the best model (Random forest) finds 76% of the 74 test frauds (interval 64% to 86%); that is 56 frauds, and one fraud moves the figure by 1.4%.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "test_pr_curves": {
+  "n": 30,
+  "file": "30_test_pr_curves.png",
+  "takeaway": "With 74 frauds each step on a curve is one fraud; at recall 0.8 the best model keeps precision 0.50 and the isolation forest keeps 0.03.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "rank_probabilities": {
+  "n": 31,
+  "file": "31_rank_probabilities.png",
+  "takeaway": "Random forest ranks first in 65% of redrawn test sets; no model ranks first in more than 65%, and the weakest (Isolation forest (no labels)) finishes last in 100%.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "pairwise_win_matrix": {
+  "n": 32,
+  "file": "32_pairwise_win_matrix.png",
+  "takeaway": "The closest supervised pair is Boosting + random oversample vs Random forest: the first wins in 34% of redraws; the isolation forest loses to Random forest in 100% of them.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "oversampling_test_difference": {
+  "n": 33,
+  "file": "33_oversampling_test_difference.png",
+  "takeaway": "Boosting + random oversample minus Boosting + SMOTE is +0.010 PR-AUC on the test; across redraws the 95% interval is -0.005 to +0.024, and the champion is ahead in 89% of them.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "cv_vs_test": {
+  "n": 34,
+  "file": "34_cv_vs_test.png",
+  "takeaway": "Test minus training-fold PR-AUC is Logistic regression +0.061, Random forest +0.074, Boosting +0.256; 2 of 3 training-fold estimates sit inside the test interval.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "calibration_reliability": {
+  "n": 35,
+  "file": "35_calibration_reliability.png",
+  "takeaway": "Top-score decile: raw scores average 0.011 while 0.012 are fraud; after Platt scaling the same decile averages 0.011 against 0.012 real. Numbers above points are frauds in the bin.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "probability_histogram": {
+  "n": 36,
+  "file": "36_probability_histogram.png",
+  "takeaway": "99.9% of normal test rows get a calibrated probability under 1% and 74% of the 74 frauds get over 50%; 15 frauds sit under 1%.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "cost_policies": {
+  "n": 37,
+  "file": "37_cost_policies.png",
+  "takeaway": "Flagging nothing costs 7,728 (all 7,728 of fraud Amount, assumed); the cost rule costs 2,712 with 54 alerts catching 24 of 74 frauds; probability >= 0.5 costs 3,945.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "cost_vs_threshold": {
+  "n": 38,
+  "file": "38_cost_vs_threshold.png",
+  "takeaway": "The threshold picked on the training slice (0.285) costs 3,960 on the test; the best threshold in hindsight (0.005) would cost 2,433, so choosing on earlier data left 1,526 on the table (assumed units).",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "cost_sensitivity": {
+  "n": 39,
+  "file": "39_cost_sensitivity.png",
+  "takeaway": "At review cost 1 the cost rule raises 256 alerts and costs 2,039; at 100 it raises 11 and costs 4,393, against 7,728 for doing nothing; the model beats doing nothing at every review cost tried.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "errors_confusion_scatter": {
+  "n": 40,
+  "file": "40_errors_confusion_scatter.png",
+  "takeaway": "The cost rule raises 54 alerts, 24 real (precision 44%) and misses 50 of 74 frauds; the median missed fraud is 1.00 against 94.82 for caught ones.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "permutation_importance": {
+  "n": 41,
+  "file": "41_permutation_importance.png",
+  "takeaway": "Scrambling V14 costs 0.050 PR-AUC, V4 costs 0.018, V7 costs 0.015; 22 of 30 columns cost more than 0.001 and 4 cost nothing or help when scrambled.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "shap_importance": {
+  "n": 42,
+  "file": "42_shap_importance.png",
+  "takeaway": "SHAP puts V14, V4, V10 on top; 4 of the top 8 columns by permutation importance are also in the top 8 by SHAP (V11, V12, V14, V4).",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "shap_dependence": {
+  "n": 43,
+  "file": "43_shap_dependence.png",
+  "takeaway": "For V14 the middle fraud value is -6.19 against -0.08 for normal rows; fraud rows push the score up by +6.02 on average and normal rows by -0.50.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "partial_dependence": {
+  "n": 44,
+  "file": "44_partial_dependence.png",
+  "takeaway": "Moving V14 from its 2nd to its 98th percentile changes the average raw predicted risk from 0.0003 to 0.0002; the curves for V4 and V10 are shown next to it. The plotted range covers ordinary rows only, while most frauds sit far outside it (the middle fraud value of V14 is about -6), so these curves are flat and tiny and show direction only.",
+  "section": "3. Sealed test, uncertainty and cost"
+ },
+ "alerts_per_hour": {
+  "n": 45,
+  "file": "45_alerts_per_hour.png",
+  "takeaway": "The busiest hour has 15 alerts (3 real) and the typical hour 8; 0 of 8 hours have no alerts.",
+  "section": "3. Sealed test, uncertainty and cost"
+ }
+}

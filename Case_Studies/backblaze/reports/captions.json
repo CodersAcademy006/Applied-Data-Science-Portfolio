@@ -1,0 +1,344 @@
+{
+ "weights_before_after": {
+  "n": 1,
+  "file": "01_weights_before_after.png",
+  "takeaway": "Rows of drives that failed are 11.8% of the rows I kept but only 0.33% of the weighted fleet. Every statistic that mixes the two kinds of rows has to use the weights.",
+  "section": "0. First look at the raw files"
+ },
+ "fleet_and_failures_per_day": {
+  "n": 2,
+  "file": "02_fleet_and_failures_per_day.png",
+  "takeaway": "The estimated fleet runs from 297,114 to 311,772 drives over 181 days (no missing days). 2,128 failures were counted, on average 11.8 a day and at most 53 on 2025-04-04.",
+  "section": "0. First look at the raw files"
+ },
+ "models_biggest": {
+  "n": 3,
+  "file": "03_models_biggest.png",
+  "takeaway": "The fleet holds 77 models from 5 makers. The 15 largest models are 90% of all 327,906 drives; the largest, TOSHIBA MG08ACA16TA, has 40,344. 59 of the 77 models hold under 1% of the fleet each; small fleets give shaky failure rates, which matters later.",
+  "section": "0. First look at the raw files"
+ },
+ "capacity_and_maker": {
+  "n": 4,
+  "file": "04_capacity_and_maker.png",
+  "takeaway": "16 TB is the most common size (35% of drives); capacities run from 0 to 24 TB. Seagate supplies 35% of drives. 0 kept rows had a junk capacity code (zero or -1) and were removed.",
+  "section": "0. First look at the raw files"
+ },
+ "smart_filled_share": {
+  "n": 5,
+  "file": "05_smart_filled_share.png",
+  "takeaway": "Of 72 raw SMART columns that exist in the kept rows, 14 are filled in over 90% of rows and 54 in under half. 42 more columns (raw and normalized versions together) were empty everywhere and were dropped. 17 columns hold values above 2^31 (packed counters).",
+  "section": "0. First look at the raw files"
+ },
+ "four_failed_drives": {
+  "n": 6,
+  "file": "06_four_failed_drives.png",
+  "takeaway": "Four failing drives picked at random: 3 of 4 show a warning counter above zero before they died, so for these examples the counters do not warn every time.",
+  "section": "0. First look at the raw files"
+ },
+ "four_healthy_drives": {
+  "n": 7,
+  "file": "07_four_healthy_drives.png",
+  "takeaway": "Four healthy drives at random: 2 of 4 ever show a counter above zero. Across all sampled healthy drive-days 5.6% (weighted) have at least one of these counters above zero. The yearly failure rate is only a few percent, so this share decides how many false alarms a counter rule makes.",
+  "section": "0. First look at the raw files"
+ },
+ "swimlane_censoring": {
+  "n": 8,
+  "file": "08_swimlane_censoring.png",
+  "takeaway": "A random picture of the fleet (40 healthy drives plus 10 failed, over-sampled on purpose so some failures show). In the real fleet only 0.65% of drives failed in this window; the other 99.35% are censored, meaning we only know they lived at least as long as the line. The lines start at very different ages, because each drive was already some age when the files began.",
+  "section": "1. One row per drive"
+ },
+ "status_and_days_watched": {
+  "n": 9,
+  "file": "09_status_and_days_watched.png",
+  "takeaway": "97.99% of drives were still running on the last day, 1.36% left the files without a failure flag (retired or moved) and 0.65% failed. 90% of drives were watched for the whole window, so most of the information is long, quiet observation with rare failures.",
+  "section": "1. One row per drive"
+ },
+ "age_at_entry_and_hours_check": {
+  "n": 10,
+  "file": "10_age_at_entry_and_hours_check.png",
+  "takeaway": "Median age on the first day is 3.1 years and 77% of drives were already over a year old, so I must start watching each drive at its own age (delayed entry). SMART 9 adds between 20 and 28 hours per day for 99% of drives (the dashed line is 24), so I accept it as an age clock.",
+  "section": "1. One row per drive"
+ },
+ "why_delayed_entry": {
+  "n": 11,
+  "file": "11_why_delayed_entry.png",
+  "takeaway": "Chance a drive is alive at age 3: 97.72% with delayed entry, 99.79% if every drive is wrongly assumed to be watched since birth, 99.32% if age is ignored. The gap between the first two is 2.07 percentage points; it is the cost of ignoring that old drives were only seen after they had already survived.",
+  "section": "1. One row per drive"
+ },
+ "km_overall": {
+  "n": 12,
+  "file": "12_km_overall.png",
+  "takeaway": "Chance a drive is still alive: 99.17% at 1 y (range 99.05 to 99.28), 98.55% at 2 y (range 98.38 to 98.69), 97.72% at 3 y (range 97.51 to 97.91), 96.52% at 4 y (range 96.27 to 96.75), 95.21% at 5 y (range 94.93 to 95.47). The curve stops at age 9.1 years where fewer than 30 drives remain at risk. The grey bars show how many drives each age is built on.",
+  "section": "2. Survival curves"
+ },
+ "km_by_maker": {
+  "n": 13,
+  "file": "13_km_by_maker.png",
+  "takeaway": "Log-rank test across 4 makers: chi-square 84.2, p = 3.9e-18, so the curves differ more than chance would explain. At age 3 the lowest is HGST (94.96%) and the highest Western Digital (98.30%). Bands that overlap mean the data cannot separate those makers.",
+  "section": "2. Survival curves"
+ },
+ "km_by_model": {
+  "n": 14,
+  "file": "14_km_by_model.png",
+  "takeaway": "For the 8 largest models the chance of surviving to age 3 (or the last age with 30 drives at risk) runs from 89.70% (ST12000NM0008) to 99.39% (TOSHIBA MG10ACA20TE). The widest range is 14.50 points wide (ST12000NM0008); at least two ranges do not overlap, so some models really differ.",
+  "section": "2. Survival curves"
+ },
+ "cumulative_hazard_and_ph_check": {
+  "n": 15,
+  "file": "15_cumulative_hazard_and_ph_check.png",
+  "takeaway": "Left: total cumulative hazard at each maker's last trusted age ranges from 0.04 to 0.17. Right: the slope of log(-log S) against log age is HGST 1.00, Seagate 0.90, Toshiba 1.26, Western Digital 0.83; the slopes differ by 0.42, so the proportional hazards assumption of the Cox model looks only roughly true (the slopes differ), so hazard ratios are averages over age.",
+  "section": "2. Survival curves"
+ },
+ "hazard_by_age": {
+  "n": 16,
+  "file": "16_hazard_by_age.png",
+  "takeaway": "Failure rate by age band: under 1 year 0.81%, 1 to 3 years 0.72%, 3 to 5 years 1.33%, 5 years or more 3.04%. Young vs mid-life ratio 1.13 (95% range 0.95 to 1.34); old vs mid-life ratio 4.22 (range 3.71 to 4.79). The data show a rising curve: old drives fail more, young drives are not clearly worse.",
+  "section": "3. Hazard and failure rate"
+ },
+ "hazard_by_age_maker": {
+  "n": 17,
+  "file": "17_hazard_by_age_maker.png",
+  "takeaway": "Each maker has its own age profile. Bands with fewer than 50 drive-years are hidden because a rate from a handful of drive-years can jump around. Where a line has only a few points, that maker was watched across a narrow age range.",
+  "section": "3. Hazard and failure rate"
+ },
+ "afr_per_model": {
+  "n": 18,
+  "file": "18_afr_per_model.png",
+  "takeaway": "Whole-fleet AFR is 1.37% (dashed). Of the 25 models shown, clearly above it: 10; clearly below: 10; the rest have ranges that include the fleet rate. The widest range belongs to a model with 1,038 drives: 4.50% to 9.19%. Grey bars are fleets under 20,000 drive-days.",
+  "section": "3. Hazard and failure rate"
+ },
+ "afr_funnel": {
+  "n": 19,
+  "file": "19_afr_funnel.png",
+  "takeaway": "Models outside the funnel: 64 of 77 (83%); chance alone would put about 5% outside. The distance of a model's AFR from the fleet rate shrinks as the fleet grows (Spearman -0.76, p = 2e-15), which is why a tiny fleet at the top or bottom of a league table is weak evidence.",
+  "section": "3. Hazard and failure rate"
+ },
+ "afr_capacity_and_maker_age": {
+  "n": 20,
+  "file": "20_afr_capacity_and_maker_age.png",
+  "takeaway": "Among sizes with at least 100 drive-years watched (11 of 12 sizes), the highest AFR is 4.52% at 10 TB and the lowest 0.00% at 0 TB (ranges are the error bars; compare them before reading a trend; sizes with very few drive-years have huge bars). The heat map shows the maker/age cells; n/a means too little exposure to trust.",
+  "section": "3. Hazard and failure rate"
+ },
+ "afr_by_month": {
+  "n": 21,
+  "file": "21_afr_by_month.png",
+  "takeaway": "Monthly AFR runs from 1.30% (2025-05) to 1.52% (2025-04); the first and last month of a window can be partial. 0 of 6 months have a range that excludes the fleet rate, so calendar time shows no clear drift.",
+  "section": "3. Hazard and failure rate"
+ },
+ "cox_forest": {
+  "n": 22,
+  "file": "22_cox_forest.png",
+  "takeaway": "7 of 8 factors have a range that excludes 1. The largest effect is 'SMART 197 above 0 on day 1' with hazard ratio 10.06 (range 8.82 to 11.47). A ratio of 2 means twice the failure rate at the same age with the other factors fixed. The model uses only first-day information, so it describes risk, it does not use anything that happens later.",
+  "section": "4. Cox model"
+ },
+ "smart_coverage_by_maker": {
+  "n": 23,
+  "file": "23_smart_coverage_by_maker.png",
+  "takeaway": "Warning counters filled for under 10% of a maker's drive-days: SMART 5: none; SMART 187: HGST, Toshiba, Western Digital; SMART 188: HGST, Toshiba, Western Digital; SMART 197: none; SMART 198: none. So H7 is confirmed for 187 and 188. 42 columns were empty everywhere and dropped.",
+  "section": "5. SMART audit"
+ },
+ "raw_vs_normalized": {
+  "n": 24,
+  "file": "24_raw_vs_normalized.png",
+  "takeaway": "Raw is the drive's own count, normalized is the maker's score. Rank correlation between the two: SMART 5 -0.38, SMART 9 -0.63, SMART 194 0.08, SMART 187 -1.00. Columns with rank correlation below -0.5 (SMART 9, SMART 187) mostly keep the same ordering; the others (SMART 5, SMART 194) lose detail in the normalized version. Share of normalized values sitting on the single most common value: S5 99%, S9 12%, S194 32%, S187 88%.",
+  "section": "5. SMART audit"
+ },
+ "warning_counters_before_failure": {
+  "n": 25,
+  "file": "25_warning_counters_before_failure.png",
+  "takeaway": "7.2% of healthy drive-days have one of SMART 5, 187, 188, 197, 198 above zero. For failing drives the share is 63% 60 days out, 70% at 30 days, 77% at 7 days, 82% one day before and 85% on the failure day itself. The earliest day with a share above twice the healthy level was 60 days before failing (the edge of the 60-day window I looked at, so the real start may be earlier).",
+  "section": "5. SMART audit"
+ },
+ "leak_check_auc": {
+  "n": 26,
+  "file": "26_leak_check_auc.png",
+  "takeaway": "Keeping the failure-day row lifts single-column AUC by up to 0.003 (largest for smart_197_raw). Controls: random noise scores 0.50, the date scores 0.49, and the sampling flag (weight = 1) scores 1.00. The flag is a leak: weight and serial number are never given to a model.",
+  "section": "6. Leak check"
+ },
+ "auc_by_horizon": {
+  "n": 27,
+  "file": "27_auc_by_horizon.png",
+  "takeaway": "The counter rule scores AUC 0.892 for failure within 1 day, 0.877 within 7 days and 0.851 within 30 days. The shorter the horizon the more the counters look like a symptom of an imminent failure, so a 30-day question is the honest test of an early warning.",
+  "section": "6. Leak check"
+ },
+ "hypothesis_ratios": {
+  "n": 28,
+  "file": "28_hypothesis_ratios.png",
+  "takeaway": "Red = the whole range is above 1 (a confirmed higher failure rate), blue = the whole range is below 1, grey = the range includes 1 so the data cannot tell. Verdicts: H1 unclear; H2 confirmed; H4 rejected; H5 confirmed.",
+  "section": "7. Verdicts"
+ },
+ "split_timeline": {
+  "n": 29,
+  "file": "29_split_timeline.png",
+  "takeaway": "Development days 2025-01-01 to 2025-03-08, a 30-day gap, then exam days 2025-04-08 to 2025-05-31. The gap makes sure no development label (which looks 30 days ahead) reaches into the exam. 801 failures fall in the development weeks and 837 in the exam weeks (bars show only drives that have a labelled day).",
+  "section": "1. Set-up"
+ },
+ "class_balance": {
+  "n": 30,
+  "file": "30_class_balance.png",
+  "takeaway": "In the real fleet about 1 drive-day in 809 has a failure within 30 days (0.124%). The kept rows show 4.05% because failed drives are fully kept, so a no-skill model's average precision is 0.0012 once weights are applied. Any model has to be judged on the weighted number.",
+  "section": "1. Set-up"
+ },
+ "baseline_rules": {
+  "n": 31,
+  "file": "31_baseline_rules.png",
+  "takeaway": "The classic rule 'any of the five counters above zero' rings 77.0 times per 1,000 drive-days, catches 82% of failing drives, and each alarm day has a 1.2% chance of being within 30 days of a failure (no-skill level 0.12%). It alarms 7.8% of drives that never fail. Best single rule by AP: number of the five above 0 (0.0476).",
+  "section": "2. Baselines"
+ },
+ "random_vs_drive_split": {
+  "n": 32,
+  "file": "32_random_vs_drive_split.png",
+  "takeaway": "With random rows the model scores AP 0.360 and AUC 0.938; with whole drives held out the same model scores AP 0.045 and AUC 0.800. The random split looks better by 0.315 AP, an optimism that comes from seeing the same drives in training. Every later number uses whole-drive splits.",
+  "section": "3. Validation that matches real use"
+ },
+ "cv_candidates": {
+  "n": 33,
+  "file": "33_cv_candidates.png",
+  "takeaway": "Best boosted trees: Boost leaves=7 trees=100 lr=0.1 with AP 0.068 (spread 0.007). Best logistic regression: LogReg C=0.03 with AP 0.116 (spread 0.013). The difference of -0.048 is larger than the fold-to-fold spread. Best dumb rule scored 0.048; no skill is 0.0012.",
+  "section": "3. Validation that matches real use"
+ },
+ "ablation_feature_sets": {
+  "n": 34,
+  "file": "34_ablation_feature_sets.png",
+  "takeaway": "Full feature set AP 0.068. Rule counters alone: 0.064. Age, size and maker without any SMART: 0.003. Normalized columns in place of raw: 0.042. Dropping maker and size: 0.079. Training without weights: 0.106. A gap smaller than about 0.007 (the full set's fold spread) is within noise. Training without weights scored higher than with weights by 0.039, which is more than the fold spread.",
+  "section": "4. Experiments and ablations"
+ },
+ "healthy_subsample_effect": {
+  "n": 35,
+  "file": "35_healthy_subsample_effect.png",
+  "takeaway": "Using 3% of the healthy training rows gives AP 0.039, 10% gives 0.065 and all of them gives 0.038 (spread about 0.009). Fit time grows from 0.1s to 0.3s. So thinning the healthy rows with weights does not cost accuracy: the thinned set scores higher than all rows, so the extra healthy rows add noise at this size at the 15% I tune with.",
+  "section": "4. Experiments and ablations"
+ },
+ "pr_curves_oof": {
+  "n": 36,
+  "file": "36_pr_curves_oof.png",
+  "takeaway": "Out-of-fold average precision: best dumb rule (count of counters) 0.048, age only 0.002, logistic regression 0.105, boosted trees 0.060. The dotted line is the no-skill precision 0.0012; the vertical gap above it is the value added by each approach.",
+  "section": "5. Alert budget and lead time"
+ },
+ "budget_curves": {
+  "n": 37,
+  "file": "37_budget_curves.png",
+  "takeaway": "At a budget of 5 alerts per 1,000 drive-days: best dumb rule (count of counters): catches 37% of failing drives, precision 5.3%, alarms 0.9% of healthy drives; age only: catches 0% of failing drives, precision 0.0%, alarms 1.3% of healthy drives; logistic regression: catches 43% of failing drives, precision 8.5%, alarms 0.5% of healthy drives; boosted trees: catches 45% of failing drives, precision 7.7%, alarms 0.6% of healthy drives. For boosted trees, going from a budget of 0.5 to 50 moves drive recall from 11% to 73% and precision from 15.3% to 1.6%.",
+  "section": "5. Alert budget and lead time"
+ },
+ "lead_time_oof": {
+  "n": 38,
+  "file": "38_lead_time_oof.png",
+  "takeaway": "At 5 alerts per 1,000 drive-days the median lead time (among drives that alarm at all) is best dumb rule (count of counters) 30 days, age only 30 days, logistic regression 28 days, boosted trees 26 days. The right chart reads: at 7 days of warning, the share of ALL failing drives that still count is best dumb rule (count of counters) 32%, age only 0%, logistic regression 37%, boosted trees 38%. A warning only helps if the swap can happen before the failure, so the long-lead share is the number a team cares about.",
+  "section": "5. Alert budget and lead time"
+ },
+ "calibration_oof": {
+  "n": 39,
+  "file": "39_calibration_oof.png",
+  "takeaway": "In the top risk decile the model predicts 12.03% and 8.82% really fail within 30 days (ratio 0.73); across deciles the predicted chances track the observed rates. Because the training weights restore the real healthy share, the chances are on the scale of the real fleet.",
+  "section": "5. Alert budget and lead time"
+ },
+ "cost_vs_budget_oof": {
+  "n": 40,
+  "file": "40_cost_vs_budget_oof.png",
+  "takeaway": "Doing nothing costs about $34,389 per 1,000 drive-years in surprise failures under these assumptions. The best point on the chart is 'logistic regression' at a budget of 5, saving $9,313 per 1,000 drive-years. Some budgets lose money: the swaps of healthy drives cost more than the failures avoided.",
+  "section": "5. Alert budget and lead time"
+ },
+ "exam_pr_curves": {
+  "n": 41,
+  "file": "41_exam_pr_curves.png",
+  "takeaway": "Exam average precision: champion 0.075, other family 0.039, rule: number of counters above 0 0.029, age only 0.002. No skill would score 0.0010. The other model family scored lower than the champion on the exam (gap -0.037); the champion was frozen on development data and is not swapped after seeing the exam. Dots mark each policy at its frozen alarm level (chosen on development data, never tuned on the exam).",
+  "section": "6. Final exam"
+ },
+ "exam_bootstrap_ranges": {
+  "n": 42,
+  "file": "42_exam_bootstrap_ranges.png",
+  "takeaway": "Champion: AP 0.075 on the full exam (95% range from drive redraws 0.053 to 0.160), catches 37% of failing drives (range 32 to 43) while alarming 0.3% of healthy drives. The counter rule: AP 0.029, recall 79%. The AP ranges overlap, so the exam cannot separate them.",
+  "section": "6. Final exam"
+ },
+ "dev_vs_exam": {
+  "n": 43,
+  "file": "43_dev_vs_exam.png",
+  "takeaway": "Development AP 0.116 against exam AP 0.075 (range 0.053 to 0.160): the exam is inside the range around the development number. The frozen threshold was meant to ring 5 alerts per 1,000 drive-days and rang 3.3 on the exam, a shifted alert rate (-34% against the budget).",
+  "section": "6. Final exam"
+ },
+ "exam_lead_time": {
+  "n": 44,
+  "file": "44_exam_lead_time.png",
+  "takeaway": "Of 381 failing exam drives, 38% rang the alarm at least once; the median warning among those was 19 days. Share of ALL failing drives with at least 1 / 7 / 14 / 30 days of warning: 38% / 28% / 23% / 14%.",
+  "section": "6. Final exam"
+ },
+ "exam_weekly_alerts": {
+  "n": 45,
+  "file": "45_exam_weekly_alerts.png",
+  "takeaway": "Weeks after 2025-05-31 are left out because healthy drives have no usable rows there. Weekly alert rate ranges from 3.1 to 3.5 per 1,000 drive-days (mean 3.3). Correlation between weekly alerts and weekly drives about to fail: 0.62. The bars show whether the alert rate stayed steady over the exam weeks.",
+  "section": "6. Final exam"
+ },
+ "exam_score_distribution": {
+  "n": 46,
+  "file": "46_exam_score_distribution.png",
+  "takeaway": "27% of rows with a failure ahead score above the alarm line (dashed) and 0.30% of the others do. The rows are scored independently each day, which is why an alarm line crossed by only 0.30% of healthy rows can still ring for a large share of healthy drives over many days.",
+  "section": "6. Final exam"
+ },
+ "exam_error_by_maker": {
+  "n": 47,
+  "file": "47_exam_error_by_maker.png",
+  "takeaway": "Recall by maker: HGST 46% (79 failures), Seagate 53% (159 failures), Toshiba 13% (106 failures), Western Digital 22% (37 failures). False-alarm share: HGST 1.1%, Seagate 0.5%, Toshiba 0.1%, Western Digital 0.1%. Whiskers are Wilson 95% ranges; makers with few failures have wide whiskers, so compare ranges before naming a weak spot.",
+  "section": "7. Error analysis"
+ },
+ "exam_error_by_age": {
+  "n": 48,
+  "file": "48_exam_error_by_age.png",
+  "takeaway": "Recall by age band ranges from 21% (<1y) to 43% (3-5y); false-alarm share from 0.0% to 0.9%. Bands with only a handful of failures move a lot from one exam to the next.",
+  "section": "7. Error analysis"
+ },
+ "exam_missed_vs_caught": {
+  "n": 49,
+  "file": "49_exam_missed_vs_caught.png",
+  "takeaway": "238 of 381 failing exam drives were missed. Of those, 34% had all five warning counters at zero on their last day, against 0% of the caught ones. Failures with silent counters are hard for the model to see, because those five counters are among its strongest inputs (other columns such as power-on hours are still available to it).",
+  "section": "7. Error analysis"
+ },
+ "exam_missed_examples": {
+  "n": 50,
+  "file": "50_exam_missed_examples.png",
+  "takeaway": "Three missed failures drawn at random (seed 3): counters and the model's risk (times 5, dashed). The alarm level on this scaled risk is 0.15. Each panel shows whether the counters moved while the risk stayed under that line.",
+  "section": "7. Error analysis"
+ },
+ "exam_calibration": {
+  "n": 51,
+  "file": "51_exam_calibration.png",
+  "takeaway": "Top decile: predicted 1.68%, observed 1.27% (ratio 0.75). Across all deciles the weighted mean predicted chance is 0.148% and the observed rate is 0.104%. A ratio far from 1 means the probabilities should be read as a ranking only.",
+  "section": "7. Error analysis"
+ },
+ "exam_cost_policies": {
+  "n": 52,
+  "file": "52_exam_cost_policies.png",
+  "takeaway": "Doing nothing costs about $31,360 per 1,000 drive-years in surprise failures. The champion saves $7,392 (range $4,578 to $9,806); the counter rule saves -50,053 dollars; age only -14,311 dollars (negative means it loses money). The champion range excludes zero. These dollars follow from the assumed prices.",
+  "section": "8. Cost story"
+ },
+ "exam_cost_heatmap": {
+  "n": 53,
+  "file": "53_exam_cost_heatmap.png",
+  "takeaway": "At the frozen alarm level the champion catches 143 failures and swaps 400 healthy drives (fleet-weighted), so it breaks even when a surprise failure costs 3.8 times an early swap. Green cells save money, red cells lose it. The thresholds in this picture are set on the exam itself, so it describes the trade-off and does not claim a tuned result.",
+  "section": "8. Cost story"
+ },
+ "permutation_importance": {
+  "n": 54,
+  "file": "54_permutation_importance.png",
+  "takeaway": "Shuffling 'SMART 198' costs 0.031 AP, the most of any column; the next are SMART 197, SMART 187, SMART 5. 16 of 23 columns drop more than their own repeat-to-repeat spread. Columns with a drop near zero add nothing the others do not already say.",
+  "section": "9. Interpretation"
+ },
+ "shap_vs_permutation": {
+  "n": 55,
+  "file": "55_shap_vs_permutation.png",
+  "takeaway": "SHAP (2,000 exam rows, positives over-represented on purpose) ranks 'SMART 198' first, then SMART 197, SMART 187, SMART 193. Permutation ranks 'SMART 198' first. Rank correlation between the two methods is 0.42, and the verdict is: they only partly agree, so a column ranked high by both deserves more trust.",
+  "section": "9. Interpretation"
+ },
+ "shap_dependence": {
+  "n": 56,
+  "file": "56_shap_dependence.png",
+  "takeaway": "For 'SMART 198', rows in the top 10% of values get an average push of +27.21 log-odds and rows at or below the median get -1.04. Pushes this large mean the straight-line model is extrapolating far beyond the values it saw, so read the sign and order of the columns and not the size of the push. For 'SMART 197' the spread of dots at one x value shows interactions with other columns.",
+  "section": "9. Interpretation"
+ },
+ "partial_dependence": {
+  "n": 57,
+  "file": "57_partial_dependence.png",
+  "takeaway": "Sweeping 'SMART 198' from 0 to 412 moves the average predicted chance from 0.37% to 56.62%. Partial dependence averages over every drive, so a flat curve means the column matters only for a few drives or only through interactions.",
+  "section": "9. Interpretation"
+ }
+}
