@@ -1,5 +1,7 @@
 # Phishing web pages: what does a missed phish cost?
 
+**Data source:** [Kaggle, shashwatwork/web-page-phishing-detection-dataset](https://www.kaggle.com/datasets/shashwatwork/web-page-phishing-detection-dataset)
+
 A case study on 11,430 web pages (about half phishing, half legitimate), each described by 87 numbers taken from the address, the page, and outside lookups such as domain age and search-engine index. A filter has to decide for each page: let it through or flag it for a human check. A missed phish costs far more than a false alarm, so the study starts from that cost and builds everything around it.
 
 **Data.** Kaggle `shashwatwork/web-page-phishing-detection-dataset` (file `dataset_phishing.csv`, CC BY 4.0). `python get_data.py` puts it in `data/` (git-ignored). The Kaggle runner copies it from the attached dataset.

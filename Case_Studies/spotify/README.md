@@ -1,5 +1,7 @@
 # Spotify Tracks: how popular will a track be, and which genre is it?
 
+**Data source:** [Kaggle, maharshipandya/-spotify-tracks-dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset)
+
 About 114,000 track rows from 114 genres (Spotify Tracks Dataset, one row per track and genre), each described by audio columns such as danceability, energy, loudness and speechiness. Two linked questions are answered from the same columns: **popularity** (a 0 to 100 score with a big spike at zero) and **genre** (114 classes that overlap a lot).
 
 **Read first:** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. The story is in four notebooks under `notebooks/` (run top to bottom).

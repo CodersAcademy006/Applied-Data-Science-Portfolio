@@ -1,5 +1,7 @@
 # US air pollution 2000 to 2016: how much of "cleaner air" is monitors switching on and off?
 
+**Data source:** [OpenML, data id 43586](https://www.openml.org/d/43586)
+
 204 EPA air monitors, four gases (NO2, O3, SO2, CO), daily numbers from 1 January 2000 to 31 May 2016. The study separates the slow trend from the yearly season, checks how much a plain average is fooled by monitors opening and closing, looks for level shifts around dates people tie to air rules, and forecasts the last 29 months from the earlier years in a sealed exam.
 
 Data: OpenML dataset 43586 "U.S.-Pollution-Data" v1 (a copy of the Kaggle dataset `sogun3/uspollution`, collected from the US EPA download pages). OpenML lists the licence as the Open Database Licence (ODbL) with database contents under their own terms; the numbers were produced by a US government agency. The file is 26 MB, `get_data.py` downloads it and no rows are republished here, only charts and summary numbers. Tracked in issue #69.

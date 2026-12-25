@@ -1,5 +1,7 @@
 # Fitbit steps: what does a personal baseline add to tomorrow's forecast?
 
+**Data source:** [Zenodo record 53894](https://zenodo.org/records/53894)
+
 Thirty-five people let a Fitbit tracker record their steps, sleep and heart rate for about two months in spring 2016 (Crowd-sourced Fitbit datasets, Zenodo record 53894, licence CC-BY-4.0, two zip files of about 46 MB). This study forecasts each person's steps for the next day and asks one question: how many days of a person's own history are worth having, compared with a model that has only seen other people and with a model that already sees the last week of steps?
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.

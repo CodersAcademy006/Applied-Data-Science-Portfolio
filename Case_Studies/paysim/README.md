@@ -1,5 +1,7 @@
 # PaySim: finding fraud in synthetic mobile-money transfers
 
+**Data source:** [Kaggle, ealaxi/paysim1](https://www.kaggle.com/datasets/ealaxi/paysim1)
+
 PaySim is a **simulated** month of mobile-money traffic (cash in, cash out, transfers, payments), with sender and receiver balances and a fraud label. This study is about method on honest terms: what the file's built-in fraud flag really catches, where fraud can live at all, which columns give the answer away, and how a very small readable rule list compares with boosted trees. Because the data is made up, a score here says how well a method finds the simulator's pattern and nothing about how a real bank would do.
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`, produced by the Kaggle run.

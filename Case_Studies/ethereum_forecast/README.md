@@ -1,5 +1,7 @@
 # Ethereum: can a forecast beat "tomorrow equals today"?
 
+**Data source:** [CoinMarketCap daily export, shipped in this repository (original download page not recorded)](https://coinmarketcap.com/currencies/ethereum/historical-data/)
+
 Daily Ethereum prices from 8 April 2018 to 29 August 2024 (2,336 days). The study asks one question: once a forecast of tomorrow's price or return is tested honestly in time order, does it beat the lazy rule "tomorrow's price equals today's close"? Tracked in issue #53.
 
 Data: a CoinMarketCap daily export that already ships in this repository (`Featured Projects/Ethereum_LSTM_Forecasting/data/`, 0.47 MB, 12 columns, one row per day, no missing or duplicate days). I found no licence statement for the export, so this study republishes no rows, only summary numbers and charts. The file name says "4_7_2018-6_6_2018" but the rows cover six and a half years; the original project text described about two months of data.

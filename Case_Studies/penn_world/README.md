@@ -1,5 +1,7 @@
 # Penn World Table 11.0: which countries converge, and how honest is the score?
 
+**Data source:** [Penn World Table 11.0, Groningen Growth and Development Centre](https://www.rug.nl/ggdc/productivity/pwt/)
+
 Rich countries and poor countries started the 1950s far apart. This study asks two linked questions on the Penn World Table (PWT) version 11.0 (185 countries, 1950 to 2023, licence CC BY 4.0, Groningen Growth and Development Centre, doi 10.34894/FABVLR). First, which groups of countries close the gap to the USA? Second, if we forecast a country's growth over the next five years, how much should we believe the score a validation scheme gives us?
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.
