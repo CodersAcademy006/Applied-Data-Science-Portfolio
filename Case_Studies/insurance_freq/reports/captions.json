@@ -1,0 +1,410 @@
+{
+ "raw_rows": {
+  "n": 1,
+  "file": "01_raw_rows.png",
+  "takeaway": "Ten raw rows out of 678,013. Each row is one policy: who drives (age, bonus-malus), what they drive (power, age, brand, fuel), where they live (area, density, region), how long they were insured (Exposure, in years) and how many claims they caused (ClaimNb).",
+  "section": "0. What we have"
+ },
+ "claim_count_distribution": {
+  "n": 2,
+  "file": "02_claim_count_distribution.png",
+  "takeaway": "95.0% of policies have no claim at all; the highest count on one policy is 16. Overall that is 0.101 claims per insured year, about one claim per 10 policy-years.",
+  "section": "0. What we have"
+ },
+ "extreme_claim_counts": {
+  "n": 3,
+  "file": "03_extreme_claim_counts.png",
+  "takeaway": "9 policies show 5 or more claims, and several of them over a few months of cover. Those are suspicious (possibly several claims booked on one record). The usual cleaning rule caps counts at 4, which I will apply and then measure in notebook 1.",
+  "section": "0. What we have"
+ },
+ "exposure_distribution": {
+  "n": 4,
+  "file": "04_exposure_distribution.png",
+  "takeaway": "Mean exposure is 0.53 years. 25.1% of policies were insured the full year and 1,224 have an exposure above 1 year, which cannot be right for a one-year file (the max is 2.01). I cap those at 1.",
+  "section": "0. What we have"
+ },
+ "claims_by_exposure_band": {
+  "n": 5,
+  "file": "05_claims_by_exposure_band.png",
+  "takeaway": "Left: claims per policy rise with exposure, as they should. Right: per insured year, the shortest policies (under 0.05 years) run at 1.06 claims per year against 0.10 overall. Very short policies are not a clean sample of a normal year, so how I treat exposure will matter.",
+  "section": "0. What we have"
+ },
+ "numeric_columns": {
+  "n": 6,
+  "file": "06_numeric_columns.png",
+  "takeaway": "Driver age runs 18 to 100, vehicle age 0 to 100, bonus-malus 50 to 230 (most policies sit at 50, the best level). Several columns pile up at a ceiling value (age 100, bonus-malus above 150); those are cap codes more than real people.",
+  "section": "0. What we have"
+ },
+ "category_columns": {
+  "n": 7,
+  "file": "07_category_columns.png",
+  "takeaway": "Area has 6 levels, brand 11, region 22, fuel 2. The biggest brand holds 24% of policies and the biggest region 24%, so some levels are thin.",
+  "section": "0. What we have"
+ },
+ "file_order_check": {
+  "n": 8,
+  "file": "08_file_order_check.png",
+  "takeaway": "Missing cells in the whole file: 0. Across 20 blocks of policy id the claim rate runs from 0.056 to 0.559 (overall 0.101); if the id carries a time or place trend, random splits may be too kind. I keep id out of every model.",
+  "section": "0. What we have"
+ },
+ "repeated_rows": {
+  "n": 9,
+  "file": "09_repeated_rows.png",
+  "takeaway": "38% of rows (257,911) share every feature value with at least one other row, so 528,765 distinct combinations cover 678,013 rows. These are probably the same car and driver in successive terms. I keep each group on one side of every split, otherwise the exam would hold twins of training rows.",
+  "section": "0. What we have"
+ },
+ "freq_by_driver_age": {
+  "n": 10,
+  "file": "10_freq_by_driver_age.png",
+  "takeaway": "Drivers aged 18 to 20 run at 0.246 claims per year, drivers 36 to 55 at 0.099 (2.5 times lower) and drivers 71 and over at 0.096. Dashed line is the overall 0.100.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_vehicle_age": {
+  "n": 11,
+  "file": "11_freq_by_vehicle_age.png",
+  "takeaway": "New cars (age 0) run at 0.315 claims per year, cars aged 3 to 4 at 0.091 and cars over 15 at 0.064. The curve is not a straight line.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_bonus_malus": {
+  "n": 12,
+  "file": "12_freq_by_bonus_malus.png",
+  "takeaway": "At the best level (50) frequency is 0.079; at levels above 130 it is 0.452, 5.7 times higher. 57% of policies sit at 50-55.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_vehicle_power": {
+  "n": 13,
+  "file": "13_freq_by_vehicle_power.png",
+  "takeaway": "Frequency moves between 0.085 and 0.117 across power classes: a spread of 1.38 times, much smaller than for bonus-malus (5.7 times).",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_density": {
+  "n": 14,
+  "file": "14_freq_by_density.png",
+  "takeaway": "From the thinnest tenth of density to the densest, frequency goes from 0.078 to 0.132 (1.7 times). City driving shows up in the claim count.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_area_and_fuel": {
+  "n": 15,
+  "file": "15_freq_by_area_and_fuel.png",
+  "takeaway": "Area A runs at 0.081 and area F at 0.143 claims per year. Diesel runs at 0.097 and regular fuel at 0.103.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_brand": {
+  "n": 16,
+  "file": "16_freq_by_brand.png",
+  "takeaway": "Among the 10 brands with 5,000+ policies the highest (B12, 0.138) is 1.56 times the lowest (B2, 0.089). Ranges overlap for many pairs of brands.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "freq_by_region": {
+  "n": 17,
+  "file": "17_freq_by_region.png",
+  "takeaway": "The 22 regions run from 0.072 (R41) to 0.142 (R94). The thinnest region has only 1,063 policies, so its range is wide.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "age_by_bonus_malus": {
+  "n": 18,
+  "file": "18_age_by_bonus_malus.png",
+  "takeaway": "Frequency is lowest (0.044) for good bonus-malus at middle ages and highest (0.471) for poor bonus-malus. Cells with fewer than 300 insured years are blank. The age pattern is not the same in every bonus-malus column, which is an interaction.",
+  "section": "2. Two columns at once"
+ },
+ "fuel_by_vehicle_age": {
+  "n": 19,
+  "file": "19_fuel_by_vehicle_age.png",
+  "takeaway": "The diesel-to-petrol ratio is 0.40 for new cars and 1.07 for cars over 10 years old; it is not the same at every age.",
+  "section": "2. Two columns at once"
+ },
+ "single_column_gini": {
+  "n": 20,
+  "file": "20_single_column_gini.png",
+  "takeaway": "The best single column is BonusMalus (Gini 0.159), then VehAge (0.140) and Area (0.083). The weakest is VehGas (0.012).",
+  "section": "3. What carries signal"
+ },
+ "area_vs_density": {
+  "n": 21,
+  "file": "21_area_vs_density.png",
+  "takeaway": "Area and density have rank correlation 0.98. The boxes barely overlap from one area to the next, so area looks like a coarse rewrite of density.",
+  "section": "3. What carries signal"
+ },
+ "numeric_correlations": {
+  "n": 22,
+  "file": "22_numeric_correlations.png",
+  "takeaway": "Among the numeric columns the largest rank correlation is 0.57. Bonus-malus and driver age are linked at -0.57: older drivers have had longer to build a discount.",
+  "section": "3. What carries signal"
+ },
+ "freq_by_exposure_band": {
+  "n": 23,
+  "file": "23_freq_by_exposure_band.png",
+  "takeaway": "Per insured year, frequency runs from 0.069 to 1.069 across exposure bands, a factor of 15.5. The shortest policies (39,414 under 0.05 years) have a high rate from very little time at risk.",
+  "section": "4. Exposure and cleaning"
+ },
+ "effect_of_caps": {
+  "n": 24,
+  "file": "24_effect_of_caps.png",
+  "takeaway": "Without caps the overall frequency is 0.1007; with both caps it is 0.1006 (-0.1%). Capping claims at 4 drops 46 claim(s) from 36,102.",
+  "section": "4. Exposure and cleaning"
+ },
+ "freq_repeated_vs_single": {
+  "n": 25,
+  "file": "25_freq_repeated_vs_single.png",
+  "takeaway": "One-off rows run at 0.094 claims per year and repeated rows at 0.119. The ranges do not overlap.",
+  "section": "4. Exposure and cleaning"
+ },
+ "why_not_accuracy": {
+  "n": 26,
+  "file": "26_why_not_accuracy.png",
+  "takeaway": "'Nobody claims' is right on 94.9% of rows, the same as the constant rate. The deviance scores differ hugely (1.4 against 0.336), so it is the yardstick that can tell a useful price from a useless one.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "careless_split_inflation": {
+  "n": 27,
+  "file": "27_careless_split_inflation.png",
+  "takeaway": "The same flexible boosted model scores 2.37% skill when identical rows stay together and 6.81% when rows are split at random (+4.44 points). The careless split flatters the model.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "fold_sizes": {
+  "n": 28,
+  "file": "28_fold_sizes.png",
+  "takeaway": "Three folds of 26,707 to 27,279 rows; claim frequency per fold runs from 0.0988 to 0.1068. Folds are balanced enough that fold-to-fold differences mostly show noise.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "baseline_ladder": {
+  "n": 29,
+  "file": "29_baseline_ladder.png",
+  "takeaway": "Skill over the constant rate: bonus-malus tiers 1.79%, Poisson model 4.48%, boosted trees 5.10%. Gini goes -0.022, 0.142, 0.262, 0.282.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "lorenz_curves": {
+  "n": 30,
+  "file": "30_lorenz_curves.png",
+  "takeaway": "Out-of-fold Lorenz curves. The further a curve bends under the diagonal, the more claims sit in the riskiest policies. The safest half of insured years (by the boosted model) holds 32% of claims.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "skill_by_fold": {
+  "n": 31,
+  "file": "31_skill_by_fold.png",
+  "takeaway": "Skill by fold. The boosted model beats the Poisson model by +0.43 to +0.90 points depending on the fold (average +0.62); that is a gap of the same size as the fold-to-fold wobble, so this small sample cannot separate them.",
+  "section": "1. Yardsticks and baselines"
+ },
+ "shortcut_skill": {
+  "n": 32,
+  "file": "32_shortcut_skill.png",
+  "takeaway": "Same boosted model, same folds, only the handling of exposure changes. Best: S5 exposure as a column (9.26%). Worst: S4 rate, plain squared error (-86.92%). The textbook treatment S0 scores 5.10% with a fold spread of 0.47 points.",
+  "section": "2. The cost of exposure shortcuts"
+ },
+ "shortcut_bias": {
+  "n": 33,
+  "file": "33_shortcut_bias.png",
+  "takeaway": "Total predicted claims against actual claims: S1 0.985, S3 0.933, S4 2.460, S5 0.981, S2 0.712, S0 0.986. A price built on a biased total is wrong for everyone at once.",
+  "section": "2. The cost of exposure shortcuts"
+ },
+ "shortcut_lorenz": {
+  "n": 34,
+  "file": "34_shortcut_lorenz.png",
+  "takeaway": "Ranking quality by shortcut (Gini in the legend): from 0.122 (S4 rate, plain squared error) to 0.351 (S5 exposure as a column). Ranking is hurt less than the claim totals, which is why a Gini-only check hides some of these mistakes.",
+  "section": "2. The cost of exposure shortcuts"
+ },
+ "shortcut_by_exposure_band": {
+  "n": 35,
+  "file": "35_shortcut_by_exposure_band.png",
+  "takeaway": "Predicted claims per insured year for each exposure band, against the actual rate (black line, 0.48 in the shortest band and 0.07 in the longest). Average gap across bands: S0 0.093, S1 0.121, S5 0.007. Closest to the black line: S5 exposure as a column. The textbook treatment predicts a nearly flat rate by exposure, so it misses the high rate of short policies.",
+  "section": "2. The cost of exposure shortcuts"
+ },
+ "shortcut_short_policies": {
+  "n": 36,
+  "file": "36_shortcut_short_policies.png",
+  "takeaway": "Left: policies insured less than a quarter year (32% of rows), skill S0 9.73%, S1 15.21%, S5 20.94%. Right: policies insured the whole year (25% of rows), S0 7.02%, S1 5.67%, S5 8.77%. Where the shortcuts differ from the textbook, they differ mostly on the short policies.",
+  "section": "2. The cost of exposure shortcuts"
+ },
+ "boosted_grid": {
+  "n": 37,
+  "file": "37_boosted_grid.png",
+  "takeaway": "Best cell: 16 leaves and 50 rounds at 6.76% skill; the worst cell is 0.75%. The whole grid spans 6.01 points against a fold-to-fold spread of about 0.47, so the choice matters.",
+  "section": "3. Tuning and experiments"
+ },
+ "glm_penalty_curve": {
+  "n": 38,
+  "file": "38_glm_penalty_curve.png",
+  "takeaway": "The Poisson model scores between 3.66% and 4.96% across five penalty strengths; the best is alpha 0.001. The penalty shrinks coefficients of thin bins toward zero.",
+  "section": "3. Tuning and experiments"
+ },
+ "experiments": {
+  "n": 39,
+  "file": "39_experiments.png",
+  "takeaway": "Validation skill: base Poisson 4.96%, with both interaction terms 5.45%, tuned boosted trees 6.76%, forcing bonus-malus upward 6.76%. Best of all: boosted trees (tuned) (6.76%).",
+  "section": "3. Tuning and experiments"
+ },
+ "column_ablation": {
+  "n": 40,
+  "file": "40_column_ablation.png",
+  "takeaway": "Dropping VehAge costs 2.77 points of skill, BonusMalus 1.56, DrivAge 0.38. Dropping VehPower costs -0.06 (a negative number means the model does a bit better without it on this sample).",
+  "section": "3. Tuning and experiments"
+ },
+ "learning_curve": {
+  "n": 41,
+  "file": "41_learning_curve.png",
+  "takeaway": "With 5,392 training rows the boosted model gains 2.05% and the Poisson model 3.54%; with 53,915 rows 6.76% and 4.96%. Both curves still rise at the end, so the full development part should help.",
+  "section": "3. Tuning and experiments"
+ },
+ "calibration_deciles": {
+  "n": 42,
+  "file": "42_calibration_deciles.png",
+  "takeaway": "Ten groups of equal insured years, ranked by predicted risk. The riskiest group is predicted at 0.251 (Poisson) and 0.277 (boosted) and actually runs at 0.276 and 0.288. Bars are 95% ranges; wide ones come from few claims.",
+  "section": "4. Where the models are wrong"
+ },
+ "error_by_driver_age": {
+  "n": 43,
+  "file": "43_error_by_driver_age.png",
+  "takeaway": "By driver age band the largest gap between predicted and actual claims per year is 0.018 for the Poisson model and 0.018 for the boosted model.",
+  "section": "4. Where the models are wrong"
+ },
+ "boosted_gain_by_age": {
+  "n": 44,
+  "file": "44_boosted_gain_by_age.png",
+  "takeaway": "Per policy, the boosted model saves 0.00437 deviance on average over the interaction Poisson model; by age band the average runs from -0.00021 to 0.00880, and a bar that crosses zero means the two models are tied there.",
+  "section": "4. Where the models are wrong"
+ },
+ "stability_across_splits": {
+  "n": 45,
+  "file": "45_stability_across_splits.png",
+  "takeaway": "Boosted trees beat the Poisson model with terms in 3 of 3 random splits; the gap runs from +0.81 to +1.27 points.",
+  "section": "4. Where the models are wrong"
+ },
+ "exam_skill": {
+  "n": 46,
+  "file": "46_exam_skill.png",
+  "takeaway": "On 135,403 exam policies the boosted trees reach 7.72% skill over the constant rate (range 7.17% to 8.23%), the Poisson model 5.24% (4.73% to 5.61%) and bonus-malus tiers 1.95%.",
+  "section": "1. The sealed exam"
+ },
+ "exam_gini": {
+  "n": 47,
+  "file": "47_exam_gini.png",
+  "takeaway": "Exam Gini: boosted trees 0.325 (0.313 to 0.338), Poisson model 0.286, bonus-malus tiers 0.154, constant -0.000.",
+  "section": "1. The sealed exam"
+ },
+ "exam_paired_gain": {
+  "n": 48,
+  "file": "48_exam_paired_gain.png",
+  "takeaway": "Boosted trees save 0.00826 deviance per policy over the Poisson model; the 95% range is 0.00743 to 0.00922, which sits above zero.",
+  "section": "1. The sealed exam"
+ },
+ "exam_lorenz": {
+  "n": 49,
+  "file": "49_exam_lorenz.png",
+  "takeaway": "Exam Lorenz curves. In the safest half of insured years the boosted model finds 30% of claims, the Poisson model 32% and bonus-malus tiers 40%.",
+  "section": "1. The sealed exam"
+ },
+ "exam_calibration": {
+  "n": 50,
+  "file": "50_exam_calibration.png",
+  "takeaway": "Ten equal groups of insured years by predicted risk. Total predicted over actual claims is 0.977 for the Poisson model and 0.977 for the boosted trees; the riskiest group actually runs at 0.307 against 0.283 predicted (boosted).",
+  "section": "1. The sealed exam"
+ },
+ "sample_vs_exam": {
+  "n": 51,
+  "file": "51_sample_vs_exam.png",
+  "takeaway": "Skill on the 15% sample was 5.10% for boosted trees and 4.48% for the Poisson model without terms; on the exam with the full development fit it is 7.72% and 5.24%. Small samples gave a noisy preview and the full fit does better.",
+  "section": "1. The sealed exam"
+ },
+ "error_by_age": {
+  "n": 52,
+  "file": "52_error_by_age.png",
+  "takeaway": "Boosted ratios run from 0.95 to 1.15 across age bands. Groups whose range for the boosted model misses 1: 1 of 8 (worst: 21-25, ratio 1.13).",
+  "section": "2. Where each model is wrong"
+ },
+ "error_by_region": {
+  "n": 53,
+  "file": "53_error_by_region.png",
+  "takeaway": "Across the 12 biggest regions the ratio runs from 0.88 to 1.12. Groups whose range for the boosted model misses 1: 2 of 12 (worst: R31, ratio 0.88).",
+  "section": "2. Where each model is wrong"
+ },
+ "error_by_brand": {
+  "n": 54,
+  "file": "54_error_by_brand.png",
+  "takeaway": "Across brands the ratio runs from 0.92 to 1.22. Groups whose range for the boosted model misses 1: 2 of 11 (worst: B2, ratio 1.06).",
+  "section": "2. Where each model is wrong"
+ },
+ "error_by_vehicle_age": {
+  "n": 55,
+  "file": "55_error_by_vehicle_age.png",
+  "takeaway": "Across car-age bands the ratio runs from 0.98 to 1.06. Groups whose range for the boosted model misses 1: 1 of 6 (worst: 6-10, ratio 1.06).",
+  "section": "2. Where each model is wrong"
+ },
+ "error_by_exposure": {
+  "n": 56,
+  "file": "56_error_by_exposure.png",
+  "takeaway": "Across exposure bands the ratio runs from 0.86 to 3.32; short policies are the hardest to price. Groups whose range for the boosted model misses 1: 4 of 5 (worst: (0.0, 0.1], ratio 3.32).",
+  "section": "2. Where each model is wrong"
+ },
+ "error_by_density": {
+  "n": 57,
+  "file": "57_error_by_density.png",
+  "takeaway": "Across density groups the ratio runs from 0.95 to 1.10. Groups whose range for the boosted model misses 1: 1 of 8 (worst: (93.0, 192.0], ratio 1.10).",
+  "section": "2. Where each model is wrong"
+ },
+ "war_profit": {
+  "n": 58,
+  "file": "58_war_profit.png",
+  "takeaway": "With price sensitivity 10, a load of 10% and 1,200 per claim, the expected profit is -1,694,354 for the flat insurer, -52,659 for the Poisson insurer and 330,247 for the boosted insurer. Bars are 95% ranges over customers.",
+  "section": "3. The price war"
+ },
+ "war_share_and_loss_ratio": {
+  "n": 59,
+  "file": "59_war_share_and_loss_ratio.png",
+  "takeaway": "Market shares are 30% flat, 29% Poisson, 41% boosted. Loss ratios are 1.76, 1.02 and 0.89; the dashed line (0.91) is break-even.",
+  "section": "3. The price war"
+ },
+ "war_by_risk_tenth": {
+  "n": 60,
+  "file": "60_war_by_risk_tenth.png",
+  "takeaway": "The flat insurer holds 0% of the safest tenth and 99% of the riskiest. Safe customers leave for cheaper quotes and risky customers stay, which is adverse selection. The flat insurer's profit in the riskiest tenth is -1,375,587.",
+  "section": "3. The price war"
+ },
+ "war_winners_curse": {
+  "n": 61,
+  "file": "61_war_winners_curse.png",
+  "takeaway": "The customers an insurer wins claim more than it priced for if its price was too low for them. Priced against real: flat 0.100 against 0.194, Poisson 0.073 against 0.082, boosted 0.070 against 0.068.",
+  "section": "3. The price war"
+ },
+ "war_sensitivity_beta": {
+  "n": 62,
+  "file": "62_war_sensitivity_beta.png",
+  "takeaway": "Across six price sensitivities the boosted insurer earns more than the Poisson insurer in 6 of 6, and the flat insurer's profit runs from -1,808,470 to -442,609. The more customers chase price, the larger the gaps between insurers.",
+  "section": "4. How much depends on the assumptions"
+ },
+ "war_sensitivity_load": {
+  "n": 63,
+  "file": "63_war_sensitivity_load.png",
+  "takeaway": "A bigger load lifts every insurer's profit by the same amount per policy sold. The first load in this grid at which each insurer breaks even: flat none, Poisson 0.2, boosted 0 (as a share of expected claims).",
+  "section": "4. How much depends on the assumptions"
+ },
+ "war_sensitivity_cost": {
+  "n": 64,
+  "file": "64_war_sensitivity_cost.png",
+  "takeaway": "Profit scales with the assumed cost per claim; the order of the insurers stays the same across 600, 1,200 and 2,400 per claim.",
+  "section": "4. How much depends on the assumptions"
+ },
+ "war_duel": {
+  "n": 65,
+  "file": "65_war_duel.png",
+  "takeaway": "With only the two modelling insurers in the market, expected profit is -763,094 for the Poisson insurer and 537,087 for the boosted insurer. Their market shares are 44% and 56%.",
+  "section": "4. How much depends on the assumptions"
+ },
+ "importance_two_methods": {
+  "n": 66,
+  "file": "66_importance_two_methods.png",
+  "takeaway": "Method A ranks BonusMalus, VehAge and VehBrand on top; method B ranks BonusMalus, VehAge and DrivAge. Rank correlation between the two is 0.87.",
+  "section": "5. What the models use"
+ },
+ "partial_dependence": {
+  "n": 67,
+  "file": "67_partial_dependence.png",
+  "takeaway": "How the average predicted claim rate moves as one column is set to each value for everyone. Where the green and blue curves part, the two models disagree about the shape of the effect.",
+  "section": "5. What the models use"
+ },
+ "scoreboard": {
+  "n": 68,
+  "file": "68_scoreboard.png",
+  "takeaway": "Exam scoreboard on 135,403 policies: boosted trees 7.72% skill (Gini 0.325), Poisson model 5.24% (0.286), bonus-malus tiers 1.95% (0.154). In the price war the boosted insurer earns 330,247, the Poisson insurer -52,659 and the flat insurer -1,694,354 (assumed units).",
+  "section": "6. Scoreboard"
+ }
+}

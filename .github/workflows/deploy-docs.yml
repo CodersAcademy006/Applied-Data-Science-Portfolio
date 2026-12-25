@@ -36,6 +36,13 @@ jobs:
         python -m pip install --upgrade pip
         pip install mkdocs mkdocs-material mkdocs-jupyter pymdown-extensions
     
+    - name: Collect pages into docs folder
+      run: |
+        mkdir docs
+        rsync -a --include='*/' --include='*.md' --exclude='*' README.md Domain_Projects Core_ML_Projects "Featured Projects" Case_Studies docs/ 2>/dev/null || true
+        cp README.md docs/README.md
+        find docs -type d -empty -delete
+
     - name: Create MkDocs Configuration
       run: |
         cat > mkdocs.yml << 'EOF'

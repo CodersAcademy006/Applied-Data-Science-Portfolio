@@ -1,0 +1,482 @@
+{
+ "raw_rows": {
+  "n": 1,
+  "file": "01_raw_rows.png",
+  "takeaway": "Six raw rows out of 944 (the file has 14 columns). The review text is in `content`, the label in `sentiment`, and a number called `score` sits next to them.",
+  "section": "0. What we have"
+ },
+ "score_not_stars": {
+  "n": 2,
+  "file": "02_score_not_stars.png",
+  "takeaway": "`score` runs from 0.54 to 0.9995 with 818 distinct values, and 95% of rows are above 0.99. Whole stars would be five values. It looks like a model's confidence, and the next check confirms it.",
+  "section": "0. What we have"
+ },
+ "result_matches": {
+  "n": 3,
+  "file": "03_result_matches.png",
+  "takeaway": "The raw model output in `result` matches `sentiment` in 100.0% of rows and `score` in 100.0%. The label is a machine's answer, so this study measures how well cheap text models copy it. It cannot say how well text predicts what a player felt.",
+  "section": "0. What we have"
+ },
+ "class_balance": {
+  "n": 4,
+  "file": "04_class_balance.png",
+  "takeaway": "The file holds 510 positive and 434 negative reviews (54.0% positive) and no neutral class, although the old README lists one. A split this even does not need oversampling tricks; notebook 02 tests that.",
+  "section": "0. What we have"
+ },
+ "length_hist": {
+  "n": 5,
+  "file": "05_length_hist.png",
+  "takeaway": "Every review is between 147 and 500 characters (median 406, about 75 words). 158 reviews are within 5 characters of 500, so 500 acts as a ceiling and the file holds no truly short reviews. Here 'short' will mean the shortest quarter, under 308 characters.",
+  "section": "0. What we have"
+ },
+ "chars_vs_words": {
+  "n": 6,
+  "file": "06_chars_vs_words.png",
+  "takeaway": "Characters and words move together (correlation 0.97), so one length measure is enough. I use words below because a person reads in words.",
+  "section": "0. What we have"
+ },
+ "timeline": {
+  "n": 7,
+  "file": "07_timeline.png",
+  "takeaway": "Reviews run from 02 Jan 2024 to 27 Mar 2024 (84 days). Half of them are dated after 24 Feb, and version 4.5.0 only appears from 12 Mar.",
+  "section": "0. What we have"
+ },
+ "versions": {
+  "n": 8,
+  "file": "08_versions.png",
+  "takeaway": "Five game versions appear, but 627 reviews are 4.4.0 and 236 are 4.5.0; the other three have 81 reviews together. The two version columns are the same in 100% of rows, so one is redundant.",
+  "section": "0. What we have"
+ },
+ "missing": {
+  "n": 9,
+  "file": "09_missing.png",
+  "takeaway": "Only 2 of 14 columns have gaps: replyContent, repliedAt. The reply columns are empty for 95% of rows because the studio answers few reviews. The text and the label are never missing.",
+  "section": "0. What we have"
+ },
+ "thumbs_tail": {
+  "n": 10,
+  "file": "10_thumbs_tail.png",
+  "takeaway": "Thumbs-up counts are very lopsided: median 3, mean 53, maximum 3,601. A few popular reviews hold most of the votes, so I use ranks or logs when I compare groups.",
+  "section": "0. What we have"
+ },
+ "nearest_similarity": {
+  "n": 11,
+  "file": "11_nearest_similarity.png",
+  "takeaway": "No exact duplicates (0). 1 pair(s) of near copies (similarity 0.5 or more; the closest pair is 0.99), and 37 reviews have a neighbour above 0.3. Cheap to guard: I keep near copies on the same side of every split.",
+  "section": "0. What we have"
+ },
+ "exam_cut": {
+  "n": 12,
+  "file": "12_exam_cut.png",
+  "takeaway": "The exam is the latest 20% of reviews: 189 reviews written from 13 Mar on. This mimics real use (train on the past, face the future). 2 author name(s) repeat, which is too few to matter.",
+  "section": "0. What we have"
+ },
+ "old_claim_range": {
+  "n": 13,
+  "file": "13_old_claim_range.png",
+  "takeaway": "The old notebook scored 84.2% on 95 reviews, which really means anywhere from 76% to 90%. The README's 'about 85%' and its neutral class do not match the file (two labels). This study uses a larger, time-ordered exam and gives ranges.",
+  "section": "0. What we have"
+ },
+ "zipf_vocab": {
+  "n": 14,
+  "file": "14_zipf_vocab.png",
+  "takeaway": "The dev reviews use 3,957 distinct lowercase words and 47% of them appear only once. A model cannot learn from a word it has seen once, so rare words will mostly be noise, and a min-count rule is worth testing in notebook 02.",
+  "section": "1. Audit and cleaning"
+ },
+ "messy_text": {
+  "n": 15,
+  "file": "15_messy_text.png",
+  "takeaway": "Messiness is common: 13% write a lowercase 'i', 50% contain a digit, 11% an emoji or symbol, 3% stretch letters. The word vectorizer lowercases and its default word pattern drops emoji and punctuation, so this noise costs little; notebook 02 tests it.",
+  "section": "1. Audit and cleaning"
+ },
+ "h1_length": {
+  "n": 16,
+  "file": "16_h1_length.png",
+  "takeaway": "Median length is 79 words for negative and 72 for positive reviews (p = 0.002). Length alone is a usable but weak signal.",
+  "section": "2. Hypotheses"
+ },
+ "h2_thumbs": {
+  "n": 17,
+  "file": "17_h2_thumbs.png",
+  "takeaway": "Thumbs-up medians are 8 (negative) and 2 (positive), means 70.0 and 56.4 (p < 0.001). The mean is pulled up by a few very popular reviews.",
+  "section": "2. Hypotheses"
+ },
+ "h3_trend": {
+  "n": 18,
+  "file": "18_h3_trend.png",
+  "takeaway": "The negative share falls from 64% to 40% across six time slices (slope -5.1 points per slice). The first slice holds only 11 reviews, so its range is wide; the last slice holds 233. The dotted line is the overall share.",
+  "section": "2. Hypotheses"
+ },
+ "h4_but_negation": {
+  "n": 19,
+  "file": "19_h4_but_negation.png",
+  "takeaway": "'But' shows up in 65% of positive and 66% of negative reviews, so it is not a clean signal. Negation words differ more (63% vs 86%). Whiskers are 95% Wilson ranges.",
+  "section": "2. Hypotheses"
+ },
+ "h5_style": {
+  "n": 20,
+  "file": "20_h5_style.png",
+  "takeaway": "Exclamation marks: 28% of positive vs 11% of negative reviews. Emoji: 15% vs 6%. Informal writing: 30% vs 24%. Question marks: 5% vs 9%. The gaps point the guessed way in all three, and the informal-writing gap is the smallest.",
+  "section": "2. Hypotheses"
+ },
+ "h6_game_words": {
+  "n": 21,
+  "file": "21_h6_game_words.png",
+  "takeaway": "Words tied to money and technical trouble lean negative: pulls (76% of its reviews are negative) and money (72%). Other game words ('storage': 38%) lean positive. The dotted line is the overall negative share.",
+  "section": "2. Hypotheses"
+ },
+ "h7_replies": {
+  "n": 22,
+  "file": "22_h7_replies.png",
+  "takeaway": "Only 4.9% of positive and 6.6% of negative dev reviews have a studio reply (43 replies in total). Too few to be a signal for a model, and a reply would not exist when a review first arrives, so I do not use it as a feature.",
+  "section": "2. Hypotheses"
+ },
+ "h8_sarcasm_cue": {
+  "n": 23,
+  "file": "23_h8_sarcasm_cue.png",
+  "takeaway": "7.3% of dev reviews carry a sarcasm cue; 36% of them are negative against 47% without a cue. The most common cues are 'sure' and 'yeah', which are also plain words in honest reviews, so this proxy is noisy.",
+  "section": "2. Hypotheses"
+ },
+ "logodds_words": {
+  "n": 24,
+  "file": "24_logodds_words.png",
+  "takeaway": "Strongest positive words: unique, immersive, rpg, skills, stunning. Strongest negative: proper, loved, worse, log, worst. Stop words are dropped for this chart and words used under 8 times are skipped. Note that a past-tense praise word (loved) leans negative: players look back fondly before complaining.",
+  "section": "3. Words and phrases"
+ },
+ "logodds_bigrams": {
+  "n": 25,
+  "file": "25_logodds_bigrams.png",
+  "takeaway": "Two-word phrases that lean negative include 'endgame content' and 'new players'; positive ones include 'a really' and 'amazing game'. Only phrases used 6+ times are shown, so this list is shorter and noisier than the single-word chart.",
+  "section": "3. Words and phrases"
+ },
+ "word_use_scatter": {
+  "n": 26,
+  "file": "26_word_use_scatter.png",
+  "takeaway": "Among 191 common words, use in positive and negative reviews is correlated at 0.94: most vocabulary is shared. The labelled words sit far from the diagonal and are the ones that separate the classes.",
+  "section": "3. Words and phrases"
+ },
+ "praise_vs_complaint": {
+  "n": 27,
+  "file": "27_praise_vs_complaint.png",
+  "takeaway": "Positive share by count of praise words (up) and complaint words (right). With no complaint word the positive share is 67%; with 2+ complaint words and no praise word it is 9%; in mixed reviews (both kinds) it is 49%. 38% of reviews are mixed.",
+  "section": "4. Mixed reviews"
+ },
+ "conf_mixed": {
+  "n": 28,
+  "file": "28_conf_mixed.png",
+  "takeaway": "The teacher is above 0.99 on 96% of dev reviews, so confidence is nearly flat. Share under 0.99: 5.2% for mixed reviews and 3.6% for the rest, with the same median confidence. The teacher is rarely unsure, which makes it a poor warning light.",
+  "section": "4. Mixed reviews"
+ },
+ "style_correlation": {
+  "n": 29,
+  "file": "29_style_correlation.png",
+  "takeaway": "Rank correlations among style counts and the label (y = 1 means positive). The strongest link with the label is `n_pos` (+0.47), then `n_negation` (-0.34). Everything else is weak, so no single style count will classify well.",
+  "section": "5. Joint patterns"
+ },
+ "length_quartiles": {
+  "n": 30,
+  "file": "30_length_quartiles.png",
+  "takeaway": "Positive share by length band runs from 48% to 63% (a spread of 14 points); the ranges separate somewhat. Short here means under 58 words, since the shortest review in the file is 22 words.",
+  "section": "5. Joint patterns"
+ },
+ "version_labels": {
+  "n": 31,
+  "file": "31_version_labels.png",
+  "takeaway": "Positive share by game version (versions with 20+ dev reviews): 4.3.0 34% (n=76), 4.4.0 54% (n=610), 4.5.0 76% (n=66). The dev data holds only 66 of the 236 reviews of version 4.5.0, so that bar is thin.",
+  "section": "5. Joint patterns"
+ },
+ "baseline_ladder": {
+  "n": 32,
+  "file": "32_baseline_ladder.png",
+  "takeaway": "Dumb answer 53.9%, my 56-word hand rule 66.8%, style counts alone 68.1%, TF-IDF + naive Bayes 78.7%, TF-IDF + logistic regression 80.5%. The first real jump comes from reading the words; the dotted line is the positive share.",
+  "section": "1. Baselines"
+ },
+ "rule_confusion": {
+  "n": 33,
+  "file": "33_rule_confusion.png",
+  "takeaway": "The hand rule calls 64% of negative reviews positive and 7% of positive reviews negative. 18% of reviews have equal praise and complaint counts, where the rule can only guess.",
+  "section": "1. Baselines"
+ },
+ "rule_by_count": {
+  "n": 34,
+  "file": "34_rule_by_count.png",
+  "takeaway": "Positive share climbs from 5% (3+ more complaint words) to 93% (4+ more praise words). The climb is steady, so word counts carry real signal, but the middle bars sit near 50% where the rule is a coin flip.",
+  "section": "1. Baselines"
+ },
+ "validation_schemes": {
+  "n": 35,
+  "file": "35_validation_schemes.png",
+  "takeaway": "Random and grouped 5-fold agree (0.801 vs 0.805), so near-copies hardly matter in this file. Training on the earliest 60% and testing on the latest 40% gives 0.755 against 0.799 for a random split of equal size: a gap of 4.4 points that shows how much the future differs from the past.",
+  "section": "2. Validation scheme"
+ },
+ "forward_chaining": {
+  "n": 36,
+  "file": "36_forward_chaining.png",
+  "takeaway": "Train on everything up to a date, test on the next block of 151 reviews. Accuracy runs from 0.74 to 0.77 across 4 blocks (correlation with block number +0.18); each block is small, so the ranges are wide (13 points on average).",
+  "section": "2. Validation scheme"
+ },
+ "drift_decay": {
+  "n": 37,
+  "file": "37_drift_decay.png",
+  "takeaway": "Same test block, older and older training windows (300 reviews each): accuracy goes 71.3% to 77.3% over 29 days of gap, while the unseen-word share goes 5.7% to 6.0%. Staleness is within the noise at this sample size.",
+  "section": "2. Validation scheme"
+ },
+ "rising_fading_words": {
+  "n": 38,
+  "file": "38_rising_fading_words.png",
+  "takeaway": "Words whose use changes most between the older half and the newer half of dev (used in 12+ reviews): rising 'build', 'find', 'lots'; fading 'compared', 'gaming', 'fixed'. Vocabulary around updates and events moves with the game calendar.",
+  "section": "2. Validation scheme"
+ },
+ "shuffle_control": {
+  "n": 39,
+  "file": "39_shuffle_control.png",
+  "takeaway": "Control: with the labels shuffled the same pipeline scores 50.7%, close to the 53.9% you get by always guessing the bigger class. So the 80.5% on real labels is not leakage from the splitting code.",
+  "section": "2. Validation scheme"
+ },
+ "vectorizer_ablation": {
+  "n": 40,
+  "file": "40_vectorizer_ablation.png",
+  "takeaway": "Fifteen one-change tests against the default (0.805). Clear gains (range above zero): min_df 1 (keep all words), keep don't, ! and ? as words, words + phrases up to 3, words + 2-word phrases. Clear losses: plain counts (no idf, no sublinear), no idf weighting. Everything else is inside the noise (grey bars).",
+  "section": "3. Vectorizer experiments"
+ },
+ "min_df_curve": {
+  "n": 41,
+  "file": "41_min_df_curve.png",
+  "takeaway": "Dropping words seen in fewer than 1, 2, 3 or 5 reviews moves accuracy between 0.804 and 0.811, a spread of 0.8 points against a typical range width of 5.2 points. Rare words matter little to a linear model with restraint.",
+  "section": "3. Vectorizer experiments"
+ },
+ "c_sweep": {
+  "n": 42,
+  "file": "42_c_sweep.png",
+  "takeaway": "Held-out accuracy peaks at C=1 (0.805); at C=100 the model gets 100.0% right on its own training reviews but 78.1% on new ones, which is overfitting. Very small C underfits (53.9%).",
+  "section": "4. Model family and strength"
+ },
+ "model_family": {
+  "n": 43,
+  "file": "43_model_family.png",
+  "takeaway": "Seven linear and count-based models on the same TF-IDF words span 0.761 to 0.807 (a spread of 4.6 points); top is Complement NB. Lowest: SGD (hinge, alpha 1e-4). The best five are within 1.9 points of each other, so the features set the ceiling more than the model does.",
+  "section": "4. Model family and strength"
+ },
+ "speed_vs_accuracy": {
+  "n": 44,
+  "file": "44_speed_vs_accuracy.png",
+  "takeaway": "Training one fold takes 20 to 27 ms across the seven models. Even the slowest is quick on 755 reviews, so cost never decides here; the accuracy range is 0.761 to 0.807.",
+  "section": "4. Model family and strength"
+ },
+ "feature_sets": {
+  "n": 45,
+  "file": "45_feature_sets.png",
+  "takeaway": "Words alone 0.805, with phrases 0.829, character grams alone 0.792, words plus character grams 0.806, words plus style counts 0.752, style alone 0.681. Style counts add -5.3 points to the words.",
+  "section": "5. Features and embeddings"
+ },
+ "lsa_sweep": {
+  "n": 46,
+  "file": "46_lsa_sweep.png",
+  "takeaway": "A small embedding learned from the reviews themselves (SVD of the TF-IDF table) reaches 0.802 at k=200, against 0.805 for the full word table. It is close to the full-word model, and it uses 200 numbers per review where the full table uses thousands. No pretrained embedding was available offline.",
+  "section": "5. Features and embeddings"
+ },
+ "lsa_plane": {
+  "n": 47,
+  "file": "47_lsa_plane.png",
+  "takeaway": "The first two embedding axes alone, fitted on all dev reviews. Axis 1 correlates 0.15 and axis 2 0.36 with the label (absolute values), so two numbers hold only part of the story and the classes overlap heavily here.",
+  "section": "5. Features and embeddings"
+ },
+ "imbalance_fixes": {
+  "n": 48,
+  "file": "48_imbalance_fixes.png",
+  "takeaway": "On the real 54/46 mix the three recipes score 0.80, 0.81, 0.80: no difference worth a step. When I cut negatives to 15% the plain model falls to 0.35 and re-weighting recovers 0.60. SMOTE-style fixes are for that case, which this file is not.",
+  "section": "6. Class imbalance"
+ },
+ "learning_curve": {
+  "n": 49,
+  "file": "49_learning_curve.png",
+  "takeaway": "With 60 training reviews the model scores 0.628; with 604 it scores 0.805. The last doubling of data (302 to 604) adds +2.6 points, and the curve is still rising.",
+  "section": "7. Learning curve and tuning"
+ },
+ "tuning_grid": {
+  "n": 50,
+  "file": "50_tuning_grid.png",
+  "takeaway": "30 settings (C by phrase length by min_df, one shuffle): best 0.837, worst 0.670, a spread of 16.7 points. 9 cells are within one point of the best, so picking the single best cell is partly luck; I use the simplest setting within one standard error instead.",
+  "section": "7. Learning curve and tuning"
+ },
+ "ensembles": {
+  "n": 51,
+  "file": "51_ensembles.png",
+  "takeaway": "Averaging word LR, character LR and naive Bayes gives 0.814 against 0.805 for word LR alone: +0.9 points (range -0.4 to +2.2). The range covers zero, so the extra models are not worth the extra code.",
+  "section": "8. Calibration and the pick"
+ },
+ "the_pick": {
+  "n": 52,
+  "file": "52_the_pick.png",
+  "takeaway": "Rule: take the simplest candidate whose accuracy is within one standard error of the best (0.829). That picks 'words + 2-word phrases (best C)' at 0.829. The rule is fixed before the exam is opened, so the exam cannot influence the choice.",
+  "section": "8. Calibration and the pick"
+ },
+ "dev_calibration": {
+  "n": 53,
+  "file": "53_dev_calibration.png",
+  "takeaway": "Out-of-fold reliability on dev: the expected calibration error is 0.215. On average the model says 61% sure and is right 83% of the time, so it is under-confident: a penalty-restrained linear model on 755 reviews keeps its probabilities near the middle. Notebook 03 checks this on the exam and tries a one-line fix.",
+  "section": "8. Calibration and the pick"
+ },
+ "error_vs_teacher_conf": {
+  "n": 54,
+  "file": "54_error_vs_teacher_conf.png",
+  "takeaway": "Where the teacher is less than 99% sure (32 reviews) my model is wrong 47% of the time; where the teacher is sure it is wrong 16%. The teacher is least sure exactly where my model also struggles.",
+  "section": "8. Calibration and the pick"
+ },
+ "exam_headline": {
+  "n": 55,
+  "file": "55_exam_headline.png",
+  "takeaway": "On the sealed exam (189 reviews) the chosen model scores 77.2% (range 71.4% to 83.1%), macro F1 0.767, AUC 0.872 (range 0.812 to 0.917). The default LR gets 79.9%; the chosen model's edge over it is -2.6 points (range -6.3 to +1.1). Always-positive scores 54.5%.",
+  "section": "9. The exam"
+ },
+ "exam_confusion": {
+  "n": 56,
+  "file": "56_exam_confusion.png",
+  "takeaway": "Of 86 teacher-negative exam reviews the model finds 67%; of 103 teacher-positive ones it finds 85%. Negatives are missed more often. Errors are 28 negatives called positive and 15 positives called negative.",
+  "section": "9. The exam"
+ },
+ "roc_pr": {
+  "n": 57,
+  "file": "57_roc_pr.png",
+  "takeaway": "ROC curve with a 95% band from 300 resamples (AUC 0.872) and the precision-recall curve for the positive class (dotted line = positive share 54%). A model that ranks well can still be wrong at the 0.5 cut, which the calibration plot checks next.",
+  "section": "9. The exam"
+ },
+ "exam_calibration": {
+  "n": 58,
+  "file": "58_exam_calibration.png",
+  "takeaway": "Left: the model says 61% sure on average and is right 77% of the time on the exam, so it is under-confident; ECE 0.164 (range 0.109 to 0.217). Right: a stretch fitted on dev out-of-fold scores (Platt scaling) brings ECE to 0.055 and log-loss from 0.554 to 0.446, without changing which side of 0.5 any review falls.",
+  "section": "9. The exam"
+ },
+ "threshold_sweep": {
+  "n": 59,
+  "file": "59_threshold_sweep.png",
+  "takeaway": "The cut-off that is best on dev is 0.53; on the exam it gives 81.5% against 77.2% at 0.5. The exam curve is bumpy between 0.3 and 0.7 (spread 25.4 points), so I keep 0.5 and do not chase the cut-off.",
+  "section": "9. The exam"
+ },
+ "exam_bootstrap": {
+  "n": 60,
+  "file": "60_exam_bootstrap.png",
+  "takeaway": "Resampling the 189 exam reviews 1,000 times gives accuracies from 0.661 to 0.873. 3.1% of resamples reach the dev cross-validation accuracy (0.826), so the exam really is harder than the dev folds.",
+  "section": "9. The exam"
+ },
+ "err_by_length": {
+  "n": 61,
+  "file": "61_err_by_length.png",
+  "takeaway": "Accuracy by length band runs from 79.6% to 83.1%; the shortest quarter (under 56 words, the file has no review under 22 words) scores 82.8% and the longest 80.8%. Longer reviews are not easier here.",
+  "section": "10. Error slices"
+ },
+ "err_by_version": {
+  "n": 62,
+  "file": "62_err_by_version.png",
+  "takeaway": "Accuracy by game version: 4.2.x 80.0% (n=5), 4.3.0 77.6% (n=76), 4.4.0 82.9% (n=627), 4.5.0 79.2% (n=236). The version with the lowest accuracy is 4.3.0; ranges are wide for the small groups, so read the order lightly.",
+  "section": "10. Error slices"
+ },
+ "err_by_time": {
+  "n": 63,
+  "file": "63_err_by_time.png",
+  "takeaway": "Accuracy over six equal time slices (oldest first): 58%, 83%, 85%, 81%, 81%, 79%. Correlation with time +0.51; the dev slices use out-of-fold predictions and the last slice is mostly the exam.",
+  "section": "10. Error slices"
+ },
+ "err_by_teacher_conf": {
+  "n": 64,
+  "file": "64_err_by_teacher_conf.png",
+  "takeaway": "When the teacher is under 90% sure the model is right 44% of the time (n=9); when it is 99.9%+ sure, 78%. Teacher doubt marks the cases where a sentiment label itself is arguable.",
+  "section": "10. Error slices"
+ },
+ "err_by_mixed": {
+  "n": 65,
+  "file": "65_err_by_mixed.png",
+  "takeaway": "Accuracy by hand-list content: complaint words only 83% (n=119), mixed (praise and complaint words) 80% (n=353), neither list 76% (n=72), praise words only 84% (n=400). Reviews with no word from either list are the hardest; the lowest group is 'neither list'.",
+  "section": "10. Error slices"
+ },
+ "err_by_sarcasm": {
+  "n": 66,
+  "file": "66_err_by_sarcasm.png",
+  "takeaway": "Reviews with a sarcasm cue phrase (67) are classified right 83.6% of the time against 81.4% without a cue. The cue list is crude, so this is a hint only, not a measure of real sarcasm.",
+  "section": "10. Error slices"
+ },
+ "err_by_but_negation": {
+  "n": 67,
+  "file": "67_err_by_but_negation.png",
+  "takeaway": "Left: reviews with 'but' are right 79.4% of the time against 85.6% without. Right: by number of negation words, accuracy runs 86%, 80%, 79%, 85%. Negation flips meaning ('not good'), which a bag of words handles only through phrases.",
+  "section": "10. Error slices"
+ },
+ "err_by_language_style": {
+  "n": 68,
+  "file": "68_err_by_language_style.png",
+  "takeaway": "Language: the stop-word check guesses English for 944 of 944 reviews, so the file cannot tell us about other languages. Within English, informal writing scores 83.6% against 80.8%, and the quarter of reviews with the fewest function words scores 82.3% against 81.8% for the most.",
+  "section": "10. Error slices"
+ },
+ "error_tag_lift": {
+  "n": 69,
+  "file": "69_error_tag_lift.png",
+  "takeaway": "Among 120 negatives called positive, the tag most over-represented is 'teacher under 99% sure' (lift 2.32); among 54 positives called negative it is 'teacher under 99% sure' (lift 2.38). A lift near 1.0 means a tag tells us nothing about which side the mistake falls on.",
+  "section": "11. Anatomy of errors"
+ },
+ "worst_errors": {
+  "n": 70,
+  "file": "70_worst_errors.png",
+  "takeaway": "The nine most confident mistakes (model probability 0.35 to 0.73). 5 are teacher-negative reviews called positive. Of the nine, 8 contain 'but', 5 hold both praise and complaint words, 0 carry a sarcasm cue and 1 use 2+ game-money words. The model's probabilities stay near 0.5 even on its worst misses, because it is under-confident.",
+  "section": "11. Anatomy of errors"
+ },
+ "mismatch_mining": {
+  "n": 71,
+  "file": "71_mismatch_mining.png",
+  "takeaway": "59 reviews (17% of the praise-heavy ones) are labelled negative; 40 (20% of the complaint-heavy ones) are labelled positive. The model gets 53% and 78% of them right against 82% overall. 93% of the first set and 75% of the second contain 'but'. Words that stand out in the first set: respect, grinding, feedback, day, review; in the second: annoying, anniversary, grind, weapon, music.",
+  "section": "11. Anatomy of errors"
+ },
+ "stated_stars": {
+  "n": 72,
+  "file": "72_stated_stars.png",
+  "takeaway": "Only 116 of 944 reviews name a star count, but they are the one window onto real ratings: the share labelled positive runs 1 star 8%, 2 stars 0%, 3 stars 38%, 4 stars 78%, 5 stars 59%. The label matches the stated side 68% of the time, so it tracks stars only roughly where we can check; this is a small, self-selected group, and some mentions are conditional ('would be 5 stars if...').",
+  "section": "11. Anatomy of errors"
+ },
+ "but_clause_test": {
+  "n": 73,
+  "file": "73_but_clause_test.png",
+  "takeaway": "For 101 sealed-exam reviews that contain 'but', I scored the two halves separately (the model was trained on whole reviews, so this is a probe). The part after the last 'but' matches the teacher 65% of the time, the part before 74%, the whole review 76%. The opening carries more of the verdict (the model was trained on whole reviews, so a fragment is out of its usual shape).",
+  "section": "11. Anatomy of errors"
+ },
+ "coefficients": {
+  "n": 74,
+  "file": "74_coefficients.png",
+  "takeaway": "Method 1 (the chosen model). Strongest push to positive: amazing, love, best, this game, graphics. Strongest push to negative: no, not, rewards, content, endgame. 9 of these 36 entries are two-word phrases.",
+  "section": "12. Interpretation"
+ },
+ "weights_vs_occlusion": {
+  "n": 75,
+  "file": "75_weights_vs_occlusion.png",
+  "takeaway": "Two ways to ask which words matter, on 349 words used 5+ times in exam reviews: rank correlation 0.97. The two methods tell the same story.",
+  "section": "12. Interpretation"
+ },
+ "occlusion_words": {
+  "n": 76,
+  "file": "76_occlusion_words.png",
+  "takeaway": "The 20 words with the largest total occlusion effect on exam reviews. Deleting 'best' moves the probability by 0.04 on average. Green words push toward positive, red toward negative; 11 of the 20 are everyday function words (such as 'not' and 'but') that no hand list contains.",
+  "section": "12. Interpretation"
+ },
+ "group_ablation": {
+  "n": 77,
+  "file": "77_group_ablation.png",
+  "takeaway": "Method 3 (group removal on the exam): deleting 'negations' costs 2.6 points of accuracy (range -5.3 to +0.0); the group with the least effect is 'other stop words' (+2.1). Bars that cross zero cannot be told from noise on 189 reviews.",
+  "section": "12. Interpretation"
+ },
+ "coef_stability": {
+  "n": 78,
+  "file": "78_coef_stability.png",
+  "takeaway": "Refitting the plain word model on 40 resamples of the dev reviews: only 15 words stay in a top-20 list in 30 or more of the 40 refits. The rest of the ranking moves around, so I trust the first handful of words and treat the rest of any word list as a loose guide.",
+  "section": "12. Interpretation"
+ },
+ "confidence_hist": {
+  "n": 79,
+  "file": "79_confidence_hist.png",
+  "takeaway": "When the model says it is 80%+ sure (11 reviews) it is right 100% of the time; under 60% sure (484 reviews) only 71%. So its own confidence is a usable flag for 'send this one to a person'.",
+  "section": "12. Interpretation"
+ },
+ "answer_vs_defer": {
+  "n": 80,
+  "file": "80_answer_vs_defer.png",
+  "takeaway": "If the model answers only its most confident half of reviews it is right 91.5% of the time; answering everything gives 81.6%. Handing the least sure half to a human is a practical way to raise quality, and this chart is the price list.",
+  "section": "12. Interpretation"
+ }
+}

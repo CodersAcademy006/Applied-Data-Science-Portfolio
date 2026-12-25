@@ -1,0 +1,482 @@
+{
+ "missing_cells": {
+  "n": 1,
+  "file": "01_missing_cells.png",
+  "takeaway": "Only 2 columns have empty cells. The worst is rate with 9.6% of rows empty (3116 rows); the other is emp at 2.7%.",
+  "section": "0. What we have"
+ },
+ "outcome_balance": {
+  "n": 2,
+  "file": "02_outcome_balance.png",
+  "takeaway": "21.8% of the 32,581 loans defaulted, so a model that always says 'repays' would already be 78.2% accurate. Accuracy cannot tell a good model from that lazy one, which is why this study scores ranking and money.",
+  "section": "0. What we have"
+ },
+ "all_distributions": {
+  "n": 3,
+  "file": "03_all_distributions.png",
+  "takeaway": "Most columns are bunched at small values with a few extreme rows. The most stretched is income: its maximum (6e+06) is 109 times its median (55,000).",
+  "section": "0. What we have"
+ },
+ "impossible_rows": {
+  "n": 4,
+  "file": "04_impossible_rows.png",
+  "takeaway": "5 rows have an age above 100 (largest 144) and 2 rows claim more than 60 years in a job (largest 123). In total 2 rows have a job longer than the person has been alive. All of these are tiny against 32,581 rows, so removing them is cheap.",
+  "section": "0. What we have"
+ },
+ "pct_consistency": {
+  "n": 5,
+  "file": "05_pct_consistency.png",
+  "takeaway": "For 97.2% of rows the given 'loan percent income' is within 0.005 of amount / income (median gap 0.0025). It is the same information rounded to two decimals, so it adds no new knowledge beyond amount and income.",
+  "section": "0. What we have"
+ },
+ "duplicates": {
+  "n": 6,
+  "file": "06_duplicates.png",
+  "takeaway": "165 rows (0.51%) repeat an earlier row exactly; the busiest row appears 2 times. Real people could coincide on all 12 values, but the risk of a copy landing in both training and test is worse, so notebook 01 drops them.",
+  "section": "0. What we have"
+ },
+ "synthetic_vs_real": {
+  "n": 7,
+  "file": "07_synthetic_vs_real.png",
+  "takeaway": "The look-alike file has the same 12 columns but defaults 14.2% of the time against 21.8% in the real file, and 212 of its 58,645 rows (0.36%) match a real row on seven key columns. Close shapes, a different default rate.",
+  "section": "0. What we have"
+ },
+ "old_notebook_accuracy": {
+  "n": 8,
+  "file": "08_old_notebook_accuracy.png",
+  "takeaway": "On look-alike rows a plain random forest reaches 95.0% accuracy while saying 'repays' every time already gets 85.8%. The forest's ranking skill (AUC 0.934) is a better yardstick, and money and calibration say even more. Those are the next notebooks.",
+  "section": "0. What we have"
+ },
+ "cleaning_log": {
+  "n": 9,
+  "file": "09_cleaning_log.png",
+  "takeaway": "Three rules took 172 rows out (0.53% of the file); the biggest is 'exact duplicate rows (same 12 values)' at 165 rows. 32,409 rows remain.",
+  "section": "1. Cleaning and the locked exam"
+ },
+ "split": {
+  "n": 10,
+  "file": "10_split.png",
+  "takeaway": "The exam holds 6,482 rows (20%) and shares the default rate of the practice rows: 21.87% against 21.88%. From here to notebook 03 only the practice rows are used.",
+  "section": "1. Cleaning and the locked exam"
+ },
+ "default_by_grade": {
+  "n": 11,
+  "file": "11_default_by_grade.png",
+  "takeaway": "Default climbs from 10.0% at grade A to 98.1% at grade G (n=54). Grades D and above default 61% of the time against 15% for A to C.",
+  "section": "2. What drives default"
+ },
+ "default_by_home": {
+  "n": 12,
+  "file": "12_default_by_home.png",
+  "takeaway": "Renters default 31.7% of the time, owners 7.4% and mortgage holders 12.5%. 'OTHER' has only 83 rows, so its 34% has a wide range (24% to 44%).",
+  "section": "2. What drives default"
+ },
+ "default_by_intent": {
+  "n": 13,
+  "file": "13_default_by_intent.png",
+  "takeaway": "The safest loan purpose is venture (15.3%), the riskiest debtconsolidation (28.5%): a spread of 13.2 points, much smaller than the grade spread of 88 points.",
+  "section": "2. What drives default"
+ },
+ "default_by_age": {
+  "n": 14,
+  "file": "14_default_by_age.png",
+  "takeaway": "Age barely moves default: the four bands sit between 20.3% and 23.5%, and single years of age wobble between 16% and 31% without a clear slope. The youngest band has 9,840 rows.",
+  "section": "2. What drives default"
+ },
+ "default_by_fifths": {
+  "n": 15,
+  "file": "15_default_by_fifths.png",
+  "takeaway": "Loan as a share of income is the sharpest of the three: 11.3% default in the lowest fifth against 53.1% in the highest. Income falls from 43.5% (lowest fifth) to 9.3% (highest), and loan amount moves it from 20.9% to 31.2%.",
+  "section": "2. What drives default"
+ },
+ "default_by_history_cols": {
+  "n": 16,
+  "file": "16_default_by_history_cols.png",
+  "takeaway": "A default already on file lifts the rate from 18.6% to 37.0%. Job length runs from 27.5% (0 to 1 years) to 16.1% (11+), and credit-history length stays within 20.4% to 23.9%.",
+  "section": "2. What drives default"
+ },
+ "rate_vs_grade": {
+  "n": 17,
+  "file": "17_rate_vs_grade.png",
+  "takeaway": "Grade explains 90% of the variance in interest rate, so rate mostly repeats grade. The rate bands barely overlap: the top rate in grade A is 9.6% and the median in grade B is 11.0%. 10 rows share the exact rate 6.00% although they sit in grades B to E, which looks like a floor set by hand.",
+  "section": "3. The lender's own signals"
+ },
+ "rate_beyond_grade": {
+  "n": 18,
+  "file": "18_rate_beyond_grade.png",
+  "takeaway": "Inside a grade, applicants priced above their grade peers default more in 5 of 7 grades, by 0.5 points on average. So the rate holds some knowledge the grade letter does not.",
+  "section": "3. The lender's own signals"
+ },
+ "missing_means_something": {
+  "n": 19,
+  "file": "19_missing_means_something.png",
+  "takeaway": "Rows with no interest rate default 20.7% against 22.0% for the rest. Rows with no job length default 33.0% against 21.6%. The gaps are close to random for the rate.",
+  "section": "3. The lender's own signals"
+ },
+ "correlation_heatmap": {
+  "n": 20,
+  "file": "20_correlation_heatmap.png",
+  "takeaway": "The columns most tied to default are grade_num (+0.33), rate (+0.32) and pct (+0.32). Age and history length move together at +0.81, so they largely repeat each other.",
+  "section": "4. Combinations"
+ },
+ "grade_by_prior": {
+  "n": 21,
+  "file": "21_grade_by_prior.png",
+  "takeaway": "Only 0 applicants with a default on file hold grade A or B (against 4,623 in grades C to G), so the grade already punishes the flag. Inside grades where both groups exist the flag moves default by -2.5 points on average, so its raw lift (see H5) is almost all carried by the grade.",
+  "section": "4. Combinations"
+ },
+ "home_by_burden": {
+  "n": 22,
+  "file": "22_home_by_burden.png",
+  "takeaway": "At every loan burden renters default more than owners: 16% against 1% in the lowest band and 100% against 18% in the highest. Both curves rise, so each column adds its own signal. The renter curve jumps to 100% in the top band, which the next picture zooms into.",
+  "section": "4. Combinations"
+ },
+ "renter_cliff": {
+  "n": 23,
+  "file": "23_renter_cliff.png",
+  "takeaway": "Every one of the 1,883 renter and 'OTHER' applicants with loan percent income above 0.30 defaulted (100%), while the same renters just below 0.30 default about 29%. Mortgage and owner groups show no cliff. A cliff this sharp is unusual in real lending data, so it may be a rule built into how the file was made. Notebook 02 measures how much of the model's skill comes from it.",
+  "section": "4. Combinations"
+ },
+ "income_cliff": {
+  "n": 24,
+  "file": "24_income_cliff.png",
+  "takeaway": "Applicants earning under 20,000 a year default 81% of the time (822 loans) against 19% above 30,000. Inside the low-income group a loan burden above 0.15 pushes default to an average of 100% across the higher bands, while burden up to 0.15 gives 30%. Two sharp rules (this one and the renter cliff) already sit in this file.",
+  "section": "4. Combinations"
+ },
+ "age_by_income": {
+  "n": 25,
+  "file": "25_age_by_income.png",
+  "takeaway": "Income moves default 29 points from the lowest to the highest quarter averaged across age bands, while age bands differ by under 2 points. Risk follows income, and age bands barely differ.",
+  "section": "4. Combinations"
+ },
+ "feature_information": {
+  "n": 26,
+  "file": "26_feature_information.png",
+  "takeaway": "The information view ranks log_income and pct first, and the single-column AUC view ranks grade_num and pct first. The best single column ranks defaults with AUC 0.722; the weakest (home_OTHER) is at 0.501, close to a coin flip (0.5).",
+  "section": "5. Feature information"
+ },
+ "income_outliers": {
+  "n": 27,
+  "file": "27_income_outliers.png",
+  "takeaway": "The 133 richest applicants (income from 300,000) default 9.0% of the time against 21.9% for everyone else. Their median loan is 15,000 against 8,000 for the rest. Their default rate looks like a pattern of rich applicants, which is why I kept them.",
+  "section": "6. Odd rows"
+ },
+ "big_loans": {
+  "n": 28,
+  "file": "28_big_loans.png",
+  "takeaway": "The largest 2% of loans (from 25,000) default 36.0% against 21.3% for the rest. Loan amounts pile up at round numbers, with a visible stack at the 35,000 ceiling (141 loans).",
+  "section": "6. Odd rows"
+ },
+ "hypothesis_scoreboard": {
+  "n": 29,
+  "file": "29_hypothesis_scoreboard.png",
+  "takeaway": "11 of 12 guesses held; wrong ones: H4. Wrong guesses stay in the table and are discussed in NOTES.md.",
+  "section": "7. Verdicts"
+ },
+ "rule_auc": {
+  "n": 30,
+  "file": "30_rule_auc.png",
+  "takeaway": "'Approve everyone' scores 0.500 (a coin flip). The best one-line rule is 'grade + cliff (grade table, cliff rows last)' at AUC 0.845, and the grade table alone reaches 0.720. This is the bar a model has to clear.",
+  "section": "1. Simple rules first"
+ },
+ "rule_roc": {
+  "n": 31,
+  "file": "31_rule_roc.png",
+  "takeaway": "Refusing the riskiest grades until only 10% of repayers are turned away catches 46% of defaulters. Adding the renter cliff on top lifts the grade table from 0.720 to 0.845.",
+  "section": "1. Simple rules first"
+ },
+ "validation_noise": {
+  "n": 32,
+  "file": "32_validation_noise.png",
+  "takeaway": "Re-cutting the folds moves the 5-fold average AUC by only 0.0001 (standard deviation over 5 cuts), but single folds vary by about 0.006. A 5-fold average then has an error of about 0.0027 (single-fold spread divided by the square root of 5), and I treat gaps below that as noise.",
+  "section": "2. Validation scheme"
+ },
+ "model_zoo": {
+  "n": 33,
+  "file": "33_model_zoo.png",
+  "takeaway": "Best average AUC: boosted trees (LightGBM) at 0.9443. Plain logistic regression gets 0.8686 and the best rule got 0.845. The gap from the best model to the worst of the five is 0.076, against a noise floor of 0.0027.",
+  "section": "3. Models"
+ },
+ "model_cost": {
+  "n": 34,
+  "file": "34_model_cost.png",
+  "takeaway": "random forest (150 trees) takes 5 s for its 5 folds and logistic regression 0.1 s. The boosted model beats the grade table by 0.224 AUC.",
+  "section": "3. Models"
+ },
+ "tree_depth_rules": {
+  "n": 35,
+  "file": "35_tree_depth_rules.png",
+  "takeaway": "A tree with at most 4 yes/no questions in a row gets AUC 0.876; with 10 it gets 0.918, against 0.944 for the boosted model. Logistic regression gets 0.869, so a short chain of questions already matches it, and it takes 10 questions in a row to come within 0.01 of the boosted model.",
+  "section": "3. Models"
+ },
+ "scorecard_weights": {
+  "n": 36,
+  "file": "36_scorecard_weights.png",
+  "takeaway": "In the scorecard rate counts most (weight 0.96) and age least (weight 0.01). Weights of evidence make each column's effect readable bin by bin, which is why banks like this form.",
+  "section": "3. Models"
+ },
+ "exp_lender_columns": {
+  "n": 37,
+  "file": "37_exp_lender_columns.png",
+  "takeaway": "Taking the grade and rate away costs the boosted model 0.046 AUC and the logistic model 0.052. The three lender columns alone reach 0.728 (boosted). A model that ignores the lender's own opinion keeps 0.898.",
+  "section": "4. Experiments"
+ },
+ "exp_missing": {
+  "n": 38,
+  "file": "38_exp_missing.png",
+  "takeaway": "Median fill with flags (0.8686) against no flags (0.8680) differs by +0.0006. Dropping the rate and job-length columns gives 0.8681. Dropping rows with gaps changes the rows being scored, so its 0.8675 cannot be compared directly.",
+  "section": "4. Experiments"
+ },
+ "exp_transform_features": {
+  "n": 39,
+  "file": "39_exp_transform_features.png",
+  "takeaway": "Log income beats raw income by +0.0043 AUC in the logistic model. The four engineered columns (rate versus grade peers, history as share of life, income left after the loan, log amount) change the boosted model by -0.0025 and the logistic one by +0.0064; the noise floor is 0.0027.",
+  "section": "4. Experiments"
+ },
+ "exp_cliff": {
+  "n": 40,
+  "file": "40_exp_cliff.png",
+  "takeaway": "The cliff rows are 7.3% of practice rows but 33% of defaults. Without them the boosted model's AUC drops from 0.944 to 0.916; the same rows give 0.768 for the grade table. Skill on everyone else is the more honest number.",
+  "section": "4. Experiments"
+ },
+ "exp_weights_monotone": {
+  "n": 41,
+  "file": "41_exp_weights_monotone.png",
+  "takeaway": "Balanced class weights change AUC by +0.0002 but push the calibration gap from 0.010 to 0.103: the scores stop being honest probabilities. Monotone constraints (risk only rises with grade, rate, loan burden and prior default, and only falls with income) change AUC by -0.0157.",
+  "section": "4. Experiments"
+ },
+ "learning_curve": {
+  "n": 42,
+  "file": "42_learning_curve.png",
+  "takeaway": "Going from 60% to 100% of the training rows adds 0.0017 AUC for the boosted model. The curve is flat by the end, so collecting more of the same rows would give little.",
+  "section": "4. Experiments"
+ },
+ "exp_synthetic": {
+  "n": 43,
+  "file": "43_exp_synthetic.png",
+  "takeaway": "A model trained only on look-alike rows scores AUC 0.934 on real practice rows (0.901 without the cliff rows), against 0.944 for training on real rows. Adding 20,000 look-alike rows to real training changes the average by +0.0017. Their mean score is 18.0%, against 21.9% real defaults.",
+  "section": "4. Experiments"
+ },
+ "tuning_search": {
+  "n": 44,
+  "file": "44_tuning_search.png",
+  "takeaway": "Best setting: 31 leaves, learning rate 0.02, 500 trees, AUC 0.9447 against 0.9425 for the default. The spread across all 14 settings is 0.0298; the winner's edge over the default is +0.0023, which is inside the noise floor.",
+  "section": "5. Tuning"
+ },
+ "final_contenders": {
+  "n": 45,
+  "file": "45_final_contenders.png",
+  "takeaway": "Logistic regression is best at C=0.1 (0.8686). The tuned boosted model averages 0.9465, which is +0.0779 against logistic regression and +0.0022 against the default boosted model.",
+  "section": "5. Tuning"
+ },
+ "profit_curve_policies": {
+  "n": 46,
+  "file": "46_profit_curve_policies.png",
+  "takeaway": "Profit peaks at a cut-off of 0.40: 1,974,332 per 1,000 applicants against 892,687 for approving everyone and 1,199,185 for refusing grades D to G. A per-loan break-even rule gives 1,974,820. Perfect foresight would give 2,313,618.",
+  "section": "6. The cut-off"
+ },
+ "decision_table": {
+  "n": 47,
+  "file": "47_decision_table.png",
+  "takeaway": "At cut-off 0.40 the lender approves 83% of applicants and 6.9% of those approved default, against 95% of the refused. Refusing costs 35,891 of interest per 1,000 applicants, and avoids 1,117,536 of losses.",
+  "section": "6. The cut-off"
+ },
+ "cutoff_sensitivity": {
+  "n": 48,
+  "file": "48_cutoff_sensitivity.png",
+  "takeaway": "The best cut-off ranges from 0.13 (heavy losses, short interest) to 0.66 (light losses, long interest) over this grid, so it depends heavily on the two guessed costs. Profit stays positive in 25 of 25 cells.",
+  "section": "6. The cut-off"
+ },
+ "exp_dirty_rows": {
+  "n": 49,
+  "file": "49_exp_dirty_rows.png",
+  "takeaway": "Leaving every oddity in gives AUC 0.9451 against 0.9443 after cleaning (difference +0.0008). Leaving the duplicates in moves it by +0.0014, which is inside the noise floor of 0.0027. The 9 incomes of a million or more include 0 applicants under 30 and 3 with under 3 years in their job, so typing mistakes cannot be ruled out; removing them changes AUC by +0.0000.",
+  "section": "7. Dirty rows"
+ },
+ "conformal_coverage": {
+  "n": 50,
+  "file": "50_conformal_coverage.png",
+  "takeaway": "At alpha 0.10 the promise holds: 90.0% of repayers and 89.9% of defaulters have their true answer in the set (promised 90%). 9.0% of applicants are referred (9.0% cannot tell, 0.0% neither fits), and 3.4% of auto-approved loans default, against 21.9% of all loans.",
+  "section": "8. Approve, decline or refer"
+ },
+ "conformal_pricing": {
+  "n": 51,
+  "file": "51_conformal_pricing.png",
+  "takeaway": "With a review fee of 150, at most 10% of applications referred and alpha capped at 0.2 (so coverage stays at 80% or more) the best alpha is 0.18 (9.8% referred): profit 1,927,088 per 1,000 applicants against 1,974,332 with no referral (-47,244). Without the two caps the best alpha would be 0.50 with 49% referred. Even a free review does not beat the cut-off alone at this alpha, because the referred loans score only 0.14 on average and the cut-off already approves them at a profit. Reviewer accuracy (80%) and fees are assumptions.",
+  "section": "8. Approve, decline or refer"
+ },
+ "exam_auc": {
+  "n": 52,
+  "file": "52_exam_auc.png",
+  "takeaway": "Exam AUC is 0.952 (95% range 0.945 to 0.959). The grade table reaches 0.729, logistic regression 0.868 and the best single column (grade_num) 0.729. The final model's range does not overlap the grade table's.",
+  "section": "1. The exam: ranking"
+ },
+ "exam_auc_no_cliff": {
+  "n": 53,
+  "file": "53_exam_auc_no_cliff.png",
+  "takeaway": "With the 471 renter-cliff loans (7.3% of the exam, all defaults) removed the final model's AUC is 0.929 (range 0.918 to 0.938), against 0.777 for the grade table. This is the skill that matters if the cliff is a quirk of the file.",
+  "section": "1. The exam: ranking"
+ },
+ "exam_lift_gains_pr": {
+  "n": 54,
+  "file": "54_exam_lift_gains_pr.png",
+  "takeaway": "The riskiest decile defaults 100% of the time (4.6 times the average) and the safest decile 0.0%. Refusing the riskiest 30% catches 88% of all defaults. KS is 0.77, average precision 0.912 against a no-skill 0.219.",
+  "section": "1. The exam: ranking"
+ },
+ "exam_score_distribution": {
+  "n": 55,
+  "file": "55_exam_score_distribution.png",
+  "takeaway": "Repayers pile up below 0.04 (median) and defaulters sit at a median of 0.97. Only 8% of loans get a score between 0.2 and 0.6, so most decisions are clear and the cut-off matters for a thin middle band.",
+  "section": "1. The exam: ranking"
+ },
+ "exam_profit_policies": {
+  "n": 56,
+  "file": "56_exam_profit_policies.png",
+  "takeaway": "On the exam the model at cut-off 0.40 earns 1,987,483 per 1,000 applicants (range 1,917,080 to 2,062,428) against 876,956 for approving everyone and 1,180,903 for refusing grades D to G. The model beats the grade rule by 806,580 (range 734,220 to 867,291).",
+  "section": "2. The exam in money"
+ },
+ "exam_cutoff_check": {
+  "n": 57,
+  "file": "57_exam_cutoff_check.png",
+  "takeaway": "The cut-off chosen on practice rows (0.40) loses only 9,351 per 1,000 applicants (0.47%) against the best exam cut-off (0.36). Under the kinder and harsher cost guesses the best cut-offs are 0.54 and 0.33, and using 0.40 anyway would cost 11,981 and 20,183 per 1,000 respectively.",
+  "section": "2. The exam in money"
+ },
+ "calibration_reliability": {
+  "n": 58,
+  "file": "58_calibration_reliability.png",
+  "takeaway": "Average gap between predicted and actual default rate (ECE) is 0.0115 (range 0.0084 to 0.0184). The worst group is the one averaging 0.69: 73.8% really defaulted, 4.4 points more than predicted. Brier score 0.0501 against 0.1709 for always predicting the base rate.",
+  "section": "3. Calibration"
+ },
+ "calibration_fixes": {
+  "n": 59,
+  "file": "59_calibration_fixes.png",
+  "takeaway": "I fit two recalibrations on practice out-of-fold scores and applied them to the exam. ECE goes from 0.0115 (as scored) to 0.0029 (Platt) and 0.0051 (isotonic); lowest is 'Platt (logistic curve)'. AUC moves by at most 0.0007, and profit at the same cut-off by at most 6,184 per 1,000.",
+  "section": "3. Calibration"
+ },
+ "mistakes_by_group": {
+  "n": 60,
+  "file": "60_mistakes_by_group.png",
+  "takeaway": "Approved defaults make up 5.5% of all exam loans and refused repayers 0.7%. Grade B holds the most approved defaults (124 of 356).",
+  "section": "4. Mistakes"
+ },
+ "mistake_scores": {
+  "n": 61,
+  "file": "61_mistake_scores.png",
+  "takeaway": "12% of approved defaults scored within 0.10 below the cut-off, and 55% of refused repayers within 0.10 above it, so most mistakes are close calls. The lowest score on an approved default is 0.007.",
+  "section": "4. Mistakes"
+ },
+ "mistakes_by_burden": {
+  "n": 62,
+  "file": "62_mistakes_by_burden.png",
+  "takeaway": "The share of misjudged loans is highest in the (0.2, 0.3] loan-burden band (7.9%) and lowest at 4.6%. Average score and actual default rate track each other in every band (largest gap 0.5 points).",
+  "section": "4. Mistakes"
+ },
+ "groups_approval": {
+  "n": 63,
+  "file": "63_groups_approval.png",
+  "takeaway": "Approval is 93% for owners, 93% for mortgage holders and 73% for renters (a 19-point gap). By age it runs from 82% to 85%. Dashed line = overall 83%. This describes the model and has no legal meaning.",
+  "section": "5. Groups (a description)"
+ },
+ "groups_errors": {
+  "n": 64,
+  "file": "64_groups_errors.png",
+  "takeaway": "Among real defaulters the model would refuse 83% of renters, 48% of mortgage holders and 93% of owners. Among real repayers it would refuse 1.0% of renters against 0.0% of owners (1.0% for mortgage holders). Bars are 95% bootstrap ranges. A description of the model's behaviour only.",
+  "section": "5. Groups (a description)"
+ },
+ "groups_auc_calibration": {
+  "n": 65,
+  "file": "65_groups_auc_calibration.png",
+  "takeaway": "Ranking skill differs by group: AUC 1.000 for owners, 0.894 for mortgage holders and 0.964 for renters (owners have few defaults, 42 in the exam, which makes their AUC fragile). Honest scores in a group show as actual / predicted near 1.0: renters 0.99, owners 1.04, and by age 0.98 to 1.02.",
+  "section": "5. Groups (a description)"
+ },
+ "groups_within_grade": {
+  "n": 66,
+  "file": "66_groups_within_grade.png",
+  "takeaway": "Inside the same grade band the approval gap between owners and renters is on average 27 points, against 19 points overall, so the gap grows when grade is held fixed. The right panel shows actual default rates, which also differ between these groups inside a grade.",
+  "section": "5. Groups (a description)"
+ },
+ "groups_unaware_model": {
+  "n": 67,
+  "file": "67_groups_unaware_model.png",
+  "takeaway": "Without age and home ownership as inputs the exam AUC goes from 0.952 to 0.929. The largest approval gap between home-ownership groups moves from 19.7 to 11.4 points, so 58% of that gap remains, carried by the other columns (income, loan burden, grade).",
+  "section": "5. Groups (a description)"
+ },
+ "groups_proxies": {
+  "n": 68,
+  "file": "68_groups_proxies.png",
+  "takeaway": "With age and home ownership removed, the other columns still rebuild 'is a renter' with AUC 0.73 and 'is under 25' with 0.92 (0.73 if credit history length is hidden too). So dropping a column hides it from the model while the rest of the table still carries it.",
+  "section": "5. Groups (a description)"
+ },
+ "groups_equal_approval_whatif": {
+  "n": 69,
+  "file": "69_groups_equal_approval_whatif.png",
+  "takeaway": "A thought experiment: forcing the same approval rate (83%) in every home group needs cut-offs from 0.01 to 0.98. Among approved renters the default rate would go from 7.2% to 17.3%, and profit would change by -315,008 per 1,000 applicants (-15.8%). This shows the size of the trade-off and recommends nothing.",
+  "section": "5. Groups (a description)"
+ },
+ "exam_conformal": {
+  "n": 70,
+  "file": "70_exam_conformal.png",
+  "takeaway": "Coverage promise at 82%: 81.7% of exam repayers (range 80.6 to 82.8) and 83.9% of defaulters (range 81.8 to 85.6). 10.0% of applicants are referred. Auto-approved loans default 3.2%, referred ones 14.2% and declined ones 76.2%.",
+  "section": "6. Approve, decline or refer (exam)"
+ },
+ "exam_referral_pricing": {
+  "n": 71,
+  "file": "71_exam_referral_pricing.png",
+  "takeaway": "At the base review fee of 150 the referral option changes exam profit by -41,763 per 1,000 applicants (95% range -79,097 to -1,006). With a fee of 1,000 it changes it by -126,475. Reviewer accuracy 80% and the fees are assumptions.",
+  "section": "6. Approve, decline or refer (exam)"
+ },
+ "referral_by_group": {
+  "n": 72,
+  "file": "72_referral_by_group.png",
+  "takeaway": "Referral is 10.7% for renters, 11.0% for mortgage holders and 0.6% for owners (spread 10.5 points). By age it runs from 6.7% to 10.7% (spread 4.0 points). Dashed line = overall 10.0%. A description of where the model is unsure, with no legal meaning.",
+  "section": "6. Approve, decline or refer (exam)"
+ },
+ "referral_within_grade_coverage": {
+  "n": 73,
+  "file": "73_referral_within_grade_coverage.png",
+  "takeaway": "Overall the referral gap between renters and owners is +10.1 points; inside grade bands it is +10.4 points on average, so grade does not explain the pattern. The coverage promise is made for all loans together and does not have to hold inside each group: the lowest group is MORTGAGE at 66.5% of defaulters against the promised 82%.",
+  "section": "6. Approve, decline or refer (exam)"
+ },
+ "referred_profile": {
+  "n": 74,
+  "file": "74_referred_profile.png",
+  "takeaway": "Referred loans have scores from 0.12 to 0.20 (median 0.15) and an average grade of 2.6, between the approved (1.8) and declined (3.2) piles. A fixed cut-off at 0.40 would have turned the 646 referred loans into firm answers.",
+  "section": "6. Approve, decline or refer (exam)"
+ },
+ "importance_two_methods": {
+  "n": 75,
+  "file": "75_importance_two_methods.png",
+  "takeaway": "Permutation importance puts log_income, pct and grade_num on top; SHAP puts pct, grade_num and log_income on top. The first column's shuffle costs 0.084 AUC.",
+  "section": "7. Inside the model"
+ },
+ "importance_agreement": {
+  "n": 76,
+  "file": "76_importance_agreement.png",
+  "takeaway": "The two rankings have a rank correlation of 0.97 and share 5 of their top 5 columns (grade_num, home_OWN, intent_VENTURE, log_income, pct). Where a column is high on one list and low on the other, its signal is shared with a neighbour column (for example grade and interest rate).",
+  "section": "7. Inside the model"
+ },
+ "shap_beeswarm": {
+  "n": 77,
+  "file": "77_shap_beeswarm.png",
+  "takeaway": "High loan percent income pushes the score up by 3.36 log-odds on average and low values pull it down by 0.48. Rank correlation between a column's value and its SHAP push: rate +0.92, grade +0.86, income -0.81.",
+  "section": "7. Inside the model"
+ },
+ "shap_dependence": {
+  "n": 78,
+  "file": "78_shap_dependence.png",
+  "takeaway": "For renters the effect of loan burden jumps by 4.50 log-odds when it crosses 0.30: the model learned the cliff from notebook 01. Interest rate and grade overlap, and income matters more when the loan burden is high.",
+  "section": "7. Inside the model"
+ },
+ "partial_dependence": {
+  "n": 79,
+  "file": "79_partial_dependence.png",
+  "takeaway": "Average predicted default chance (red) across each of the four most important columns, with 25 single-loan curves in grey. For log_income the average goes from 62% at 4.22 to 15% at 5.26. The grey spread shows that the effect differs by applicant, so the average hides loan-by-loan variation.",
+  "section": "7. Inside the model"
+ },
+ "conformal_desk_size": {
+  "n": 80,
+  "file": "80_conformal_desk_size.png",
+  "takeaway": "With a desk that can take 2% of applications referral changes profit by -171,148 per 1,000; at 50% by +167,462. Referral first pays at a desk size of 20%. This depends on the guessed reviewer accuracy and fee.",
+  "section": "8. Approve, decline or refer"
+ }
+}

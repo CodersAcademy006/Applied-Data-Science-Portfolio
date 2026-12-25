@@ -1,0 +1,458 @@
+{
+ "rows_per_file": {
+  "n": 1,
+  "file": "01_rows_per_file.png",
+  "takeaway": "The ratings file has 981,756 rows from 53,424 readers on 10,000 books; the book table has 10,000 rows, one per book, and the tag table is 1.0 times as long as the ratings.",
+  "section": "0. The files"
+ },
+ "raw_star_counts": {
+  "n": 2,
+  "file": "02_raw_star_counts.png",
+  "takeaway": "Stars run from 1 to 5 with no zeros or gaps. 66% of ratings are 4 or 5 stars, which is why 'liked' later means 4 or more; only 2.0% are 1 star.",
+  "section": "0. The files"
+ },
+ "ratings_per_book": {
+  "n": 3,
+  "file": "03_ratings_per_book.png",
+  "takeaway": "No book has more than 100 ratings in this file and 82% of books sit at 99 or 100 (median 100). The real Goodreads counts run into the millions (see the next figure), so this file was built by keeping about 100 ratings per book, and the ratings counts inside it say almost nothing about real popularity.",
+  "section": "0. The files"
+ },
+ "file_vs_real_popularity": {
+  "n": 4,
+  "file": "04_file_vs_real_popularity.png",
+  "takeaway": "Goodreads counts in the book table range from 2,716 to 4,780,653, a factor of 1,760, yet the file keeps at most 100 ratings per book; the rank correlation between the two is only 0.56. For ranking by popularity I will have to use the Goodreads counts in books.csv, and I will check what that does.",
+  "section": "0. The files"
+ },
+ "ratings_per_user": {
+  "n": 5,
+  "file": "05_ratings_per_user.png",
+  "takeaway": "The median reader has 8 ratings and the busiest 200. 33% of readers have fewer than 5 ratings and 54% fewer than 10, so a large share of readers is almost cold-start already; I will only ask recommendations for readers with at least 5 ratings.",
+  "section": "0. The files"
+ },
+ "duplicate_pairs": {
+  "n": 6,
+  "file": "06_duplicate_pairs.png",
+  "takeaway": "2,209 (reader, book) pairs appear more than once; in 71% of them the repeats give the same stars and the rest differ by up to 3. I keep the last row of each pair, which removes 2,278 rows.",
+  "section": "0. The files"
+ },
+ "books_missing": {
+  "n": 7,
+  "file": "07_books_missing.png",
+  "takeaway": "The most incomplete column is language_code (10.8% empty), and isbn 7.0%, isbn13 5.9%, original_title 5.9% follow. Title, authors and the Goodreads counts are complete, which is all the content model needs besides tags.",
+  "section": "0. The files"
+ },
+ "language_year": {
+  "n": 8,
+  "file": "08_language_year.png",
+  "takeaway": "English variants (eng, en-US, en-GB, ...) cover 87% of the books, but the same language appears under several codes, so any language rule must group them. The year column holds 125 values before 1800 (earliest -1750); old books are legitimate, but 21 are missing.",
+  "section": "0. The files"
+ },
+ "to_read_overlap": {
+  "n": 9,
+  "file": "09_to_read_overlap.png",
+  "takeaway": "Only 258 of 912,705 to-read pairs (0.03%) are also rated, so the to-read shelf holds books readers have not rated yet; it could serve as an extra signal of interest, but this study does not use it.",
+  "section": "0. The files"
+ },
+ "stars_by_activity": {
+  "n": 10,
+  "file": "10_stars_by_activity.png",
+  "takeaway": "Likes (4 or 5 stars) make up 66% of all ratings, 68% for readers with 2 to 4 ratings and 66% for readers with 30 or more.",
+  "section": "3. How readers rate"
+ },
+ "reader_means": {
+  "n": 11,
+  "file": "11_reader_means.png",
+  "takeaway": "Among 24,374 readers with 10+ ratings the mean rating has a standard deviation of 0.52 stars (10th to 90th percentile 3.21 to 4.55), so one reader's 4 can mean something different from another's. Across all readers the rank correlation between activity and mean rating is -0.06.",
+  "section": "3. How readers rate"
+ },
+ "rating_minus_reader_mean": {
+  "n": 12,
+  "file": "12_rating_minus_reader_mean.png",
+  "takeaway": "After subtracting each reader's own mean, ratings spread with standard deviation 0.83 stars. 12% of all readers give every book the same stars (mostly readers with 2 or 3 ratings; among readers with 10+ ratings only 1.6% do), so for them there is no taste signal in the stars at all.",
+  "section": "3. How readers rate"
+ },
+ "reader_concentration": {
+  "n": 13,
+  "file": "13_reader_concentration.png",
+  "takeaway": "The busiest 10% of readers give 45% of all ratings; half of all ratings come from the busiest 12% of readers. A model trained on all ratings therefore learns mostly from heavy readers.",
+  "section": "3. How readers rate"
+ },
+ "file_vs_goodreads_average": {
+  "n": 14,
+  "file": "14_file_vs_goodreads_average.png",
+  "takeaway": "The average inside this file follows the Goodreads average (Spearman 0.87 over 10,000 books), so book quality is a real shared signal; the file averages are noisier because each rests on only about 100 ratings and run as low as 1.96.",
+  "section": "4. How books differ"
+ },
+ "popularity_lorenz": {
+  "n": 15,
+  "file": "15_popularity_lorenz.png",
+  "takeaway": "The top 10% of books hold 10% of the ratings in this file but 57% of the Goodreads ratings. Popularity on Goodreads is very unequal; inside the file it is nearly flat.",
+  "section": "4. How books differ"
+ },
+ "reader_popularity_lean": {
+  "n": 16,
+  "file": "16_reader_popularity_lean.png",
+  "takeaway": "On average a reader's rated books sit at popularity percentile 0.44 (1.0 = most popular book); 90% of readers fall between 0.19 and 0.74. Readers in the file lean away from the most popular books (the middle would be 0.50); this comes from how the file was sampled and may not hold on the real site.",
+  "section": "4. How books differ"
+ },
+ "liked_by_popularity": {
+  "n": 17,
+  "file": "17_liked_by_popularity.png",
+  "takeaway": "Books in the top popularity decile are liked 65% of the time against 65% in the bottom decile, but each decile supplies 10.0% to 10.0% of the ratings: popular books are not liked more, and they are rated about as often as other books in this file.",
+  "section": "4. How books differ"
+ },
+ "year_effect": {
+  "n": 18,
+  "file": "18_year_effect.png",
+  "takeaway": "Books from before 1980 average 4.02 on Goodreads against 3.99 for books from 2000 on, a gap of +0.03; 62% of the 10,000 books are from 2000 or later.",
+  "section": "4. How books differ"
+ },
+ "language_quality": {
+  "n": 19,
+  "file": "19_language_quality.png",
+  "takeaway": "Language groups with at least 40 books differ by up to 0.20 stars in mean Goodreads average (ar lowest, en highest); English dominates with 8,730 books, so a recommender trained here will mostly recommend English books.",
+  "section": "4. How books differ"
+ },
+ "book_correlation": {
+  "n": 20,
+  "file": "20_book_correlation.png",
+  "takeaway": "Real popularity and Goodreads average have a rank correlation of 0.08, while popularity and the ratings count inside the file have 0.50; the file count is a weak copy of popularity. Number of editions and number of reviews track popularity closely.",
+  "section": "4. How books differ"
+ },
+ "same_author_lift": {
+  "n": 21,
+  "file": "21_same_author_lift.png",
+  "takeaway": "Across 121,225 reader-author pairs, a second book by an author is liked 83% of the time when the first was liked and 31% when it was not (overall 66%), a lift of 1.26 after a like. The pairs use the lower book numbers first because the file has no time order, so the order inside a pair is arbitrary and the figure shows a link in taste only.",
+  "section": "5. Authors"
+ },
+ "authors_most_books": {
+  "n": 22,
+  "file": "22_authors_most_books.png",
+  "takeaway": "James Patterson has 98 books in the data; 2,455 of the 3,888 first authors appear once, so an author rule can only help for the 75% of books whose author has another book here.",
+  "section": "5. Authors"
+ },
+ "tag_weights": {
+  "n": 23,
+  "file": "23_tag_weights.png",
+  "takeaway": "'to-read' alone is 67% of all tag uses; 5 of the 10 heaviest tags and 78% of all tag weight are shelf tags. Using raw tags would make every book look similar to every other, so I drop the junk list and keep only each book's 30 heaviest content tags.",
+  "section": "6. Tags"
+ },
+ "tags_after_cleaning": {
+  "n": 24,
+  "file": "24_tags_after_cleaning.png",
+  "takeaway": "After cleaning, the table has 3,776 distinct tags (those on at least 5 books) and the median book keeps 29 of them; 0 books have none. Most tags are rare: 81% appear on fewer than 50 books.",
+  "section": "6. Tags"
+ },
+ "tag_map": {
+  "n": 25,
+  "file": "25_tag_map.png",
+  "takeaway": "Projecting the cleaned tag vectors to two directions already separates genres: other 5,961, non-fiction 1,193, sci-fi 687, mystery 663 books (largest four labels) carry the strongest genre tags. The tag signal is real content information, which the content model can use for books nobody has rated.",
+  "section": "6. Tags"
+ },
+ "sparsity_groups": {
+  "n": 26,
+  "file": "26_sparsity_groups.png",
+  "takeaway": "Only 0.18% of the reader-by-book cells hold a rating. Readers with fewer than 10 ratings are 54% of readers but give only 13% of the ratings.",
+  "section": "7. Sparsity"
+ },
+ "liked_per_reader": {
+  "n": 27,
+  "file": "27_liked_per_reader.png",
+  "takeaway": "4% of readers liked no book at all and 54% liked five or more; a taste profile built from likes exists only for the latter group.",
+  "section": "7. Sparsity"
+ },
+ "hypothesis_verdicts": {
+  "n": 28,
+  "file": "28_hypothesis_verdicts.png",
+  "takeaway": "9 of 10 guesses were confirmed; not confirmed: H5.",
+  "section": "8. Verdicts"
+ },
+ "split_parts": {
+  "n": 29,
+  "file": "29_split_parts.png",
+  "takeaway": "Train holds 539,749 ratings (55%), validation 151,117 and the sealed exam 189,764; light readers add 49,707 training ratings, and the 500 cold books hold 49,141 ratings that no model trains on.",
+  "section": "1. The split"
+ },
+ "holdout_sizes": {
+  "n": 30,
+  "file": "30_holdout_sizes.png",
+  "takeaway": "The 34,808 tested readers have a median of 9 training ratings and hold back a median of 3 for the exam; 16% have only 3 or fewer ratings to learn from.",
+  "section": "1. The split"
+ },
+ "baselines_hit": {
+  "n": 31,
+  "file": "31_baselines_hit.png",
+  "takeaway": "On 6,000 validation readers, random books score hit@10 0.004, the best popularity list 0.003 (0.7 times random), the best-averaged books 0.005, and the same-author rule 0.243 (97 times the best popularity list).",
+  "section": "2. Simple rules"
+ },
+ "likes_by_popularity_decile": {
+  "n": 32,
+  "file": "32_likes_by_popularity_decile.png",
+  "takeaway": "The most popular decile holds 10.0% of the held-out likes and the least popular decile 10.0% (an even spread would be 10%). Because likes are spread almost evenly, a list of popular books has little reason to hit.",
+  "section": "2. Simple rules"
+ },
+ "baselines_by_k": {
+  "n": 33,
+  "file": "33_baselines_by_k.png",
+  "takeaway": "Going from 5 to 20 books lifts the same-author rule from 0.158 to 0.336 and the best popularity list from 0.001 to 0.004; the order of the rules changes with k.",
+  "section": "2. Simple rules"
+ },
+ "models_hit": {
+  "n": 34,
+  "file": "34_models_hit.png",
+  "takeaway": "The best single model on validation is 'Item-item cosine (binary)' with hit@10 0.410 (164 times the best popularity list); the others are Item-item cosine (centered) 0.366, SVD (32 factors) 0.089, Content (tags) 0.296.",
+  "section": "3. Models"
+ },
+ "models_ndcg_recall": {
+  "n": 35,
+  "file": "35_models_ndcg_recall.png",
+  "takeaway": "By NDCG@10 the best model is 'Item-item cosine (binary)' (0.162); by recall@10 it is 'Item-item cosine (binary)' (0.213). The ranking of models differs a little between hit rate, NDCG and recall.",
+  "section": "3. Models"
+ },
+ "models_by_k": {
+  "n": 36,
+  "file": "36_models_by_k.png",
+  "takeaway": "At k = 20 the best model reaches 0.498, about 1.6 times its own k = 5 score; the same model leads at k = 5 and k = 20.",
+  "section": "3. Models"
+ },
+ "coverage_vs_hit": {
+  "n": 37,
+  "file": "37_coverage_vs_hit.png",
+  "takeaway": "The most popular lists cover only 0.16% of the catalogue (the same 10 books for everybody) while 'Item-item cosine (binary)' covers 77%; random lists cover 40%.",
+  "section": "3. Models"
+ },
+ "popularity_bias_models": {
+  "n": 38,
+  "file": "38_popularity_bias_models.png",
+  "takeaway": "The Goodreads-popular list sits at percentile 1.00 by definition; 'Item-item cosine (binary)' recommends books at percentile 0.50 with a Gini of exposure 0.58, against 0.68 for random lists. The personalised model does not lean heavily to popular books.",
+  "section": "3. Models"
+ },
+ "knn_neighbours": {
+  "n": 39,
+  "file": "39_knn_neighbours.png",
+  "takeaway": "Best is 10 neighbours (hit@10 0.430); the whole range from 10 to 200 neighbours spans 0.023, which is larger than a typical 95% half-width of 0.020, so the choice matters.",
+  "section": "4. Tuning"
+ },
+ "knn_shrink": {
+  "n": 40,
+  "file": "40_knn_shrink.png",
+  "takeaway": "Best damping is 0 (hit@10 0.432); no damping is the best setting; the largest damping tried scores 0.428.",
+  "section": "4. Tuning"
+ },
+ "knn_variants": {
+  "n": 41,
+  "file": "41_knn_variants.png",
+  "takeaway": "The best variant is 'binary / history: rated' at 0.432; the worst is 'centered / history: rated' at 0.318. Centring on each reader's own mean does not help here.",
+  "section": "4. Tuning"
+ },
+ "svd_factors": {
+  "n": 42,
+  "file": "42_svd_factors.png",
+  "takeaway": "SVD improves from 0.029 with 8 factors to 0.234 with 128; it still stays well below item-item cosine (0.430). Coverage of the top 10 runs from 3% with 8 factors to 30% with 128.",
+  "section": "4. Tuning"
+ },
+ "hybrid_weights": {
+  "n": 43,
+  "file": "43_hybrid_weights.png",
+  "takeaway": "Best grid combination: neighbours 1, tags 1, Goodreads popularity 0.1 with hit@10 0.440, against 0.432 for neighbours alone and 0.297 for tags alone (71 combinations tried, so the top of this table is a little optimistic).",
+  "section": "5. Hybrid"
+ },
+ "tuned_validation": {
+  "n": 44,
+  "file": "44_tuned_validation.png",
+  "takeaway": "After tuning, the order on 6,000 validation readers is Hybrid (0.431) > Item-item cosine (binary) (0.423) > Content (tags) (0.296) > Same author as liked books (0.243). The hybrid minus the next best model is +0.008 (95% range +0.004 to +0.012).",
+  "section": "5. Hybrid"
+ },
+ "trap_by_model": {
+  "n": 45,
+  "file": "45_trap_by_model.png",
+  "takeaway": "38% of all held-out likes are easy to find. The hybrid scores 0.440 on any like but 0.110 on hard-to-find likes, and 82% of its hits were easy; for the Goodreads popularity list the easy share of hits is 100%. 52% of the hybrid's top-10 slots go to easy books.",
+  "section": "6. The popularity trap"
+ },
+ "trap_frontier": {
+  "n": 46,
+  "file": "46_trap_frontier.png",
+  "takeaway": "Without penalties the hybrid scores 0.440 on any like and 0.110 on hard-to-find likes. The best non-obvious score on the grid is 0.143 (popularity penalty 1, author penalty 6), where the any-like score is 0.399, so +31% on hard likes for -9% on all likes.",
+  "section": "6. The popularity trap"
+ },
+ "trap_heatmaps": {
+  "n": 47,
+  "file": "47_trap_heatmaps.png",
+  "takeaway": "Hard-to-find accuracy ranges from 0.110 to 0.143 across the grid and coverage from 61% to 63%; the same-author penalty moves hard-to-find accuracy by +0.030 at its best popularity setting.",
+  "section": "6. The popularity trap"
+ },
+ "trap_sweet_spot": {
+  "n": 48,
+  "file": "48_trap_sweet_spot.png",
+  "takeaway": "Rule: highest hard-to-find accuracy among settings that keep at least 80% of the any-like accuracy. Chosen on validation: popularity penalty 1, author penalty 6, giving hard-to-find 0.143 (no penalty 0.110), any-like 0.399 (0.440), coverage 62% (63%) and easy slots 32% (52%).",
+  "section": "6. The popularity trap"
+ },
+ "cold_user_curve": {
+  "n": 49,
+  "file": "49_cold_user_curve.png",
+  "takeaway": "With no history the hybrid scores 0.002 and the popular list 0.002; with one rating the hybrid already reaches 0.184, and with the full history 0.440. A single rating gives 42% of the total gain over no history.",
+  "section": "7. Cold start"
+ },
+ "cold_item_models": {
+  "n": 50,
+  "file": "50_cold_item_models.png",
+  "takeaway": "Among 4,000 readers, picking 10 of the 500 cold books at random hits 0.033, rating-based models score 0.034 (they have no information, so ties are broken at random), the popularity list 0.025, tags 0.488 and the same-author rule 0.398. Best: 'Content (tags)'.",
+  "section": "8. Cold books"
+ },
+ "cold_item_by_history": {
+  "n": 51,
+  "file": "51_cold_item_by_history.png",
+  "takeaway": "Tag matching for cold books goes from 0.416 for readers with 1-3 ratings to 0.430 for readers with 4-9; random picks stay at 0.031. A longer history gives the tag profile more to work with.",
+  "section": "8. Cold books"
+ },
+ "rating_rmse": {
+  "n": 52,
+  "file": "52_rating_rmse.png",
+  "takeaway": "Predicting the overall mean gives RMSE 0.985; adding book and reader offsets gives 0.838 and the neighbour residuals 0.817. The best model improves on the plain mean by 17.0%.",
+  "section": "9. Ratings"
+ },
+ "split_stability": {
+  "n": 53,
+  "file": "53_split_stability.png",
+  "takeaway": "Across three new splits the models keep the same order every time; the largest spread of one model between seeds is 0.033 (Item-item cosine (binary)), so differences between models bigger than that are not an accident of one split.",
+  "section": "10. Stability"
+ },
+ "exam_hit": {
+  "n": 54,
+  "file": "54_exam_hit.png",
+  "takeaway": "On 6,000 exam readers the best model is 'Hybrid' with hit@10 0.508 (range 0.496 to 0.520); the best popularity list ('Most popular on Goodreads') scores 0.003 and random books 0.004.",
+  "section": "1. Headline"
+ },
+ "exam_paired_gaps": {
+  "n": 55,
+  "file": "55_exam_paired_gaps.png",
+  "takeaway": "Hybrid minus the Goodreads popularity list is +0.505 (+0.493 to +0.518). Hybrid minus the same-author rule is +0.221 (+0.210 to +0.233), and hybrid minus item-item cosine alone +0.006 (+0.002 to +0.011); a range that includes 0 means a tie.",
+  "section": "1. Headline"
+ },
+ "exam_by_k": {
+  "n": 56,
+  "file": "56_exam_by_k.png",
+  "takeaway": "At k = 20 the hybrid reaches 0.597 (k = 5: 0.417) and the Goodreads popularity list 0.005 (k = 5: 0.002); the hybrid with 5 books minus the popularity list with 20 books is +0.412.",
+  "section": "1. Headline"
+ },
+ "val_vs_exam": {
+  "n": 57,
+  "file": "57_val_vs_exam.png",
+  "takeaway": "Exam minus validation hit@10 ranges from +0.000 to +0.079; the hybrid moved by +0.077 (0.431 to 0.508). Exam readers have more of their history available (validation ratings are added), so small rises are expected and a large fall would signal over-tuning.",
+  "section": "1. Headline"
+ },
+ "exam_beyond": {
+  "n": 58,
+  "file": "58_exam_beyond.png",
+  "takeaway": "The hybrid shows 77% of the catalogue to at least one reader (popularity list: 0.23%), with picks at popularity percentile 0.49 and a Gini of exposure 0.57; the same-author rule covers 63% and item-item 74%.",
+  "section": "2. Variety"
+ },
+ "exposure_lorenz": {
+  "n": 59,
+  "file": "59_exposure_lorenz.png",
+  "takeaway": "The 20 most-shown books take 1.4% of the hybrid's top-10 slots (an even spread would be 0.2%). The popularity list gives 100% of the slots to 10 books.",
+  "section": "2. Variety"
+ },
+ "exam_trap_models": {
+  "n": 60,
+  "file": "60_exam_trap_models.png",
+  "takeaway": "On the exam 41% of held-out likes are easy to find. The hybrid scores 0.508 on any like and 0.134 on hard-to-find likes (range 0.125 to 0.143); 83% of its hits and 52% of its top-10 slots are easy. The same-author rule has 100% easy hits and the popularity list 100%, which is true by construction because those two rules only list easy books.",
+  "section": "2. Variety and the trap"
+ },
+ "exam_trap_sweetspot": {
+  "n": 61,
+  "file": "61_exam_trap_sweetspot.png",
+  "takeaway": "Applying the validation sweet spot (popularity 1, author 6) to the exam changes hard-to-find hit@10 by +0.043 (range +0.037 to +0.047), any-like hit@10 by -0.035 (-0.042 to -0.028) and coverage from 77% to 76%; easy slots go from 52% to 30%.",
+  "section": "2. Variety and the trap"
+ },
+ "threshold_sensitivity": {
+  "n": 62,
+  "file": "62_threshold_sensitivity.png",
+  "takeaway": "The hybrid beats the Goodreads popularity list under every definition (ratios 205x, 179x, 117x for 3+, 4+ and 5 stars only); the order of the models never changes. Readers counted differ by definition: 6000, 6000, 3980.",
+  "section": "3. Hit definition"
+ },
+ "hit_by_history": {
+  "n": 63,
+  "file": "63_hit_by_history.png",
+  "takeaway": "The hybrid scores 0.351 for readers with 4-6 ratings and 0.739 for readers with 31+; the popularity list stays between 0.000 and 0.014. Readers per group: 4-6 1436, 7-12 1570, 13-30 1739, 31+ 1255.",
+  "section": "4. Errors"
+ },
+ "recall_by_item_popularity": {
+  "n": 64,
+  "file": "64_recall_by_item_popularity.png",
+  "takeaway": "The hybrid finds 16.6% of held-out likes that are among the most popular tenth of books and 20.6% of those in the least popular tenth; item-item cosine finds 15.8% and 20.3%. Popular books are not easier to find.",
+  "section": "4. Errors"
+ },
+ "hit_by_author_known": {
+  "n": 65,
+  "file": "65_hit_by_author_known.png",
+  "takeaway": "40% of held-out likes are by an author whose book the reader already liked; the hybrid finds 48.5% of those and 6.7% of likes by new authors, and 83% of all its hits are by an author already liked.",
+  "section": "4. Errors"
+ },
+ "recall_by_genre": {
+  "n": 66,
+  "file": "66_recall_by_genre.png",
+  "takeaway": "By genre the hybrid finds between 7.5% (non-fiction) and 31.3% (fantasy) of held-out likes; the popularity list stays under 0.6% everywhere. Groups with fewer than 50 likes are left out (0 groups).",
+  "section": "4. Errors"
+ },
+ "hit_by_reader_traits": {
+  "n": 67,
+  "file": "67_hit_by_reader_traits.png",
+  "takeaway": "Readers with more held-out likes are easier to hit (the top fifth by held-out likes has hit rate 80%, the bottom fifth 26%), and readers with more liked books in their history are easier to serve; these are partly a counting effect, as more targets give more chances.",
+  "section": "4. Errors"
+ },
+ "cold_user_exam": {
+  "n": 68,
+  "file": "68_cold_user_exam.png",
+  "takeaway": "With no ratings the hybrid scores 0.002, with one 0.207, with three 0.316 and with the full history 0.494 (3,000 exam readers). One rating gives 42% of the full-history hit rate here against 42% on validation in part 2.",
+  "section": "5. Cold start"
+ },
+ "cold_item_exam": {
+  "n": 69,
+  "file": "69_cold_item_exam.png",
+  "takeaway": "For 4,000 readers ranking only the 500 cold books, random picks hit 0.024, item-item cosine 0.028, tags 0.503, the same-author rule 0.398 and the hybrid 0.499. Best: 'Content (tags)', +0.479 over random (range +0.463 to +0.496).",
+  "section": "5. Cold start"
+ },
+ "exam_rmse": {
+  "n": 70,
+  "file": "70_exam_rmse.png",
+  "takeaway": "On 60,000 exam ratings the overall mean gives RMSE 0.985, book and reader offsets 0.831 and the neighbour residuals 0.804, an improvement of 18.3% over the mean.",
+  "section": "6. Ratings"
+ },
+ "rating_calibration": {
+  "n": 71,
+  "file": "71_rating_calibration.png",
+  "takeaway": "Across ten prediction deciles the neighbour model is off by 0.040 stars on average (low decile: predicted 2.91, actual 2.83; high decile: predicted 4.75, actual 4.81). The curve follows the diagonal closely.",
+  "section": "6. Ratings"
+ },
+ "rmse_by_history": {
+  "n": 72,
+  "file": "72_rmse_by_history.png",
+  "takeaway": "RMSE is 0.875 for readers with <5 training ratings and 0.777 for readers with 30+; readers per group: <5 2,550, 5-9 6,649, 10-29 19,802, 30+ 30,999.",
+  "section": "6. Ratings"
+ },
+ "tamper_history": {
+  "n": 73,
+  "file": "73_tamper_history.png",
+  "takeaway": "With somebody else's history the hybrid falls from 0.508 to 0.004 (popularity list 0.003); hiding half of the reader's own ratings costs 0.060 and hiding 90% costs 0.264.",
+  "section": "7. Interpretation"
+ },
+ "component_ablation": {
+  "n": 74,
+  "file": "74_component_ablation.png",
+  "takeaway": "Removing 'neighbours' costs the most (0.152, range 0.132 to 0.171); the other losses are tags 0.004, Goodreads popularity -0.001. Removing the other parts costs at most 0.004, so 'neighbours' carries most of the result.",
+  "section": "7. Interpretation"
+ },
+ "svd_factor_genres": {
+  "n": 75,
+  "file": "75_svd_factor_genres.png",
+  "takeaway": "The strongest link between a factor and a genre is factor 4 with sci-fi (correlation +0.11); the first 8 factors correlate with the 8 genre labels by at most 0.11, so they are partly genre directions and partly something the tags do not name.",
+  "section": "7. Interpretation"
+ },
+ "exam_summary": {
+  "n": 76,
+  "file": "76_exam_summary.png",
+  "takeaway": "Final exam: hybrid 0.508, item-item 0.502, tags 0.345, same author 0.287, SVD 0.264, Goodreads popular 0.003, random 0.004. The exam ratings were read once, after all settings were frozen.",
+  "section": "8. Summary"
+ }
+}

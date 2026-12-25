@@ -1,0 +1,452 @@
+{
+ "column_families": {
+  "n": 1,
+  "file": "01_column_families.png",
+  "takeaway": "The file has 212 columns, and ai questions are the biggest family at 57 columns. This study only uses profile, work, pay, tech-stack and satisfaction columns, about 89 of them.",
+  "section": "00 What we have"
+ },
+ "answered_by_group": {
+  "n": 2,
+  "file": "02_answered_by_group.png",
+  "takeaway": "Among 'Employed' respondents 74% answered the job-satisfaction question. Among students only 15% did, so a blank there mostly means the question was never shown, not that the person skipped it.",
+  "section": "00 What we have"
+ },
+ "answer_rates": {
+  "n": 3,
+  "file": "03_answer_rates.png",
+  "takeaway": "Across all 212 columns, 179 are answered by fewer than half of the people. Of the columns I need, pay is the thinnest at 44% answered (ConvertedCompYearly), so any pay study works with a minority of all respondents.",
+  "section": "00 What we have"
+ },
+ "multiselect_columns": {
+  "n": 4,
+  "file": "04_multiselect_columns.png",
+  "takeaway": "86 columns hold semicolon lists. The widest is CloudPlatWantToWorkWith with 57 different options; a person ticks 6.2 of them on average. Each option needs its own 0/1 column before any model can use it.",
+  "section": "00 What we have"
+ },
+ "languages_per_person": {
+  "n": 5,
+  "file": "05_languages_per_person.png",
+  "takeaway": "The median person ticks 6 languages and the top 5% tick 12 or more. 55% of rows left the question blank, and I will keep those as 'unknown', never as 'zero languages'.",
+  "section": "00 What we have"
+ },
+ "junk_codes": {
+  "n": 6,
+  "file": "06_junk_codes.png",
+  "takeaway": "The worst column for non-answers is TechBudget at 32.3% of its answers. These codes will become 'missing', not a category, so they do not look like a real group in a chart.",
+  "section": "00 What we have"
+ },
+ "pay_typed_vs_usd": {
+  "n": 7,
+  "file": "07_pay_typed_vs_usd.png",
+  "takeaway": "Typed pay spans 1 to 36,000,000,000 because currencies differ, while the dollar column runs 1 to 31,919,350. The dollar column has a median of 79,610. A few tiny and giant values remain on both sides, so I need rules (notebook 01).",
+  "section": "00 What we have"
+ },
+ "currency_mix": {
+  "n": 8,
+  "file": "08_currency_mix.png",
+  "takeaway": "74% of respondents who named a currency did not use US dollars; the top three currencies (EUR, USD, GBP) cover 61%. Pay has to be compared in one currency or the country effect would be a currency effect.",
+  "section": "00 What we have"
+ },
+ "fx_rate_consistency": {
+  "n": 9,
+  "file": "09_fx_rate_consistency.png",
+  "takeaway": "For the 8 biggest currencies the converted value equals typed pay times one rate for 100% of rows. 130 rows (0.96% of all with pay) sit off that line by more than 2%, so the dollar column is almost a pure unit change and I can trust it as a target after I remove the odd rows.",
+  "section": "00 What we have"
+ },
+ "fx_off_rows": {
+  "n": 10,
+  "file": "10_fx_off_rows.png",
+  "takeaway": "The rows that break the conversion have a median typed pay of 19,500 (on-line rows: 110,000). 30% of them typed less than 1,000, which looks like a rounding effect of the converter on tiny numbers.",
+  "section": "00 What we have"
+ },
+ "years_heaping": {
+  "n": 11,
+  "file": "11_years_heaping.png",
+  "takeaway": "Round years (5, 10, 15, 20, 25, 30) hold 1.91 times as many people as the surrounding years. Experience is a rounded self-estimate, so a model should treat it as a smooth trend, not a precise number.",
+  "section": "00 What we have"
+ },
+ "experience_vs_age": {
+  "n": 12,
+  "file": "12_experience_vs_age.png",
+  "takeaway": "118 people (0.5% of those with both answers) claim more work years than their age band allows. The largest claim is 100 years. I will drop those rows from pay work because one of the two answers is wrong and I cannot tell which.",
+  "section": "00 What we have"
+ },
+ "country_mix": {
+  "n": 13,
+  "file": "13_country_mix.png",
+  "takeaway": "USA supplies 22% of all respondents and the top 5 countries supply 48%. There are 168 countries in total and 95 of them have fewer than 20 people, which is why country effects need shrinkage later.",
+  "section": "00 What we have"
+ },
+ "age_gender": {
+  "n": 14,
+  "file": "14_age_gender.png",
+  "takeaway": "The biggest age band is 25-34 years old at 30%. 59% of respondents say 'Man' and 5% say 'Woman'. A self-selected sample this lopsided can describe developers who answer surveys, and it should not be read as all developers.",
+  "section": "00 What we have"
+ },
+ "jobsat_dist": {
+  "n": 15,
+  "file": "15_jobsat_dist.png",
+  "takeaway": "The most common answer is 8 out of 10 (24%); the average is 6.96. Only 9% give 3 or less, so the scale is squeezed into its top half and differences between groups will be small.",
+  "section": "00 What we have"
+ },
+ "cleaning_log": {
+  "n": 16,
+  "file": "16_cleaning_log.png",
+  "takeaway": "Of 30,903 responses, 12,145 (39%) end up with a usable job pay figure. The biggest single loss is the rule 'has a pay figure in a currency', which removes 12,309 rows. The rules after it remove only 412 more.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "fx_after_cleaning": {
+  "n": 17,
+  "file": "17_fx_after_cleaning.png",
+  "takeaway": "After the pay-floor rule, 57 of 12,145 rows (0.47%) still sit more than 2% away from their currency's rate. That is small enough that I keep the dollar column as the target and report this count instead of re-converting.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "country_outliers": {
+  "n": 18,
+  "file": "18_country_outliers.png",
+  "takeaway": "293 dev rows (3.0%) are flagged as more than 3.5 robust z-scores away from their country's middle. The flagged rows sit at both ends, so they look like slips in both directions (extra zeros and missing zeros).",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "pay_log_scale": {
+  "n": 19,
+  "file": "19_pay_log_scale.png",
+  "takeaway": "Skew (0 means symmetric) is 3.0 for pay in dollars and -1.4 on the log scale, so the log scale is closer to symmetric. I model log pay, so a 10% raise counts the same for a 40k and a 160k earner. Errors then read as percentages.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "pay_heaping": {
+  "n": 20,
+  "file": "20_pay_heaping.png",
+  "takeaway": "91% of typed pay figures are whole thousands and 53% are multiples of 10,000, against 0.1% and 0.01% if the last digits were random. People round their pay, so pay is known only to about the nearest thousand, and a model should not chase exact values.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "response_by_country": {
+  "n": 21,
+  "file": "21_response_by_country.png",
+  "takeaway": "The pay response rate runs from 54% in India to 83% in Spain (overall 50%, dashed line). Ranges are wide for small countries, but the top and bottom differ by more than their ranges.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "response_by_group": {
+  "n": 22,
+  "file": "22_response_by_group.png",
+  "takeaway": "Response rates by group: 35% to 55% across age bands, and 4% (unknown) to 74% (man) across gender answers (groups under 30 people left out). Gaps like these decide who is over- or under-represented in any pay average.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "response_model_coefs": {
+  "n": 23,
+  "file": "23_response_model_coefs.png",
+  "takeaway": "Held-out AUC is 0.88 (0.5 would be a coin flip), so who answers is quite predictable. The strongest push up is 'gender_man' and the strongest push down is 'gender_unknown'. Skipping other questions (the '_missing' flags, strongest 0.54) also signals skipping pay: a quiet respondent is quiet everywhere.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "weights": {
+  "n": 24,
+  "file": "24_weights.png",
+  "takeaway": "Weights run from 0.71 to 4.66 (capped at the 99th percentile). They keep 10,043 people but make the sample worth 7,827 equally weighted people (78%), the price of correcting for who answers.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "country_medians_weighted": {
+  "n": 25,
+  "file": "25_country_medians_weighted.png",
+  "takeaway": "Weighting moves country medians by at most 5%, and the plain median lies inside the weighted 95% range in 12 of 12 countries. Inside a country the answering people are close enough to everyone that weights barely change the answer; what matters is the country mix (next chart).",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "global_median_three_ways": {
+  "n": 26,
+  "file": "26_global_median_three_ways.png",
+  "takeaway": "The pooled median is 85,096 dollars plain, 79,798 weighted for who answers, and 73,923 when every top country counts equally. Weighting for answering moves it 6.2%, while equal country weight moves it 13%. The sample's country mix, not the answering pattern, drives the headline number.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "language_prevalence": {
+  "n": 27,
+  "file": "27_language_prevalence.png",
+  "takeaway": "JavaScript leads at 63%, then HTML/CSS (59%) and SQL (59%). Shares are among people who answered; 55% of rows skipped the question and are not counted as 'uses nothing'.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "language_lift": {
+  "n": 28,
+  "file": "28_language_lift.png",
+  "takeaway": "The most over-paired languages are C++ and C (lift 2.7); the most avoided pair is TypeScript and C (lift 0.9). Lift above 1 means ticked together more than chance. These links are why a single language cannot be read alone in a model.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "language_count_pay": {
+  "n": 29,
+  "file": "29_language_count_pay.png",
+  "takeaway": "Rank correlation between languages ticked and pay is 0.04 overall and -0.04 inside the same country (close to no link overall). It does not shrink inside countries.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "language_premium_raw_vs_adj": {
+  "n": 30,
+  "file": "30_language_premium_raw_vs_adj.png",
+  "takeaway": "For 20 languages with 40+ users and 40+ non-users the typical gap keeps 59% of its raw size after comparing inside countries, and 6 languages change sign. A language that looks well paid may just be popular in rich countries.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "role_prevalence": {
+  "n": 31,
+  "file": "31_role_prevalence.png",
+  "takeaway": "'Developer, full-stack' is the most ticked role at 27%. Roles overlap (people tick about 1.0 each), so each role is its own yes/no column and none is a mutually exclusive group.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "pay_by_experience": {
+  "n": 32,
+  "file": "32_pay_by_experience.png",
+  "takeaway": "The median grows 100% from the 0-1 year band to the 6-8 band, but only 17% from the 13-17 band to 26+. The shaded middle half is wide at every stage (at 9-12 years it spans 57,395 to 126,347), so experience alone is a weak predictor.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "pay_by_country": {
+  "n": 33,
+  "file": "33_pay_by_country.png",
+  "takeaway": "The highest country median (Israel, 163,287) is 2.9 times the lowest shown (Slovakia). Country alone explains 46% of the spread in log pay, more than any other single column.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "pay_by_setup": {
+  "n": 34,
+  "file": "34_pay_by_setup.png",
+  "takeaway": "Compared inside country, remote workers earn the most (+10% vs the country average) and in_person the least (-26%). Ranges show where gaps are bigger than noise; groups under 30 people are hidden.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "gender_gap_steps": {
+  "n": 35,
+  "file": "35_gender_gap_steps.png",
+  "takeaway": "The raw gap is -7% (555 women, 8654 men); inside country it is -20%; with experience, education, company size and role level it is -12% (range -17% to -6%). This is a gap among survey answerers, with the women count small, and it does not show cause.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "hypotheses": {
+  "n": 36,
+  "file": "36_hypotheses.png",
+  "takeaway": "8 of 9 guesses were confirmed by the data; H2 failed. The text above each verdict says by how much.",
+  "section": "01 Cleaning, response bias and EDA"
+ },
+ "napkin_rules": {
+  "n": 37,
+  "file": "37_napkin_rules.png",
+  "takeaway": "The best simple rule is 'country + experience band' with a typical miss of 34% of pay and 40% of people within 25% of the rule. Going from the overall median to the best rule cuts the average log miss from 0.70 to 0.49. Any model must beat that.",
+  "section": "02 Models on dev data"
+ },
+ "ladder": {
+  "n": 38,
+  "file": "38_ladder.png",
+  "takeaway": "The best rung is '7 trees + country plain mean' at a typical miss of 31% and R2 0.55 (R2 is the share of spread in log pay explained). It beats the best napkin rule by 0.056 log points, against a fold spread of 0.002. Adding the shrunk country effect to the linear model (rung 2 to rung 5) changes the miss by 0.186.",
+  "section": "02 Models on dev data"
+ },
+ "shrink_scatter": {
+  "n": 39,
+  "file": "39_shrink_scatter.png",
+  "takeaway": "Estimated shrink constant k = 0.55: a country keeps n / (n + k) of its own difference from the overall average. Countries differ a lot (between-country sd 1.02 against 0.76 inside a country), so shrinkage is gentle and mostly matters for the 39 of 133 countries with 3 or fewer people. The biggest move is Somalia: 6.91 becomes 8.42 with 1 respondent(s).",
+  "section": "02 Models on dev data"
+ },
+ "shrink_weight_curve": {
+  "n": 40,
+  "file": "40_shrink_weight_curve.png",
+  "takeaway": "A country with 1 person keeps 64% of its own signal, 3 people 84%, 10 people 95%, and the median country (9 people) 94%. Grey lines mark the quartiles of country size in the data.",
+  "section": "02 Models on dev data"
+ },
+ "mixedlm_check": {
+  "n": 41,
+  "file": "41_mixedlm_check.png",
+  "takeaway": "A standard mixed model (random country intercept, with years coding and education) gives country effects that correlate 0.99 with my simple shrunk averages across 128 countries. The simple recipe is a fair stand-in for the heavier one, and its estimated between-country sd is 0.85 against my 1.02.",
+  "section": "02 Models on dev data"
+ },
+ "country_methods_by_size": {
+  "n": 42,
+  "file": "42_country_methods_by_size.png",
+  "takeaway": "For people from countries with under 10 respondents the plain country average misses by 0.906 and the shrunk average by 0.900 (shrinkage wins by 0.007). In the biggest countries the methods differ by 0.000, because with many people there is little to shrink.",
+  "section": "02 Models on dev data"
+ },
+ "outlier_policy": {
+  "n": 43,
+  "file": "43_outlier_policy.png",
+  "takeaway": "Scored on all rows, 'Huber loss' is best at 0.416, but the three policies span only 0.019 against a fold spread of about 0.004. The gap is larger than the noise.",
+  "section": "02 Models on dev data"
+ },
+ "weighted_training": {
+  "n": 44,
+  "file": "44_weighted_training.png",
+  "takeaway": "On the weighted score (a stand-in for everyone employed, answering or not), training with the weights changes the miss by +0.0045; on the plain score by +0.0047. That is too small to justify the extra step, so the final model trains without weights and reports the effect as a caveat.",
+  "section": "02 Models on dev data"
+ },
+ "tuning_grid": {
+  "n": 45,
+  "file": "45_tuning_grid.png",
+  "takeaway": "Best setting: 7 leaves, learning rate 0.03, 400 trees, minimum 20 rows per leaf, with 0.471; the worst of 12 settings is 0.493. The spread across the whole grid (0.022) is small, so the model is not touchy about settings.",
+  "section": "02 Models on dev data"
+ },
+ "ablation": {
+  "n": 46,
+  "file": "46_ablation.png",
+  "takeaway": "Removing 'country' hurts most (+0.163). 0 of 9 families change the score by less than their fold spread, so every family leaves a mark larger than the noise.",
+  "section": "02 Models on dev data"
+ },
+ "learning_curve": {
+  "n": 47,
+  "file": "47_learning_curve.png",
+  "takeaway": "Going from 1,292 to 6,464 training rows lowers the miss from 0.471 to 0.432; the last step alone (5,171 to 6,464) lowers it by 0.004. The curve is still dropping, so more responses would help.",
+  "section": "02 Models on dev data"
+ },
+ "quantile_coefficients": {
+  "n": 48,
+  "file": "48_quantile_coefficients.png",
+  "takeaway": "The effect of one extra year of coding is 0.015 at the 10th percentile and 0.016 at the 90th (higher up by 0.001); the country effect runs from 1.29 to 0.59. The two ends differ by less than their combined error, so one slope describes experience at every level.",
+  "section": "02 Models on dev data"
+ },
+ "quantile_fan": {
+  "n": 49,
+  "file": "49_quantile_fan.png",
+  "takeaway": "For a typical profile, the 10th to 90th percentile range is 28,230 to 119,178 dollars at 3 years of coding (a factor of 4.2) and 36,498 to 157,361 at 20 years (a factor of 4.3). A single point forecast would hide a gap that wide.",
+  "section": "02 Models on dev data"
+ },
+ "range_calibration": {
+  "n": 50,
+  "file": "50_range_calibration.png",
+  "takeaway": "A promised 80% range actually contains 72% of held-out people with the raw quantile models and 79% after widening (n=1,940 held-out people). The widening adds +0.09 log points on each side; the high end is typically 2.4 times the low end before widening and 2.9 times after.",
+  "section": "02 Models on dev data"
+ },
+ "range_by_country_size": {
+  "n": 51,
+  "file": "51_range_by_country_size.png",
+  "takeaway": "Coverage of the 80% range is 55% for 'under 10' countries and 81% for '100+' ones (95% ranges shown). At least one group misses the 80% line by more than noise, which a single overall coverage number would hide.",
+  "section": "02 Models on dev data"
+ },
+ "satisfaction_models": {
+  "n": 52,
+  "file": "52_satisfaction_models.png",
+  "takeaway": "The best model ('trees') explains 6% of the spread in satisfaction (R2 0.06, rank correlation 0.24) and misses by 1.59 points against 1.62 for the overall mean. This is a modest gain: most of what makes a person happy at work is not in the survey.",
+  "section": "02 Models on dev data"
+ },
+ "satisfaction_by_group": {
+  "n": 53,
+  "file": "53_satisfaction_by_group.png",
+  "takeaway": "Among work settings, 'flexible' is happiest (7.22) and 'in_person' least (6.84), a gap of 0.38 points on a 0-10 scale. Ranges are 95% ranges; groups under 30 people are hidden.",
+  "section": "02 Models on dev data"
+ },
+ "relative_pay_satisfaction": {
+  "n": 54,
+  "file": "54_relative_pay_satisfaction.png",
+  "takeaway": "People paid 1.22 log points below the model's expectation score 6.65 and those 0.96 above score 7.29 (rank correlation 0.09, n=9,679). Relative pay matters more than raw pay for happiness.",
+  "section": "02 Models on dev data"
+ },
+ "difficulty_description": {
+  "n": 55,
+  "file": "55_difficulty_description.png",
+  "takeaway": "People who name 'Lack of support from teammates, managers, or' are the least satisfied (6.07) and those who name 'Nothing has made my job harder in the past 6' the most (8.03), a gap of 2.0 points. For comparison the largest work-setting gap is 0.38 points. The question is asked in the same breath as satisfaction, so I use it only to describe and keep it out of the model.",
+  "section": "02 Models on dev data"
+ },
+ "exam_scores": {
+  "n": 56,
+  "file": "56_exam_scores.png",
+  "takeaway": "On 2,449 sealed exam people the final model has a typical miss of 29% (range 27% to 31%) and R2 0.54 (0.51 to 0.57). The best napkin rule ('country + experience rule') misses by 35%. The model's gain over it is 0.054 to 0.075 log points (the range excludes zero).",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_pred_vs_actual": {
+  "n": 57,
+  "file": "57_exam_pred_vs_actual.png",
+  "takeaway": "The cloud follows the red line but is wide: 46% of exam people are within 25% of the prediction. The fitted slope of actual on predicted log pay is 1.10 (above 1: the model is too cautious at the extremes).",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_residuals": {
+  "n": 58,
+  "file": "58_exam_residuals.png",
+  "takeaway": "Residuals centre at -0.066 with spread 0.71; skew -1.64 and excess kurtosis 6.8 mean long tails: a few people are far from the prediction. The worst 233 people (10%) are off by a factor of 2.7 or more.",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_by_country_size": {
+  "n": 59,
+  "file": "59_exam_by_country_size.png",
+  "takeaway": "The model misses by 0.82 for 'unseen or under 10' countries and 0.38 for '100+' ones. It beats the napkin rule in 4 of 4 size groups (groups under 15 exam people left out).",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_by_group": {
+  "n": 60,
+  "file": "60_exam_by_group.png",
+  "takeaway": "By experience, the miss runs from 0.41 ('4-8') to 0.52 ('0-3'). Red squares are signed errors: where they sit away from zero, the model is biased for that group (positive = actual pay above prediction).",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_range_calibration": {
+  "n": 61,
+  "file": "61_exam_range_calibration.png",
+  "takeaway": "A promised 80% range contains 79% of exam people after widening (95% range 78% to 81%) and 73% before. Across the five promise levels the largest gap between promise and result is 0.01. The typical 80% range has a high end 2.9 times its low end.",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_range_by_country": {
+  "n": 62,
+  "file": "62_exam_range_by_country.png",
+  "takeaway": "Coverage runs from 71% ('10-29') to 80% ('100+'). Groups whose range excludes 80%: 10-29. A single overall coverage figure hides this.",
+  "section": "03 Final exam and interpretation"
+ },
+ "profile_ranges": {
+  "n": 63,
+  "file": "63_profile_ranges.png",
+  "takeaway": "For USA with 3 years the estimate is 75,778 dollars with an 80% range of 32,571 to 138,562; at 20 years it is 164,841 (116,236 to 247,516). The ranges are 1.9 to 4.7 times wide (high end over low end): the honest answer to 'what will I earn' is a range, not a point.",
+  "section": "03 Final exam and interpretation"
+ },
+ "perm_importance": {
+  "n": 64,
+  "file": "64_perm_importance.png",
+  "takeaway": "Shuffling 'country' hurts most (error rises 0.653), then 'exp' (0.057) and 'org_log' (0.038). 32 of 66 columns change the error by no more than their own shuffle noise.",
+  "section": "03 Final exam and interpretation"
+ },
+ "shap_importance": {
+  "n": 65,
+  "file": "65_shap_importance.png",
+  "takeaway": "The three columns pushing predictions hardest are 'country_enc' (0.430), 'exp' (0.125) and 'yrs' (0.084) in log-pay units. Together the top 3 account for 58% of all push.",
+  "section": "03 Final exam and interpretation"
+ },
+ "shap_beeswarm": {
+  "n": 66,
+  "file": "66_shap_beeswarm.png",
+  "takeaway": "Each dot is one person. For 'country_enc' the dots spread over about 2.67 log points between the lowest and highest push, which is 14.4 times in pay. Colour shows the column's own value, so red dots on the right mean 'high value, pushes pay up'.",
+  "section": "03 Final exam and interpretation"
+ },
+ "importance_agreement": {
+  "n": 67,
+  "file": "67_importance_agreement.png",
+  "takeaway": "The two rankings agree with rank correlation 0.85 over 65 columns, and 9 of their top 10 are shared. They agree well, so the main drivers are safe to report.",
+  "section": "03 Final exam and interpretation"
+ },
+ "pdp_basics": {
+  "n": 68,
+  "file": "68_pdp_basics.png",
+  "takeaway": "Holding everything else as it is, going from 4 to 45 years of coding multiplies predicted pay by 1.49; the biggest single-step gain is between 4 and 8 years. Company size changes it by a factor of 1.40 and education rank by 1.14. These are hand-built averages, so they inherit the model's blind spots.",
+  "section": "03 Final exam and interpretation"
+ },
+ "country_effects": {
+  "n": 69,
+  "file": "69_country_effects.png",
+  "takeaway": "Among countries with 20+ people, USA sits 2.1 times the overall average and Nigeria 0.08 times, a ratio of 26 between the top and the bottom of 49 countries. Shrinkage changes these countries' averages by 0.007 log points on average.",
+  "section": "03 Final exam and interpretation"
+ },
+ "language_effects_model": {
+  "n": 70,
+  "file": "70_language_effects_model.png",
+  "takeaway": "Switching a language on moves predicted pay by at most 2.2%; the model-adjusted effects are typically 7% of the simple within-country gaps. Languages are weak signals once experience, country and role are known. They are correlated with each other, so no single language should be read as a raise.",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_satisfaction": {
+  "n": 71,
+  "file": "71_exam_satisfaction.png",
+  "takeaway": "On 3,778 sealed people the trees explain 7% of the spread in satisfaction (R2 0.074, range 0.059 to 0.089) with rank correlation 0.28. The miss is 1.58 points against 1.62 for the overall mean; the R2 range excludes zero, so there is real but small signal.",
+  "section": "03 Final exam and interpretation"
+ },
+ "exam_satisfaction_calibration": {
+  "n": 72,
+  "file": "72_exam_satisfaction_calibration.png",
+  "takeaway": "The ten prediction groups span only 1.67 points of predicted satisfaction but 2.18 points of actual; the happiest-predicted tenth scores 8.09 and the least happy 5.92. Ordering works but the model is too cautious: real differences are bigger than predicted.",
+  "section": "03 Final exam and interpretation"
+ },
+ "sat_perm_importance": {
+  "n": 73,
+  "file": "73_sat_perm_importance.png",
+  "takeaway": "The satisfaction model leans on 'ai_sent', 'country' and 'rel_pay' (error rises 0.202, 0.033, 0.032). 38 of 71 columns are within shuffle noise, so most columns carry nothing this model can use.",
+  "section": "03 Final exam and interpretation"
+ },
+ "sat_shap": {
+  "n": 74,
+  "file": "74_sat_shap.png",
+  "takeaway": "By SHAP the biggest pushes come from 'ai_sent', 'org_log' and 'country_enc' (about 0.20, 0.08, 0.07 points of satisfaction). 2 of the top 6 are also in the permutation top 6, so the two methods only partly agree.",
+  "section": "03 Final exam and interpretation"
+ },
+ "sat_pdp": {
+  "n": 75,
+  "file": "75_sat_pdp.png",
+  "takeaway": "Across its grid, 'ai_sent' moves predicted satisfaction by 1.00 points, the most of these four; the smallest is 'yrs' at 0.24. For comparison the whole 0-10 scale has a spread (standard deviation) of 2.16 points across people.",
+  "section": "03 Final exam and interpretation"
+ }
+}
