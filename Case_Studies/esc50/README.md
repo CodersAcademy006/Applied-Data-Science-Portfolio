@@ -1,5 +1,7 @@
 # ESC-50: telling 50 everyday sounds apart
 
+**Data source:** [ESC-50 repository](https://github.com/karoldvl/ESC-50)
+
 **Question.** Given five seconds of ordinary sound (a dog, rain, a chainsaw, a sneeze), which of 50 kinds of sound is it? A phone or a hearing aid that reacts to a smoke alarm or breaking glass needs this.
 
 **Data.** [ESC-50](https://github.com/karoldvl/ESC-50): 2,000 clips of 5 seconds, 40 per class, 50 classes in 5 groups (animals, natural soundscapes, human non-speech, interior or domestic, exterior or urban). Every clip was cut from a longer recording on freesound.org. The authors split the clips into 5 folds and ask users to cross validate on those folds. Licence CC BY-NC 3.0 (credit the authors, no commercial use), so this repo contains code and charts only. `get_data.py` downloads the audio fresh.

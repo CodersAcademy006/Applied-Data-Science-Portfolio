@@ -1,5 +1,7 @@
 # Diabetes 130-US Hospitals: who comes back within 30 days?
 
+**Data source:** [UCI, Diabetes 130-US hospitals](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
+
 A case study on real hospital data. It predicts whether a diabetes patient is readmitted within 30 days of leaving the hospital, and checks how far the answer can be trusted.
 
 **Data.** UCI dataset 296: 101,766 stays of 71,518 patients at 130 US hospitals, 1999 to 2008 (CC BY 4.0). Run `python get_data.py` to download it into `data/` (git-ignored).

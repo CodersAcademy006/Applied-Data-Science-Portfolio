@@ -1,5 +1,7 @@
 # Genshin Impact reviews: how well can words copy a sentiment label, and how fast does that go stale?
 
+**Data source:** Public Google Play reviews, shipped in this repository (original collection page not recorded).
+
 A case study on 944 English Google Play reviews of Genshin Impact (2 Jan to 27 Mar 2024, 147 to 500 characters each). It rebuilds the old `Featured Projects/Genshin_Sentiment_Analysis` folder. The question was how well review text predicts the star rating or sentiment, and what the errors look like (sarcasm, short reviews, language, game version).
 
 **The first finding changes the question.** The file has no star rating. The column called `score` is the confidence of a pretrained sentiment model, and `sentiment` is that model's positive/negative answer (the `result` column holds its raw output and matches both in 100% of rows). So this study measures how well cheap text models copy a machine's label, and it uses the few reviews where players write their own star count as the only window onto real ratings.

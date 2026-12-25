@@ -1,5 +1,7 @@
 # ACS PUMS: pay, jobs and commutes with honest survey error bars
 
+**Data source:** [US Census Bureau, ACS 2024 1-Year PUMS](https://www.census.gov/programs-surveys/acs/microdata.html)
+
 **Question.** The American Community Survey (ACS) interviews about 1 in 40 US households a year. The Census Bureau publishes the answers as PUMS, one row per person, with a person weight and 80 replicate weights. For one state (Pennsylvania, 2024 1-Year file) this study asks: how much do people earn per hour, who commutes how, do women and men and different race groups see different pay and different model errors, and how much do the survey weights change the picture?
 
 **Data.** US Census Bureau, ACS 2024 1-Year PUMS person file for one state, from `https://www2.census.gov/programs-surveys/acs/data/pums/`. The Census Bureau publishes this as US federal statistical data. The download page states no separate licence terms; cite the Census Bureau as the source and read the Census data-use notice before reuse. The state file is a 23 MB zip (94 MB csv, 134,347 person rows, 286 columns including PWGTP1 to PWGTP80). Nothing from the raw download is committed (`data/` is gitignored); `get_data.py` fetches it with curl.

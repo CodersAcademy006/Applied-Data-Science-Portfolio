@@ -1,5 +1,7 @@
 # Criteo uplift: for whom does an ad change what people do?
 
+**Data source:** [Criteo AI Lab, uplift prediction dataset](https://ailab.criteo.com/criteo-uplift-prediction-dataset/)
+
 An advertiser can show an ad or hold it back. The useful question is which users the ad changes, since showing it to someone who would act anyway wastes money. This study uses the Criteo incrementality-test data (Hugging Face `criteo/criteo-uplift`, licence CC BY-NC-SA 4.0, non-commercial and share-alike, cite Diemert et al., AdKDD 2018). The dataset card lists 13,979,592 users, 12 anonymous features, a random treatment flag (about 85% treated), and two outcomes (`visit`, `conversion`).
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.

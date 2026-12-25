@@ -1,5 +1,7 @@
 # Census-Income (KDD): who earns above 50k, and who does the model fail?
 
+**Data source:** [UCI, Census-Income (KDD)](https://archive.ics.uci.edu/dataset/117/census+income+kdd)
+
 About 300,000 people from the 1994 and 1995 US Current Population Surveys (UCI dataset 117, CC BY 4.0). The task is to tell from 40 survey answers whether a person's yearly income is above 50,000 dollars. About one person in sixteen is.
 
 **What makes this study different.** Each row carries an instance weight (how many people in the US the row stands for). The study keeps asking whether an answer changes when each person counts as many people, and treats the fairness questions (sex, race, age) as part of the main story, from the first notebook on.

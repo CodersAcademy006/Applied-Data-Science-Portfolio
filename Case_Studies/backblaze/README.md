@@ -1,5 +1,7 @@
 # Backblaze Drive Stats: how long do hard drives live, and can SMART warn 30 days ahead?
 
+**Data source:** [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
+
 Issue #17. Branch `case/backblaze`. Status: full local rerun on the Mac of two quarters of 2025 (Q1 and Q2), every stage passing, 57 figures. Executed notebooks are in `notebooks/*.ipynb`; figures, captions, `results.json` and the HTML and PDF report are in `reports/`. All numbers below come from that run.
 
 ## The question in plain words

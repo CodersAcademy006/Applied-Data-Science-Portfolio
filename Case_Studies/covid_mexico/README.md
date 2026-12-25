@@ -1,5 +1,7 @@
 # Mexico COVID-19: who gets tested, how long the rows wait, and what a risk score is worth
 
+**Data source:** [OpenML, data id 43428](https://www.openml.org/d/43428)
+
 This study uses 263,007 people who were tested for COVID-19 in Mexico between January and early June 2020 (OpenML 43428, "Mexico COVID-19 clinical data", licence CC0). Each row has age, sex, ten illness flags, pneumonia, whether the person stayed in hospital, the clinic, the test result and a death date if the person had died. The goal is a risk score for dying within 14 days of first symptoms, built and tested the way it would be used: learn from the past, score a later period.
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.

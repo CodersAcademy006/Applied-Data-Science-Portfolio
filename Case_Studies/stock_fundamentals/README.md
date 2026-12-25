@@ -1,5 +1,7 @@
 # Company filings: does the next quarter show a profit, and how much does looking ahead inflate the score?
 
+**Data source:** [OpenML, data id 43834](https://www.openml.org/d/43834)
+
 This study uses 101,787 company filings from the US regulator (OpenML 43834, "Historical Financials Data for 3000 stocks", licence CC0, values parsed from SEC XBRL files). For each filing it asks one question: **does the same company's next filing show a profit?** The study spends most of its effort on one thing: measuring how much common shortcuts make such a model look better than it is.
 
 **This is a data science exercise. It gives no investment advice.** Guessing the sign of next quarter's net income says nothing about whether a share price will rise or fall, and nothing here should be used to buy or sell anything.

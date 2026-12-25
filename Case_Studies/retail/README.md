@@ -1,5 +1,7 @@
 # Online Retail II: who will buy again within 90 days?
 
+**Data source:** [UCI, Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+
 A UK online wholesaler of gifts and homeware, every invoice line from 1 Dec 2009 to 9 Dec 2011 (UCI "Online Retail II", 1,067,371 rows). I clean the data, explore it with written-down guesses, group customers (RFM and clustering), look at cohorts and lifetime value, then build and honestly test a model that predicts whether a customer orders again in the next 90 days.
 
 **Read first:** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. The story is in four notebooks under `notebooks/` (run top to bottom, executed copies are included).

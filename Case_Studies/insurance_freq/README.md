@@ -1,5 +1,7 @@
 # Car insurance claim frequency: who wins a price war?
 
+**Data source:** [OpenML, data id 41214](https://www.openml.org/d/41214)
+
 An insurer needs to know how many claims a year to expect from each kind of driver, because that number sets the price. This study uses 678,013 French car-liability policies (OpenML 41214, `freMTPL2freq`, licence CC0). Each policy was insured for a different part of a year, so the study spends most of its effort on handling insured time properly and on checking what a pricing model is worth once rivals have one too.
 
 **Read first:** `reports/report.html` (every figure with its takeaway) or `reports/report.pdf`. The story is in four notebooks under `notebooks/`.

@@ -1,5 +1,7 @@
 # Loan and credit risk: who defaults, what cut-off makes money, and when should the model say "I do not know"?
 
+**Data source:** Credit risk table and a Kaggle playground look-alike, both shipped in this repository (original download pages not recorded).
+
 A lender has 32,581 past loan applications with the outcome attached (did the borrower default?). This study asks five things: which applicants default, how well a model ranks them, which cut-off makes money under **stated, assumed costs**, whether the scores are honest percentages, and which age and home-ownership groups the model treats differently. The last one is a **description** of how the model behaves and carries no legal meaning.
 
 It rebuilds the earlier `Core_ML_Projects/Regression/Loan_Approval_System.ipynb` (a random forest scored on accuracy) from the raw rows up. Data: `finance_credit_risk_dataset.csv` (the original table, main data) and `loan_approval_train.csv` (a look-alike file made by a model; used in one experiment only). Neither file ships with a licence text in this repo; check the Kaggle dataset pages before reusing the data elsewhere.

@@ -1,5 +1,7 @@
 # Amazon Fine Food Reviews: what the stars, the copies and the years do to a text model
 
+**Data source:** [Kaggle, snap/amazon-fine-food-reviews](https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews)
+
 Issue #10. Data: Kaggle `snap/amazon-fine-food-reviews` (Reviews.csv, CC0). Read on Kaggle only.
 
 ## Two questions

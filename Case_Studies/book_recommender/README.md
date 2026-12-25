@@ -1,5 +1,7 @@
 # Goodbooks-10k: do personalised book lists beat "most popular"?
 
+**Data source:** [Kaggle, zygmunt/goodbooks-10k](https://www.kaggle.com/datasets/zygmunt/goodbooks-10k)
+
 About one million star ratings by 53,424 Goodreads readers on 10,000 books. For every reader I hide a random 20% of their own ratings and ask each recommender for 10 books. A "hit" means one of the 10 is a book the reader later rated 4 or 5 stars. The file has no timestamps, so a time split is impossible; the holdout is per reader.
 
 **Read first:** `reports/report.html` (every figure with a takeaway computed from the run, click to zoom) or `reports/report.pdf`. It has 76 figures. This study replaces the old `Core_ML_Projects/Recommender_Systems/Book_Recommendation_System.ipynb`, which only plotted the book table and had no reader ratings to test a recommender with.
