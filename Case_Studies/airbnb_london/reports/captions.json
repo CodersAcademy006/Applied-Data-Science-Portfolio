@@ -1,0 +1,488 @@
+{
+ "empty_by_column": {
+  "n": 1,
+  "file": "01_empty_by_column.png",
+  "takeaway": "9 of 61 columns are completely empty in this scrape (neighbourhood_group_cleansed, host_response_rate, bathrooms, license, host_since, ...). The key column price is empty for 35% of listings.",
+  "section": "00 What we have"
+ },
+ "price_empty_by_availability": {
+  "n": 2,
+  "file": "02_price_empty_by_availability.png",
+  "takeaway": "Among listings with no bookable night ahead, 99% have no price; among the rest only 6% do. Price is only observed for listings that can be booked, so a price model describes bookable homes only.",
+  "section": "00 What we have"
+ },
+ "revenue_equals_price_times_nights": {
+  "n": 3,
+  "file": "03_revenue_equals_price_times_nights.png",
+  "takeaway": "For 99.9% of the 40,129 listings checked, estimated revenue equals price times estimated nights within 0.1%. Revenue is therefore the price in disguise and is kept out of every price model.",
+  "section": "00 What we have"
+ },
+ "raw_price_and_rating": {
+  "n": 4,
+  "file": "04_raw_price_and_rating.png",
+  "takeaway": "Raw prices run from 10 to 75,000 a night, with 1% below 37 and 1% above 1,272 (median 175). Ratings pile up near 5; 3 listings show a rating of exactly 0, which on a 0-5 scale means 'no score'.",
+  "section": "00 What we have"
+ },
+ "raw_points_map": {
+  "n": 5,
+  "file": "05_raw_points_map.png",
+  "takeaway": "91,954 listings drawn on the 33 borough outlines. 100.0% fall inside the Greater London box; entire homes make up 66% of listings.",
+  "section": "00 What we have"
+ },
+ "calendar_unavailable_by_month": {
+  "n": 6,
+  "file": "06_calendar_unavailable_by_month.png",
+  "takeaway": "Across all listing-nights, 58% are unavailable. The month with the highest unavailable share is Sep 2026 (72%) and the lowest is Feb 2027 (50%). Booked and blocked nights cannot be told apart.",
+  "section": "00 What we have"
+ },
+ "review_length_and_host_size": {
+  "n": 7,
+  "file": "07_review_length_and_host_size.png",
+  "takeaway": "55% of listings belong to a host with more than one listing. In the text sample, 73% of reviews look English by a simple common-word test, so the word lists in this study describe English reviews only.",
+  "section": "00 What we have"
+ },
+ "cleaning_log": {
+  "n": 8,
+  "file": "08_cleaning_log.png",
+  "takeaway": "The rules removed 91 of 91,954 listings (0.10%). The biggest rule is 'price at or below 10, or above 5,000 a night (typing slips, ' with 91 rows.",
+  "section": "01 Cleaning and missing data"
+ },
+ "empty_by_price_status": {
+  "n": 9,
+  "file": "09_empty_by_price_status.png",
+  "takeaway": "The column whose emptiness differs most between priced and unpriced listings is 'estimated_revenue_l365d' (0% empty with a price, 100% without). Unpriced listings are a different population (mostly dormant).",
+  "section": "01 Cleaning and missing data"
+ },
+ "priced_share_by_availability": {
+  "n": 10,
+  "file": "10_priced_share_by_availability.png",
+  "takeaway": "94% of active listings show a price against 1% of dormant ones. So the price model is trained on bookable homes and every price statement in this study is about them.",
+  "section": "01 Cleaning and missing data"
+ },
+ "price_vs_log_price": {
+  "n": 11,
+  "file": "11_price_vs_log_price.png",
+  "takeaway": "Price has skew 6.3; its log has skew 0.3 (0 is symmetric). I model log price, so a miss of 10% costs the same at 50 pounds and at 500.",
+  "section": "01 Cleaning and missing data"
+ },
+ "map_density": {
+  "n": 12,
+  "file": "12_map_density.png",
+  "takeaway": "The densest hexagon holds 1028 listings. Listings thin out with distance from the centre; 38% of dev listings sit within 5 km of Charing Cross.",
+  "section": "02 Maps"
+ },
+ "map_median_price": {
+  "n": 13,
+  "file": "13_map_median_price.png",
+  "takeaway": "Median price by borough: highest Westminster (281 pounds), lowest Sutton (83 pounds). Only boroughs with at least 5 priced listings are coloured.",
+  "section": "02 Maps"
+ },
+ "map_entire_share": {
+  "n": 14,
+  "file": "14_map_entire_share.png",
+  "takeaway": "Entire-home share by borough: highest Kensington and Chelsea (87%), lowest Bexley (48%).",
+  "section": "02 Maps"
+ },
+ "map_dormant": {
+  "n": 15,
+  "file": "15_map_dormant.png",
+  "takeaway": "Dormant share (no bookable night all year) by borough: highest Hackney (47%), lowest Bexley (15%).",
+  "section": "02 Maps"
+ },
+ "map_unavailable": {
+  "n": 16,
+  "file": "16_map_unavailable.png",
+  "takeaway": "Median share of nights unavailable among active listings: highest Southwark (55%), lowest Bexley (17%). Unavailable = booked or blocked.",
+  "section": "02 Maps"
+ },
+ "map_noise": {
+  "n": 17,
+  "file": "17_map_noise.png",
+  "takeaway": "Median share of reviews mentioning noise by borough: highest City of London (2.7%), lowest Barnet (0.0%) (needs 3+ English reviews per listing).",
+  "section": "02 Maps"
+ },
+ "map_grid_price": {
+  "n": 18,
+  "file": "18_map_grid_price.png",
+  "takeaway": "On the grid, the median price within 3 km of the centre is 300 pounds against 118 beyond 12 km. Price changes inside one borough too, so a borough is a coarse unit.",
+  "section": "02 Maps"
+ },
+ "price_vs_distance": {
+  "n": 19,
+  "file": "19_price_vs_distance.png",
+  "takeaway": "Rank correlation between distance to the centre and price is -0.40 (-1 = price always falls with distance). The median line falls from 341 pounds in the first 2 km to 116 pounds in the last band shown.",
+  "section": "02 Maps"
+ },
+ "price_by_room_type": {
+  "n": 20,
+  "file": "20_price_by_room_type.png",
+  "takeaway": "Median price: entire home 228 pounds, private room 80 pounds, so an entire home costs 2.8 times a private room.",
+  "section": "03 Price economics"
+ },
+ "price_per_guest": {
+  "n": 21,
+  "file": "21_price_per_guest.png",
+  "takeaway": "For entire homes the median price per guest is about 95 pounds for homes sleeping 1-2 and 45 pounds for homes sleeping 6 or more (cheaper per head).",
+  "section": "03 Price economics"
+ },
+ "price_by_borough": {
+  "n": 22,
+  "file": "22_price_by_borough.png",
+  "takeaway": "Medians run from 83 (Sutton) to 281 pounds (Westminster). Inside a typical borough the upper quartile is 2.6 times the lower quartile, so most price variation sits inside boroughs.",
+  "section": "03 Price economics"
+ },
+ "price_bedrooms_room": {
+  "n": 23,
+  "file": "23_price_bedrooms_room.png",
+  "takeaway": "For entire homes the median goes from 157 pounds (fewest bedrooms) to 412 pounds (most shown).",
+  "section": "03 Price economics"
+ },
+ "amenity_premium": {
+  "n": 24,
+  "file": "24_amenity_premium.png",
+  "takeaway": "Within the same room type and guest count, the biggest positive gap is air_con (+47%) and the biggest negative is kitchen (-14%). These are associations, because pricey homes tend to have more of everything.",
+  "section": "03 Price economics"
+ },
+ "host_concentration": {
+  "n": 25,
+  "file": "25_host_concentration.png",
+  "takeaway": "The largest 10% of hosts hold 43% of dev listings. 1,828 hosts have 5 or more listings and hold 32% of listings.",
+  "section": "03 Price economics"
+ },
+ "commercial_by_borough": {
+  "n": 26,
+  "file": "26_commercial_by_borough.png",
+  "takeaway": "Commercial-host share by borough: highest City of London (68%), lowest Richmond upon Thames (12%).",
+  "section": "03 Price economics"
+ },
+ "availability_hist": {
+  "n": 27,
+  "file": "27_availability_hist.png",
+  "takeaway": "32% of dev listings have no bookable night at all, and 8% are open almost every night. Occupancy has two populations.",
+  "section": "04 Occupancy economics"
+ },
+ "calendar_borough_month": {
+  "n": 28,
+  "file": "28_calendar_borough_month.png",
+  "takeaway": "Over all active dev listings the unavailable share runs from 34% (2027-02) to 66% (2026-09). Months far ahead fill up less because guests book late.",
+  "section": "04 Occupancy economics"
+ },
+ "calendar_weekday": {
+  "n": 29,
+  "file": "29_calendar_weekday.png",
+  "takeaway": "The busiest night of the week is Saturday at 46.8% unavailable and the quietest is Tuesday at 45.1%; the weekday swing is 1.7 points.",
+  "section": "04 Occupancy economics"
+ },
+ "minimum_nights": {
+  "n": 30,
+  "file": "30_minimum_nights.png",
+  "takeaway": "3% of dev listings need a stay of 28 nights or more, which is a rental by another name. The share is highest for Entire home/apt (3%).",
+  "section": "04 Occupancy economics"
+ },
+ "long_block_share": {
+  "n": 31,
+  "file": "31_long_block_share.png",
+  "takeaway": "For 75% of active listings more than half of the unavailable nights sit in blocks of 14+ nights, which looks like host blocking or long stays. The unavailable share therefore overstates real bookings.",
+  "section": "04 Occupancy economics"
+ },
+ "revenue_ceiling": {
+  "n": 32,
+  "file": "32_revenue_ceiling.png",
+  "takeaway": "If every unavailable night were a paid booking, the typical listing would earn 12,867 pounds a year; the highest borough is Kensington and Chelsea (33,862), the lowest Bexley (4,233). Real earnings are lower because blocked nights earn nothing.",
+  "section": "04 Occupancy economics"
+ },
+ "estimated_occupancy_vs_reviews": {
+  "n": 33,
+  "file": "33_estimated_occupancy_vs_reviews.png",
+  "takeaway": "Estimated nights booked has rank correlation 1.00 with last-year review count, and 100% of listings with no review in the last year get 0 estimated nights. It is a review-count formula that adds no independent measurement, so it cannot test an occupancy model.",
+  "section": "04 Occupancy economics"
+ },
+ "reviews_per_month": {
+  "n": 34,
+  "file": "34_reviews_per_month.png",
+  "takeaway": "Reviews peak at 75,185 in Jul 2026. July 2020 had 1,964 against 15,645 in July 2019 (13%).",
+  "section": "05 Review text"
+ },
+ "rating_ceiling": {
+  "n": 35,
+  "file": "35_rating_ceiling.png",
+  "takeaway": "57% of rated listings score 4.8 or more and the median is 4.84. A scale that crowded mostly separates bad listings from the rest.",
+  "section": "05 Review text"
+ },
+ "rating_by_price": {
+  "n": 36,
+  "file": "36_rating_by_price.png",
+  "takeaway": "Median rating by price quarter: 4.82, 4.80, 4.81, 4.86 (cheapest to priciest). The gap from lowest to highest is 0.06 stars.",
+  "section": "05 Review text"
+ },
+ "topic_rates": {
+  "n": 37,
+  "file": "37_topic_rates.png",
+  "takeaway": "The most mentioned topic is 'location' (58% of English reviews); the least is 'construction' (0.3%). English reviews are 74% of all review rows in the file.",
+  "section": "05 Review text"
+ },
+ "topic_vs_rating": {
+  "n": 38,
+  "file": "38_topic_vs_rating.png",
+  "takeaway": "Moving from the least to the most mentioned third, mean rating changes by -0.10 for 'dirty' (the largest fall) and by +0.00 for 'small' (the smallest).",
+  "section": "05 Review text"
+ },
+ "sentiment_vs_rating": {
+  "n": 39,
+  "file": "39_sentiment_vs_rating.png",
+  "takeaway": "Rank correlation between the word-list score and the star rating is 0.52 over 17,010 listings. A weak value means the lists miss most of what drives stars.",
+  "section": "05 Review text"
+ },
+ "english_share": {
+  "n": 40,
+  "file": "40_english_share.png",
+  "takeaway": "English-looking reviews run from 76% (Westminster) to 88% (Richmond upon Thames) by borough, so word-list signals are stronger in some boroughs than others.",
+  "section": "05 Review text"
+ },
+ "auto_cancel_by_year": {
+  "n": 41,
+  "file": "41_auto_cancel_by_year.png",
+  "takeaway": "Automated host-cancelled notes are 0.0% of all review rows (peak 0.0% in 2014). They are left out of the word counts.",
+  "section": "05 Review text"
+ },
+ "eta_squared": {
+  "n": 42,
+  "file": "42_eta_squared.png",
+  "takeaway": "On its own, guests (1-8+) explains 44% of price variation and borough explains 19%. H10 is rejected (borough 19% against room type 40%).",
+  "section": "06 Statistics and hypotheses"
+ },
+ "correlation_heatmap": {
+  "n": 43,
+  "file": "43_correlation_heatmap.png",
+  "takeaway": "Strongest rank links with log price: accommodates (+0.68), bedrooms (+0.58) and dist_centre_km (-0.40). Bedrooms, guests and bathrooms move together, so they share the same information.",
+  "section": "06 Statistics and hypotheses"
+ },
+ "mutual_information": {
+  "n": 44,
+  "file": "44_mutual_information.png",
+  "takeaway": "Mutual information picks accommodates first (0.34), then bedrooms (0.24). It sees non-straight links that rank correlation can miss; review_scores_value carries the least (0.01).",
+  "section": "06 Statistics and hypotheses"
+ },
+ "hypothesis_verdicts": {
+  "n": 45,
+  "file": "45_hypothesis_verdicts.png",
+  "takeaway": "10 of 12 hypotheses with data were supported. Rejected: H6, H10.",
+  "section": "06 Statistics and hypotheses"
+ },
+ "baselines": {
+  "n": 46,
+  "file": "46_baselines.png",
+  "takeaway": "On unseen boroughs the best simple rule is 'Ridge regression (size + place)' with R-squared 0.61 and a typical miss of 27%; guessing the overall median gives -0.07. Whiskers show the spread over the 3 folds.",
+  "section": "07 Baselines and validation"
+ },
+ "fold_schemes": {
+  "n": 47,
+  "file": "47_fold_schemes.png",
+  "takeaway": "Same model, four cuts. R-squared is 0.77 with random rows, 0.75 with whole hosts, 0.71 with map tiles and 0.73 with whole boroughs. Random folds are higher than borough folds by +0.04 (fold spread up to 0.04).",
+  "section": "07 Baselines and validation"
+ },
+ "leak_host_twins": {
+  "n": 48,
+  "file": "48_leak_host_twins.png",
+  "takeaway": "Inside one host the spread of log price is 0.29 on average against 0.76 across all listings, so a host's other listings tell a model most of the answer. 264 groups share a host and the same first 18 letters of the title.",
+  "section": "08 Leakage checks"
+ },
+ "leak_target_encoding": {
+  "n": 49,
+  "file": "49_leak_target_encoding.png",
+  "takeaway": "With borough folds, an average computed over all rows scores 0.66 against 0.64 when computed from training rows only; the difference of +0.01 comes from peeking at unseen prices. With random folds the gap is +0.00.",
+  "section": "08 Leakage checks"
+ },
+ "leak_revenue": {
+  "n": 50,
+  "file": "50_leak_revenue.png",
+  "takeaway": "Adding the estimated revenue and nights columns lifts R-squared from 0.72 to 0.98; their ratio reaches 1.00 (9,930 listings with estimated nights above 0), which is the price itself. These columns are banned from the price model.",
+  "section": "08 Leakage checks"
+ },
+ "feature_ladder": {
+  "n": 51,
+  "file": "51_feature_ladder.png",
+  "takeaway": "Each bar adds a feature group. R-squared climbs from 0.58 (size only) to 0.73. The biggest single step is 'location' (+0.08); the smallest is 'text' (-0.00), against a fold spread of up to 0.04.",
+  "section": "09 Features and models"
+ },
+ "model_zoo": {
+  "n": 52,
+  "file": "52_model_zoo.png",
+  "takeaway": "On the full feature set R-squared is 0.68 for ridge regression and 0.73 for LightGBM; the neighbour rule scores 0.37. Trees beat the straight-line model by +0.05.",
+  "section": "09 Features and models"
+ },
+ "tuning_grid": {
+  "n": 53,
+  "file": "53_tuning_grid.png",
+  "takeaway": "8 settings tried on 7,323 rows. Best is 31 leaves, lr 0.05, min 20 with 0.713; worst 0.704. The whole grid spans 0.009, small next to the fold spread of 0.035, so tuning barely matters here.",
+  "section": "09 Features and models"
+ },
+ "ablation": {
+  "n": 54,
+  "file": "54_ablation.png",
+  "takeaway": "Removing 'structure' costs -0.150 R-squared, the most; removing 'text' changes it by -0.001. Changes smaller than the fold spread (0.037) are noise.",
+  "section": "09 Features and models"
+ },
+ "text_added_value": {
+  "n": 55,
+  "file": "55_text_added_value.png",
+  "takeaway": "On 1,087 listings with review text, R-squared moves from 0.78 to 0.78 (+0.004) when review words are added; the fold spread is about 0.02, so the change is smaller than noise.",
+  "section": "10 Text experiment"
+ },
+ "text_top_words": {
+  "n": 56,
+  "file": "56_text_top_words.png",
+  "takeaway": "Words linked with prices ABOVE the column prediction: wonderful, kevin, lovely, view. Words linked with prices below it: hostel, described, clean, value. Words are associations only; a word may stand for a place or a size.",
+  "section": "10 Text experiment"
+ },
+ "occupancy_models": {
+  "n": 57,
+  "file": "57_occupancy_models.png",
+  "takeaway": "Listing facts alone explain R-squared 0.05 of the busy share; adding review counts gives 0.06; adding the calendar's own near-term shares gives 0.31. The persistence rule alone scores -0.29.",
+  "section": "11 Occupancy model"
+ },
+ "occupancy_pred_vs_actual": {
+  "n": 58,
+  "file": "58_occupancy_pred_vs_actual.png",
+  "takeaway": "Predicted against actual busy share has rank correlation 0.26. Points far from the dashed line are listings whose calendar the facts cannot explain (mostly host blocking).",
+  "section": "11 Occupancy model"
+ },
+ "dormant_classifier": {
+  "n": 59,
+  "file": "59_dormant_classifier.png",
+  "takeaway": "Telling dormant from active listings reaches AUC 0.85 from facts alone and 0.89 with review counts (0.5 is a coin flip). Review counts add a lot (+0.04 AUC); a dormant home has no recent guests.",
+  "section": "11 Occupancy model"
+ },
+ "exam_scores": {
+  "n": 60,
+  "file": "60_exam_scores.png",
+  "takeaway": "On 6,836 listings in unseen boroughs the final model scores R-squared 0.72 (95% range 0.70 to 0.74, redrawing whole hosts 200 times) with a typical miss of 20%. The best simple rule, 'Median by room type', gets 0.41 and 35%.",
+  "section": "12 Final exam"
+ },
+ "exam_pred_vs_actual": {
+  "n": 61,
+  "file": "61_exam_pred_vs_actual.png",
+  "takeaway": "50% of exam listings are predicted within 20% of the true price. The dashed line is a perfect prediction.",
+  "section": "12 Final exam"
+ },
+ "exam_error_hist": {
+  "n": 62,
+  "file": "62_exam_error_hist.png",
+  "takeaway": "The median error is +2.8% (above 0 = predicted too high) and the middle half of errors runs from -16% to +26%. 1.6% of listings are predicted more than double the real price.",
+  "section": "12 Final exam"
+ },
+ "exam_calibration": {
+  "n": 63,
+  "file": "63_exam_calibration.png",
+  "takeaway": "In the lowest tenth of predictions the model is +8% off the real median; in the highest tenth -4%. Dots on the dashed line would mean predictions can be read at face value.",
+  "section": "12 Final exam"
+ },
+ "exam_by_price_band": {
+  "n": 64,
+  "file": "64_exam_by_price_band.png",
+  "takeaway": "Bias is +23% in the cheapest fifth and -18% in the priciest, the usual squeeze toward the middle. Typical miss: 24% cheapest, 22% priciest.",
+  "section": "12 Final exam"
+ },
+ "exam_by_room_type": {
+  "n": 65,
+  "file": "65_exam_by_room_type.png",
+  "takeaway": "Typical miss ranges from 15% (Hotel room) to 34% (Shared room).",
+  "section": "12 Final exam"
+ },
+ "exam_by_distance": {
+  "n": 66,
+  "file": "66_exam_by_distance.png",
+  "takeaway": "Typical miss is 20% near the centre and 21% in the outer band; bias runs +0% to +6%.",
+  "section": "12 Final exam"
+ },
+ "exam_by_host_type": {
+  "n": 67,
+  "file": "67_exam_by_host_type.png",
+  "takeaway": "Typical miss is 19% for host with 2-4 and 22% for host with 5+ listings.",
+  "section": "12 Final exam"
+ },
+ "fair_bias_by_borough": {
+  "n": 68,
+  "file": "68_fair_bias_by_borough.png",
+  "takeaway": "Bias runs from -11% (City of London) to +18% (Ealing); 70% of the 33 boroughs are over-priced. The spread between boroughs is 29 points.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_mdape_by_borough": {
+  "n": 69,
+  "file": "69_fair_mdape_by_borough.png",
+  "takeaway": "Typical miss runs from 18% (Bromley) to 26% (Ealing), a gap of 8 points.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_bias_map": {
+  "n": 70,
+  "file": "70_fair_bias_map.png",
+  "takeaway": "Over-priced boroughs (red) number 19 and under-priced (blue) 6 of 33 (2% dead zone). Grey = fewer than 10 listings.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_bias_vs_price": {
+  "n": 71,
+  "file": "71_fair_bias_vs_price.png",
+  "takeaway": "Rank correlation between a borough's median price and its bias is -0.47 (p = 0.01, 33 boroughs). Pricier areas are under-priced more.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_size_vs_error": {
+  "n": 72,
+  "file": "72_fair_size_vs_error.png",
+  "takeaway": "Rank correlation between how many listings a borough has and its typical miss is -0.15. Size of the borough does not decide the error.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_by_area_tier": {
+  "n": 73,
+  "file": "73_fair_by_area_tier.png",
+  "takeaway": "Cheapest-third boroughs: typical miss 21%, bias +7%. Priciest-third: miss 21%, bias -1%. A Kruskal-Wallis test of the miss across boroughs gives p = 6.46e-63, so differences between boroughs are real beyond chance.",
+  "section": "13 Fairness across areas"
+ },
+ "fair_mitigation": {
+  "n": 74,
+  "file": "74_fair_mitigation.png",
+  "takeaway": "A straight-line recalibration fitted on dev predictions changes the exam borough bias gap from 13% to 12% and the typical miss from 20% to 20%. It narrows the area gap; it can only fix errors that share a direction across all areas.",
+  "section": "13 Fairness across areas"
+ },
+ "perm_importance": {
+  "n": 75,
+  "file": "75_perm_importance.png",
+  "takeaway": "Shuffling 'accommodates' costs 0.099 R-squared, then 'room_type' (0.092) and 'dist_centre_km' (0.090). 15 of 75 columns cost nothing or less.",
+  "section": "14 What the model learned"
+ },
+ "shap_importance": {
+  "n": 76,
+  "file": "76_shap_importance.png",
+  "takeaway": "Largest average push: 'room_type' (0.199 log-price units, about 22% of a price), then 'dist_centre_km' and 'accommodates'.",
+  "section": "14 What the model learned"
+ },
+ "importance_agreement": {
+  "n": 77,
+  "file": "77_importance_agreement.png",
+  "takeaway": "Rank correlation between the two methods is 0.84; 5 of the top 5 columns appear in both lists (accommodates, bedrooms, dist_centre_km, property_type, room_type).",
+  "section": "14 What the model learned"
+ },
+ "shap_groups": {
+  "n": 78,
+  "file": "78_shap_groups.png",
+  "takeaway": "'structure' columns carry 46% of the model's total push and 'text' columns 2%.",
+  "section": "14 What the model learned"
+ },
+ "shap_dependence_top": {
+  "n": 79,
+  "file": "79_shap_dependence_top.png",
+  "takeaway": "Each dot is one exam listing. The spread of the push for 'room_type' goes from -1.03 to +0.19 log-price units.",
+  "section": "14 What the model learned"
+ },
+ "partial_dependence": {
+  "n": 80,
+  "file": "80_partial_dependence.png",
+  "takeaway": "Moving from 1 km to 24 km from the centre moves the average prediction from 214 to 122 pounds. Guests 1 to 9 moves it from 120 to 188 pounds.",
+  "section": "14 What the model learned"
+ },
+ "exam_occupancy": {
+  "n": 81,
+  "file": "81_exam_occupancy.png",
+  "takeaway": "On 1,843 exam active listings the occupancy model scores R-squared 0.15 (95% range 0.10 to 0.18) against -0.21 for the persistence rule and -0.01 for the overall mean. The target is unavailable nights, which include host blocking.",
+  "section": "15 Occupancy on the exam"
+ }
+}

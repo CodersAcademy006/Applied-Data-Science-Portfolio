@@ -1,6 +1,6 @@
 # Notes: findings and failures with guards
 
-Written from the first real-data sample (the first rows of each file, about 10,000 listings). Result numbers are TODO-after-run.
+Findings from the first real-data sample, confirmed on the full local run (all numbers in `reports/results.json`).
 
 ## Data findings (from the real sample)
 * Price is empty for about two thirds of listings in the sample. It lines up with having zero bookable nights in the next 365 days: no price is shown for dormant listings. Guard: the price model uses priced listings only and says so in every caption.
@@ -19,3 +19,16 @@ Written from the first real-data sample (the first rows of each file, about 10,0
 * `ladder()` sets are cumulative, so adding two of them duplicated columns. Guard: `XY` removes duplicate names.
 * A comment placed before a `;` swallowed the rest of a line twice. Guard: comments go on their own line.
 * Group ordering: `qcut(...).astype(str)` sorts interval labels as text, so the cheapest fifth was not first. Guard: integer fifths with labels.
+
+## What the full run showed
+* Price is empty for 34.9% of listings; 98.9% of listings with no bookable night have no price, against 6.4% of the rest.
+* 9 of 61 columns are completely empty in this scrape.
+* Random folds flatter R-squared by only 0.04 (0.77 against 0.73 for boroughs). Hosts leak little in this setting; the revenue column is the big leak (0.72 to 0.98).
+* Exam R-squared 0.72 (0.70 to 0.74), typical miss 20.2%. The tidy calibration curve hides a spread by borough: bias from -11% to +18%.
+* Review words add nothing measurable to price (0.780 to 0.784).
+* Occupancy: the near-term calendar carries the signal (R-squared 0.31 on dev, 0.15 on the exam against -0.21 for persistence). Estimated occupancy from Inside Airbnb follows review counts (rank correlation 0.996), so it is not used as a target.
+* Hypotheses H6 and H10 were rejected, the other 10 held.
+
+## Local run
+* No failures in the full run. Timings: notebook 0 about 2 s, 1 about 9 s, 2 about 24 s, 3 about 27 s after the data step, which streams 417 MB of compressed files into small tables.
+* Figure 71 shortens a few long borough names so the labels fit.

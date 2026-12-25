@@ -1,0 +1,13 @@
+h,claim,value,supported,detail
+H1,price falls with distance,-0.39862843587175906,True,"rank correlation -0.40 over 33,335 entire homes"
+H2,entire home >= 1.5x private room,2.8449999999999998,True,median ratio 2.84
+H3,big homes cheaper per guest,0.4699846640403332,True,per-guest price ratio big/small 0.47
+H4,commercial hosts charge more,0.12317067777579638,True,average gap +12.3% in matched cells
+H5,superhosts rated higher,0.19980417855676968,True,"gap +0.20 stars (13,579 superhost listings)"
+H6,no recent reviews means dormant,0.5347299962684579,False,"53% of 37,518 listings with no review last year are dormant"
+H7,summer more unavailable than winter,0.18390337500014908,True,Jun-Aug 53.4% against Jan-Feb 35.0%
+H8,ratings crowded at the top,0.5666841757459715,True,57% of rated listings at 4.8 or more
+H9,noise mentions lower ratings,-0.2423899349096552,True,"rank correlation -0.24 over 17,010 listings"
+H10,borough explains more than room type,-0.20438559678023976,False,"share of price variation: borough 19%, room type 40%"
+H11,long lets cheaper per night,-0.2160459913994578,True,average gap -21.6% in matched cells
+H12,estimated occupancy follows reviews,0.9958279882623768,True,rank correlation 1.00
