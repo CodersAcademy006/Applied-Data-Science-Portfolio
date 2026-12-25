@@ -1,0 +1,458 @@
+{
+ "missing_by_column": {
+  "n": 1,
+  "file": "01_missing_by_column.png",
+  "takeaway": "CO2 is the emptiest column (21.0% unknown, it only started in 2008) and the other columns are unknown in 0.11% to 0.17% of rows. That is 1,229 unknown 10-minute rows for temperature out of 1,078,121.",
+  "section": "0. The file"
+ },
+ "leftover_sentinels": {
+  "n": 2,
+  "file": "02_leftover_sentinels.png",
+  "takeaway": "The page says -9999 was replaced, but 8,906 cells still hold it: 201 each in wind speed, gust and wind direction and 8303 in CO2, spread over 8,504 rows from 18 Jan 2006 to 27 Feb 2008. Averaging them in would pull the mean wind speed down by 1.87 m/s.",
+  "section": "0. The file"
+ },
+ "duplicate_days": {
+  "n": 3,
+  "file": "03_duplicate_days.png",
+  "takeaway": "621 rows repeat an earlier timestamp, all on 14 days (the biggest: 2010-07-01 with 143 repeats). 100% of the repeats carry exactly the same numbers as the first copy, so I keep the first one and drop the rest. Without this, the 10-minute table would have 621 too many rows and any shift by a fixed number of rows would drift out of step with the clock.",
+  "section": "0. The file"
+ },
+ "hole_lengths": {
+  "n": 4,
+  "file": "04_hole_lengths.png",
+  "takeaway": "11 separate holes in the record; 45% last an hour or less, and the longest runs 91 hours (3.8 days). Holes of more than a day number 2 and they are why I never fill gaps with made-up values.",
+  "section": "0. The file"
+ },
+ "missing_by_year": {
+  "n": 5,
+  "file": "05_missing_by_year.png",
+  "takeaway": "The worst year for missing hours is 2007 with 1.1% of hours unusable; the median year loses 0.00%. A usable hour needs at least 4 of its 6 ten-minute readings.",
+  "section": "0. The file"
+ },
+ "availability_heatmap": {
+  "n": 6,
+  "file": "06_availability_heatmap.png",
+  "takeaway": "CO2 is 0% present before 2008 and 100% present from 2009 on. Every other column is at least 99% present in every full year; the weakest start is SWDR in 2003 (a part year, only 89% present). The six variables to forecast have a clean 20-year history.",
+  "section": "0. The file"
+ },
+ "formula_checks": {
+  "n": 7,
+  "file": "07_formula_checks.png",
+  "takeaway": "Humidity matches its formula to within 0.1 point in 96.5% of rows (largest gap 0.8). The dew point is above the air temperature in 5 rows (0.000%) and vapour pressure above its saturation limit in 0. These are rounding-size slips, so I keep the rows.",
+  "section": "0. The file"
+ },
+ "tlog_drift": {
+  "n": 8,
+  "file": "08_tlog_drift.png",
+  "takeaway": "The column called Tlog (the page gives no description; I read it as a temperature taken at the data logger) reads far above the outside air: median gap 3.8 to 14.0 C by year. The gap averages 5.1 C in 2003 to 2007 and 11.2 C from 2009 on, a jump around 2008 (the year CO2 measuring began), and its correlation with sunlight is only 0.03. So Tlog is not an air temperature; I use the air temperature column T for everything.",
+  "section": "0. The file"
+ },
+ "flat_stretches": {
+  "n": 9,
+  "file": "09_flat_stretches.png",
+  "takeaway": "Exactly repeated values (a possible stuck sensor) for 2 hours or longer happen 524 times across pressure, temperature, humidity and specific humidity, almost all of them in rh. The longest run is 675 ten-minute steps (112.5 hours) in rh; a humidity reading can sit at 100 percent in fog, so I keep the rows and treat this as a limit.",
+  "section": "0. The file"
+ },
+ "rain_consistency": {
+  "n": 10,
+  "file": "10_rain_consistency.png",
+  "takeaway": "Rain is rare: the gauge shows rain in 3.6% of 10-minute rows. The rain-seconds sensor is far more sensitive: it reports rain in 10.7% of rows, and in 68% of those rows the gauge shows 0 (the gauge counts in steps of 0.1 mm). The reverse is rare (0.18% of rows). Both together: 3.42%. For a rain yes or no later I use the gauge.",
+  "section": "0. The file"
+ },
+ "target_distributions": {
+  "n": 11,
+  "file": "11_target_distributions.png",
+  "takeaway": "Temperature spans -23 to 38 C, wind speed has a long tail to 15.1 m/s and sunlight is below 5 W/m2 in 50% of hours (night), which makes plain percentage errors useless for sunlight. I score every variable with the average absolute miss in its own units and compare forecasts through skill.",
+  "section": "0. The file"
+ },
+ "time_plan": {
+  "n": 12,
+  "file": "12_time_plan.png",
+  "takeaway": "20.5 years of data. Each validation fold trains only on earlier years; the sealed exam is the final 12 months (8,775 hours) and is not touched until notebook 05.",
+  "section": "0. The file"
+ },
+ "hour_month_heatmaps": {
+  "n": 13,
+  "file": "13_hour_month_heatmaps.png",
+  "takeaway": "Temperature averages -0.6 C at its coldest hour-month cell (month 2, hour 7) and 23.3 C at its warmest (month 7, hour 15). Sunlight peaks at 592 W/m2 (month 7) but only 133 W/m2 at its best hour in December: the sun-driven cycle is far stronger in summer.",
+  "section": "1. Rhythms"
+ },
+ "daily_cycle_by_season": {
+  "n": 14,
+  "file": "14_daily_cycle_by_season.png",
+  "takeaway": "The day-night swing in temperature is 8.8 C in summer and 3.4 C in winter. Relative humidity is highest at hour 5 and lowest at hour 14, wind speed peaks at hour 13 and is lowest at hour 2 (hours on the station clock).",
+  "section": "1. Rhythms"
+ },
+ "annual_cycle": {
+  "n": 15,
+  "file": "15_annual_cycle.png",
+  "takeaway": "Mean temperature goes from 0.7 C (month 1) to 19.2 C (month 7), a 18.6 C yearly swing. Pressure barely has a seasonal mean (range 3.2 mbar) but its spread within a month is wider in winter (30 mbar from 10% to 90% in the stormiest month).",
+  "section": "1. Rhythms"
+ },
+ "yearly_temperature": {
+  "n": 16,
+  "file": "16_yearly_temperature.png",
+  "takeaway": "Yearly mean temperature goes from 9.2 C (2004) to 10.7 C (2019) with a fitted trend of +1.16 C per decade; the warmest year is 2018 (10.8 C) and the coldest 2010 (7.5 C). The yearly means have a spread of 0.9 C (standard deviation), so the trend sits on top of big year-to-year swings.",
+  "section": "2. Drift"
+ },
+ "yearly_means_all": {
+  "n": 17,
+  "file": "17_yearly_means_all.png",
+  "takeaway": "Change per decade in the yearly mean, fitted over 2004 to 2019: T +1.16; p +0.04; rh -1.78; sh +0.29; wv -0.16; SWDR +5.78. In units of the year-to-year spread, temperature moves +2.2 spreads over the 16 years and pressure +0.1.",
+  "section": "2. Drift"
+ },
+ "stale_calendar": {
+  "n": 18,
+  "file": "18_stale_calendar.png",
+  "takeaway": "A calendar average fitted on 2004 to 2009 is +1.16 C too cold on average for 2015 to 2019 (blue bars are the years it was fitted on, red are later years). This is why the study refits the calendar average on the training years of every fold and then shifts it by the average anomaly of the last 365 training days (the refresh, see notebook 02).",
+  "section": "2. Drift"
+ },
+ "calendar_variance_share": {
+  "n": 19,
+  "file": "19_calendar_variance_share.png",
+  "takeaway": "The calendar explains 77% of sunlight variance and 72% of temperature, but only 0.5% of pressure and 16.8% of wind speed. Within a season the share for temperature drops to 6% to 58%, because the yearly swing no longer helps.",
+  "section": "3. Fading"
+ },
+ "anomaly_autocorrelation": {
+  "n": 20,
+  "file": "20_anomaly_autocorrelation.png",
+  "takeaway": "Hours until an anomaly has faded to 37% of its strength: SWDR 4, wv 10, rh 25, sh 52, p 68, T 74. The slowest to fade is T and the fastest is SWDR.",
+  "section": "3. Fading"
+ },
+ "efold_by_season": {
+  "n": 21,
+  "file": "21_efold_by_season.png",
+  "takeaway": "Temperature anomalies last 132 h in winter and 52 h in summer; pressure anomalies last 45 to 79 h across seasons, wind speed 6 to 14 h.",
+  "section": "3. Fading"
+ },
+ "anomaly_size_by_season": {
+  "n": 22,
+  "file": "22_anomaly_size_by_season.png",
+  "takeaway": "Surprises are largest in DJF for pressure (1.31 of its overall spread) and smallest in JJA (0.60); for sunlight the anomaly spread goes from 0.23 (DJF) to 0.63 (JJA) of its spread.",
+  "section": "3. Fading"
+ },
+ "anomaly_correlation": {
+  "n": 23,
+  "file": "23_anomaly_correlation.png",
+  "takeaway": "The strongest link between two anomalies is T with sh (+0.69); the weakest is sh with wv (+0.03). Linked variables are the reason a model that looks at all six can beat one that looks only at the variable it forecasts.",
+  "section": "3. Fading"
+ },
+ "wind_rose_and_speed": {
+  "n": 24,
+  "file": "24_wind_rose_and_speed.png",
+  "takeaway": "The wind comes most often from SSW (19% of hours) and least from NW (1%). The median hourly speed is 1.8 m/s overall, 2.1 in winter and 1.7 in summer.",
+  "section": "4. Wind and rain"
+ },
+ "rain_frequency": {
+  "n": 25,
+  "file": "25_rain_frequency.png",
+  "takeaway": "7.9% of hours have at least 0.1 mm of rain. The wettest month by frequency is month 11 (9.6% of hours) and the driest month 4 (6.0%).",
+  "section": "4. Wind and rain"
+ },
+ "pressure_fall_and_rain": {
+  "n": 26,
+  "file": "26_pressure_fall_and_rain.png",
+  "takeaway": "After a pressure fall of 2 mbar or more in 3 hours, rain follows within 6 hours in 37.1% of cases against 19.9% overall (ratio 1.87). After a rise of 2 mbar or more it is 29.8%.",
+  "section": "4. Wind and rain"
+ },
+ "mae_by_horizon": {
+  "n": 27,
+  "file": "27_mae_by_horizon.png",
+  "takeaway": "Temperature persistence misses by 4.52 C at 12 hours but by 2.58 C at 24 hours, because a day later the sun is back at the same point of its cycle. The damped rule misses by 2.34 C at 12 hours and ridge by 2.08 C. Averages over three validation years.",
+  "section": "1. The ladder"
+ },
+ "skill_vs_persistence": {
+  "n": 28,
+  "file": "28_skill_vs_persistence.png",
+  "takeaway": "Against the usual rival the skill looks large and keeps growing: ridge reaches 0.19 for temperature at 72 hours and 0.21 for sunlight at 168 hours. Part of that comes from persistence getting worse with the horizon, which says little about the model. Next the same models are measured against the damped rule.",
+  "section": "1. The ladder"
+ },
+ "ridge_vs_damped": {
+  "n": 29,
+  "file": "29_ridge_vs_damped.png",
+  "takeaway": "Measured against the damped rule, ridge adds at most 0.43 (p, at 1 hours) and the curves fall toward zero with the horizon: at 168 hours the gains are T +0.009, p +0.001, rh +0.013, sh -0.013, wv -0.011, SWDR +0.006.",
+  "section": "1. The ladder"
+ },
+ "overstatement": {
+  "n": 30,
+  "file": "30_overstatement.png",
+  "takeaway": "The gap between the two skill scores reaches 77 percentage points for SWDR at 12 hours. For temperature at 24 hours the persistence score is 11% against 4% for the damped rule. Quoting the first number alone would make the model look 2.7 times better than it is.",
+  "section": "1. The ladder"
+ },
+ "climatology_crossover": {
+  "n": 31,
+  "file": "31_climatology_crossover.png",
+  "takeaway": "First horizon where climatology beats persistence: T 12, p 72, rh 6, sh 48, wv 6, SWDR 3.",
+  "section": "1. The ladder"
+ },
+ "rho_curves": {
+  "n": 32,
+  "file": "32_rho_curves.png",
+  "takeaway": "The share of today's anomaly that survives is 0.99 for temperature after 1 hour and 0.19 after a week; pressure keeps 0.75 after a day and 0.09 after a week, sunlight keeps 0.80 after 1 hour and 0.25 after a day.",
+  "section": "1. The ladder"
+ },
+ "damped_vs_parents": {
+  "n": 33,
+  "file": "33_damped_vs_parents.png",
+  "takeaway": "The damped rule is better than both parents nearly everywhere: its miss is -45% to +4.6% against the better parent, and the largest case where it is worse is SWDR at 6 hours (+4.6%).",
+  "section": "1. The ladder"
+ },
+ "ridge_atlas_by_season": {
+  "n": 34,
+  "file": "34_ridge_atlas_by_season.png",
+  "takeaway": "Best seasonal gain over the damped rule: 49% for p at 1 hours in DJF. Where the squares are close to 0 the damped rule is already as good as ridge.",
+  "section": "2. Atlas v1"
+ },
+ "temperature_gain_by_season": {
+  "n": 35,
+  "file": "35_temperature_gain_by_season.png",
+  "takeaway": "For temperature at 24 hours the gain is 4% in winter, 6% in spring, 4% in summer and 2% in autumn.",
+  "section": "2. Atlas v1"
+ },
+ "gain_by_fold": {
+  "n": 36,
+  "file": "36_gain_by_fold.png",
+  "takeaway": "The three validation years agree well: the gain over the damped rule differs between folds by 0.006 to 0.026 on average (standard deviation of skill), largest for rh.",
+  "section": "2. Atlas v1"
+ },
+ "years_for_calendar": {
+  "n": 37,
+  "file": "37_years_for_calendar.png",
+  "takeaway": "With 1 year of history the calendar average misses -0.4% (temperature) and +3.3% (sunlight) compared with 16 years of history; a negative number means the short, recent history does better which would fit a climate that has warmed (notebook 01). The years needed to be within 2% of the 16-year value: T 1, p 1, wv 1, SWDR 2.",
+  "section": "3. History and leaks"
+ },
+ "random_split_flatters": {
+  "n": 38,
+  "file": "38_random_split_flatters.png",
+  "takeaway": "A random split of the same 3 years lifts the temperature gain at 24 hours from 4.0% to 4.5% (+0.5 points); the largest inflation anywhere is 2.8 points (sh at 6 h). Neighbouring hours sit in both train and test, which is the leak; a straight-line model has too few weights to memorise them, so the lift is small here. Notebook 03 repeats the check with boosted trees.",
+  "section": "3. History and leaks"
+ },
+ "error_by_hour": {
+  "n": 39,
+  "file": "39_error_by_hour.png",
+  "takeaway": "Six-hour temperature persistence is worst for origins at hour 6 (5.44 C) and best at hour 1 (1.33 C), because a six-hour step from there crosses the fast morning and evening changes. The damped rule and ridge flatten that pattern.",
+  "section": "4. Where it fails"
+ },
+ "ridge_weights": {
+  "n": 40,
+  "file": "40_ridge_weights.png",
+  "takeaway": "The largest ridge weight is on v (+0.79 C per standard deviation). The top 12 features include 3 anomalies, 4 recent changes and 0 calendar waves. This is the plain-language story the boosted trees must beat in notebook 03.",
+  "section": "4. Where it fails"
+ },
+ "atlas_all_year": {
+  "n": 41,
+  "file": "41_atlas_all_year.png",
+  "takeaway": "The largest gain is 44% (p at 1 hours). At 168 hours the gains are T +0.6%, p -1.9%, rh +1.6%, sh -2.0%, wv -1.8%, SWDR +1.8%. Every number averages the three validation years.",
+  "section": "1. The atlas"
+ },
+ "atlas_by_season": {
+  "n": 42,
+  "file": "42_atlas_by_season.png",
+  "takeaway": "The seasonal spread of the gain at 24 hours (largest minus smallest season) is T 4 points, p 4 points, rh 5 points, sh 5 points, wv 2 points, SWDR 1 points. Sunlight at 6 hours gains 21% in summer and 26% in winter; temperature at 24 hours gains 10% in winter, 10% in spring, 10% in summer and 7% in autumn.",
+  "section": "1. The atlas"
+ },
+ "predictability_horizon": {
+  "n": 43,
+  "file": "43_predictability_horizon.png",
+  "takeaway": "Longest horizon (hours) with a gain of at least 5% over the damped rule: T 48 (range over seasons 24 to 72); p 24 (range over seasons 24 to 24); rh 12 (range over seasons 12 to 48); sh 24 (range over seasons 24 to 48); wv 12 (range over seasons 6 to 12); SWDR 24 (range over seasons 24 to 48). Horizons are on the grid 1, 3, 6, 12, 24, 48, 72, 120, 168 hours.",
+  "section": "1. The atlas"
+ },
+ "threshold_sensitivity": {
+  "n": 44,
+  "file": "44_threshold_sensitivity.png",
+  "takeaway": "Changing the required gain from 2% to 10% moves the horizon from 62 to 10 hours on average (mean over the six variables); for temperature it moves from 72 to 12 hours. The 5% level is a choice, so the exam notebook reports ranges around it.",
+  "section": "1. The atlas"
+ },
+ "trees_vs_ridge": {
+  "n": 45,
+  "file": "45_trees_vs_ridge.png",
+  "takeaway": "Trees beat ridge most for SWDR at 3 hours (20.5%); in 9 of 54 cells ridge is better. At 24 hours the trees' edge over ridge is T 5.7%, p 3.4%, rh 3.5%, sh 4.1%, wv 1.1%, SWDR 8.0%.",
+  "section": "2. Trees and ridge"
+ },
+ "best_method_map": {
+  "n": 46,
+  "file": "46_best_method_map.png",
+  "takeaway": "Trees are best in 44 of 54 cells, ridge in 5 and the damped rule in 5. The damped rule wins mainly at long horizons, where no model has information the calendar does not.",
+  "section": "2. Trees and ridge"
+ },
+ "ladder_at_6_and_24": {
+  "n": 47,
+  "file": "47_ladder_at_6_and_24.png",
+  "takeaway": "At 24 hours the trees miss 84% as much as persistence for temperature and 85% for sunlight, while the damped rule alone reaches 93% and 90%. The damped rule alone delivers 45% of the trees' improvement over persistence for temperature and 66% for sunlight.",
+  "section": "2. Trees and ridge"
+ },
+ "trees_gain_by_fold": {
+  "n": 48,
+  "file": "48_trees_gain_by_fold.png",
+  "takeaway": "Dashed line is the 5% bar. The predictability horizon is the same in all three folds for 3 of 6 variables; it differs for rh (168/12/12 hours), sh (24/24/48 hours), SWDR (24/48/24 hours).",
+  "section": "3. Stability and real units"
+ },
+ "absolute_gain_by_season": {
+  "n": 49,
+  "file": "49_absolute_gain_by_season.png",
+  "takeaway": "In real units the trees remove up to 0.69 C of average temperature miss (MAM at 12 hours) and up to 0.08 m/s of wind speed miss. A percentage gain and an absolute gain can rank the seasons differently; this panel shows the absolute one.",
+  "section": "3. Stability and real units"
+ },
+ "tuning_grid": {
+  "n": 50,
+  "file": "50_tuning_grid.png",
+  "takeaway": "Best grid settings chosen on folds A and B: T 24 h: 31 leaves, 60 trees; SWDR 6 h: 31 leaves, 240 trees; wv 6 h: 31 leaves, 240 trees. On fold C the tuned settings change the gain by T -0.34 points, SWDR +1.81 points, wv +0.08 points against the default.",
+  "section": "1. Is the gain fragile?"
+ },
+ "history_curve": {
+  "n": 51,
+  "file": "51_history_curve.png",
+  "takeaway": "For temperature at 24 hours the gain goes from 5.2% with 1 year of history to 12.0% with 8 and 11.5% with 16. Sunlight at 6 hours: 20.4%, 23.9%, 24.2%. The damped rule is always refitted on all years before the test year, so only the trees see less history here.",
+  "section": "2. Is the gain fragile?"
+ },
+ "sample_size_curve": {
+  "n": 52,
+  "file": "52_sample_size_curve.png",
+  "takeaway": "For temperature at 24 hours, 3,000 rows give 9.5% gain, 10,000 give 11.5% and 40,000 give 11.8%. The study's default of 20,000 rows (12.2%) sits near the flat part.",
+  "section": "2. Is the gain fragile?"
+ },
+ "seed_spread": {
+  "n": 53,
+  "file": "53_seed_spread.png",
+  "takeaway": "Over 5 seeds the gain varies with a standard deviation of T 24 h: 0.61, SWDR 6 h: 0.36, wv 6 h: 0.33 percentage points. The seed changes which hours are drawn and how each tree samples rows.",
+  "section": "2. Is the gain fragile?"
+ },
+ "random_split_trees": {
+  "n": 54,
+  "file": "54_random_split_trees.png",
+  "takeaway": "A random split lifts temperature at 24 hours from 12.2% to 17.9% (+5.8 points). The largest inflation is 24.0 points (p at 72 hours). Ridge in notebook 02 showed +0.5 points for temperature at 24 hours, so the leak only pays off for a model that can memorise.",
+  "section": "3. Leaks"
+ },
+ "own_history_only": {
+  "n": 55,
+  "file": "55_own_history_only.png",
+  "takeaway": "Trees that see only the variable's own history and the calendar keep 26% of the temperature gain at 24 hours, 83% for pressure, 37% for wind speed and 27% for sunlight. Removing the other five variables, wind and rain costs the most for rh (90% of its gain).",
+  "section": "4. Where the gain comes from"
+ },
+ "group_permutation": {
+  "n": 56,
+  "file": "56_group_permutation.png",
+  "takeaway": "Skill lost (in percentage points of gain over the damped rule) when a feature group is shuffled: T 24 h: top group is other five variables (11.6); p 24 h: top group is own history (21.9); wv 6 h: top group is other five variables (10.7); SWDR 6 h: top group is own history (29.5).",
+  "section": "4. Where the gain comes from"
+ },
+ "exam_atlas": {
+  "n": 57,
+  "file": "57_exam_atlas.png",
+  "takeaway": "On the sealed year the trees beat the damped rule with a 95% range above zero in 37 of 54 cells. Whole-year gains at 24 hours: T 8.6% (5.6 to 11.2), p 10.9% (8.1 to 13.5), rh 4.2% (2.5 to 5.8), sh 6.3% (3.2 to 9.4), wv 0.5% (-1.0 to 1.9), SWDR 7.3% (4.9 to 9.5).",
+  "section": "1. The exam atlas"
+ },
+ "dev_vs_exam": {
+  "n": 58,
+  "file": "58_dev_vs_exam.png",
+  "takeaway": "Across the 54 cells the correlation between development and exam gain is 0.98; the median change is -0.66 points, and the largest drop is -8.7 points (T at 168 hours) while the largest rise is +3.1 points.",
+  "section": "1. The exam atlas"
+ },
+ "exam_atlas_by_season": {
+  "n": 59,
+  "file": "59_exam_atlas_by_season.png",
+  "takeaway": "The exam year by season. Temperature at 24 hours gains 9% in DJF, 7% in MAM, 11% in JJA, 8% in SON; sunlight at 6 hours 19% in DJF, 23% in MAM, 19% in JJA, 27% in SON. Each season holds about 2,200 origin hours, so a single season has wider ranges than the whole year.",
+  "section": "1. The exam atlas"
+ },
+ "exam_horizon_ranges": {
+  "n": 60,
+  "file": "60_exam_horizon_ranges.png",
+  "takeaway": "Exam horizon (95% range, hours): T 48 (24 to 48); p 24 (24 to 24); rh 12 (12 to 24); sh 24 (12 to 24); wv 6 (6 to 12); SWDR 48 (24 to 72). It matches the development value for 4 of 6 variables.",
+  "section": "2. Horizon"
+ },
+ "exam_two_rivals": {
+  "n": 61,
+  "file": "61_exam_two_rivals.png",
+  "takeaway": "The same trees scored against two rivals on the exam year (bands are 95% ranges). At 24 hours the two numbers differ by T 5 points, p 6 points, rh 12 points, sh 6 points, wv 19 points, SWDR 8 points. The dashed line is the 5% bar.",
+  "section": "2. Horizon"
+ },
+ "exam_mae_by_horizon": {
+  "n": 62,
+  "file": "62_exam_mae_by_horizon.png",
+  "takeaway": "Exam year, temperature 24 hours ahead: persistence misses by 2.62 C, the damped rule 2.47 C and the trees 2.26 C. Compare with the development numbers in notebook 03 (same plot, other years).",
+  "section": "3. Months and bad days"
+ },
+ "exam_monthly_miss": {
+  "n": 63,
+  "file": "63_exam_monthly_miss.png",
+  "takeaway": "The trees beat the damped rule in 12 of 13 months. The month with the biggest trees' miss is 2023-10 (2.78 C) and the smallest 2023-05 (1.34 C).",
+  "section": "3. Months and bad days"
+ },
+ "exam_worst_days": {
+  "n": 64,
+  "file": "64_exam_worst_days.png",
+  "takeaway": "The 8 worst days have an average miss of 5.3 to 7.1 C (typical day 2.0 C); the worst is 08 Feb 2024. 4 of the 8 fall in November to February.",
+  "section": "3. Months and bad days"
+ },
+ "exam_calibration_residuals": {
+  "n": 65,
+  "file": "65_exam_calibration_residuals.png",
+  "takeaway": "A line through truth against forecast has slope 0.99 (1 would be perfect calibration). Average miss with sign by season: DJF +0.86 C, MAM +0.62 C, JJA +0.32 C, SON +0.72 C. Positive means the truth was warmer than the forecast. The 5th to 95th percentile of the miss is -4.1 to 5.1 C.",
+  "section": "3. Months and bad days"
+ },
+ "stale_vs_refreshed": {
+  "n": 66,
+  "file": "66_stale_vs_refreshed.png",
+  "takeaway": "Measured against a stale calendar average the trees look better: the exam gain is higher by up to 7.4 points (sh at 168 hours). For temperature at 72 hours it is 4.6% against 0.3% once the rule is refreshed.",
+  "section": "4. Stale rule"
+ },
+ "interval_coverage": {
+  "n": 67,
+  "file": "67_interval_coverage.png",
+  "takeaway": "Temperature at 24 hours, exam year: the trees' interval holds 76.3% of hours (target 80%) with an average width of 6.8 C; the fixed-width rival holds 78.3% with width 7.8 C. By season the trees hold DJF 76%, MAM 77%, JJA 79%, SON 72%.",
+  "section": "1. Intervals"
+ },
+ "interval_example": {
+  "n": 68,
+  "file": "68_interval_example.png",
+  "takeaway": "In this 10-day window the interval holds 62% of hours; its width goes from 4.3 C to 8.3 C. The worst day of the year for the point forecast is 08 Feb 2024.",
+  "section": "1. Intervals"
+ },
+ "abstain_curve": {
+  "n": 69,
+  "file": "69_abstain_curve.png",
+  "takeaway": "Keeping only the 80% of forecasts with the narrowest intervals cuts the average miss by 5.7% for temperature at 24 hours and 13.5% for wind speed at 6 hours. If the interval width carried no information the curve would be flat.",
+  "section": "1. Intervals"
+ },
+ "rain_reliability": {
+  "n": 70,
+  "file": "70_rain_reliability.png",
+  "takeaway": "Rain follows within 6 hours in 22.6% of exam hours. Trees: Brier 0.119, AUC 0.849, average precision 0.669. In bins with at least 100 hours the largest gap between predicted and observed is 6.8 points.",
+  "section": "2. Rain"
+ },
+ "rain_precision_recall": {
+  "n": 71,
+  "file": "71_rain_precision_recall.png",
+  "takeaway": "If the alarm fires on as many hours as it actually rains (22.6%), the trees catch 60% of the rainy periods with 60% of alarms right; a random alarm would be right 23% of the time.",
+  "section": "2. Rain"
+ },
+ "rain_by_season": {
+  "n": 72,
+  "file": "72_rain_by_season.png",
+  "takeaway": "Brier skill of the trees over the calendar frequency by season: DJF 0.34, MAM 0.31, JJA 0.27, SON 0.34. Whole-year Brier score 0.119 (trees), 0.175 (calendar), 0.143 (it rains now).",
+  "section": "2. Rain"
+ },
+ "shap_summary": {
+  "n": 73,
+  "file": "73_shap_summary.png",
+  "takeaway": "Biggest average push on the 24-hour temperature forecast (2,000 exam hours): v (0.47 C), p (0.32) and u (0.32). Each dot is one hour; colour is the feature value, position is the push.",
+  "section": "3. Inside the model"
+ },
+ "importance_two_methods": {
+  "n": 74,
+  "file": "74_importance_two_methods.png",
+  "takeaway": "Shuffling puts other five variables first (49% of the total) and SHAP puts other five variables first (53%). Total skill lost when everything is shuffled in turn: 26.9 points of the 8.6% gain.",
+  "section": "3. Inside the model"
+ },
+ "partial_dependence": {
+  "n": 75,
+  "file": "75_partial_dependence.png",
+  "takeaway": "Partial dependence (the average forecast gap as one feature slides and the rest stay as they are): the effect of v spans 1.43 C and of p spans 1.06 C across their ranges.",
+  "section": "3. Inside the model"
+ },
+ "exam_year_weather": {
+  "n": 76,
+  "file": "76_exam_year_weather.png",
+  "takeaway": "The sealed year averages +1.90 C against the plain calendar average fitted on the years before it (12 of 13 months warmer than that average, largest +5.3 C). This is the warming drift from notebook 01 showing up again. The study's rules use the refreshed average, which is shifted by +1.15 C (the last training year's average anomaly), so the damped rule starts closer to the truth.",
+  "section": "3. Inside the model"
+ }
+}
