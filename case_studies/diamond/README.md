@@ -19,7 +19,7 @@ Can we guess what a diamond costs from its weight, grades and size? This case st
 | `02_features_and_models` | Baselines first, a 6-model race with 5-fold cross-validation, a log-vs-dollars test, which columns matter, a tuning grid, a learning curve |
 | `03_evaluation_and_interpretation` | The untouched 20% exam opened once, where the model goes wrong, price ranges, permutation importance, SHAP and partial dependence |
 
-47 figures, each with a one-line takeaway computed from the data. `reports/report.html` is a gallery to browse and `reports/report.pdf` is the same material for printing. `NOTES.md` is the running lab log in the order things were found.
+47 figures, each with a note on what it shows and a conclusion computed from the data. `reports/report.html` and `reports/report.pdf` are formal reports (abstract, aim and questions, data, method, results, discussion, conclusions, limitations) built from `reports/narrative.json`; `python build_report.py` rebuilds them without re-running the notebooks. `NOTES.md` is the running lab log in the order things were found.
 
 ## What the old README said, and what held up
 
