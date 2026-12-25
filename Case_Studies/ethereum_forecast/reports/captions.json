@@ -1,0 +1,392 @@
+{
+ "price_history": {
+  "n": 1,
+  "file": "01_price_history.png",
+  "takeaway": "Ethereum closed between 84 dollars (2018-12-14) and 4,812 dollars (2021-11-08), a 57-fold range over 2,336 days. On the log axis the big swings look more even.",
+  "section": "1. The file"
+ },
+ "days_per_year": {
+  "n": 2,
+  "file": "02_days_per_year.png",
+  "takeaway": "Every calendar day from 2018-04-08 to 2024-08-29 is present once: 0 missing and 0 duplicated days. So a row is exactly one day apart from the next.",
+  "section": "1. The file"
+ },
+ "sanity_checks": {
+  "n": 3,
+  "file": "03_sanity_checks.png",
+  "takeaway": "7 basic checks on every row: 0 rows break any of them. Lowest pass rate is 'high >= open' at 100.00%.",
+  "section": "1. The file"
+ },
+ "overnight_gap": {
+  "n": 4,
+  "file": "04_overnight_gap.png",
+  "takeaway": "The next open is within 0.5% of the last close on 99% of days (median gap 0.02%), while the next close is typically 2.0% away. Markets never close, so 'today's close' is a fair anchor.",
+  "section": "1. The file"
+ },
+ "volume_marketcap": {
+  "n": 5,
+  "file": "05_volume_marketcap.png",
+  "takeaway": "Median daily volume went from 1.8 billion dollars in 2018 to 23.9 billion at its peak year (2021). Volume has its own big level shifts, so it is only useful after taking changes or comparing with its own recent average.",
+  "section": "1. The file"
+ },
+ "implied_supply": {
+  "n": 6,
+  "file": "06_implied_supply.png",
+  "takeaway": "Market cap divided by price gives 98.7 million coins at the start and 120.3 million at the end, a rise of 22%. The biggest one-day change is 1.8%, so the column is smooth and consistent with the price.",
+  "section": "1. The file"
+ },
+ "high_low_hour": {
+  "n": 7,
+  "file": "07_high_low_hour.png",
+  "takeaway": "Highs happen most often in hour 0 UTC and lows in hour 0 UTC (hour 0 is the first hour of the day), but the busiest hour holds only 17% (highs) and 17% (lows) of days, so no hour dominates.",
+  "section": "1. The file"
+ },
+ "price_by_year": {
+  "n": 8,
+  "file": "08_price_by_year.png",
+  "takeaway": "Median close per year ranges from 174 dollars (2019) to 3,144 dollars (2024). The highest close of 2018 and 2019 was 816 dollars; 66% of the closes in 2020 to 2022 are above that, so a model trained on the early years would face prices it never saw.",
+  "section": "1. The file"
+ },
+ "return_series": {
+  "n": 9,
+  "file": "09_return_series.png",
+  "takeaway": "Daily returns have mean 0.07% and standard deviation 4.75%. The biggest single move is -55.1% on 2020-03-12. The 30-day volatility swings from 0.8% to 12.6%.",
+  "section": "2. Shape of returns"
+ },
+ "return_shape": {
+  "n": 10,
+  "file": "10_return_shape.png",
+  "takeaway": "Excess kurtosis is 12.2 (a bell curve scores 0): 1.5% of days move more than 3 standard deviations, against 0.3% for a bell curve. Big days are the reason squared-error scores are noisy.",
+  "section": "2. Shape of returns"
+ },
+ "acf_returns_abs": {
+  "n": 11,
+  "file": "11_acf_returns_abs.png",
+  "takeaway": "Returns show almost no memory (lag-1 autocorrelation -0.063, band +-0.044, 3 of 30 lags outside the band). Sizes of moves do: lag-1 is 0.13 and still 0.09 at lag 10.",
+  "section": "3. Memory"
+ },
+ "lag1_scatter": {
+  "n": 12,
+  "file": "12_lag1_scatter.png",
+  "takeaway": "Today's return against tomorrow's: a cloud with correlation -0.063 (p 0.005). The fitted slope is -0.063, so a 10% move today moves the best linear guess for tomorrow by -0.63 points.",
+  "section": "3. Memory"
+ },
+ "next_day_by_decile": {
+  "n": 13,
+  "file": "13_next_day_by_decile.png",
+  "takeaway": "After the worst tenth of days the next day averages +0.60%, after the best tenth -0.07%. 1 of 10 deciles have an interval that excludes zero, so the picture is mostly noise around zero.",
+  "section": "3. Memory"
+ },
+ "variance_ratio": {
+  "n": 14,
+  "file": "14_variance_ratio.png",
+  "takeaway": "Variance ratio is 0.94 at 2 days, 1.00 at 5 days and 1.14 at 30 days. Values near 1 mean multi-day moves are about as wide as a random walk predicts; the shaded band is 0.8 to 1.2. Overlapping windows make this a rough guide.",
+  "section": "3. Memory"
+ },
+ "weekday_effect": {
+  "n": 15,
+  "file": "15_weekday_effect.png",
+  "takeaway": "Best weekday for average return is Sat (+0.42%), worst is Thu (-0.37%); the test p is 0.49. Move sizes differ by weekday with p below 0.001 (calmest Sat).",
+  "section": "4. Calendar effects"
+ },
+ "month_effect": {
+  "n": 16,
+  "file": "16_month_effect.png",
+  "takeaway": "Average daily return by month runs from -0.51% (month 6) to +0.76% (month 4); 1 of 12 months have an interval excluding zero. With about 6 years per month, a month pattern would need to be large to count.",
+  "section": "4. Calendar effects"
+ },
+ "volume_range_vs_move": {
+  "n": 17,
+  "file": "17_volume_range_vs_move.png",
+  "takeaway": "The size of the move rises with the change in volume (Spearman 0.36) and with the day's range (0.75). Both describe how big a day was, and they are measured on the same day, so they are not forecasts.",
+  "section": "5. Volume and range"
+ },
+ "yesterday_volume_and_size": {
+  "n": 18,
+  "file": "18_yesterday_volume_and_size.png",
+  "takeaway": "Yesterday's volume change tells little about today's return (quintile means -0.41% to +0.47%). Yesterday's move size tells a lot about today's move size: 2.7% after the calmest fifth against 3.9% after the wildest fifth.",
+  "section": "5. Volume and range"
+ },
+ "up_day_share": {
+  "n": 19,
+  "file": "19_up_day_share.png",
+  "takeaway": "Overall 50.6% of days close higher than the day before (binomial p 0.60). By year the share runs from 46% to 58%. A model that always says 'up' scores about 51% on direction, so that is the number to beat.",
+  "section": "6. Direction and trend"
+ },
+ "level_and_drawdown": {
+  "n": 20,
+  "file": "20_level_and_drawdown.png",
+  "takeaway": "The log price wanders (ADF p 0.81, so no sign of a steady level to return to) while returns are stable (ADF p 9e-25). The deepest fall from a peak is -90% (2018-12-14).",
+  "section": "6. Direction and trend"
+ },
+ "rolling_lag1_corr": {
+  "n": 21,
+  "file": "21_rolling_lag1_corr.png",
+  "takeaway": "The 180-day lag-1 correlation swings between -0.31 and +0.08. It sits outside the grey noise band 10% of the time; with no real link at all, chance would put it there about 5% of the time.",
+  "section": "3. Memory"
+ },
+ "after_big_days": {
+  "n": 22,
+  "file": "22_after_big_days.png",
+  "takeaway": "After the best 5% of days the next day averages -0.33% (interval +-0.92); after the worst 5% it averages +1.10% (+-1.24). Intervals this wide mean the apparent tilt is hard to tell from luck.",
+  "section": "3. Memory"
+ },
+ "hypothesis_scoreboard": {
+  "n": 23,
+  "file": "23_hypothesis_scoreboard.png",
+  "takeaway": "6 of 10 guesses held (H4, H5, H6, H7, H9, H10). Rejected: H1, H2, H3, H8. The ones about memory in returns (H1, H6) are the ones that matter for forecasting direction; the ones about move size (H2, H5, H7) matter for forecasting how wrong we will be.",
+  "section": "7. Verdicts"
+ },
+ "schedule": {
+  "n": 24,
+  "file": "24_schedule.png",
+  "takeaway": "Four folds, each scoring 180 days. Training grows from 1,190 to 1,730 rows. The last scored day is 2023-08-29, the sealed exam starts 2023-08-30.",
+  "section": "1. Test design"
+ },
+ "rule_scoreboard": {
+  "n": 25,
+  "file": "25_rule_scoreboard.png",
+  "takeaway": "The naive rule misses by 2.73% a day. The best other rule is 'drift: average daily return so far' at 2.74% (-0.2% vs naive); the worst is 'seasonal naive: same weekday last week' at 7.43%. The same weekday last week misses by 7.43%.",
+  "section": "2. Rules"
+ },
+ "rule_skill_by_fold": {
+  "n": 26,
+  "file": "26_rule_skill_by_fold.png",
+  "takeaway": "Skill of each rule against naive, fold by fold (blue is better than naive, red is worse). 0 of 28 cells are positive; the best cell is -0.1% and the worst is -191.1%.",
+  "section": "2. Rules"
+ },
+ "rule_scoreboard_usd": {
+  "n": 27,
+  "file": "27_rule_scoreboard_usd.png",
+  "takeaway": "In dollars the naive rule misses by 62 dollars a day, the best other rule by 62 dollars (drift: average daily return so far). Dollar errors are dominated by the high-price stretches, which is why part 2 tunes on the log scale.",
+  "section": "2. Rules"
+ },
+ "ridge_grid": {
+  "n": 28,
+  "file": "28_ridge_grid.png",
+  "takeaway": "Ridge settings tried on the four folds: skill ranges from -2.88% to -0.13%. Best cell is alpha 30000 with 1 lagged returns. Every cell sits within 2.9 percentage points of naive.",
+  "section": "3. Linear model"
+ },
+ "lgbm_grid": {
+  "n": 29,
+  "file": "29_lgbm_grid.png",
+  "takeaway": "Boosting settings tried: skill ranges from -6.35% to -0.49%. Best is 5 leaves and 50 trees. Bigger forests hurt: the 400-tree column averages -4.55% against -0.54% for 50 trees.",
+  "section": "4. Boosting"
+ },
+ "lstm_grid": {
+  "n": 30,
+  "file": "30_lstm_grid.png",
+  "takeaway": "LSTM sizes tried (average of 2 seeds): skill ranges from -2.68% to -0.37%. Best is 4 memory units with a 20-day window.",
+  "section": "5. LSTM"
+ },
+ "lstm_training": {
+  "n": 31,
+  "file": "31_lstm_training.png",
+  "takeaway": "Training loss keeps falling while the held-back loss flattens early: training stopped after 9 to 30 epochs. Across 5 seeds the dev skill runs from -2.68% to +0.00%, so one seed can look better or worse than the next by chance.",
+  "section": "5. LSTM"
+ },
+ "model_scoreboard": {
+  "n": 32,
+  "file": "32_model_scoreboard.png",
+  "takeaway": "Pooled skill vs naive (seasonal naive, off the chart, is in the list but not drawn): seasonal naive -171.85%, best rule: drift: average daily return so far -0.20%, AR(1) +0.15%, ridge -0.13%, boosting -0.49%, LSTM -0.80%. Best is AR(1). Folds disagree on sign for 4 of 6 models.",
+  "section": "6. Scoreboard"
+ },
+ "gain_forest": {
+  "n": 33,
+  "file": "33_gain_forest.png",
+  "takeaway": "Gain over naive with a 95% range (seasonal naive, far below zero, is not drawn): seasonal naive -4.695; AR(1) +0.004 (-0.017 to +0.022); ridge -0.004 (-0.010 to +0.002); boosting -0.013 (-0.037 to +0.014); LSTM -0.022 (-0.045 to +0.000). 0 of 6 ranges sit fully above zero (orange).",
+  "section": "6. Scoreboard"
+ },
+ "group_ablation": {
+  "n": 34,
+  "file": "34_group_ablation.png",
+  "takeaway": "Removing a group of inputs moves skill by at most 0.22 percentage points. The group whose removal hurts ridge most is 'volatility' (-0.10); for boosting it is 'lagged returns' (-0.22).",
+  "section": "7. What the models use"
+ },
+ "window_length": {
+  "n": 35,
+  "file": "35_window_length.png",
+  "takeaway": "Skill by training window: ridge from -0.68% to -0.20%, boosting from -1.95% to -0.49%. The best choice for ridge is 'all history' and for boosting 'all history'.",
+  "section": "8. Experiments"
+ },
+ "shuffled_null": {
+  "n": 36,
+  "file": "36_shuffled_null.png",
+  "takeaway": "With the link between features and target destroyed, ridge scores -0.15% on average (range -0.25 to -0.02) and boosting -0.82% (-1.89 to -0.11). The real models score -0.13% and -0.49%; the share of shuffles that match or beat them is 0.48 (ridge) and 0.28 (boosting).",
+  "section": "8. Experiments"
+ },
+ "forecast_vs_actual": {
+  "n": 37,
+  "file": "37_forecast_vs_actual.png",
+  "takeaway": "Slope of actual on forecast: AR(1) 0.01 (+-1.01), R-squared 0.00%, ridge -1.68 (+-5.20), R-squared 0.06%, boosting 0.11 (+-0.79), R-squared 0.01%. The forecasts explain well under 1% of the variation of returns.",
+  "section": "9. Calibration"
+ },
+ "direction_accuracy": {
+  "n": 38,
+  "file": "38_direction_accuracy.png",
+  "takeaway": "Right direction on 45.6% to 54.3% of 720 days. Always saying 'up' gets 47.6%. The best is 'reverse yesterday' at 54.3%, 1.2 times the coin-flip noise width above 50%.",
+  "section": "10. Direction"
+ },
+ "horizon_curve": {
+  "n": 39,
+  "file": "39_horizon_curve.png",
+  "takeaway": "Skill against naive by horizon. Tomorrow: ridge -0.20%, boosting -0.49%. At 7 days: ridge -0.80%, boosting -7.15%. At 30 days: ridge -3.28%, boosting -20.27%. The best single cell is -0.11% (horizon 3 days).",
+  "section": "11. Horizon"
+ },
+ "audit_r2": {
+  "n": 40,
+  "file": "40_audit_r2.png",
+  "takeaway": "The score a public notebook would print: R-squared 0.995 to 0.996 for the usual set-up, and 0.920 to 0.959 with time order and a train-only scaler. The dashed line is what 'tomorrow equals today' scores on the same rows: 0.996 (random) and 0.964 (time order). A high R-squared on a price level mostly measures that prices are smooth.",
+  "section": "12. Leak audit"
+ },
+ "audit_ratio": {
+  "n": 41,
+  "file": "41_audit_ratio.png",
+  "takeaway": "Against 'tomorrow equals today' on the same rows, every set-up is worse than naive: the usual random split gives 1.05 (ridge), 1.18 (boosting) and 1.15 (LSTM). With time order they become 1.09, 1.57 and 1.48. Walk-forward on returns gives 1.00, 1.00 and 1.01.",
+  "section": "12. Leak audit"
+ },
+ "audit_ladder": {
+  "n": 42,
+  "file": "42_audit_ladder.png",
+  "takeaway": "Removing the shortcuts one at a time. Step 1 (random to time split) makes the ratio worse by +0.04 to +0.39, which is how much the random split flattered each model. Step 2 (scaler fitted on train rows only) moves it by 0.000 at most, because the last quarter of development days stays inside the earlier price range. Step 3 (predict the return) changes it by -0.57 to -0.09: the honest model ends at about naive.",
+  "section": "12. Leak audit"
+ },
+ "audit_overlap": {
+  "n": 43,
+  "file": "43_audit_overlap.png",
+  "takeaway": "In the random split the median test window sits 1 day from a training window, 79% of test targets show up as the newest input of a training window, and 63% have a training window on both sides. In the time split the nearest training window is at least 1 day away and the median is 246 days away.",
+  "section": "12. Leak audit"
+ },
+ "finalists": {
+  "n": 44,
+  "file": "44_finalists.png",
+  "takeaway": "Finalists fixed before the exam. Best dev skill is +0.15% (AR(1)); the most folds any model wins against naive is 2 of 4.",
+  "section": "13. Finalists"
+ },
+ "exam_scoreboard": {
+  "n": 45,
+  "file": "45_exam_scoreboard.png",
+  "takeaway": "On the 365 exam days the naive rule misses by 2.13% a day (range 1.85 to 2.47). Models: seasonal naive 6.24%, best rule: drift: average daily return so far 2.13%, AR(1) 2.12%, ridge 2.13%, boosting 2.13%, LSTM 2.13%. Best is AR(1).",
+  "section": "1. The exam"
+ },
+ "exam_gain_forest": {
+  "n": 46,
+  "file": "46_exam_gain_forest.png",
+  "takeaway": "Gain over naive on the exam: AR(1) +0.009 (-0.006 to +0.028, DM p 0.32); ridge +0.005 (-0.000 to +0.010, DM p 0.08); boosting -0.001 (-0.017 to +0.020, DM p 0.89); LSTM -0.002 (-0.020 to +0.018, DM p 0.86). 0 of 6 ranges sit fully above zero.",
+  "section": "1. The exam"
+ },
+ "exam_resamples_wins": {
+  "n": 47,
+  "file": "47_exam_resamples_wins.png",
+  "takeaway": "Share of the 365 days on which each model's miss is smaller than naive's: AR(1) 51%, ridge 55%, boosting 50%, LSTM 48%. Resampled gains straddle zero for models whose range crosses it.",
+  "section": "1. The exam"
+ },
+ "exam_dollars": {
+  "n": 48,
+  "file": "48_exam_dollars.png",
+  "takeaway": "In dollars on the exam: naive 60, seasonal naive 175, best rule: drift: average daily return so far 60, AR(1) 59, ridge 60, boosting 60, LSTM 60. The price over the exam ran from 1,540 to 4,066 dollars, so one percent of price is about 27 dollars.",
+  "section": "1. The exam"
+ },
+ "exam_cumulative_gain": {
+  "n": 49,
+  "file": "49_exam_cumulative_gain.png",
+  "takeaway": "Running total of (naive miss minus model miss). Final values: best rule: drift: average daily return so far +1.1, AR(1) +3.4, ridge +1.7, boosting -0.5, LSTM -0.6. The line that ends highest is AR(1); the largest single-day swing in any line is 1.1 points.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_price_lines": {
+  "n": 50,
+  "file": "50_exam_price_lines.png",
+  "takeaway": "The ridge forecast hugs yesterday's close: its forecast return has standard deviation 0.03% against 3.11% for actual returns, and the correlation between forecast and actual return is +0.038.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_by_regime": {
+  "n": 51,
+  "file": "51_exam_by_regime.png",
+  "takeaway": "Exam days by volatility regime: 71% calm, 23% middle, 6% wild. Naive misses 2.10% on calm days and 1.79% on wild days. Best skill in any regime is +4.7% and worst -1.8%. The cut points come from the development part, where markets were wilder, so most exam days count as calm.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_by_weekday": {
+  "n": 52,
+  "file": "52_exam_by_weekday.png",
+  "takeaway": "Naive misses most on Mon (3.06%) and least on Sat (1.15%). Each weekday has about 52 exam days, so differences between weekdays are small samples.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_rolling_error": {
+  "n": 53,
+  "file": "53_exam_rolling_error.png",
+  "takeaway": "The 30-day average miss of naive swings from 0.93% to 3.59%. The model lines track it closely; the biggest gap between the best model and naive in any 30-day window is 0.09 points.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_worst_days": {
+  "n": 54,
+  "file": "54_exam_worst_days.png",
+  "takeaway": "The 8 worst days for naive (out of 365) carry 12% of its total miss. The models miss those days by nearly the same amount as naive (ridge 11.7% against 11.7%), because no input warned about them.",
+  "section": "2. Where the gap comes from"
+ },
+ "exam_intervals": {
+  "n": 55,
+  "file": "55_exam_intervals.png",
+  "takeaway": "A 90% range should hold 90% of days. Constant width (6.5% each side) covers 95% overall: 95% on calm days and 100% on wild days. Volatility-scaled covers 90% overall (87% calm, 100% wild).",
+  "section": "3. Intervals"
+ },
+ "exam_error_shift": {
+  "n": 56,
+  "file": "56_exam_error_shift.png",
+  "takeaway": "Forecast error spread on development folds (std 3.90%) against the exam (std 3.11%). The volatility-scaled range is between 4.9 and 19.2 points wide, so it breathes with the market.",
+  "section": "3. Intervals"
+ },
+ "exam_direction": {
+  "n": 57,
+  "file": "57_exam_direction.png",
+  "takeaway": "Right direction on 47.7% to 55.1% of 365 exam days; always 'up' gets 53.4% (up days were 53.4% of the exam). Coin-flip noise is +-5.1 points. Best is 'ridge' at 55.1% (binomial p 0.06 against a coin).",
+  "section": "4. Direction and trading"
+ },
+ "exam_trading": {
+  "n": 58,
+  "file": "58_exam_trading.png",
+  "takeaway": "After fees of 0.1% per change of position, 1 dollar becomes buy and hold 1.48, ridge signal 1.51, boosting signal 1.55, LSTM signal 0.88, reverse today's move signal 1.12. The signals changed position 57 to 191 times over the exam. This is one path over one year, so a gap of 0.07 dollars against buy and hold says little about luck.",
+  "section": "4. Direction and trading"
+ },
+ "ridge_coefficients": {
+  "n": 59,
+  "file": "59_ridge_coefficients.png",
+  "takeaway": "Biggest ridge weight is 'r_lag1' (-0.018 points per standard deviation). The sum of absolute weights is 0.121 points while the average daily move is 3.02 points, so the model barely moves its forecast.",
+  "section": "5. What the models use"
+ },
+ "boosting_permutation": {
+  "n": 60,
+  "file": "60_boosting_permutation.png",
+  "takeaway": "Shuffling 'r_lag1' raises the boosted model's exam miss by 0.007 points, the most of any input. 12 of 30 inputs raise the miss when shuffled; 11 lower it, which means the model was using them as noise.",
+  "section": "5. What the models use"
+ },
+ "boosting_partial_dependence": {
+  "n": 61,
+  "file": "61_boosting_partial_dependence.png",
+  "takeaway": "Partial dependence of the boosted forecast on four inputs. The forecast moves by at most 0.16 points across the whole range of any of them (r_lag1 0.16, std20 0.04, range1 0.15, dvol1 0.01). The typical daily move is 3.0 points.",
+  "section": "5. What the models use"
+ },
+ "cost_curves": {
+  "n": 62,
+  "file": "62_cost_curves.png",
+  "takeaway": "Strategy value relative to buy and hold as the fee grows (dotted line is 0.1%). With free trading the ratio runs from 0.99 to 2.16 across 12 cases; at a 0.1% fee it runs from 0.90 to 1.57. 4 of 12 cases are above 1 at 0.1%; several of the 12 never trade, so they sit at exactly 1. One year or two years of data is a short sample.",
+  "section": "6. Costs"
+ },
+ "cost_table": {
+  "n": 63,
+  "file": "63_cost_table.png",
+  "takeaway": "Break-even table. 6 of 12 cases never leave the market (the forecast is always up, so the signal equals buy and hold). Of the 6 cases that trade, 4 stay above buy and hold at a 0.1% fee: 1 day AR(1) on development folds (ratio 1.57); 1 day ridge on development folds (ratio 1.28); 1 day ridge on exam (ratio 1.02); 7 day AR(1) on development folds (ratio 1.02). Exam cases that trade: 1 day AR(1) 0.90, 1 day ridge 1.02, 7 day AR(1) 0.98.",
+  "section": "6. Costs"
+ },
+ "dev_vs_exam": {
+  "n": 64,
+  "file": "64_dev_vs_exam.png",
+  "takeaway": "Development skill and exam skill for 5 candidates (seasonal naive left out because its miss is far larger). Rank agreement (Spearman, only 5 points) is +1.00. Exam skill ranges from -0.08% to +0.44%; the model named best on development scored +0.44%.",
+  "section": "7. The answer"
+ },
+ "answer_table": {
+  "n": 65,
+  "file": "65_answer_table.png",
+  "takeaway": "The question, on the exam: models whose gain over naive has a 95% range fully above zero: 0 (none). Best average miss: AR(1) at +0.44% vs naive. Best direction: 55.1% against 53.4% for always 'up'.",
+  "section": "7. The answer"
+ }
+}
