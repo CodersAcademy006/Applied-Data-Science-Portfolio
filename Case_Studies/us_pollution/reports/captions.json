@@ -1,0 +1,386 @@
+{
+ "repeat_factor": {
+  "n": 1,
+  "file": "01_repeat_factor.png",
+  "takeaway": "96% of monitor-days are written exactly 4 times (up to 324 times). Only 412,856 of 1,746,661 rows are different days, so 76% of the file is repeats.",
+  "section": "1. The file"
+ },
+ "repeats_disagree": {
+  "n": 2,
+  "file": "02_repeats_disagree.png",
+  "takeaway": "Repeats carry the same number for NO2 (0.2% disagree) and O3 (0.8%) but not for SO2 (89%) and CO (92%), which have a second instrument at some monitors. Averaging the repeats is the simple fix.",
+  "section": "1. The file"
+ },
+ "site_days_per_year": {
+  "n": 3,
+  "file": "03_site_days_per_year.png",
+  "takeaway": "Monitor-days per year ran from 5,852 (2016) to 30,327 (2013); the file stops on 2016-05-31, so 2016 is a part year (5,852 monitor-days).",
+  "section": "2. The network"
+ },
+ "sites_per_year": {
+  "n": 4,
+  "file": "04_sites_per_year.png",
+  "takeaway": "The number of working monitors moved between 63 and 102 over the years (lowest in 2016, highest in 2008). The same 204 monitors never run all the time, so a plain yearly average compares different sets of places.",
+  "section": "2. The network"
+ },
+ "monitor_timeline": {
+  "n": 5,
+  "file": "05_monitor_timeline.png",
+  "takeaway": "97 of 203 monitors start after January 2005 and 98 stop before the end of 2013. The median monitor has 54 good months out of 197.",
+  "section": "2. The network"
+ },
+ "part_year_monitors": {
+  "n": 6,
+  "file": "06_part_year_monitors.png",
+  "takeaway": "36 of 142 monitors with 4 or more years of record run only part of the year; on average they report in calendar months 4 to 10 and are dark in the rest. Their numbers enter plain monthly averages in some seasons only.",
+  "section": "2. The network"
+ },
+ "days_per_month": {
+  "n": 7,
+  "file": "07_days_per_month.png",
+  "takeaway": "91.9% of monitor-months have at least 20 days, so the rule drops only 1,190 thin months out of 14,753.",
+  "section": "2. The network"
+ },
+ "daily_distributions": {
+  "n": 8,
+  "file": "08_daily_distributions.png",
+  "takeaway": "Medians of the daily mean: NO2 10.9 ppb, O3 0.0259 ppm, SO2 0.997 ppb, CO 0.293 ppm. All four are bunched near zero with a long tail of dirty days (axis cut at the 99.5th percentile, counts on a log axis).",
+  "section": "3. The numbers"
+ },
+ "negative_values": {
+  "n": 9,
+  "file": "09_negative_values.png",
+  "takeaway": "SO2 has the most negative daily means (1.33%), then CO (0.07%); O3 has 0.00%. They are instrument noise around a clean zero, so before logs we lift values to a small floor.",
+  "section": "3. The numbers"
+ },
+ "cities_and_states": {
+  "n": 10,
+  "file": "10_cities_and_states.png",
+  "takeaway": "155 of 176 cities have a single monitor and only 21 have two or more, so for most cities a 'city trend' is one monitor's trend. California has the most monitors (49).",
+  "section": "4. Places"
+ },
+ "record_length": {
+  "n": 11,
+  "file": "11_record_length.png",
+  "takeaway": "The typical monitor has 54 good months (range 1 to 195), and between its first and last month it fills 90% of the months.",
+  "section": "4. Places"
+ },
+ "national_raw_vs_adjusted": {
+  "n": 12,
+  "file": "12_national_raw_vs_adjusted.png",
+  "takeaway": "Over 2000 to 2013 the plain national average and the like-for-like index disagree most for SO2 (-78% against -71%, a gap of -7 points); the gaps for the four gases are NO2 -3, O3 -1, SO2 -7, CO +2 points.",
+  "section": "1. Churn"
+ },
+ "composition_drift": {
+  "n": 13,
+  "file": "13_composition_drift.png",
+  "takeaway": "The average usual dirtiness of reporting monitors moved by NO2 -4%, O3 -1%, SO2 -23%, CO +3% between the first and last year. A negative number means the reporting set became cleaner and made the plain average fall faster than the air.",
+  "section": "1. Churn"
+ },
+ "state_churn_gap": {
+  "n": 14,
+  "file": "14_state_churn_gap.png",
+  "takeaway": "Across 19 states with 3 or more monitors the median gap is NO2 -0.6, O3 +0.2, SO2 -0.1, CO +1.3 points; the widest single gap is 358 points (Oklahoma, CO).",
+  "section": "1. Churn"
+ },
+ "multi_city_scatter": {
+  "n": 15,
+  "file": "15_multi_city_scatter.png",
+  "takeaway": "In 19 cities with 2 or more monitors, 38% of city-gas pairs differ by more than 5 points between plain and like-for-like change (median size 2.4 points, largest 57). Points on the dashed line agree.",
+  "section": "1. Churn"
+ },
+ "multi_city_examples": {
+  "n": 16,
+  "file": "16_multi_city_examples.png",
+  "takeaway": "The four widest gaps among multi-monitor cities are Fresno, California CO (-57 points); Los Angeles, California O3 (+29 points); Indianapolis (Remainder), Indiana CO (-28 points); Indianapolis (Remainder), Indiana NO2 (+21 points). Lines are 6-month averages in log units.",
+  "section": "1. Churn"
+ },
+ "stl_national": {
+  "n": 17,
+  "file": "17_stl_national.png",
+  "takeaway": "National like-for-like index split by STL. Seasonal swing (max minus min of the season part, log units): NO2 0.87, O3 1.05, SO2 0.93, CO 0.83.",
+  "section": "2. Trend and season"
+ },
+ "season_shapes": {
+  "n": 18,
+  "file": "18_season_shapes.png",
+  "takeaway": "National peak month: NO2 Dec, O3 May, SO2 Jan, CO Dec. Light line is the first half of the years, dark line the second half.",
+  "section": "2. Trend and season"
+ },
+ "peak_month_by_city": {
+  "n": 19,
+  "file": "19_peak_month_by_city.png",
+  "takeaway": "Most common peak month by gas (month number, share of city series): NO2 12 (60%), O3 4 (30%), SO2 1 (37%), CO 12 (53%). 120 city-gas series were long and complete enough to use.",
+  "section": "2. Trend and season"
+ },
+ "variance_share": {
+  "n": 20,
+  "file": "20_variance_share.png",
+  "takeaway": "Average share of variance: NO2 trend 31%, season 53%, leftover 15%; O3 trend 6%, season 84%, leftover 10%; SO2 trend 51%, season 20%, leftover 28%; CO trend 36%, season 37%, leftover 27%.",
+  "section": "2. Trend and season"
+ },
+ "season_amplitude": {
+  "n": 21,
+  "file": "21_season_amplitude.png",
+  "takeaway": "Seasonal swing, last three years against first three: NO2 +37%, O3 -28%, SO2 +56%, CO -15%.",
+  "section": "2. Trend and season"
+ },
+ "city_change_hist": {
+  "n": 22,
+  "file": "22_city_change_hist.png",
+  "takeaway": "City medians of change over the period: NO2 -38%, O3 +18%, SO2 -78%, CO -48%. Share of cities where the gas fell: NO2 97%, O3 13%, SO2 87%, CO 97%.",
+  "section": "3. Who changed"
+ },
+ "start_vs_change": {
+  "n": 23,
+  "file": "23_start_vs_change.png",
+  "takeaway": "Rank correlation between a city's starting level (its first 3 years) and its later change: NO2 +0.06, O3 -0.66, SO2 -0.50, CO -0.37. Negative means dirtier cities fell more.",
+  "section": "3. Who changed"
+ },
+ "trend_correlation": {
+  "n": 24,
+  "file": "24_trend_correlation.png",
+  "takeaway": "Across 30 cities with all four gases, the strongest link between trends is NO2 with CO (+0.31); the weakest absolute link is 0.03.",
+  "section": "3. Who changed"
+ },
+ "leftover_acf": {
+  "n": 25,
+  "file": "25_leftover_acf.png",
+  "takeaway": "Correlation of each month's leftover with the previous month: NO2 -0.12, O3 +0.15, SO2 +0.06, CO +0.12. Values this far from zero mean neighbouring months are not independent, so the change-point test in notebook 2 is calibrated on correlated noise.",
+  "section": "2. Trend and season"
+ },
+ "hypothesis_verdicts": {
+  "n": 26,
+  "file": "26_hypothesis_verdicts.png",
+  "takeaway": "0 of 6 hypotheses held: H1 failed, H2 failed, H3 failed, H4 failed, H5 failed, H6 failed.",
+  "section": "4. Verdicts"
+ },
+ "penalty_calibration": {
+  "n": 27,
+  "file": "27_penalty_calibration.png",
+  "takeaway": "On 300 break-free made-up series per gas, the smallest penalty multiplier with a false-break rate of at most 5% for every gas is c = 6 (false rates there: NO2 0.0%, O3 0.0%, SO2 0.3%, CO 0.0%). All real series below use it.",
+  "section": "1. Calibration"
+ },
+ "breaks_per_series": {
+  "n": 28,
+  "file": "28_breaks_per_series.png",
+  "takeaway": "16% of the 120 usable series have at least one break (36 breaks in all); by gas: NO2 10%, O3 3%, SO2 37%, CO 13%.",
+  "section": "2. Breaks found"
+ },
+ "break_sizes": {
+  "n": 29,
+  "file": "29_break_sizes.png",
+  "takeaway": "Share of breaks that go down: NO2 50%, O3 50%, SO2 70%, CO 62%. Median absolute jump 48% (axis cut at -80% and +150%).",
+  "section": "2. Breaks found"
+ },
+ "break_density": {
+  "n": 30,
+  "file": "30_break_density.png",
+  "takeaway": "Highest break density by gas: NO2 10% of series around 2003-07, O3 3% of series around 2002-01, SO2 17% of series around 2011-04, CO 7% of series around 2007-03. Dashed lines mark the six policy dates, the grey band the recession.",
+  "section": "3. Policy dates"
+ },
+ "policy_ranks": {
+  "n": 31,
+  "file": "31_policy_ranks.png",
+  "takeaway": "2 of 6 policy dates rank in the top 10% for their target gas (ranks: NO2 91, SO2 59, NO2 28, SO2 59, O3 43, SO2 98). 1 of 4 recession pairs also reach the top 10%. Grey bars are the control dates; red line is the 90% mark.",
+  "section": "3. Policy dates"
+ },
+ "break_examples": {
+  "n": 32,
+  "file": "32_break_examples.png",
+  "takeaway": "Biggest jumps: Arden-Arcade SO2 +971% in 2011-07; Lompoc CO +238% in 2011-03; Arden-Arcade O3 +55% in 2001-10; Vandenberg Air Force Base NO2 +34% in 2003-08. Red dashed lines are the breaks found.",
+  "section": "2. Breaks found"
+ },
+ "break_calendar_month": {
+  "n": 33,
+  "file": "33_break_calendar_month.png",
+  "takeaway": "Breaks per calendar month run from 2 to 6 (flat would be 3); the busiest is month 7. Month 1 has 4 breaks, 1.3 times the flat level.",
+  "section": "2. Breaks found"
+ },
+ "penalty_sensitivity": {
+  "n": 34,
+  "file": "34_penalty_sensitivity.png",
+  "takeaway": "Breaks per series fall as the penalty grows: at c = 4 the four gases have 0.5, 0.4, 1.3, 1.1 and at c = 16 they have 0.0, 0.0, 0.0, 0.0 (NO2, O3, SO2, CO).",
+  "section": "1. Calibration"
+ },
+ "churn_made_breaks": {
+  "n": 35,
+  "file": "35_churn_made_breaks.png",
+  "takeaway": "In 36 multi-monitor city-gas series, 14 breaks were found in the plain average and 7 in the like-for-like index. 64% of the plain-average breaks have no like-for-like partner within 6 months, against 29% the other way round.",
+  "section": "4. Churn and breaks"
+ },
+ "breaks_by_city_size": {
+  "n": 36,
+  "file": "36_breaks_by_city_size.png",
+  "takeaway": "Breaks per series: 1 monitor 0.35, 2 or more monitors 0.19. Few cities have several monitors, so the second bar rests on few series.",
+  "section": "4. Churn and breaks"
+ },
+ "verdicts_change_points": {
+  "n": 37,
+  "file": "37_verdicts_change_points.png",
+  "takeaway": "3 of 4 hypotheses held: H7 failed, H8 held, H9 held, H10 held.",
+  "section": "5. Verdicts"
+ },
+ "fold_design": {
+  "n": 38,
+  "file": "38_fold_design.png",
+  "takeaway": "Three tests with 42 to 56 forecastable monitors each (of 140 to 181 seen so far). Each forecasts the next 24 months from history up to its origin only.",
+  "section": "1. Setup"
+ },
+ "trend_tuning": {
+  "n": 39,
+  "file": "39_trend_tuning.png",
+  "takeaway": "Change in error against no trend (level window 3 years), in percent, averaged over four gases and three tests; green is better. Best like-for-like setting: level window 5, K=8, cap=3.0 (-8.2%). Best plain setting: level window 5, K=8, cap=3.0 (-6.3%).",
+  "section": "2. Tuning"
+ },
+ "level_window": {
+  "n": 40,
+  "file": "40_level_window.png",
+  "takeaway": "Without a trend, the best level window in years is NO2 2, O3 5, SO2 2, CO 3. Longer windows average out noise but lag behind a falling level.",
+  "section": "2. Tuning"
+ },
+ "all_models": {
+  "n": 41,
+  "file": "41_all_models.png",
+  "takeaway": "Mean error over three tests, % of level. Best on average over the four gases: gradient boosting (25.0); worst: climatology, all years (38.0); seasonal naive 29.4.",
+  "section": "3. Forecasters"
+ },
+ "error_by_horizon": {
+  "n": 42,
+  "file": "42_error_by_horizon.png",
+  "takeaway": "Error in months 19 to 24 divided by error in months 1 to 6 (average of four methods): NO2 1.20, O3 1.06, SO2 0.99, CO 1.09. A ratio near 1 means the horizon barely matters.",
+  "section": "3. Forecasters"
+ },
+ "plain_vs_like_for_like": {
+  "n": 43,
+  "file": "43_plain_vs_like_for_like.png",
+  "takeaway": "The like-for-like slope gives the closer forecast for this share of monitor-tests: NO2 49%, O3 57%, SO2 56%, CO 53%; mean difference in points: NO2 +0.59, O3 +0.18, SO2 +0.58, CO +0.36.",
+  "section": "4. The central idea"
+ },
+ "gain_vs_disagreement": {
+  "n": 44,
+  "file": "44_gain_vs_disagreement.png",
+  "takeaway": "Mean forecast gain of like-for-like over plain, by how far the two slopes disagree: -0.02 points in the lowest fifth and +1.74 in the highest fifth (rank correlation +0.08).",
+  "section": "4. The central idea"
+ },
+ "since_break_gain": {
+  "n": 45,
+  "file": "45_since_break_gain.png",
+  "takeaway": "The since-break forecast differs from the plain 3-year level for 4% of monitor-tests (the rest had no break to cut at). Mean gain over all monitor-tests +0.10 points; among the monitors it changed +2.32.",
+  "section": "3. Forecasters"
+ },
+ "gbm_importance": {
+  "n": 46,
+  "file": "46_gbm_importance.png",
+  "takeaway": "The boosted model leans most on season (40%), then sn_dev (22%) and lvl (14%). The three slope features together carry 9%.",
+  "section": "5. Reading the model"
+ },
+ "fold_stability": {
+  "n": 47,
+  "file": "47_fold_stability.png",
+  "takeaway": "Average rank of each method across the 12 gas-test cells (1 is best): gradient boosting 1.8, plus like-for-like trend 2.2, plus plain state trend 3.2, climatology, last 3 years 4.5. The method that is best most often is gradient boosting (9 of 12 cells).",
+  "section": "3. Forecasters"
+ },
+ "abstain_curve": {
+  "n": 48,
+  "file": "48_abstain_curve.png",
+  "takeaway": "Error of the best forecaster (gradient boosting) when it forecasts only the calmest monitors. Keeping the calmest 80% cuts the error by NO2 5%, O3 2%, SO2 16%, CO 27% against forecasting everyone.",
+  "section": "6. Saying 'I do not know'"
+ },
+ "verdicts_forecast": {
+  "n": 49,
+  "file": "49_verdicts_forecast.png",
+  "takeaway": "3 of 6 hypotheses held: H11 failed, H12 failed, H13 held, H14 held, H15 held, H16 failed. Locked for the exam: gradient boosting overall, and per gas NO2 gradient boosting, O3 plus like-for-like trend, SO2 gradient boosting, CO gradient boosting.",
+  "section": "7. Verdicts"
+ },
+ "exam_headline": {
+  "n": 50,
+  "file": "50_exam_headline.png",
+  "takeaway": "Exam error, naive against gradient boosting: NO2 20.8 vs 16.8, O3 11.8 vs 10.0, SO2 61.8 vs 53.4, CO 29.1 vs 26.3; averaged over gases 30.9 vs 26.6 (+14% skill). Ranges overlap on the four-gas average.",
+  "section": "1. The exam"
+ },
+ "exam_all_models": {
+  "n": 51,
+  "file": "51_exam_all_models.png",
+  "takeaway": "Exam ranking, best first: gradient boosting 26.6, plus like-for-like trend 28.6, climatology, last 3 years 29.1 ... worst climatology, all years 46.8. Rank correlation with the development ranking: +0.88.",
+  "section": "1. The exam"
+ },
+ "dev_vs_exam": {
+  "n": 52,
+  "file": "52_dev_vs_exam.png",
+  "takeaway": "Each dot is one forecaster and one gas. Points above the dashed line did worse on the exam than in development. For the locked model the exam error is 1.03 times the development error on average; across all forecasters 1.03 times.",
+  "section": "1. The exam"
+ },
+ "exam_skill": {
+  "n": 53,
+  "file": "53_exam_skill.png",
+  "takeaway": "gradient boosting beats seasonal naive with a 95% range fully above zero for 3 of 4 gases (skill: NO2 +19%, O3 +15%, SO2 +14%, CO +9%).",
+  "section": "1. The exam"
+ },
+ "exam_central_idea": {
+  "n": 54,
+  "file": "54_exam_central_idea.png",
+  "takeaway": "On the exam the like-for-like slope is closer for 54% of monitor-gas pairs; mean gain +0.55 points (95% range -0.01 to +1.10), per gas NO2 +0.73, O3 +0.13, SO2 -0.32, CO +1.65.",
+  "section": "2. The central idea"
+ },
+ "exam_forecast_vs_truth": {
+  "n": 55,
+  "file": "55_exam_forecast_vs_truth.png",
+  "takeaway": "Average forecast against average truth. In the last 6 exam months the boosted forecast sits this far from the truth on average: NO2 +4%, O3 -1%, SO2 -23%, CO -6%.",
+  "section": "1. The exam"
+ },
+ "exam_horizon": {
+  "n": 56,
+  "file": "56_exam_horizon.png",
+  "takeaway": "Boosted error in months 25 to 29 divided by error in months 1 to 6: NO2 0.77, O3 0.83, SO2 1.32, CO 0.90. The dashed line marks the longest horizon seen in development.",
+  "section": "3. Where it fails"
+ },
+ "exam_subgroups": {
+  "n": 57,
+  "file": "57_exam_subgroups.png",
+  "takeaway": "Error of the locked model by group: city with 2+ monitors 23.1 (n=44); single-monitor city 27.8 (n=140); cleanest third 34.8 (n=62); middle third 25.5 (n=59); dirtiest third 19.7 (n=63); 120+ months 28.5 (n=104); under 120 months 24.3 (n=80); level shift in last 3 years 74.2 (n=9); no recent shift 24.2 (n=175). The widest gap inside one grouping is a factor of 3.1.",
+  "section": "3. Where it fails"
+ },
+ "worst_monitors": {
+  "n": 58,
+  "file": "58_worst_monitors.png",
+  "takeaway": "The ten worst monitor-gases have errors from 81% to 210% of level; 90% of them are SO2 and 0% CO. Of the 184 scored monitor-gases, 6 are off by more than 100% of their level.",
+  "section": "3. Where it fails"
+ },
+ "exam_interval_coverage": {
+  "n": 59,
+  "file": "59_exam_interval_coverage.png",
+  "takeaway": "An 80% range from development errors covered 79% of exam values on average; per gas NO2 76%, O3 81%, SO2 76%, CO 82%. Below 80% means the future was wider than the past.",
+  "section": "4. Ranges and refusing"
+ },
+ "exam_abstain": {
+  "n": 60,
+  "file": "60_exam_abstain.png",
+  "takeaway": "Refusing the noisiest 20% (cut-offs fixed in development) moves the exam error from 26.6 to 21.5; the refused monitors had 43.4. Kept share: 77%.",
+  "section": "4. Ranges and refusing"
+ },
+ "exam_ablation": {
+  "n": 61,
+  "file": "61_exam_ablation.png",
+  "takeaway": "Adding a like-for-like trend to level + season changes the exam error by NO2 -19%, O3 +8%, SO2 -13%, CO -0%; the boosted model changes it by a further NO2 +1%, O3 -4%, SO2 -8%, CO -9%.",
+  "section": "5. Reading the model"
+ },
+ "exam_permutation": {
+  "n": 62,
+  "file": "62_exam_permutation.png",
+  "takeaway": "Shuffling season hurts most (+5.7 points on a base of 26.1), then sn_dev (+2.8) and lvl (+2.0). Whiskers are the spread over 5 shuffles.",
+  "section": "5. Reading the model"
+ },
+ "exam_by_month": {
+  "n": 63,
+  "file": "63_exam_by_month.png",
+  "takeaway": "Hardest calendar month per gas: NO2 month 12 (24%), O3 month 6 (13%), SO2 month 1 (78%), CO month 1 (33%); easiest: NO2 month 5 (9%), O3 month 11 (7%), SO2 month 5 (34%), CO month 5 (15%).",
+  "section": "3. Where it fails"
+ },
+ "verdicts_exam": {
+  "n": 64,
+  "file": "64_verdicts_exam.png",
+  "takeaway": "3 of 5 exam hypotheses held: H17 failed, H18 failed, H19 held, H20 held, H21 held.",
+  "section": "6. Verdicts"
+ }
+}
