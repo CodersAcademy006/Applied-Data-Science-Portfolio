@@ -1,0 +1,476 @@
+{
+ "raw_minute_rows": {
+  "n": 1,
+  "file": "01_raw_minute_rows.png",
+  "takeaway": "The minute file has one row per person per minute: an anonymous number, a time stamp and a step count. The three rows shown are the first rows of the file. The file holds 2,770,620 rows in total.",
+  "section": "What the files hold"
+ },
+ "table_sizes": {
+  "n": 2,
+  "file": "02_table_sizes.png",
+  "takeaway": "The four tables used differ a lot in size: heart rate (seconds) has 3,638,339 rows and the tracker's own daily summary only 1,373. 10,500 minute rows appear in both zip files and were counted once.",
+  "section": "What the files hold"
+ },
+ "days_per_person": {
+  "n": 3,
+  "file": "03_days_per_person.png",
+  "takeaway": "35 people appear before the exam period. The median person has 48 days, the shortest 1 and the longest 48; 24 people have every day.",
+  "section": "People and days"
+ },
+ "coverage_calendar": {
+  "n": 4,
+  "file": "04_coverage_calendar.png",
+  "takeaway": "Each row is a person and each column a day; dark means the file has minute rows for them. 33 people are present on the first day (12 Mar) and 32 on the last day before the exam (28 Apr). Almost everyone is in the study at the same dates, so calendar time matters when I split train from test.",
+  "section": "People and days"
+ },
+ "minutes_per_day": {
+  "n": 5,
+  "file": "05_minutes_per_day.png",
+  "takeaway": "1,535 of 1,549 person-days (99.1%) have all 1,440 minutes. The other 14 are partial days, mostly the first or last day of someone's recording. They are left out as unknown.",
+  "section": "People and days"
+ },
+ "table_coverage_by_person": {
+  "n": 6,
+  "file": "06_table_coverage_by_person.png",
+  "takeaway": "Only 15 of 35 people have sleep records on more than half of their days and 9 have heart rate on more than half. Steps are the only signal that covers everyone, so steps are the backbone of the study and sleep is an optional extra.",
+  "section": "Which tables cover whom"
+ },
+ "sleep_hours": {
+  "n": 7,
+  "file": "07_sleep_hours.png",
+  "takeaway": "656 person-days have a sleep record. The median is 7.2 hours asleep; 7.0% are under 4 hours, which usually means a short nap or a partly worn tracker.",
+  "section": "Which tables cover whom"
+ },
+ "heart_rate_hours": {
+  "n": 8,
+  "file": "08_heart_rate_hours.png",
+  "takeaway": "332 person-days have heart rate, from 15 people. The median such day holds 2.2 hours of readings, so heart rate is often patchy even for the people who have it.",
+  "section": "Which tables cover whom"
+ },
+ "summary_vs_minute_steps": {
+  "n": 9,
+  "file": "09_summary_vs_minute_steps.png",
+  "takeaway": "For 942 whole days that appear in both tables, 82.1% agree to within one step. The largest gap is 20,836 steps, so the two sources disagree on a few days; the study uses the minute table for every day.",
+  "section": "Do the tables agree"
+ },
+ "moving_minutes_hist": {
+  "n": 10,
+  "file": "10_moving_minutes_hist.png",
+  "takeaway": "Of 1,535 whole days, 212 have no step in any minute and 33 have between 1 and 29 minutes of steps, against 1,290 with 30 or more. The gap between the pile at zero and the main mass is why the cut at 30 minutes changes only 33 days.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "steps_hist_log": {
+  "n": 11,
+  "file": "11_steps_hist_log.png",
+  "takeaway": "Steps per whole day span from 0 to 37,322. The red days (245 of 1,535, 16.0%) are the ones my rule calls not worn; their median is 0 steps against 8,000 for worn days.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "wear_calendar": {
+  "n": 12,
+  "file": "12_wear_calendar.png",
+  "takeaway": "Blue is a worn day, red a whole day without wear, yellow a partial day, white a day with no data. Not-worn days cluster in blocks: the longest block of red in one person is 25 days, which looks like a tracker left in a drawer.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "nonwear_run_lengths": {
+  "n": 13,
+  "file": "13_nonwear_run_lengths.png",
+  "takeaway": "There are 63 runs of not-worn days. The median run is 2 days, 55.6% of runs last 2 days or more and the longest lasts 25 days.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "worn_share_by_date": {
+  "n": 14,
+  "file": "14_worn_share_by_date.png",
+  "takeaway": "On the first 14 days 75.1% of whole person-days were worn, on the last 14 days before the exam 89.1%. The dotted lines mark the two levels.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "worn_share_by_person": {
+  "n": 15,
+  "file": "15_worn_share_by_person.png",
+  "takeaway": "Wear varies by person: from 7% to 100% of whole days, with 7 people (red) under 60%. A person who wears the tracker half the time gives a forecast less history to learn from.",
+  "section": "Audit: when was the tracker worn"
+ },
+ "worn_steps_hist": {
+  "n": 16,
+  "file": "16_worn_steps_hist.png",
+  "takeaway": "On worn days the median is 8,000 steps and the middle 80% of days run from 2,679 to 14,899. The shape has a long right tail: 10.0% of days exceed 15,000 steps.",
+  "section": "How people differ"
+ },
+ "person_ranges": {
+  "n": 17,
+  "file": "17_person_ranges.png",
+  "takeaway": "People's averages run from 3,154 to 17,239 steps, a factor of 5.5. A typical person's own 10th to 90th percentile range is 6,758 steps wide.",
+  "section": "How people differ"
+ },
+ "variance_split": {
+  "n": 18,
+  "file": "18_variance_split.png",
+  "takeaway": "Differences between people's averages carry 49.7% of the spread of daily steps (variance 11,305,334) and day-to-day change inside a person carries 50.3% (variance 11,442,445). People differ about as much as their own days do.",
+  "section": "How people differ"
+ },
+ "person_trajectories": {
+  "n": 19,
+  "file": "19_person_trajectories.png",
+  "takeaway": "Daily steps for the 12 people with the most worn days. Lines break where the tracker was off. Each person has a level of their own and swings around it by a different amount, from a coefficient of variation (spread divided by average) of 0.19 to 0.77 in this group.",
+  "section": "How people differ"
+ },
+ "level_vs_variability": {
+  "n": 20,
+  "file": "20_level_vs_variability.png",
+  "takeaway": "Spearman rank correlation between how active a person is and how much their days vary is -0.64 across 34 people. Median coefficient of variation: 0.38.",
+  "section": "How people differ"
+ },
+ "weekday_profile": {
+  "n": 21,
+  "file": "21_weekday_profile.png",
+  "takeaway": "After scaling each person to their own weekly average, Tue is the busiest day (1.04) and Sun the quietest (0.94). Error bars are 95% ranges from resampling people.",
+  "section": "Weekly and daily rhythm"
+ },
+ "weekend_gap_by_person": {
+  "n": 22,
+  "file": "22_weekend_gap_by_person.png",
+  "takeaway": "56% of the 34 people take fewer steps on weekends than on weekdays (red bars). The gap runs from -7,665 to 5,752 steps.",
+  "section": "Weekly and daily rhythm"
+ },
+ "hour_profile": {
+  "n": 23,
+  "file": "23_hour_profile.png",
+  "takeaway": "Weekdays peak at 18:00 with 703 steps in the hour; weekends peak at 14:00 with 740. Between midnight and 05:00 people average under 69 steps an hour.",
+  "section": "Weekly and daily rhythm"
+ },
+ "person_hour_heatmap": {
+  "n": 24,
+  "file": "24_person_hour_heatmap.png",
+  "takeaway": "Each row is one person's daily step profile by hour, sorted by their busiest hour. Busiest hours run from 6:00 to 20:00, so a daily total hides very different daily shapes.",
+  "section": "Weekly and daily rhythm"
+ },
+ "peak_hour_hist": {
+  "n": 25,
+  "file": "25_peak_hour_hist.png",
+  "takeaway": "The most common busiest hour is 12:00 (5 of 34 people).",
+  "section": "Weekly and daily rhythm"
+ },
+ "daily_mean_by_date": {
+  "n": 26,
+  "file": "26_daily_mean_by_date.png",
+  "takeaway": "The average over the people wearing the tracker moves between 7,311 and 9,886 steps from day to day (standard deviation 666); at least 8 people wore it on each plotted day. Part of that is weekday rhythm and part is shared events.",
+  "section": "Calendar time"
+ },
+ "weekly_trend": {
+  "n": 27,
+  "file": "27_weekly_trend.png",
+  "takeaway": "Against each person's own average, the study weeks range from -1,102 to 447 steps. The trend over the weeks is small next to the weekday and person effects.",
+  "section": "Calendar time"
+ },
+ "lag1_scatter": {
+  "n": 28,
+  "file": "28_lag1_scatter.png",
+  "takeaway": "Across 1,196 pairs of consecutive worn days the correlation between today and yesterday is 0.17. A day that is 1,000 steps above the person's average is followed by a day 171 steps above their average on average.",
+  "section": "Memory: does yesterday help"
+ },
+ "autocorrelation_by_lag": {
+  "n": 29,
+  "file": "29_autocorrelation_by_lag.png",
+  "takeaway": "The strongest link is at lag 1 (0.17); at lag 7 it is 0.08. Error bars: 95% ranges from resampling people.",
+  "section": "Memory: does yesterday help"
+ },
+ "lag1_by_person": {
+  "n": 30,
+  "file": "30_lag1_by_person.png",
+  "takeaway": "Person by person the day-to-day link ranges from -0.44 to 0.54 (median 0.20, 32 people with at least 10 pairs). 6 people have a negative link: a big day is followed by a quieter one.",
+  "section": "Memory: does yesterday help"
+ },
+ "yesterday_vs_last_week": {
+  "n": 31,
+  "file": "31_yesterday_vs_last_week.png",
+  "takeaway": "On the same 932 days, yesterday has correlation 0.14 with today and the same weekday a week ago has 0.08.",
+  "section": "Memory: does yesterday help"
+ },
+ "sleep_vs_steps_same_day": {
+  "n": 32,
+  "file": "32_sleep_vs_steps_same_day.png",
+  "takeaway": "Over 618 person-days with a night of at least 3 hours recorded, the within-person correlation between sleep and steps on the day the night ended is -0.20.",
+  "section": "Other signals"
+ },
+ "sleep_next_day_bins": {
+  "n": 33,
+  "file": "33_sleep_next_day_bins.png",
+  "takeaway": "Splitting 583 nights into five groups, the group with the most sleep is followed by a day -173 steps from the person's average and the group with the least sleep by 381. Ranges are 95% (1.96 standard errors).",
+  "section": "Other signals"
+ },
+ "calories_between_within": {
+  "n": 34,
+  "file": "34_calories_between_within.png",
+  "takeaway": "Calories against steps: correlation 0.43 between 34 people's averages and 0.51 within people across 829 days.",
+  "section": "Other signals"
+ },
+ "heart_rate_vs_steps": {
+  "n": 35,
+  "file": "35_heart_rate_vs_steps.png",
+  "takeaway": "Only 13 people have more than 1 hour of heart rate on a worn day (301 days). Within them, the correlation between the day's average heart rate and steps is 0.52.",
+  "section": "Other signals"
+ },
+ "moving_minutes_vs_steps": {
+  "n": 36,
+  "file": "36_moving_minutes_vs_steps.png",
+  "takeaway": "Steps and minutes with a step have correlation 0.74 over 1,290 worn days. A day with the same number of moving minutes can differ by thousands of steps because people walk at different speeds.",
+  "section": "Other signals"
+ },
+ "peak_minute_hist": {
+  "n": 37,
+  "file": "37_peak_minute_hist.png",
+  "takeaway": "The fastest minute of a typical day holds 115 steps; 16.1% of worn days contain a minute of 140 steps or more, which is a run.",
+  "section": "Other signals"
+ },
+ "baseline_ladder": {
+  "n": 38,
+  "file": "38_baseline_ladder.png",
+  "takeaway": "Rules and the population model on 306 forecast days: the crowd median misses by 3,841 steps, yesterday by 3,447, the last 7-day average by 2,765 and the population model by 2,810. Bars show 95% ranges from resampling people.",
+  "section": "Yardsticks"
+ },
+ "baseline_error_by_person": {
+  "n": 39,
+  "file": "39_baseline_error_by_person.png",
+  "takeaway": "The population model has the lower error for 20 of 23 people. Errors differ a lot between people: from 1,293 to 4,525 steps for the population model.",
+  "section": "Yardsticks"
+ },
+ "population_residuals": {
+  "n": 40,
+  "file": "40_population_residuals.png",
+  "takeaway": "The population model's misses are centred near zero (median 271 steps) and have a long right tail: 10.5% of days are more than 5,000 steps above the forecast, 5.9% more than 5,000 below.",
+  "section": "Yardsticks"
+ },
+ "split_inflation": {
+  "n": 41,
+  "file": "41_split_inflation.png",
+  "takeaway": "The same model scores 2,697 steps of error when rows are shuffled at random and 2,781 when whole people are held out, so the shuffle flatters it by 3.0% (1,196 forecast days).",
+  "section": "The split check"
+ },
+ "split_inflation_by_person": {
+  "n": 42,
+  "file": "42_split_inflation_by_person.png",
+  "takeaway": "The shuffled split gives a lower error than the held-out split for 21 of 33 people (points under the line).",
+  "section": "The split check"
+ },
+ "hp_grid": {
+  "n": 43,
+  "file": "43_hp_grid.png",
+  "takeaway": "Six settings of tree depth and rounds on window V: errors run from 2,664 to 2,697 steps, a spread of 1.2%. The best is depth 5 with 150 rounds.",
+  "section": "Tuning"
+ },
+ "feature_sets": {
+  "n": 44,
+  "file": "44_feature_sets.png",
+  "takeaway": "Five ways to build the population model. The weekday-only stranger scores 3,714, yesterday plus weekday 2,876, the last-week features 2,664 with trees and 2,928 with a linear model, and adding sleep 2,671.",
+  "section": "Tuning"
+ },
+ "tau_choice": {
+  "n": 45,
+  "file": "45_tau_choice.png",
+  "takeaway": "Error against tau for four history lengths. For the stranger model the lowest average error over k = 1 to 21 is at tau = 0.5, for the lag-aware model at tau = 80. A model that already sees the last week wants its personal offset trusted less.",
+  "section": "The ladder"
+ },
+ "cold_start_curve": {
+  "n": 46,
+  "file": "46_cold_start_curve.png",
+  "takeaway": "With no history the stranger model is off by 3,917 steps; with 21 days of the person's own history and a shrunk offset it is off by 2,892. The lag-aware model with no history scores 2,798 (dotted line); the stranger gets within 5% of it at k = 10. Shaded: 95% ranges from resampling people.",
+  "section": "The ladder"
+ },
+ "lag_aware_gain_curve": {
+  "n": 47,
+  "file": "47_lag_aware_gain_curve.png",
+  "takeaway": "For the lag-aware model the best personal offset (k = 14) cuts the error by 0.5% against the same model with no history; the 95% range from resampling people runs from -0.1% to 1.2%. The range ignores that tau was picked on this same window, so it is on the generous side.",
+  "section": "The ladder"
+ },
+ "shrinkage_weights": {
+  "n": 48,
+  "file": "48_shrinkage_weights.png",
+  "takeaway": "With 7 days of history the stranger model trusts 93% of the personal offset and the lag-aware model 8%. With 21 days: 98% and 21%.",
+  "section": "The ladder"
+ },
+ "shrunk_vs_plain_average": {
+  "n": 49,
+  "file": "49_shrunk_vs_plain_average.png",
+  "takeaway": "The shrunk offset has the lower error than the plain k-day average at 4 of the 5 history lengths from 1 to 7 days; at k = 1 it scores 3,325 against 3,593.",
+  "section": "The ladder"
+ },
+ "offset_spread": {
+  "n": 50,
+  "file": "50_offset_spread.png",
+  "takeaway": "The size of the personal offset (the average miss on the person's own history) varies between people with a standard deviation of 0.51 at k = 1, 0.09 at k = 21. On a log scale 0.1 is about 10%.",
+  "section": "The ladder"
+ },
+ "stranger_forecast_vs_actual": {
+  "n": 51,
+  "file": "51_stranger_forecast_vs_actual.png",
+  "takeaway": "The correlation between forecast and actual steps goes from -0.19 for the stranger alone to 0.65 with 14 days of the person's own history added.",
+  "section": "The ladder"
+ },
+ "gain_vs_distance_from_crowd": {
+  "n": 52,
+  "file": "52_gain_vs_distance_from_crowd.png",
+  "takeaway": "Across 23 people, how far a person sits from the crowd and how much 21 days of their history cut the error have rank correlation 0.84 for the stranger model and 0.23 for the lag-aware model.",
+  "section": "Who gains"
+ },
+ "gain_by_person": {
+  "n": 53,
+  "file": "53_gain_by_person.png",
+  "takeaway": "For the lag-aware model, 21 days of history lower the error for 14 of 23 people and raise it for 9. The range runs from -3% to 2%.",
+  "section": "Who gains"
+ },
+ "gain_by_person_stranger": {
+  "n": 54,
+  "file": "54_gain_by_person_stranger.png",
+  "takeaway": "For the stranger model, 21 days of history lower the error for 17 of 23 people; the median cut is 7%.",
+  "section": "Who gains"
+ },
+ "zeros_cost": {
+  "n": 55,
+  "file": "55_zeros_cost.png",
+  "takeaway": "On the same 306 worn forecast days, keeping not-worn days as zeros changes the error of the model with no history by +5.1% (2,798 to 2,942) and of the plain 14-day average by +12.7%. Red bars keep zeros; blue bars treat them as unknown.",
+  "section": "What not-worn days do"
+ },
+ "zero_share_by_person": {
+  "n": 56,
+  "file": "56_zero_share_by_person.png",
+  "takeaway": "Zero days are spread unevenly: 7 of 34 people (21%) have more than 30% of whole days not worn. A baseline built from such a person's days with zeros kept sits far below how they really walk.",
+  "section": "What not-worn days do"
+ },
+ "error_by_weekday": {
+  "n": 57,
+  "file": "57_error_by_weekday.png",
+  "takeaway": "By the weekday of the forecast, errors run from 2,465 (Mon) to 3,767 (Sat).",
+  "section": "Where forecasts miss"
+ },
+ "error_by_activity_level": {
+  "n": 58,
+  "file": "58_error_by_activity_level.png",
+  "takeaway": "More active people have bigger absolute errors (2,344 steps in the least active quarter, 3,334 in the most active). As a share of their own steps the errors run from 24% to 41%.",
+  "section": "Where forecasts miss"
+ },
+ "residual_by_yesterday_surprise": {
+  "n": 59,
+  "file": "59_residual_by_yesterday_surprise.png",
+  "takeaway": "When yesterday was far above the person's 7-day average the forecast misses by 357 steps on average, when far below by 1,848. Ranges: 95% (1.96 standard errors). Positive means the actual day was above the forecast; a pattern across the five groups would mean the model uses yesterday badly.",
+  "section": "Where forecasts miss"
+ },
+ "calibration_by_forecast_group": {
+  "n": 60,
+  "file": "60_calibration_by_forecast_group.png",
+  "takeaway": "Forecasts split into eight groups by size: the group averages of forecast and actual stay within 1,469 steps of each other. Groups hold about 38 days each.",
+  "section": "Where forecasts miss"
+ },
+ "history_available": {
+  "n": 61,
+  "file": "61_history_available.png",
+  "takeaway": "The 23 people in window V have between 22 and 33 usable days before it (median 32). The ladder stops at 21 days because only people with 21 or more are scored.",
+  "section": "Where forecasts miss"
+ },
+ "crossover_certainty": {
+  "n": 62,
+  "file": "62_crossover_certainty.png",
+  "takeaway": "Resampling people 500 times, the stranger model with 21 days of history is within 5% of the lag-aware model in 67% of resamples, and with 14 days in 88%. The crossover is first more likely than not at k = 10.",
+  "section": "Where forecasts miss"
+ },
+ "exam_cold_start_curve": {
+  "n": 63,
+  "file": "63_exam_cold_start_curve.png",
+  "takeaway": "On the sealed exam the stranger model is off by 3,569 steps with no history and 2,842 with 21 days of history; the lag-aware model with no history is off by 2,770 (dotted). The stranger gets within 5% of it at k = 1. Shaded: 95% ranges from resampling people.",
+  "section": "The exam"
+ },
+ "exam_lag_aware_gain": {
+  "n": 64,
+  "file": "64_exam_lag_aware_gain.png",
+  "takeaway": "On the exam, a personal offset on top of the lag-aware model changes the error by 0.1% at k = 14 and -0.2% at k = 21 (95% ranges -0.6% to 0.9% and -0.8% to 0.3%). The best k is 7 with 0.2%.",
+  "section": "The exam"
+ },
+ "exam_stranger_gain": {
+  "n": 65,
+  "file": "65_exam_stranger_gain.png",
+  "takeaway": "For the stranger model, personal history cuts the error by 22% at 7 days, 20% at 14 days and 20% at 21 days (95% range at 14 days: 7% to 31%).",
+  "section": "The exam"
+ },
+ "dev_vs_exam": {
+  "n": 66,
+  "file": "66_dev_vs_exam.png",
+  "takeaway": "The exam errors are -9%, +2%, -1% and -1% against the development window for the four models shown, left to right. A gap is expected: the exam days are two weeks later and the settings were picked on window V.",
+  "section": "The exam"
+ },
+ "exam_baselines": {
+  "n": 67,
+  "file": "67_exam_baselines.png",
+  "takeaway": "On 275 exam days: crowd median 3,544, same as yesterday 3,574, last 7-day average 2,895, lag-aware model 2,770, lag-aware plus 14-day offset 2,767. The best simple rule is the last 7-day average.",
+  "section": "The exam"
+ },
+ "exam_error_by_person": {
+  "n": 68,
+  "file": "68_exam_error_by_person.png",
+  "takeaway": "Person by person, the 14-day offset lowers the error for 12 of 24 people. Individual errors run from 946 to 5,823 steps for the lag-aware model: the person you forecast matters more than the method.",
+  "section": "Who the exam fails"
+ },
+ "exam_gain_vs_distance": {
+  "n": 69,
+  "file": "69_exam_gain_vs_distance.png",
+  "takeaway": "On the exam, the link between distance from the crowd and the gain from 21 days of history has rank correlation 0.42 for the stranger model and 0.09 for the lag-aware model (24 people).",
+  "section": "Who the exam fails"
+ },
+ "exam_error_by_weekday": {
+  "n": 70,
+  "file": "70_exam_error_by_weekday.png",
+  "takeaway": "By weekday of the forecast, exam errors run from 2,196 (Tue, 42 days) to 3,645 (Sat, 44 days).",
+  "section": "Who the exam fails"
+ },
+ "exam_error_by_activity": {
+  "n": 71,
+  "file": "71_exam_error_by_activity.png",
+  "takeaway": "Errors by activity quarter: 2,497 steps for the least active people (42% of their steps) and 3,612 for the most active (28%).",
+  "section": "Who the exam fails"
+ },
+ "exam_calibration": {
+  "n": 72,
+  "file": "72_exam_calibration.png",
+  "takeaway": "Six groups of exam forecasts by size: the group averages of forecast and actual differ by at most 1,375 steps, and the total forecast is -4.7% off the total actual.",
+  "section": "Who the exam fails"
+ },
+ "exam_examples": {
+  "n": 73,
+  "file": "73_exam_examples.png",
+  "takeaway": "Six people with the most scored exam days: actual steps (black) against the two forecasts. The model follows each person's level and misses the single high and low days.",
+  "section": "Who the exam fails"
+ },
+ "exam_intervals": {
+  "n": 74,
+  "file": "74_exam_intervals.png",
+  "takeaway": "The 90% ranges were sized on window V. On the exam they cover 91% (stranger), 87% (stranger + 14 days), 87% (lag-aware) and 88% (lag-aware + 14 days). Median widths: 18,309, 12,845, 13,837 and 13,778 steps.",
+  "section": "How sure can a forecast be"
+ },
+ "exam_residual_log": {
+  "n": 75,
+  "file": "75_exam_residual_log.png",
+  "takeaway": "On a log scale the exam misses are spread around 0.04 (median); 12.4% of days fall outside the dashed 90% range, against the 10% aimed for. A quarter of people-days are off by more than 0.48 on this scale, about 62.2%.",
+  "section": "How sure can a forecast be"
+ },
+ "exam_zeros_cost": {
+  "n": 76,
+  "file": "76_exam_zeros_cost.png",
+  "takeaway": "On 275 worn exam days, keeping zeros changes the error of the model with no history by -0.2% and of the plain 14-day average by +24.7%.",
+  "section": "What not-worn days do"
+ },
+ "importance_permutation": {
+  "n": 77,
+  "file": "77_importance_permutation.png",
+  "takeaway": "Shuffling a column and re-scoring the exam: the biggest rise comes from lag1 (+280 steps), then sw (+195). The weekday columns raise the error by 31 and 0 steps.",
+  "section": "What the model uses"
+ },
+ "importance_partial_dependence": {
+  "n": 78,
+  "file": "78_importance_partial_dependence.png",
+  "takeaway": "The average forecast moves most with m7 (a range of 3,462 steps across its values), then lag1 (3,087). Weekday moves it by 360 steps.",
+  "section": "What the model uses"
+ },
+ "importance_agreement": {
+  "n": 79,
+  "file": "79_importance_agreement.png",
+  "takeaway": "Each point is one input. Rank correlation between the two methods is 0.55; the two methods only partly agree on which inputs matter.",
+  "section": "What the model uses"
+ }
+}
