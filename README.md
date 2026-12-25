@@ -55,6 +55,12 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | Car insurance claim frequency | Count regression, price-war simulation | [#62](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/62) | Ready, merged |
 | Genshin review sentiment | Text classification, drift | [#63](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/63) | Ready, merged |
 | Loan default with refer-to-a-human option | Classification, conformal sets | [#64](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/64) | Ready, merged |
+| ESC-50 environmental sounds | Audio classification, leakage audit | [#70](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/70) | Ready, merged |
+| Inside Airbnb London | Price regression, unseen boroughs | [#72](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/72) | Ready, merged |
+| CMS inpatient hospital billing | Variance decomposition | [#73](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/73) | Ready, merged |
+| US air pollution | Panel time series, change points | [#74](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/74) | Ready, merged |
+| Beijing air quality | Forecasting, wind-aware features | [#75](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/75) | Ready, merged |
+| Mexico COVID-19 mortality risk | Survival-style classification | [#76](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/76) | Ready, merged |
 
 Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
