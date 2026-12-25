@@ -1,5 +1,7 @@
 # Retailrocket: recommending items from views, carts and buys
 
+**Data source:** [Kaggle, retailrocket/ecommerce-dataset](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset)
+
 An online shop's event log, 4.5 months in 2015: who viewed, added to the cart or bought which item. There are no ratings. I build recommenders by hand (no recommender library), test them on the future with a time split, and check what counts as a good recommendation.
 
 **Read first:** `reports/report.html` (every figure with its takeaway, click to zoom) or `reports/report.pdf`. It has 66 figures, each with a takeaway computed from the run.

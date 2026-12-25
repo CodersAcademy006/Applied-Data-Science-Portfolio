@@ -1,5 +1,7 @@
 # Stack Overflow Developer Survey: what do developers earn, and what makes them happy?
 
+**Data source:** [Stack Overflow Developer Survey archive](https://github.com/StackExchange/Survey)
+
 Issue: #21. Data: the public results file of the Stack Overflow Developer Survey, from the official StackExchange/Survey archive on GitHub (the files linked from survey.stackoverflow.co). Licence: Open Database Licence (ODbL). One row is one person who chose to answer, so the sample is self-selected.
 
 ## The two questions
