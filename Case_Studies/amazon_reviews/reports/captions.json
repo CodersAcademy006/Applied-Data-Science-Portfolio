@@ -1,0 +1,386 @@
+{
+ "raw_rows_table": {
+  "n": 1,
+  "file": "01_raw_rows_table.png",
+  "takeaway": "Raw rows as they sit in the file. In the 10 rows sampled, 1 show html-like tags and 0 are mostly capitals (cut to 80 characters, so tags past that point are not counted), which is why the text gets cleaned before any word counting.",
+  "section": "0. What we have"
+ },
+ "star_counts": {
+  "n": 2,
+  "file": "02_star_counts.png",
+  "takeaway": "5 stars is the biggest bar at 63.9% of reviews, and 4 plus 5 stars together are 78.1%: the stars are heavily skewed to the top.",
+  "section": "0. What we have"
+ },
+ "always_positive_accuracy": {
+  "n": 3,
+  "file": "03_always_positive_accuracy.png",
+  "takeaway": "Saying 'positive' for every review is already right 84.4% of the time while catching 0 of the 82,037 negative reviews: a model only adds value above 84.4%, so a model scoring 86% has gained 2 points.",
+  "section": "0. What we have"
+ },
+ "length_hist": {
+  "n": 4,
+  "file": "04_length_hist.png",
+  "takeaway": "Median length is 64 words for negative and 54 for positive reviews (negative reviews run longer); the longest review has 3,432 words, so a log axis is needed.",
+  "section": "0. What we have"
+ },
+ "reviews_by_year": {
+  "n": 5,
+  "file": "05_reviews_by_year.png",
+  "takeaway": "Years run from 1999 to 2012; 2012 has the most reviews (198,659) and the first year has 6, so early years are thin and the last year is partial (ends 2012-10-26).",
+  "section": "0. What we have"
+ },
+ "votes_overview": {
+  "n": 6,
+  "file": "06_votes_overview.png",
+  "takeaway": "Only 52.5% of reviews have any vote and 11.9% have 5 or more, so Task B covers a small, special slice (67,467 reviews).",
+  "section": "0. What we have"
+ },
+ "text_oddities": {
+  "n": 7,
+  "file": "07_text_oddities.png",
+  "takeaway": "The most common oddity is 'html tags (<br /> and friends)' (147,324 reviews, 25.9% of rows); html tags and shouting will distort word counts if left alone.",
+  "section": "0. What we have"
+ },
+ "audit_counts": {
+  "n": 8,
+  "file": "08_audit_counts.png",
+  "takeaway": "The biggest finding is 'same user + same second + same text (repeat copies)' with 174,562 rows (30.7% of 568,454); the second is 'html tags like <br /> in text' with 147,324.",
+  "section": "1. Audit and cleaning"
+ },
+ "copy_group_sizes": {
+  "n": 9,
+  "file": "09_copy_group_sizes.png",
+  "takeaway": "57,899 reviews were posted more than once; the largest has 199 copies. Extra copies are 30.7% of rows.",
+  "section": "2. Users, products and repeat copies"
+ },
+ "same_text_many_users": {
+  "n": 10,
+  "file": "10_same_text_many_users.png",
+  "takeaway": "27 distinct texts appear under 2 or more different users; the most reused text has 2 users. Copies across different users are rare; the copies that matter are the same user posting one review under several products.",
+  "section": "2. Users, products and repeat copies"
+ },
+ "cleaning_log": {
+  "n": 11,
+  "file": "11_cleaning_log.png",
+  "takeaway": "Cleaning removes 174,562 of 568,454 rows (30.7%) and rewrites html in 103,106 reviews.",
+  "section": "1. Audit and cleaning"
+ },
+ "reviews_per_user_and_product": {
+  "n": 12,
+  "file": "12_reviews_per_user_and_product.png",
+  "takeaway": "Most users write 1 review (median 1) but the busiest wrote 329; the busiest product has 912 reviews (median 2).",
+  "section": "2. Users, products and repeat copies"
+ },
+ "user_lorenz": {
+  "n": 13,
+  "file": "13_user_lorenz.png",
+  "takeaway": "The busiest 1% of users (2,560 people) wrote 12.8% of reviews; 80% of users wrote exactly one.",
+  "section": "2. Users, products and repeat copies"
+ },
+ "user_star_habit": {
+  "n": 14,
+  "file": "14_user_star_habit.png",
+  "takeaway": "Of users with 3 or more reviews, 26.5% always give the same star rating. Users have strong habits, so a user seen in training can make that same user's test reviews easier.",
+  "section": "2. Users, products and repeat copies"
+ },
+ "stars_by_user_activity": {
+  "n": 15,
+  "file": "15_stars_by_user_activity.png",
+  "takeaway": "One-review users average 4.16 stars and users with 10 or more average 4.17: a gap of +0.01.",
+  "section": "2. Users, products and repeat copies"
+ },
+ "stars_by_length": {
+  "n": 16,
+  "file": "16_stars_by_length.png",
+  "takeaway": "The 5-star share is 72% in the shortest length group and 52% in the longest, so length carries a clear signal.",
+  "section": "3. Stars, length and style"
+ },
+ "style_by_star": {
+  "n": 17,
+  "file": "17_style_by_star.png",
+  "takeaway": "Exclamation marks per 100 words: 1.25 at 1 star and 1.68 at 5 stars; capitals 5.0% and 4.3% of letters.",
+  "section": "3. Stars, length and style"
+ },
+ "top_words_logodds": {
+  "n": 18,
+  "file": "18_top_words_logodds.png",
+  "takeaway": "Strongest negative words: returnable, issued, undrinkable, false; strongest positive words: relaxing, divine, stews, influenster. The gap runs from -4.5 to +3.0.",
+  "section": "3. Stars, length and style"
+ },
+ "stars_by_year": {
+  "n": 19,
+  "file": "19_stars_by_year.png",
+  "takeaway": "5-star share by year ranges from 61% to 70%; years shown have at least 1,111 reviews.",
+  "section": "4. Time"
+ },
+ "positive_share_by_year": {
+  "n": 20,
+  "file": "20_positive_share_by_year.png",
+  "takeaway": "Positive share averages 88.0% over the first 3 years and 83.5% over the last 3 (-4.5 points).",
+  "section": "4. Time"
+ },
+ "vocab_overlap_by_year": {
+  "n": 21,
+  "file": "21_vocab_overlap_by_year.png",
+  "takeaway": "Overlap between any two years' top-300 word lists runs from 0.70 to 0.91; the pair furthest apart (2006 vs 2012) shares 0.70.",
+  "section": "4. Time"
+ },
+ "votes_by_year": {
+  "n": 22,
+  "file": "22_votes_by_year.png",
+  "takeaway": "Share with 5+ votes is 49.3% for reviews from 2006 and 3.1% for 2012; rank correlation between age and voters is +0.39.",
+  "section": "5. Helpfulness votes"
+ },
+ "votes_by_length": {
+  "n": 23,
+  "file": "23_votes_by_length.png",
+  "takeaway": "Share with 5+ votes goes from 7.3% (shortest group) to 20.4% (longest); median length is 78 words for reviews with 5+ votes and 51 for reviews with no vote.",
+  "section": "5. Helpfulness votes"
+ },
+ "helpful_share_target": {
+  "n": 24,
+  "file": "24_helpful_share_target.png",
+  "takeaway": "Among 11,953 reviews with 5+ votes, the mean helpful share is 0.77 and 39% have a perfect 1.0; the share and the word count have a rank correlation of +0.15.",
+  "section": "5. Helpfulness votes"
+ },
+ "hypothesis_scoreboard": {
+  "n": 25,
+  "file": "25_hypothesis_scoreboard.png",
+  "takeaway": "8 of 9 hypotheses confirmed; not confirmed: H2.",
+  "section": "6. Hypothesis scoreboard"
+ },
+ "split_gaps": {
+  "n": 26,
+  "file": "26_split_gaps.png",
+  "takeaway": "With 42,464 training and 7,840 test reviews in every setting, AUC is 97.9% for a random split that keeps repeat copies and 96.5% for the lowest-scoring cut ('user'), a gap of 1.4 points. The other cuts land between 96.5% and 97.1% AUC. Accuracy beats the always-positive line by 7.6 to 10.1 points across the settings; the line itself moves between 83% and 86% because each cut has a different test mix.",
+  "section": "1. Honest validation"
+ },
+ "leak_diagnostics": {
+  "n": 27,
+  "file": "27_leak_diagnostics.png",
+  "takeaway": "In a random split with copies, 35.4% of test texts also sit in training and 39.0% of test users (random cut after dedup) were seen before; in the user split only 0.0% of test users were.",
+  "section": "1. Honest validation"
+ },
+ "skew_metrics": {
+  "n": 28,
+  "file": "28_skew_metrics.png",
+  "takeaway": "'Always positive' scores 85.5% accuracy but 50% balanced accuracy and 0% F1 on negatives; the rung with the widest accuracy-minus-balanced gap is 'Always positive' (35.5 points).",
+  "section": "2. The model ladder"
+ },
+ "ladder_cv": {
+  "n": 29,
+  "file": "29_ladder_cv.png",
+  "takeaway": "Best rung by accuracy: 'Logistic regression (tf-idf)' at 93.0% (+7.5 points over the 85.5% baseline); the next best, 'Logistic regression (characters)', is 1.8 points behind, a gap larger than the fold-to-fold wobble of 0.2 points.",
+  "section": "2. The model ladder"
+ },
+ "word_rule_curve": {
+  "n": 30,
+  "file": "30_word_rule_curve.png",
+  "takeaway": "The word rule reaches 87.1% accuracy at k = 20 per side; the hand list scores 87.1%, the baseline is 85.1% and the full tf-idf model 92.9%, so a short rule closes 25% of the way from baseline to full model.",
+  "section": "2. The model ladder"
+ },
+ "tfidf_C_grid": {
+  "n": 31,
+  "file": "31_tfidf_C_grid.png",
+  "takeaway": "Accuracy peaks at C = 8 (93.57%); the full range across the grid is 4.63 points against a fold wobble of about 0.18, so C matters.",
+  "section": "3. Tuning and ablations"
+ },
+ "nb_alpha_grid": {
+  "n": 32,
+  "file": "32_nb_alpha_grid.png",
+  "takeaway": "Naive Bayes is best at alpha = 0.1 (91.27% accuracy) and worst at alpha = 3 (85.84%); logistic regression at its best C is 93.57%.",
+  "section": "3. Tuning and ablations"
+ },
+ "tfidf_features_grid": {
+  "n": 33,
+  "file": "33_tfidf_features_grid.png",
+  "takeaway": "Going from 1,000 to 50,000 words changes accuracy from 91.06% to 93.58%; the best size is 50,000; the step from 10,000 to 50,000 words is +0.26 points, so a small cap keeps memory low at little cost.",
+  "section": "3. Tuning and ablations"
+ },
+ "text_choices": {
+  "n": 34,
+  "file": "34_text_choices.png",
+  "takeaway": "Against the default (93.57%), the best change is 'only words in 10+ reviews' (+0.00 points) and the worst is 'drop filler words' (-1.16); a fold wobble is about 0.08 points, so changes under that are noise.",
+  "section": "3. Tuning and ablations"
+ },
+ "threshold_and_class_weight": {
+  "n": 35,
+  "file": "35_threshold_and_class_weight.png",
+  "takeaway": "Moving the cutoff from 0.50 to 0.83 changes accuracy by -2.8 points and F1 on negatives by +1.6; balanced class weights give F1 on negatives 76.6% against 71.1% by default.",
+  "section": "3. Tuning and ablations"
+ },
+ "learning_curve": {
+  "n": 36,
+  "file": "36_learning_curve.png",
+  "takeaway": "Logistic regression goes from 85.6% with 500 training reviews to 93.5% with 35,582; the last step (16,000 to 35,582) changes it by +0.99 points, so more data still helps.",
+  "section": "3. Tuning and ablations"
+ },
+ "gbm_group_ablation": {
+  "n": 37,
+  "file": "37_gbm_group_ablation.png",
+  "takeaway": "Removing 'lexicon' lowers AUC the most (11.49 points); removing 'caps' moves it by -0.36; style-only features reach 64.7% AUC and lexicon + negation only reach 84.4%.",
+  "section": "3. Tuning and ablations"
+ },
+ "drift_by_year": {
+  "n": 38,
+  "file": "38_drift_by_year.png",
+  "takeaway": "AUC is 92.7% one year after the training period and 92.8% in 2011, so the ranking quality barely moves over these 4 test years (a rank correlation on 4 points, +0.80, says little). Accuracy goes from 91.3% to 87.9%, but the always-positive line goes from 88.8% to 83.5%, so the lead over it is +2.5 then +4.3 points: the guess of a growing loss is not supported on AUC.",
+  "section": "4. Time drift"
+ },
+ "train_window": {
+  "n": 39,
+  "file": "39_train_window.png",
+  "takeaway": "For test year 2011, with 5,072 training reviews in each window, the oldest years give AUC 92.8% and the latest years give 93.6% (draw-to-draw wobble up to 0.29); so recent data helps at equal training size.",
+  "section": "4. Time drift"
+ },
+ "helpfulness_confound": {
+  "n": 40,
+  "file": "40_helpfulness_confound.png",
+  "takeaway": "Rank correlation of helpful share with length is +0.17; after removing the age trend it is +0.18 (age does not explain the length link); with age itself it is +0.09. The lowest average share is in the 1-star group (54%), the highest in the 5-star group (90%), so stars also line up with helpfulness. Only age was removed here; other causes of the length link are not ruled out.",
+  "section": "5. Task B: helpfulness"
+ },
+ "helpfulness_models": {
+  "n": 41,
+  "file": "41_helpfulness_models.png",
+  "takeaway": "'age + length' explains 6.6% of the spread; the best model, 'all hand features + age + stars', explains 34.7% (+28.2 points over age + length, fold wobble 1.0); text alone explains 26.4%.",
+  "section": "5. Task B: helpfulness"
+ },
+ "oof_calibration": {
+  "n": 42,
+  "file": "42_oof_calibration.png",
+  "takeaway": "Expected calibration error is 4.03 points (average gap between predicted and actual); in 2 of 10 bins the model is more than 3 points too confident, and 70% of reviews get a probability above 0.9.",
+  "section": "6. Calibration"
+ },
+ "exam_table": {
+  "n": 43,
+  "file": "43_exam_table.png",
+  "takeaway": "On the exam, 'Logistic regression (tf-idf)' scores 93.2% accuracy (range 92.9 to 93.4) against 81.4% for always saying positive; its balanced accuracy is 85.3%.",
+  "section": "1. The exam"
+ },
+ "exam_ranges": {
+  "n": 44,
+  "file": "44_exam_ranges.png",
+  "takeaway": "The best model's accuracy range (92.9 to 93.4) does not overlap the range of 'Naive Bayes (tf-idf)' (89.7 to 90.3), so the best one is clearly ahead on accuracy.",
+  "section": "1. The exam"
+ },
+ "cv_vs_exam": {
+  "n": 45,
+  "file": "45_cv_vs_exam.png",
+  "takeaway": "Exam AUC compared with dev cross-validation. Dev score minus exam score (positive means the exam scored lower): the three word models average -0.6 points and boosted trees on hand features -1.5, so the exam sits 0.6 points higher for the word models and 1.5 points higher for the boosted trees. The largest drop from dev to exam is 'Word rule (picked from train)' (+1.4 points).",
+  "section": "1. The exam"
+ },
+ "roc_pr_curves": {
+  "n": 46,
+  "file": "46_roc_pr_curves.png",
+  "takeaway": "For negative reviews (only 18.6% of the exam), tf-idf logistic regression has average precision 89.9% against 18.6% for random guessing.",
+  "section": "1. The exam"
+ },
+ "confusion_matrix": {
+  "n": 47,
+  "file": "47_confusion_matrix.png",
+  "takeaway": "At cutoff 0.50 the model finds 73% of truly negative reviews; at the dev-picked cutoff 0.82 it finds 90% but then calls 8.0% of truly positive reviews negative (against 2.2% at 0.50).",
+  "section": "1. The exam"
+ },
+ "calibration_exam": {
+  "n": 48,
+  "file": "48_calibration_exam.png",
+  "takeaway": "Calibration error is 1.61 points on the exam (dev out-of-fold: 4.03); isotonic recalibration does not help: 2.14. The biggest gap is in the bin where the model says 47% positive and 37% are (too confident by 10 points, 2,914 reviews); the top bins are off by 0.1 points on average.",
+  "section": "2. Calibration"
+ },
+ "accuracy_by_length": {
+  "n": 49,
+  "file": "49_accuracy_by_length.png",
+  "takeaway": "Accuracy is 94.6% for the shortest reviews and 90.5% for the longest (overall 93.2%); the best group is 0-29 words at 94.6%.",
+  "section": "3. Where it works and where it fails"
+ },
+ "accuracy_by_user_and_quarter": {
+  "n": 50,
+  "file": "50_accuracy_by_user_and_quarter.png",
+  "takeaway": "Accuracy ranges from 92.9% to 94.0% across user-activity groups and from 92.7% to 93.8% across quarters (about 0.7 points of noise per quarter).",
+  "section": "3. Where it works and where it fails"
+ },
+ "error_by_star": {
+  "n": 51,
+  "file": "51_error_by_star.png",
+  "takeaway": "Error rate is 22.6% at 1 star, 37.2% at 2, 5.8% at 4 and 1.4% at 5: the near-neutral ratings (2 and 4) are harder than the extremes.",
+  "section": "3. Where it works and where it fails"
+ },
+ "error_snippets_false_negative": {
+  "n": 52,
+  "file": "52_error_snippets_false_negative.png",
+  "takeaway": "510 positive exam reviews were called negative; of the 30 most confident, 83% carry a 'mixed' (but, however) or 'flip phrase' tag. Real snippets are shown with stars and probability.",
+  "section": "4. Reading the mistakes"
+ },
+ "error_snippets_false_positive": {
+  "n": 53,
+  "file": "53_error_snippets_false_positive.png",
+  "takeaway": "1,478 negative exam reviews were called positive; of the 30 most confident, 53% carry a 'mixed' or 'flip phrase' tag, and 60% are 2-star reviews.",
+  "section": "4. Reading the mistakes"
+ },
+ "error_rate_by_flag": {
+  "n": 54,
+  "file": "54_error_rate_by_flag.png",
+  "takeaway": "Error rate is 6.8% overall and highest for 'praise word in a 1-2 star review' (39.9%, 1,563 reviews); lowest for '3+ exclamation marks' (4.3%).",
+  "section": "4. Reading the mistakes"
+ },
+ "three_star_scores": {
+  "n": 55,
+  "file": "55_three_star_scores.png",
+  "takeaway": "The 2,152 three-star exam reviews, never used in training, get a median probability of 0.73 (1-star median 0.13, 5-star median 0.99): the model places them between the extremes.",
+  "section": "4. Reading the mistakes"
+ },
+ "lr_top_weights": {
+  "n": 56,
+  "file": "56_lr_top_weights.png",
+  "takeaway": "Strongest negative terms: not worth, terrible, not, unfortunately; strongest positive: great, delicious, good, the best; word pairs such as 'not worth', 'two stars', 'not very' appear among the negatives.",
+  "section": "5. What the models learned"
+ },
+ "shap_summary": {
+  "n": 57,
+  "file": "57_shap_summary.png",
+  "takeaway": "Top features by average SHAP size: pos_minus_neg, negations, exclaim_per_100w; the first alone averages 0.85 (log-odds), 2.2 times the second.",
+  "section": "5. What the models learned"
+ },
+ "permutation_importance": {
+  "n": 58,
+  "file": "58_permutation_importance.png",
+  "takeaway": "Shuffling 'pos_minus_neg' costs 11.9 AUC points, 'negations' 4.3; 1 of 16 features cost under 0.05 points.",
+  "section": "5. What the models learned"
+ },
+ "importance_agreement": {
+  "n": 59,
+  "file": "59_importance_agreement.png",
+  "takeaway": "Rank correlation between SHAP size and permutation importance is +0.61; 2 of the top 3 features are the same in both methods (pos_minus_neg, negations, neg_words versus pos_minus_neg, negations, exclaim_per_100w).",
+  "section": "5. What the models learned"
+ },
+ "shap_dependence": {
+  "n": 60,
+  "file": "60_shap_dependence.png",
+  "takeaway": "For 'pos_minus_neg' the SHAP value and the feature move together with rank correlation +0.96; for 'negations' it is -0.95, so both effects are mostly one-directional.",
+  "section": "5. What the models learned"
+ },
+ "partial_dependence": {
+  "n": 61,
+  "file": "61_partial_dependence.png",
+  "takeaway": "Moving 'pos_minus_neg' across its 5th to 95th percentile shifts the average positive probability by 33.8 points; for 'negations' 18.7; for 'exclaim_per_100w' 4.3.",
+  "section": "5. What the models learned"
+ },
+ "helpfulness_exam": {
+  "n": 62,
+  "file": "62_helpfulness_exam.png",
+  "takeaway": "On 9,559 exam reviews, 'all hand features + age + stars' explains 34.0% of the spread (range 32.0 to 35.4); 'age + length' explains 5.5%, so text adds a measurable amount on top of age and length.",
+  "section": "6. Task B exam"
+ },
+ "helpfulness_pred_vs_actual": {
+  "n": 63,
+  "file": "63_helpfulness_pred_vs_actual.png",
+  "takeaway": "Across 8 groups of exam reviews the predicted helpful share runs from 0.47 to 0.93 while the actual share runs from 0.48 to 0.95; rank correlation +0.56.",
+  "section": "6. Task B exam"
+ },
+ "final_summary": {
+  "n": 64,
+  "file": "64_final_summary.png",
+  "takeaway": "Exam accuracy 93.2% against a 81.4% baseline, exam AUC 97.0% at best, and keeping repeat copies in the split overstated dev AUC by 1.4 points against the lowest-scoring cut.",
+  "section": "7. Summary"
+ }
+}
