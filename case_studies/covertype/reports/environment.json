@@ -1,5 +1,16 @@
 {
- "where": "kaggle",
- "note": "Library versions were not recorded for this run. Kaggle images carry older scikit-learn than the Mac (1.9.1).",
- "recorded": "2026-12-24"
+ "where": "local",
+ "python": "3.11.9",
+ "platform": "macOS-26.4-arm64-arm-64bit",
+ "libraries": {
+  "numpy": "2.1.0",
+  "pandas": "2.2.3",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "lightgbm": "4.7.0",
+  "xgboost": "3.2.0",
+  "shap": "0.51.0",
+  "matplotlib": "3.10.9",
+  "torch": "2.13.0"
+ }
 }
