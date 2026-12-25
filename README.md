@@ -61,6 +61,11 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | US air pollution | Panel time series, change points | [#74](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/74) | Ready, merged |
 | Beijing air quality | Forecasting, wind-aware features | [#75](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/75) | Ready, merged |
 | Mexico COVID-19 mortality risk | Survival-style classification | [#76](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/76) | Ready, merged |
+| Penn World Table validation audit | Panel forecasting, leakage | [#83](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/83) | Ready, merged |
+| Company fundamentals | Classification, look-ahead audit | [#84](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/84) | Ready, merged |
+| Fitbit activity | Forecasting for unseen people | [#85](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/85) | Ready, merged |
+| HCAHPS hospital ratings | Panel regression, shrinkage | [#86](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/86) | Ready, merged |
+| Jena weather | Forecast skill atlas | [#87](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/87) | Ready, merged |
 
 Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
