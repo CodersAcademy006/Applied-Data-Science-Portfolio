@@ -1,0 +1,440 @@
+{
+ "filings_per_year": {
+  "n": 1,
+  "file": "01_filings_per_year.png",
+  "takeaway": "Filings per year rise from 612 in 2009 to a peak of 12,436 in 2016; 25 filings are older than 2009 and the file stops in July 2020 (2,090 filings in 2020).",
+  "section": "0. What we have"
+ },
+ "filings_per_company": {
+  "n": 2,
+  "file": "02_filings_per_company.png",
+  "takeaway": "The typical company has 34 filings (about 8.5 years of quarters); 40 companies have fewer than 8 and the busiest has 82.",
+  "section": "0. What we have"
+ },
+ "filings_per_month": {
+  "n": 3,
+  "file": "03_filings_per_month.png",
+  "takeaway": "Filings pile up in months [5, 8, 11] (the three busiest hold 55% of all rows), the usual deadlines after a quarter ends. February and March (red) hold 23,475 rows and are mostly yearly reports, which can carry yearly totals.",
+  "section": "0. What we have"
+ },
+ "fill_by_column": {
+  "n": 4,
+  "file": "04_fill_by_column.png",
+  "takeaway": "On average 34% of cells are filled. Total assets (`liabilitiesandstockholdersequity`) is filled in 100% of rows, net income in 95%, revenues in 65%, and 14 columns are filled in under 10% of rows.",
+  "section": "0. What we have"
+ },
+ "filled_per_row": {
+  "n": 5,
+  "file": "05_filled_per_row.png",
+  "takeaway": "A typical filing has 14 of its 41 numbers filled (middle value); the fullest has 28 and 13,975 rows have 10 or fewer.",
+  "section": "0. What we have"
+ },
+ "cleaning_counts": {
+  "n": 6,
+  "file": "06_cleaning_counts.png",
+  "takeaway": "Cleaning removes 121 exact repeats and 114 conflicting same-day rows out of 101,787, so 101,552 filings remain (0.23% dropped).",
+  "section": "0. What we have"
+ },
+ "file_order_descending": {
+  "n": 7,
+  "file": "07_file_order_descending.png",
+  "takeaway": "In 100.0% of companies most steps from one row to the next go back in time (median 95% of steps). A plain `shift(1)` in file order therefore returns a later filing.",
+  "section": "0. What we have"
+ },
+ "stale_by_column": {
+  "n": 8,
+  "file": "08_stale_by_column.png",
+  "takeaway": "Between 23% (stockholdersequity) and 61% (commonstockvalue) of filled balance-sheet values equal the previous filing's value to the last digit. Averaged over the six fields the share is 32%.",
+  "section": "0. What we have"
+ },
+ "stale_share_hist": {
+  "n": 9,
+  "file": "09_stale_share_hist.png",
+  "takeaway": "34% of filings have no repeated field and 28% repeat at least half of their six fields.",
+  "section": "0. What we have"
+ },
+ "assets_scale": {
+  "n": 10,
+  "file": "10_assets_scale.png",
+  "takeaway": "Total assets span from 10^1 to 10^13; the middle filing has 819 million. 4,230 rows have zero or negative total assets and 419 have none.",
+  "section": "0. What we have"
+ },
+ "label_example": {
+  "n": 11,
+  "file": "11_label_example.png",
+  "takeaway": "Example company AAME: the filing dated 2019-11-12 shows net income of -1.7 million; its label is loss because the next filing (2020-03-24, 133 days later) shows -0.7 million.",
+  "section": "0. What we have"
+ },
+ "gap_to_next": {
+  "n": 12,
+  "file": "12_gap_to_next.png",
+  "takeaway": "The median gap to the next filing is 91 days; 99.7% of gaps fall between 20 and 200 days (red lines). 89,010 filings get a label; 68.3% of them are followed by a profit.",
+  "section": "0. What we have"
+ },
+ "switch_matrix": {
+  "n": 13,
+  "file": "13_switch_matrix.png",
+  "takeaway": "A profit is followed by a profit 89.8% of the time; a loss is followed by a profit 22.2% of the time. Just repeating the current sign is right 86.1% of the time on development rows.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "switch_by_year": {
+  "n": 14,
+  "file": "14_switch_by_year.png",
+  "takeaway": "After a profit the next-profit share ranges from 89.1% to 94.2% across years 2010-2018; after a loss it ranges from 17.9% to 40.6%. The rule is steady over time.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "profit_by_size": {
+  "n": 15,
+  "file": "15_profit_by_size.png",
+  "takeaway": "The smallest tenth of filings (assets up to 10^7.7) is followed by a profit 32.8% of the time; the biggest tenth 85.1%. Spread: 52.3 points.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "profit_by_month": {
+  "n": 16,
+  "file": "16_profit_by_month.png",
+  "takeaway": "Among months with 1,000+ rows the next-profit share runs from 59.6% (month 3) to 81.4% (month 7). Yearly reports (February, March) are pooled into these months.",
+  "section": "1. Patterns, one column at a time"
+ },
+ "profit_by_year": {
+  "n": 17,
+  "file": "17_profit_by_year.png",
+  "takeaway": "The share followed by a profit falls from 73.6% (2011-2012) to 65.7% (2017-2018), a drop of 8.0 points. A model trained on old years meets a different base rate in new years.",
+  "section": "2. Drift and identity"
+ },
+ "company_profit_share": {
+  "n": 18,
+  "file": "18_company_profit_share.png",
+  "takeaway": "Company histories are lopsided: 39% of companies with 12+ filings are followed by a profit at least 90% of the time and 11% at most 10% of the time. Company identity alone carries a lot of signal, which is why company-level averages are a leak risk when they are built on all years.",
+  "section": "2. Drift and identity"
+ },
+ "profit_by_year_and_size": {
+  "n": 19,
+  "file": "19_profit_by_year_and_size.png",
+  "takeaway": "In 2018 the three size groups sit at 43.3% (lowest) to 81.7% (highest); the gap between large and small is 31.8 points on average over the years, so the size effect stays through the drift.",
+  "section": "2. Drift and identity"
+ },
+ "roa_vs_next": {
+  "n": 20,
+  "file": "20_roa_vs_next.png",
+  "takeaway": "ROA now against ROA at the next filing: rank correlation 0.68. Points on the red diagonal are unchanged; the cloud around it is the quarter-to-quarter noise.",
+  "section": "3. The ratios"
+ },
+ "roa_by_label": {
+  "n": 21,
+  "file": "21_roa_by_label.png",
+  "takeaway": "Median ROA is 0.015 before a profit and -0.023 before a loss; the two curves overlap mostly around zero, so many rows are hard.",
+  "section": "3. The ratios"
+ },
+ "profit_by_lev": {
+  "n": 22,
+  "file": "22_profit_by_lev.png",
+  "takeaway": "Across leverage tenths the next-profit share ranges from 56.6% to 83.8% (spread 27.2 points).",
+  "section": "3. The ratios"
+ },
+ "profit_by_eq_ratio": {
+  "n": 23,
+  "file": "23_profit_by_eq_ratio.png",
+  "takeaway": "Across equity share of assets tenths the next-profit share ranges from 46.0% to 77.1% (spread 31.2 points).",
+  "section": "3. The ratios"
+ },
+ "profit_by_roa": {
+  "n": 24,
+  "file": "24_profit_by_roa.png",
+  "takeaway": "The lowest ROA tenth is followed by a profit 8.6% of the time, the highest 88.5%; the curve climbs steeply near zero ROA.",
+  "section": "3. The ratios"
+ },
+ "profit_by_margin": {
+  "n": 25,
+  "file": "25_profit_by_margin.png",
+  "takeaway": "Net margin tenths give next-profit shares from 23.6% to 91.4%; only rows with revenue are in this chart (65% of rows).",
+  "section": "3. The ratios"
+ },
+ "profit_by_loss_streak": {
+  "n": 26,
+  "file": "26_profit_by_loss_streak.png",
+  "takeaway": "By consecutive loss filings so far: next-profit share runs from 5.9% to 89.8%. After 8 or more losses in a row it is 5.9%.",
+  "section": "4. History"
+ },
+ "profit_by_pos_last4": {
+  "n": 27,
+  "file": "27_profit_by_pos_last4.png",
+  "takeaway": "By share of profits in the last 4 filings: next-profit share runs from 9.7% to 94.5%. With 0 profits in the last 4 filings it is 9.7%, with 4 of 4 it is 94.5%.",
+  "section": "4. History"
+ },
+ "profit_by_days_since_prev": {
+  "n": 28,
+  "file": "28_profit_by_days_since_prev.png",
+  "takeaway": "Rows that came right after a short gap are followed by a profit 59.2% of the time; after gaps over 150 days 61.5%. A long gap can mean a skipped filing or a yearly report.",
+  "section": "4. History"
+ },
+ "profit_by_missing": {
+  "n": 29,
+  "file": "29_profit_by_missing.png",
+  "takeaway": "Filings with 13-20 empty cells are followed by a profit 45.6% of the time, those with 38 or more empty cells 62.8%. The file does not say why; one guess is that larger companies report fewer separate line items.",
+  "section": "5. Data faults"
+ },
+ "profit_by_stale": {
+  "n": 30,
+  "file": "30_profit_by_stale.png",
+  "takeaway": "Filings with no repeated fields are followed by a profit 70.6% of the time, those with 80%+ repeated 60.5%. Repeated numbers go with a lower profit share here, which may just reflect small companies.",
+  "section": "5. Data faults"
+ },
+ "single_feature_auc": {
+  "n": 31,
+  "file": "31_single_feature_auc.png",
+  "takeaway": "The best single column is `pos_last4` (AUC 0.895), then `roa` (0.861) and `loss_streak` (0.146). The weakest, `dep_ratio`, is at 0.498. Values below 0.5 mean a higher value goes with a loss.",
+  "section": "6. Ranking power"
+ },
+ "corr_heatmap": {
+  "n": 32,
+  "file": "32_corr_heatmap.png",
+  "takeaway": "Rank correlations between ratios: the strongest pair is `roa` and `ni_pos` (0.80). 1 pairs exceed 0.7 in absolute value.",
+  "section": "6. Ranking power"
+ },
+ "rolling_windows": {
+  "n": 33,
+  "file": "33_rolling_windows.png",
+  "takeaway": "Four windows: training grows from 37,387 to 70,103 rows and each window validates on one calendar year (7,778 to 11,252 rows). Training rows are purged so their labels are known before the window starts.",
+  "section": "1. Validation setup"
+ },
+ "baseline_auc_by_year": {
+  "n": 34,
+  "file": "34_baseline_auc_by_year.png",
+  "takeaway": "AUC by validation year: the persistence rule averages 0.850, logistic on all columns 0.920 and boosted trees 0.929.",
+  "section": "2. Baselines"
+ },
+ "baseline_logloss_by_year": {
+  "n": 35,
+  "file": "35_baseline_logloss_by_year.png",
+  "takeaway": "Log loss averaged over windows: constant 0.650, persistence 0.389, boosted trees 0.315. Boosted trees are better than persistence in 4 of 4 windows.",
+  "section": "2. Baselines"
+ },
+ "baseline_summary": {
+  "n": 36,
+  "file": "36_baseline_summary.png",
+  "takeaway": "Mean AUC: constant 0.50, persistence 0.850, ROA only 0.875, all-column logistic 0.920, boosted trees 0.929. Bars show the lowest and highest window.",
+  "section": "2. Baselines"
+ },
+ "predicted_vs_actual_rate": {
+  "n": 37,
+  "file": "37_predicted_vs_actual_rate.png",
+  "takeaway": "Mean prediction minus actual share: 2015: +1.3 pts, 2016: +1.0 pts, 2017: -0.2 pts, 2018: -0.1 pts. The training-period share is 71.1% on average against 65.8% in the validation years, but the model's own mean prediction follows the actual share more closely than that.",
+  "section": "2. Baselines"
+ },
+ "tuning_grid": {
+  "n": 38,
+  "file": "38_tuning_grid.png",
+  "takeaway": "Best cell: depth 6, 80 rounds (mean log loss 0.316). The whole grid spans 0.021 while one cell moves by about 0.007 between windows, so the settings matter more than the window-to-window noise.",
+  "section": "3. Tuning and experiments"
+ },
+ "tuning_logistic": {
+  "n": 39,
+  "file": "39_tuning_logistic.png",
+  "takeaway": "The straight-line model is best at C = 10 (log loss 0.332); the whole range spans 0.000, so the penalty setting barely matters.",
+  "section": "3. Tuning and experiments"
+ },
+ "group_ablation": {
+  "n": 40,
+  "file": "40_group_ablation.png",
+  "takeaway": "Removing `history (lags, streaks, last 4)` costs the most (+0.0276 log loss); removing `data-quality flags (empty, stale, dividend)` changes it by -0.0001. Reference log loss with all columns: 0.3159.",
+  "section": "3. Tuning and experiments"
+ },
+ "training_window": {
+  "n": 41,
+  "file": "41_training_window.png",
+  "takeaway": "Mean log loss: all past rows 0.3159, last 4 years 0.3174, last 2 years 0.3222. Older rows help on average.",
+  "section": "3. Tuning and experiments"
+ },
+ "learning_curve": {
+  "n": 42,
+  "file": "42_learning_curve.png",
+  "takeaway": "With 3,505 training rows the 2018 AUC is 0.915; with all 70,103 it is 0.925. Gain from the last doubling: +0.0012.",
+  "section": "3. Tuning and experiments"
+ },
+ "ladder_auc": {
+  "n": 43,
+  "file": "43_ladder_auc.png",
+  "takeaway": "Mean AUC by setup: honest 0.9301; no purge +0.0002; random rows +0.0036; random by company +0.0030; company average +0.0139; file-order lag +0.0617 (changes against honest; for log loss lower is better).",
+  "section": "4. The look-ahead ladder"
+ },
+ "ladder_logloss": {
+  "n": 44,
+  "file": "44_ladder_logloss.png",
+  "takeaway": "Mean log loss by setup: honest 0.3129; no purge -0.0003; random rows -0.0091; random by company -0.0082; company average -0.0311; file-order lag -0.2278 (changes against honest; for log loss lower is better).",
+  "section": "4. The look-ahead ladder"
+ },
+ "ladder_auc_heatmap": {
+  "n": 45,
+  "file": "45_ladder_auc_heatmap.png",
+  "takeaway": "AUC change against the honest setup by window, in points (1 point = 0.01). Random rows range +0.24 to +0.55; file-order lag ranges +5.02 to +7.22.",
+  "section": "4. The look-ahead ladder"
+ },
+ "ladder_accuracy": {
+  "n": 46,
+  "file": "46_ladder_accuracy.png",
+  "takeaway": "Accuracy change against honest (86.8%): no purge +0.12; random rows +0.97; random by company +0.84; company average, all years +0.59; file-order lag +11.15 points.",
+  "section": "4. The look-ahead ladder"
+ },
+ "peek_share": {
+  "n": 47,
+  "file": "47_peek_share.png",
+  "takeaway": "Under random 4-fold splitting 75.0% of test rows have their next filing (the filing that decides their label) inside the training set; the rolling window has 0%. The next filing carries the answer in its own columns (its ROA and sign).",
+  "section": "4. The look-ahead ladder"
+ },
+ "placebo": {
+  "n": 48,
+  "file": "48_placebo.png",
+  "takeaway": "With shuffled training labels the AUC averages 0.505 (lowest 0.437, highest 0.555) over 10 fits. The honest pipeline has no hidden shortcut to the label.",
+  "section": "4. The look-ahead ladder"
+ },
+ "exam_auc": {
+  "n": 49,
+  "file": "49_exam_auc.png",
+  "takeaway": "Exam AUC: persistence rule 0.826 (0.814 to 0.837); logistic on ROA only 0.855 (0.841 to 0.868); logistic on all columns 0.904 (0.894 to 0.914); boosted trees 0.914 (0.905 to 0.924).",
+  "section": "1. Exam scores"
+ },
+ "exam_logloss": {
+  "n": 50,
+  "file": "50_exam_logloss.png",
+  "takeaway": "Exam log loss: persistence rule 0.464 (0.444 to 0.486); logistic on ROA only 0.609 (0.587 to 0.631); logistic on all columns 0.389 (0.369 to 0.412); boosted trees 0.368 (0.346 to 0.388).",
+  "section": "1. Exam scores"
+ },
+ "exam_paired": {
+  "n": 51,
+  "file": "51_exam_paired.png",
+  "takeaway": "Paired gain of boosted trees over the persistence rule: AUC +0.088 (+0.082 to +0.094), log loss -0.096 (-0.105 to -0.086; negative is better). Neither range crosses zero.",
+  "section": "1. Exam scores"
+ },
+ "val_vs_exam": {
+  "n": 52,
+  "file": "52_val_vs_exam.png",
+  "takeaway": "Validation to exam AUC change: persistence -0.024, logistic -0.016, boosted trees -0.016. The exam years contain the first half of 2020.",
+  "section": "1. Exam scores"
+ },
+ "exam_roc": {
+  "n": 53,
+  "file": "53_exam_roc.png",
+  "takeaway": "ROC curves on the exam. At a 10% false alarm rate the boosted model catches 75.7% of profit-next filings; the persistence rule has only one corner point, at 85.9% hit rate for 20.8% false alarms.",
+  "section": "1. Exam scores"
+ },
+ "exam_calibration": {
+  "n": 54,
+  "file": "54_exam_calibration.png",
+  "takeaway": "Reliability on the exam: the biggest gap between predicted and actual share in any decile is 4.0 points for boosted trees. Points on the dashed line are perfectly calibrated.",
+  "section": "1. Exam scores"
+ },
+ "exam_base_rate": {
+  "n": 55,
+  "file": "55_exam_base_rate.png",
+  "takeaway": "The share of profitable-next filings is 69.2% in development rows and 56.7% in the exam, a drop of 12.5 points. The boosted model's mean prediction is 57.6%, so it follows the drop.",
+  "section": "1. Exam scores"
+ },
+ "exam_pred_hist": {
+  "n": 56,
+  "file": "56_exam_pred_hist.png",
+  "takeaway": "The model is sure about most rows: 57% of exam filings get a probability below 10% or above 90%.",
+  "section": "1. Exam scores"
+ },
+ "exam_ladder_auc": {
+  "n": 57,
+  "file": "57_exam_ladder_auc.png",
+  "takeaway": "On the exam the honest AUC is 0.914. Changes in points: no purge -0.05; random rows +0.07; random by company +0.06; company average, all years +1.61; file-order lag +4.01. Ranges come from resampling companies on the same rows.",
+  "section": "2. Look-ahead ladder on the exam"
+ },
+ "exam_ladder_logloss": {
+  "n": 58,
+  "file": "58_exam_ladder_logloss.png",
+  "takeaway": "Honest exam log loss is 0.368. Changes: no purge +0.001; random rows -0.002; random by company -0.002; company average, all years -0.036; file-order lag +0.046. A negative change means the shortcut makes the model look better than it is.",
+  "section": "2. Look-ahead ladder on the exam"
+ },
+ "ladder_val_vs_exam": {
+  "n": 59,
+  "file": "59_ladder_val_vs_exam.png",
+  "takeaway": "The ladder repeats: file-order lag gives +6.2 points in validation and +4.0 on the exam; company average +1.4 and +1.6; random rows +0.4 and +0.1.",
+  "section": "2. Look-ahead ladder on the exam"
+ },
+ "err_by_size": {
+  "n": 60,
+  "file": "60_err_by_size.png",
+  "takeaway": "AUC by size: small 0.907, middle 0.902, large 0.855. Actual profit share: small 33%, middle 58%, large 79%.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_quarter": {
+  "n": 61,
+  "file": "61_err_by_quarter.png",
+  "takeaway": "AUC by quarter ranges from 0.890 (2019Q1) to 0.933 (2019Q4). Actual profit share falls from 65% to 50% between the first and last quarter shown.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_season": {
+  "n": 62,
+  "file": "62_err_by_season.png",
+  "takeaway": "AUC by season: other months 0.928, yearly-report months (Feb, Mar) 0.889.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_missing": {
+  "n": 63,
+  "file": "63_err_by_missing.png",
+  "takeaway": "AUC by empty-cell group: few empty 0.901, some empty 0.919, many empty 0.914.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_stale": {
+  "n": 64,
+  "file": "64_err_by_stale.png",
+  "takeaway": "AUC by repeated-number group: half or more repeated 0.918, under half repeated 0.912.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_new_company": {
+  "n": 65,
+  "file": "65_err_by_new_company.png",
+  "takeaway": "AUC by company status: company seen in development 0.914 (n=6138). Only 50 exam rows belong to companies absent from development, too few to score on their own.",
+  "section": "3. Where the model is wrong"
+ },
+ "err_by_current_sign": {
+  "n": 66,
+  "file": "66_err_by_current_sign.png",
+  "takeaway": "Inside rows with a profit now, AUC is 0.793; inside rows with a loss now, 0.811. The persistence rule has no ranking power inside either group (its AUC there is 0.5).",
+  "section": "3. Where the model is wrong"
+ },
+ "sign_change_recall": {
+  "n": 67,
+  "file": "67_sign_change_recall.png",
+  "takeaway": "Sign changes are the hard part. Of 556 profit-to-loss events the model calls 17.3% at the 0.5 cut; of 496 loss-to-profit events it calls 28.4%. The persistence rule gets 0% of both by design.",
+  "section": "3. Where the model is wrong"
+ },
+ "confident_mistakes": {
+  "n": 68,
+  "file": "68_confident_mistakes.png",
+  "takeaway": "200 exam rows (3.2%) are confident mistakes (probability above 90% and a loss followed, or below 10% and a profit followed). Their median size is 10^8.6 against 10^8.5 for all rows.",
+  "section": "3. Where the model is wrong"
+ },
+ "selective_accuracy": {
+  "n": 69,
+  "file": "69_selective_accuracy.png",
+  "takeaway": "Answering every row gives 84.0% accuracy. Answering only the 80% most confident rows gives 90.1%, the 50% most confident 94.9%. The persistence rule answers every row at 83.0%.",
+  "section": "4. Saying I do not know"
+ },
+ "accuracy_by_confidence": {
+  "n": 70,
+  "file": "70_accuracy_by_confidence.png",
+  "takeaway": "Accuracy by confidence band: 0.50-0.65 57%, 0.65-0.80 70%, 0.80-0.90 83%, 0.90-1.00 94%. The least confident band is close to a coin flip, which is where the model should say it does not know.",
+  "section": "4. Saying I do not know"
+ },
+ "importance_shuffle": {
+  "n": 71,
+  "file": "71_importance_shuffle.png",
+  "takeaway": "Shuffling ranks `pos_last4` first (AUC drop 0.074), then `ni_pos` (0.011) and `eps` (0.009).",
+  "section": "5. What the model uses"
+ },
+ "importance_logistic": {
+  "n": 72,
+  "file": "72_importance_logistic.png",
+  "takeaway": "The straight-line model puts `pos_last4`, `ni_pos` and `log_assets` on top. Rank correlation between the two methods over all 25 columns is 0.42; the top 3 overlap in 2 columns.",
+  "section": "5. What the model uses"
+ },
+ "partial_dependence": {
+  "n": 73,
+  "file": "73_partial_dependence.png",
+  "takeaway": "Average predicted profit probability against ROA, size and the last-four-filings share (2,000 exam rows). Across the ROA axis shown it moves from 0.53 to 0.61.",
+  "section": "5. What the model uses"
+ }
+}
