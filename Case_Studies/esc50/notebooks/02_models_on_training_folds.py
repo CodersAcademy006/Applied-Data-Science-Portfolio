@@ -288,7 +288,7 @@ rep.fig(fig, "dev_group_confusion", f"On average {pct(np.mean(np.diag(sg.values)
 
 # %% [markdown]
 # ## 9. A small CNN on the spectrogram pictures
-# **Why:** hypothesis G. Instead of 207 hand-made numbers the CNN looks at the 64 by 214 spectrogram. To keep this cheap I train on folds 1-3 and test on fold 4 only (one split), with a time budget, and compare with the SVM on the same split. It is trained from scratch, no pre-training, which is a real limit with 1,200 clips.
+# **Why:** hypothesis G. In place of 207 hand-made numbers the CNN looks at the 64 by 214 spectrogram. To keep this cheap I train on folds 1-3 and test on fold 4 only (one split), with a time budget, and compare with the SVM on the same split. It is trained from scratch, no pre-training, which is a real limit with 1,200 clips.
 
 # %%
 import cnn as C

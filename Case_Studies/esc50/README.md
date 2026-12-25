@@ -4,6 +4,9 @@
 
 **Data.** [ESC-50](https://github.com/karoldvl/ESC-50): 2,000 clips of 5 seconds, 40 per class, 50 classes in 5 groups (animals, natural soundscapes, human non-speech, interior or domestic, exterior or urban). Every clip was cut from a longer recording on freesound.org. The authors split the clips into 5 folds and ask users to cross validate on those folds. Licence CC BY-NC 3.0 (credit the authors, no commercial use), so this repo contains code and charts only. `get_data.py` downloads the audio fresh.
 
+## What is different here
+Most ESC-50 notebooks fit a CNN and report one average over the five official folds. This study is built around one question they skip: **how much of a good-looking score is the model recognising a recording it has already heard?** Clips cut from one long recording sound alike, so a random split lets the model meet a near twin of every test clip. Notebook 02 scores the same models under three splits (official folds, recording-grouped, plain random) and counts, for every test clip, whether its nearest training clip is from the same recording. Fold 5 stays sealed behind a code guard, and every range redraws whole recordings. Plain CNN accuracy would not show any of this.
+
 ## What makes this study audio-specific
 - **Spectrograms first.** Sounds become mel spectrograms (pitch over time on the scale ears use). Two galleries show one clip of every class.
 - **Hand-made numbers against a small CNN.** 207 numbers per clip (MFCC averages and spreads, band levels, brightness, noisiness, loudness shape) feed classic models; a small CNN reads the spectrogram picture directly.
@@ -23,7 +26,7 @@ python get_data.py                     # full data (about 600 MB download), loca
 python run_notebooks.py --full
 python build_report.py                 # reports/report.html and report.pdf
 ```
-Heavy parts (decoding 2,000 clips, augmentation copies, the CNN) are meant for the Kaggle runner in `kaggle/` (CPU, private kernel `srijan1upadhyay/esc50-case-study`).
+Decoding 2,000 clips took about 4 minutes and the whole run under 8 minutes on one thread. The CNN is meant for the Kaggle runner in `kaggle/` (CPU, private kernel `srijan1upadhyay/esc50-case-study`); the results above came from a local Mac run without the CNN.
 
 ## Layout
 | Path | What |
@@ -38,10 +41,24 @@ Heavy parts (decoding 2,000 clips, augmentation copies, the CNN) are meant for t
 | `build_report.py`, `run_notebooks.py`, `kaggle/` | report builder, notebook runner, Kaggle kernel |
 
 ## Results
-TODO-after-run: final exam accuracy and range, development accuracy, best dumb rule, size of the random-split leak, augmentation verdicts, CNN against classic, most confused pairs. All numbers come from `reports/results.json` after the Kaggle run; none are written here before that.
+All numbers come from `reports/results.json` (66 figures, every caption computed from the numbers). Run locally on a Mac, one thread.
+- **Final exam (fold 5, 400 clips, opened once):** 62.0% accuracy, 95% range 56.9% to 67.4% (ranges redraw whole source recordings). Guessing gives 2.0%, the best dumb rule (nearest class average) 39.2%.
+- **Development (folds 1-4):** 62.6%, inside the exam range. The final model is logistic regression on 207 hand-made numbers plus shift-and-gain copies of the training clips. SVM and plain logistic regression cannot be told apart from it on the exam.
+- **Top-3 and top-5:** 83.8% and 89.5%. 27.0% of wrong answers land in the right group of five (animals, soundscapes, ...).
+- **Size of the random-split leak:** a plain random split scores 12.2 points above the official folds with the SVM. For 20.1% of test clips under a random split the closest training clip is from the same recording; with the official folds it is 0.0%.
+- **Silence-aware averages:** +2.5 points, better in 4 of 4 folds.
+- **Augmentation:** shift and gain gains 1.0 point on clean clips. Noise copies lift accuracy at 0 dB noise from 4.5% to 17.0% on fold 4 (clean: 65.0% against 67.2%).
+- **Hypotheses in notebook 01:** 6 confirmed, 4 rejected (for example, 9.75% of clips are clipped, far more than the guessed 1%).
+- **Mistakes:** most confused pair is door wood creaks and fireworks. The sound-alike map built on folds 1-4 predicts exam mistakes only weakly (rank correlation -0.29, closer classes are confused a bit more often). The model is overconfident by 9.7 points.
+- **Two importance methods disagree:** permutation says mel bands matter most, SHAP ranks them last (rank correlation -0.37). Read the group ranking with care.
+- **CNN:** not run. torch is not installed in the Mac environment and the Mac had no room for it, so there is no CNN against classic comparison. The code and Kaggle runner exist; the CNN cells print that they were skipped.
 
 ## Limits
 - One dataset with 2,000 clips: ranges are wide and class bars rest on 8 exam clips each.
 - Noise tests use white noise only.
-- The CNN is trained from scratch with a time budget and no pre-training.
+- The CNN was not run in this version (see Results).
+- The leak is measured with 207 hand-made numbers; a CNN could leak more or less.
 - Some source recordings appear in more than one fold (count is computed in notebook 00); the exam is checked against that in notebook 03.
+
+## Where this was last run
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
