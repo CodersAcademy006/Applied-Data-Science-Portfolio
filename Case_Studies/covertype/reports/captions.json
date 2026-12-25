@@ -1,0 +1,362 @@
+{
+ "class_sizes": {
+  "n": 1,
+  "file": "01_class_sizes.png",
+  "takeaway": "Lodgepole Pine covers 48.8% of cells and Spruce/Fir 36.5%, together 85.2%. The smallest type, Cottonwood/Willow, is 0.47%. Always answering 'Lodgepole Pine' would already be right 48.8% of the time.",
+  "section": "0. First look at the raw file"
+ },
+ "file_order": {
+  "n": 2,
+  "file": "02_file_order.png",
+  "takeaway": "The class mix drifts along the file: the biggest swing between tenths is 47.7 points (for Lodgepole Pine). In the first 15,120 rows the largest type has 14.3% of cells, against 48.8% overall.",
+  "section": "0. First look at the raw file"
+ },
+ "numeric_histograms": {
+  "n": 3,
+  "file": "03_numeric_histograms.png",
+  "takeaway": "Elevation runs 1,859 to 3,858 m. 9.5% of cells have a negative vertical distance to water (the water is lower than the cell, so this is real). 4.2% sit at 0 m horizontally from water. Hillshade stays within 0 to 254.",
+  "section": "0. First look at the raw file"
+ },
+ "wilderness_by_class": {
+  "n": 4,
+  "file": "04_wilderness_by_class.png",
+  "takeaway": "The most common type in each area: Rawah Lodgepole Pine (56%); Neota Spruce/Fir (62%); Comanche Peak Lodgepole Pine (49%); Cache la Poudre Ponderosa Pine (58%). Cottonwood/Willow makes up 7% of its best area and 0% of its worst, so the area changes the odds a lot.",
+  "section": "0. First look at the raw file"
+ },
+ "soil_counts": {
+  "n": 5,
+  "file": "05_soil_counts.png",
+  "takeaway": "0 soil flags are never switched on (none). 6 of 40 soil types cover under 0.1% of cells (red bars). The most common soil, number 29, covers 19.8%.",
+  "section": "0. First look at the raw file"
+ },
+ "single_column_power": {
+  "n": 6,
+  "file": "06_single_column_power.png",
+  "takeaway": "Alone, 'Elevation' reaches 64.8% on unseen blocks, then 'soil' at 60.2%. The always-biggest-type rule gets 49.1%. 3 of 12 columns beat it by more than a point.",
+  "section": "1. Which columns know the most"
+ },
+ "elevation_by_class": {
+  "n": 7,
+  "file": "07_elevation_by_class.png",
+  "takeaway": "Types stack up by height. Lowest median: Cottonwood/Willow at 2,217 m, highest: Krummholz at 3,358 m. Spruce/Fir (3,132 m) and Lodgepole Pine (2,943 m) sit 189 m apart.",
+  "section": "2. Elevation and the type overlaps"
+ },
+ "elevation_overlap": {
+  "n": 8,
+  "file": "08_elevation_overlap.png",
+  "takeaway": "The pair that overlaps most in elevation is Ponderosa Pine with Douglas-fir (0.85). Spruce/Fir with Lodgepole Pine scores 0.55. The least overlapping pair scores 0.00.",
+  "section": "2. Elevation and the type overlaps"
+ },
+ "class_by_wilderness": {
+  "n": 9,
+  "file": "09_class_by_wilderness.png",
+  "takeaway": "100% of Cottonwood/Willow cells are in Cache la Poudre. Ponderosa Pine is 62% in Cache la Poudre, Krummholz 0%. The other types show their own home areas in the same chart.",
+  "section": "2. Elevation and the type overlaps"
+ },
+ "elevation_boxes": {
+  "n": 10,
+  "file": "10_elevation_boxes.png",
+  "takeaway": "Ordered by median elevation: Cottonwood/Willow, Ponderosa Pine, Douglas-fir, Aspen, Lodgepole Pine, Spruce/Fir, Krummholz. The box of the highest type, Krummholz, starts at 3,298 m. The box of the lowest, Cottonwood/Willow, ends at 2,307 m.",
+  "section": "2. Elevation and the type overlaps"
+ },
+ "aspect_circles": {
+  "n": 11,
+  "file": "11_aspect_circles.png",
+  "takeaway": "South-facing share (135 to 225 degrees): Ponderosa Pine 23.4%, Spruce/Fir 14.6%. A flat circle would give 25.0%. The type facing south most is Krummholz (24.5%).",
+  "section": "3. Slope, aspect and light"
+ },
+ "hillshade_pairs": {
+  "n": 12,
+  "file": "12_hillshade_pairs.png",
+  "takeaway": "Hillshade 9am against 3pm has rank correlation -0.82. Noon hillshade against slope has -0.42. The cloud is a curve because brightness depends on both the angle of the sun and the slope.",
+  "section": "3. Slope, aspect and light"
+ },
+ "slope_by_class": {
+  "n": 13,
+  "file": "13_slope_by_class.png",
+  "takeaway": "Median slope runs from 12 degrees (Spruce/Fir) to 21 degrees (Ponderosa Pine), a gap of 9 degrees. The boxes overlap heavily, so slope is a weak separator alone.",
+  "section": "3. Slope, aspect and light"
+ },
+ "type_by_water_band": {
+  "n": 14,
+  "file": "14_type_by_water_band.png",
+  "takeaway": "Cottonwood/Willow is 1.85% of the nearest band and 0.00% of the farthest. Lodgepole Pine goes from 40% to 50%. The biggest swing in any type between bands is 16.8 points.",
+  "section": "4. Water, roads and fire"
+ },
+ "elevation_vs_distances": {
+  "n": 15,
+  "file": "15_elevation_vs_distances.png",
+  "takeaway": "Colour bands run along the elevation axis, and distance to roads has rank correlation +0.30 with elevation, so roads and height carry partly the same message. Distance to water spreads the types sideways inside each height band.",
+  "section": "4. Water, roads and fire"
+ },
+ "soil_purity": {
+  "n": 16,
+  "file": "16_soil_purity.png",
+  "takeaway": "Among the 35 soil types with at least 200 cells, 8 of them are 80% or more one tree type. The purest, soil 21, is 96% Spruce/Fir. Soil is a strong hint where it is pure and silent where it is mixed.",
+  "section": "5. Soil"
+ },
+ "rank_correlations": {
+  "n": 17,
+  "file": "17_rank_correlations.png",
+  "takeaway": "The most repeating pair is 'Hillshade_9am' with 'Hillshade_3pm' (-0.82). Rank correlation with the type code is meaningless for a 7-way label, so I read the mutual-information chart for the answer link.",
+  "section": "6. What the columns share"
+ },
+ "mutual_information": {
+  "n": 18,
+  "file": "18_mutual_information.png",
+  "takeaway": "By mutual information the order is Elevation, soil, wilderness. The top column carries 1.1 times the information of the runner-up. The weakest is Aspect at 0.018.",
+  "section": "6. What the columns share"
+ },
+ "neighbour_copying": {
+  "n": 19,
+  "file": "19_neighbour_copying.png",
+  "takeaway": "The closest look-alike has the same tree type 74.8% of the time. Forbidding look-alikes from the same block gives 63.9%. In the closest tenth of look-alikes the match is 91.7%, in the farthest tenth 69.7%.",
+  "section": "7. Neighbours copy each other"
+ },
+ "exam_split": {
+  "n": 20,
+  "file": "20_exam_split.png",
+  "takeaway": "19.4% of cells (112,475) sit in 20 exam blocks. Every type has at least 254 cells in both parts. The exam class mix differs from development by up to 3.4 points, which is the honest price of testing on new areas.",
+  "section": "7. Neighbours copy each other"
+ },
+ "block_profile": {
+  "n": 21,
+  "file": "21_block_profile.png",
+  "takeaway": "The median block is 68% its biggest type and 2% of blocks are 90% or more one type. Block sizes run from 611 to 11,983 cells (median 5,600), so folds by block are uneven but workable.",
+  "section": "7. Neighbours copy each other"
+ },
+ "hypothesis_scorecard": {
+  "n": 22,
+  "file": "22_hypothesis_scorecard.png",
+  "takeaway": "7 of 10 guesses were right and 3 were wrong (H2, H9, H10). Wrong guesses are kept in the notebook on purpose.",
+  "section": "8. Scorecard"
+ },
+ "random_vs_block_split": {
+  "n": 23,
+  "file": "23_random_vs_block_split.png",
+  "takeaway": "The same random forest scores 82.6% with a random split and 74.0% on unseen blocks, a gap of +8.6 points. For kNN the gap is +10.0 and for LightGBM +10.3. Error bars show the spread over the three folds.",
+  "section": "1. Honest validation"
+ },
+ "baseline_ladder": {
+  "n": 24,
+  "file": "24_baseline_ladder.png",
+  "takeaway": "Always answering the biggest type gives 48.8% accuracy but only 9.4% macro F1, since it never finds the other six types. An elevation-only rule reaches 64.2%, adding the wilderness area gives 64.4%, logistic regression 69.5% and kNN 68.5%.",
+  "section": "2. The ladder of simple rules"
+ },
+ "model_comparison": {
+  "n": 25,
+  "file": "25_model_comparison.png",
+  "takeaway": "On unseen blocks the order by accuracy is Extra trees 75.4, LightGBM 75.1, sklearn gradient boosting 74.3, Random forest 74.0, Logistic regression 69.5, k nearest neighbours 68.5. Whiskers are the spread over three folds, so gaps smaller than the whisker length are not clear wins.",
+  "section": "3. Model families"
+ },
+ "accuracy_vs_time": {
+  "n": 26,
+  "file": "26_accuracy_vs_time.png",
+  "takeaway": "The fastest model is k nearest neighbours (1.5 s) with 68.5% accuracy. The most accurate is Extra trees (5.0 s) with 75.4%. Timings come from this machine and shift on others, but the order of magnitude holds.",
+  "section": "3. Model families"
+ },
+ "per_type_f1_by_model": {
+  "n": 27,
+  "file": "27_per_type_f1_by_model.png",
+  "takeaway": "Models differ most on Aspen (F1 from 1 to 25). They differ least on Lodgepole Pine (74 to 80). One-vs-rest scores show what a single accuracy number hides.",
+  "section": "3. Model families"
+ },
+ "knn_k_and_scaling": {
+  "n": 28,
+  "file": "28_knn_k_and_scaling.png",
+  "takeaway": "kNN on the 10 numeric columns peaks at k=1 with 66.6% (raw units). At k=5, scaled gives 65.3% and raw units 65.0%, a gap of +0.3 points. Small k copies the nearest cell, large k smooths.",
+  "section": "4. kNN up close"
+ },
+ "feature_families": {
+  "n": 29,
+  "file": "29_feature_families.png",
+  "takeaway": "Best set: '+ road/fire sums and gaps' at 76.3% accuracy (+1.36 points, better in 3 of 3 folds). Water columns -1.73, road/fire +1.36, aspect -0.15. Fold-to-fold spread of the baseline is 1.97 points.",
+  "section": "5. Feature work"
+ },
+ "drop_a_group": {
+  "n": 30,
+  "file": "30_drop_a_group.png",
+  "takeaway": "Removing 'Elevation' costs 8.7 macro-F1 points, the most of any group. Removing 'Hillshade (9am, noon, 3pm)' changes it by +0.2. Columns that repeat each other cover for each other, so a small loss means the group can be replaced by other columns.",
+  "section": "5. Feature work"
+ },
+ "cv_confusion": {
+  "n": 31,
+  "file": "31_cv_confusion.png",
+  "takeaway": "Accuracy 75.0%. The most confused pair is Spruce/Fir with Lodgepole Pine: 4,240 of 6,255 mistakes (68%). The next is Ponderosa Pine with Douglas-fir (8%). Low-recall type: Aspen at 15%.",
+  "section": "6. Look-alike types and class merging"
+ },
+ "merge_experiment": {
+  "n": 32,
+  "file": "32_merge_experiment.png",
+  "takeaway": "Merging the most confused pair (Spruce/Fir + Lodgepole Pine) lifts accuracy from 7 types at 75.0% to 91.9% with 6 types. After 3 merges accuracy is 96.2%. Training on the merged labels gives 93.8% in fold 1 for the first merge. Bars show where the mistakes sit.",
+  "section": "6. Look-alike types and class merging"
+ },
+ "class_weights": {
+  "n": 33,
+  "file": "33_class_weights.png",
+  "takeaway": "Balanced weights change accuracy by -0.46 points and macro F1 by +2.00 points. The biggest recall change is for Krummholz (46% to 55%).",
+  "section": "6. Look-alike types and class merging"
+ },
+ "tuning_search": {
+  "n": 34,
+  "file": "34_tuning_search.png",
+  "takeaway": "Default settings score 59.1% macro F1 (74.5% accuracy). The best of 8 settings scores 59.2% (73.4%): 127 leaves, learning rate 0.03, 100 trees. Tuning gained +0.09 macro-F1 points on a spread of 0.77 across settings.",
+  "section": "7. Tuning and learning curve"
+ },
+ "learning_curve": {
+  "n": 35,
+  "file": "35_learning_curve.png",
+  "takeaway": "From 1,666 to 16,667 training cells, accuracy on unseen blocks goes 67.1% to 73.4%. The last step (11,666 to 16,667 cells) adds +0.66 points. Training accuracy is 93.1%, a gap of 19.6 points to the unseen score.",
+  "section": "7. Tuning and learning curve"
+ },
+ "one_vs_rest_scores": {
+  "n": 36,
+  "file": "36_one_vs_rest_scores.png",
+  "takeaway": "AUC runs 0.869 (Lodgepole Pine) to 0.982. Average precision is lowest for Aspen (0.32). Right panel: F1 against type size has rank correlation +0.82.",
+  "section": "8. One type at a time"
+ },
+ "recall_precision_by_type": {
+  "n": 37,
+  "file": "37_recall_precision_by_type.png",
+  "takeaway": "Weakest recall: Aspen at 33% (precision 39%). Strongest: Lodgepole Pine at 76%. Bars are recall, dots are precision, both on unseen blocks.",
+  "section": "8. One type at a time"
+ },
+ "model_guess_scorecard": {
+  "n": 38,
+  "file": "38_model_guess_scorecard.png",
+  "takeaway": "5 of 7 guesses in this notebook were right; wrong ones: G2, G3.",
+  "section": "9. Scorecard"
+ },
+ "exam_scoreboard": {
+  "n": 39,
+  "file": "39_exam_scoreboard.png",
+  "takeaway": "On the exam the final model gets 77.7% accuracy and 67.8% macro F1. The best rival is Random forest at 82.5%. The elevation-only rule gets 70.0% and always-the-biggest-type 47.5%.",
+  "section": "10. Final exam: how good is it"
+ },
+ "bootstrap_ranges": {
+  "n": 40,
+  "file": "40_bootstrap_ranges.png",
+  "takeaway": "Over 200 block redraws, accuracy ranges 74.5% to 82.4% (95% range around the exam value 77.7%) and macro F1 56.0% to 69.0% (exam value 67.8%). The macro range is wider by +5.1 points because small types lean on few blocks.",
+  "section": "10. Final exam: how good is it"
+ },
+ "paired_differences": {
+  "n": 41,
+  "file": "41_paired_differences.png",
+  "takeaway": "The final model beats 2 of 4 rivals clearly on accuracy (the whole 95% range above zero): Elevation-only rule, Logistic regression. Against Random forest, the closest rival, the average gap is -4.7 points.",
+  "section": "10. Final exam: how good is it"
+ },
+ "cv_vs_exam": {
+  "n": 42,
+  "file": "42_cv_vs_exam.png",
+  "takeaway": "Block-fold estimate from notebook 02: accuracy 73.43% and macro F1 59.2%. The exam gives 77.7% and 67.8%. The final model trained on 8.0 times as many cells as the tuning folds, which tends to lift the score, while the exam areas can be harder or easier than average, which moves it either way.",
+  "section": "10. Final exam: how good is it"
+ },
+ "exam_confusion": {
+  "n": 43,
+  "file": "43_exam_confusion.png",
+  "takeaway": "25,116 of 112,475 exam cells are wrong. The biggest confusion pair is Spruce/Fir with Lodgepole Pine (50% of mistakes), then Spruce/Fir with Krummholz (18%). Recall runs from 46% (Cottonwood/Willow) to 92% (Ponderosa Pine).",
+  "section": "11. Mistakes and per-type views"
+ },
+ "one_vs_rest_curves": {
+  "n": 44,
+  "file": "44_one_vs_rest_curves.png",
+  "takeaway": "One type against all others. Lowest average precision: Aspen (0.57). Lowest AUC: Spruce/Fir (0.911). Macro-average AUC is 0.963.",
+  "section": "11. Mistakes and per-type views"
+ },
+ "macro_vs_weighted": {
+  "n": 45,
+  "file": "45_macro_vs_weighted.png",
+  "takeaway": "Weighted F1 sits close to accuracy for every model (78.1 against 77.7 for the final model), while macro F1 is 67.8. The gap between weighted and macro is largest for Elevation-only rule (32.3 points) and smallest for Final LightGBM (10.3).",
+  "section": "11. Mistakes and per-type views"
+ },
+ "calibration_top_label": {
+  "n": 46,
+  "file": "46_calibration_top_label.png",
+  "takeaway": "Average confidence is 74.5% while the model is right 77.7% of the time. ECE is 3.4 points. In the top band (0.93+), 12,134 cells have 94.0% accuracy. On average the model is underconfident in the bands that have cells (-2.8 points).",
+  "section": "12. Calibration"
+ },
+ "calibration_per_type": {
+  "n": 47,
+  "file": "47_calibration_per_type.png",
+  "takeaway": "Per-type reliability for Spruce/Fir, Lodgepole Pine, Cottonwood/Willow. Mean predicted chance of Spruce/Fir is 33.0% against a real share of 35.2% of exam cells. For Cottonwood/Willow it is 0.9% against 0.2%.",
+  "section": "12. Calibration"
+ },
+ "confidence_and_abstain": {
+  "n": 48,
+  "file": "48_confidence_and_abstain.png",
+  "takeaway": "Wrong answers have mean confidence 64% against 78% for right ones. Even at the strictest threshold tried the accuracy tops out at 94.3%, short of 95%.",
+  "section": "12. Calibration"
+ },
+ "subgroup_area_elevation": {
+  "n": 49,
+  "file": "49_subgroup_area_elevation.png",
+  "takeaway": "By area, accuracy runs from 56.6% (Neota) to 81.8% (Rawah). By elevation band it runs from 73.0% to 81.1%, the weakest band being 2704 to 2904 m. Whiskers are 95% ranges. Overall is the dashed line.",
+  "section": "13. Subgroups"
+ },
+ "subgroup_blocks_types": {
+  "n": 50,
+  "file": "50_subgroup_blocks_types.png",
+  "takeaway": "Across 20 exam blocks with 30+ cells, accuracy runs from 65% to 96% (median 77%). 0 blocks are under 50%. Right: where a type exists in an area, recall is shown, empty where it does not appear.",
+  "section": "13. Subgroups"
+ },
+ "pair_mistakes_by_elevation": {
+  "n": 51,
+  "file": "51_pair_mistakes_by_elevation.png",
+  "takeaway": "Among the 93,055 exam cells that are truly Spruce/Fir or Lodgepole Pine, 21,180 (22.8%) are wrong. The wrong ones have median elevation 2,991 m against 3,011 m for the right ones.",
+  "section": "14. Mistake analysis"
+ },
+ "error_by_margin_water_slope": {
+  "n": 52,
+  "file": "52_error_by_margin_water_slope.png",
+  "takeaway": "15.0% of exam cells have a margin under 0.2, and they hold 33% of all mistakes. Error rate by water band runs 18.5% to 27.1% (highest: nearest), by slope band 21.9% to 23.2% (highest: flat).",
+  "section": "14. Mistake analysis"
+ },
+ "permutation_single": {
+  "n": 53,
+  "file": "53_permutation_single.png",
+  "takeaway": "Shuffling 'Elevation' costs 33.3 accuracy points, then 'Horizontal_Distance_To_Roadways' 7.0. 12 of 54 columns cost more than half a point. A column can cost little alone when another column repeats its message.",
+  "section": "15. What the model leans on"
+ },
+ "permutation_grouped": {
+  "n": 54,
+  "file": "54_permutation_grouped.png",
+  "takeaway": "Shuffling a whole group at once: 'Elevation' costs 33.0 points and 'Slope and aspect' 1.1. Groups reveal columns that cover for each other, which single-column shuffles understate.",
+  "section": "15. What the model leans on"
+ },
+ "shap_global": {
+  "n": 55,
+  "file": "55_shap_global.png",
+  "takeaway": "Over 2,000 exam cells the biggest SHAP column is 'Elevation' (4.32), then 'Wilderness_Area1' (0.81). SHAP values add up to the model's own scores (largest mismatch 1.7e-10). Colours show which types each column pushes on.",
+  "section": "15. What the model leans on"
+ },
+ "shap_weakest_type": {
+  "n": 56,
+  "file": "56_shap_weakest_type.png",
+  "takeaway": "For Cottonwood/Willow (recall 46% on the exam) the strongest push comes from 'Elevation' (0.07), then 'Wilderness_Area4' (0.07). Each dot is a cell; right means the column raised the score for this type.",
+  "section": "15. What the model leans on"
+ },
+ "shap_dependence_elevation": {
+  "n": 57,
+  "file": "57_shap_dependence_elevation.png",
+  "takeaway": "Elevation pushes Spruce/Fir up for 50% of cells and pushes Lodgepole Pine up for 54%. The push for Spruce/Fir ranges -2.5 to 1.4 and changes sign near 2,990 m. Colour is distance to roads, so spread at one height shows interaction.",
+  "section": "15. What the model leans on"
+ },
+ "two_methods_agree": {
+  "n": 58,
+  "file": "58_two_methods_agree.png",
+  "takeaway": "The two methods have rank correlation 0.69 across 54 columns. Their top-5 lists share 5 columns (Elevation, Horizontal_Distance_To_Fire_Points, Horizontal_Distance_To_Hydrology, Horizontal_Distance_To_Roadways, Wilderness_Area1). A column can rank high in SHAP and low here when it has a repeating twin.",
+  "section": "15. What the model leans on"
+ },
+ "pdp_elevation": {
+  "n": 59,
+  "file": "59_pdp_elevation.png",
+  "takeaway": "Moving elevation from 2,416 to 3,436 m changes the top answer from Douglas-fir through Lodgepole Pine to Krummholz. At the middle value the strongest type gets 59% of the average chance. Derived columns that include elevation are moved with it.",
+  "section": "16. Partial dependence"
+ },
+ "pdp_elevation_by_water": {
+  "n": 60,
+  "file": "60_pdp_elevation_by_water.png",
+  "takeaway": "Average chance of Lodgepole Pine across a grid of elevation and distance to water: from 4% to 68%. Moving along the water axis at fixed elevation changes it by up to 25 points.",
+  "section": "16. Partial dependence"
+ }
+}
