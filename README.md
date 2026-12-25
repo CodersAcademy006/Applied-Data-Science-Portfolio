@@ -47,14 +47,14 @@ Every study lives in `Case_Studies/<name>/` with `notebooks/`, `src/`, `reports/
 | Criteo uplift | Causal uplift | [#45](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/45) | Ready, merged |
 | Used car prices | Regression, price ranges | [#46](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/46) | Ready, merged |
 | Backblaze drive failures | Survival and failure prediction | [#47](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/47) | Ready, merged |
-| ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Draft |
-| Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Draft |
-| Ethereum price forecasting | Time series, leak audit | [#59](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/59) | Draft |
-| Book recommender | Recommendation, popularity trap | [#60](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/60) | Draft |
-| SMS spam red team vs blue team | Text classification | [#61](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/61) | Draft |
-| Car insurance claim frequency | Count regression, price-war simulation | [#62](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/62) | Draft |
-| Genshin review sentiment | Text classification, drift | [#63](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/63) | Draft |
-| Loan default with refer-to-a-human option | Classification, conformal sets | [#64](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/64) | Draft |
+| ACS PUMS pay, jobs and commutes | Survey regression, error bars | [#49](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/49) | Ready, merged |
+| Stack Overflow survey | Survey regression | [#50](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/50) | Ready, merged |
+| Ethereum price forecasting | Time series, leak audit | [#59](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/59) | Ready, merged |
+| Book recommender | Recommendation, popularity trap | [#60](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/60) | Ready, merged |
+| SMS spam red team vs blue team | Text classification | [#61](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/61) | Ready, merged |
+| Car insurance claim frequency | Count regression, price-war simulation | [#62](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/62) | Ready, merged |
+| Genshin review sentiment | Text classification, drift | [#63](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/63) | Ready, merged |
+| Loan default with refer-to-a-human option | Classification, conformal sets | [#64](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/64) | Ready, merged |
 
 Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a heavy compute run. The rest of the planned datasets are tracked as open issues.
 
@@ -63,8 +63,8 @@ Two more are written but not run yet (ESC-50 audio, Airbnb London); they need a 
 ### Featured
 | Project | Task | Status |
 |---|---|---|
-| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuilt as a case study, Draft PR #59 |
-| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuilt as a case study, Draft PR #63 |
+| [Ethereum LSTM Forecasting](Featured%20Projects/Ethereum_LSTM_Forecasting/) | Time series | Rebuilt as a case study, merged in PR #59 |
+| [Genshin Sentiment Analysis](Featured%20Projects/Genshin_Sentiment_Analysis/) | NLP | Rebuilt as a case study, merged in PR #63 |
 
 ### Domain projects
 | Project | Domain | Status |
