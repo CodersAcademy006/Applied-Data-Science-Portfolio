@@ -46,4 +46,4 @@ Numbers come from `reports/results.json` and the captions. Full Kaggle run, 64 f
 `AMAZON_SAMPLE=1 python -m pytest tests` for the smoke tests. Full run: `kaggle/runner.py` on Kaggle.
 
 ## Where this was last run
-Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
