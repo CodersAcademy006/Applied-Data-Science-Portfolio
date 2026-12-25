@@ -1,0 +1,398 @@
+{
+ "file: rows": 1746661,
+ "file: sites": 204,
+ "file: first_day": "2000-01-01",
+ "file: last_day": "2016-05-31",
+ "file: site_days": 412856,
+ "file: rows per site-day median": 4.0,
+ "file: rows per site-day max": 324,
+ "file: share of rows that are repeats": 0.7636312942236645,
+ "repeats disagree NO2 (%)": 0.21823589823086015,
+ "repeats disagree O3 (%)": 0.7913170693898115,
+ "repeats disagree SO2 (%)": 89.08045420194935,
+ "repeats disagree CO (%)": 92.25928653089697,
+ "file: last year is part year": 2016,
+ "network: all four gases share the same monitors": true,
+ "network: monitors in file": 204,
+ "network: min monitors in a year": 63,
+ "network: max monitors in a year": 102,
+ "network: monitors starting after 2005": 97,
+ "network: monitors that stop before 2014": 98,
+ "network: median good months per monitor": 54.0,
+ "network: part-year monitors": 36,
+ "network: monitors with 4+ years": 142,
+ "coverage: share of monitor-months kept": 0.9193384396393953,
+ "coverage: monitor-months kept": 13563,
+ "daily median NO2": 10.869565,
+ "daily median O3": 0.025875,
+ "daily median SO2": 0.996875,
+ "daily median CO": 0.2934785,
+ "negative daily means NO2 (%)": 0.05377177514678241,
+ "negative daily means O3 (%)": 0.0,
+ "negative daily means SO2 (%)": 1.3348479857383688,
+ "negative daily means CO (%)": 0.06782025694188773,
+ "places: cities": 176,
+ "places: single-monitor cities": 155,
+ "places: multi-monitor cities": 21,
+ "places: states": 47,
+ "record: median good months": 54.0,
+ "record: monitors with at least 60 good months": 93,
+ "split: development months": 168,
+ "split: exam months": 29,
+ "floor per pollutant": {
+  "NO2": 0.6438,
+  "O3": 0.0076,
+  "SO2": 0.0204,
+  "CO": 0.0081
+ },
+ "national change plain NO2 (%)": -43.56962007220977,
+ "national change like-for-like NO2 (%)": -41.01541153189847,
+ "national churn gap NO2 (points)": -2.5542085403113006,
+ "national change plain O3 (%)": 19.129565109183687,
+ "national change like-for-like O3 (%)": 20.53210806596919,
+ "national churn gap O3 (points)": -1.4025429567855028,
+ "national change plain SO2 (%)": -77.60292550529444,
+ "national change like-for-like SO2 (%)": -71.06043230945707,
+ "national churn gap SO2 (points)": -6.542493195837366,
+ "national change plain CO (%)": -53.639149597961655,
+ "national change like-for-like CO (%)": -55.142642509612536,
+ "national churn gap CO (points)": 1.5034929116508806,
+ "state churn gap: states used": 19,
+ "state churn gap: share |gap| above 10 points": 0.3815789473684211,
+ "state churn gap median NO2 (points)": -0.592782954800775,
+ "state churn gap median O3 (points)": 0.243980058056259,
+ "state churn gap median SO2 (points)": -0.13002397382586395,
+ "state churn gap median CO (points)": 1.3275269263257599,
+ "multi-monitor cities: count": 19,
+ "multi-monitor cities: median |gap| (points)": 2.368142069904893,
+ "multi-monitor cities: share |gap| above 5": 0.3815789473684211,
+ "national peak month NO2": 12,
+ "national peak month O3": 5,
+ "national peak month SO2": 1,
+ "national peak month CO": 12,
+ "series: usable city-gas series": 120,
+ "series: all city-gas series": 480,
+ "season share NO2": 0.534632673491791,
+ "trend share NO2": 0.3127001428249308,
+ "season share O3": 0.8356774609575094,
+ "trend share O3": 0.061183256010127904,
+ "season share SO2": 0.20330579608001761,
+ "trend share SO2": 0.5125551963627011,
+ "season share CO": 0.36875468559977115,
+ "trend share CO": 0.3594142877548784,
+ "season swing change NO2": 0.3695232277505789,
+ "season swing change O3": -0.27666142095566704,
+ "season swing change SO2": 0.564153318651903,
+ "season swing change CO": -0.14994449615965766,
+ "city median change NO2 (%)": -37.921040203116576,
+ "city median change O3 (%)": 17.622141647889713,
+ "city median change SO2 (%)": -77.72914900263407,
+ "city median change CO (%)": -47.70173815690481,
+ "start-vs-change rank correlation NO2": 0.05583982202447164,
+ "start-vs-change rank correlation O3": -0.6556173526140155,
+ "start-vs-change rank correlation SO2": -0.5012235817575084,
+ "start-vs-change rank correlation CO": -0.3668520578420467,
+ "leftover lag-1 correlation NO2": -0.11647535226084445,
+ "leftover lag-1 correlation O3": 0.14773220753797206,
+ "leftover lag-1 correlation SO2": 0.059374335381053245,
+ "leftover lag-1 correlation CO": 0.12335827410196555,
+ "verdict: H1 churn matters nationally": {
+  "evidence": "|gap| above 5 points for 1 of 4 gases",
+  "held": false
+ },
+ "verdict: H2 season dominates O3, NO2, CO but not SO2": {
+  "evidence": "season share NO2 53%, O3 84%, SO2 20%, CO 37%",
+  "held": false
+ },
+ "verdict: H3 SO2 falls most, CO next, O3 under 20%": {
+  "evidence": "NO2 -41%, O3 +21%, SO2 -71%, CO -55%",
+  "held": false
+ },
+ "verdict: H4 O3 peaks in summer; NO2, CO, SO2 in winter": {
+  "evidence": "NO2 peak 12, O3 peak 5, SO2 peak 1, CO peak 12",
+  "held": false
+ },
+ "verdict: H5 multi-monitor cities have larger gaps than the country": {
+  "evidence": "median |gap| 2.4 points",
+  "held": false
+ },
+ "verdict: H6 dirtier cities clean faster (NO2 and SO2)": {
+  "evidence": "NO2 +0.06, SO2 -0.50",
+  "held": false
+ },
+ "change points: penalty multiplier c": 6,
+ "change points: lag-1 stickiness NO2": 0.3940165138918843,
+ "change points: lag-1 stickiness O3": 0.39373084645265227,
+ "change points: lag-1 stickiness SO2": 0.6489890139489431,
+ "change points: lag-1 stickiness CO": 0.5555309039087762,
+ "change points: series searched": 120,
+ "change points: breaks found": 36,
+ "change points: share of series with a break": 0.15833333333333333,
+ "change points: share with a break NO2": 0.1,
+ "change points: share with a break O3": 0.03333333333333333,
+ "change points: share with a break SO2": 0.36666666666666664,
+ "change points: share with a break CO": 0.13333333333333333,
+ "change points: median absolute jump (%)": 47.88247739795564,
+ "break density peak NO2": {
+  "month": "2003-07-01",
+  "share": 0.1
+ },
+ "break density peak O3": {
+  "month": "2002-01-01",
+  "share": 0.03333333333333333
+ },
+ "break density peak SO2": {
+  "month": "2011-04-01",
+  "share": 0.16666666666666666
+ },
+ "break density peak CO": {
+  "month": "2007-03-01",
+  "share": 0.06666666666666667
+ },
+ "policy dates in top 10%": 2,
+ "control pairs in top 10%": 1,
+ "policy ranks": {
+  "NOx SIP Call (ozone season starts) / NO2": 91.3,
+  "Highway diesel sulfur cut (ULSD) / SO2": 59.1,
+  "CAIR first NOx season / NO2": 28.1,
+  "CAIR SO2 cap starts / SO2": 59.1,
+  "Ozone standard tightened (75 ppb) / O3": 43.0,
+  "Cross-State rule finalised / SO2": 98.3,
+  "Recession starts / NO2": 28.1,
+  "Recession starts / CO": 91.3,
+  "Recession ends / NO2": 28.1,
+  "Recession ends / CO": 64.5
+ },
+ "break calendar month busiest": 7,
+ "break calendar month 1 ratio": 1.3333333333333333,
+ "churn breaks: series compared": 36,
+ "churn breaks: plain breaks without partner share": 0.6428571428571429,
+ "churn breaks: like-for-like breaks without partner share": 0.2857142857142857,
+ "verdict: H7 the search finds something": {
+  "evidence": "16% of real series show a break at c = 6 (null at most 5%)",
+  "held": false
+ },
+ "verdict: H8 policy dates stand out": {
+  "evidence": "2 of 6 policy dates in the top 10%",
+  "held": true
+ },
+ "verdict: H9 timing cannot tell policy from economy": {
+  "evidence": "1 recession pairs in the top 10%",
+  "held": true
+ },
+ "verdict: H10 churn makes breaks": {
+  "evidence": "64% of plain-average breaks have no like-for-like partner",
+  "held": true
+ },
+ "backtest: forecastable monitors per test": {
+  "2007-12-01": 42,
+  "2009-12-01": 56,
+  "2011-12-01": 49
+ },
+ "tuned like-for-like (years, K, cap)": [
+  5.0,
+  8.0,
+  3.0
+ ],
+ "tuned plain (years, K, cap)": [
+  5.0,
+  8.0,
+  3.0
+ ],
+ "best level window NO2": 2,
+ "best level window O3": 5,
+ "best level window SO2": 2,
+ "best level window CO": 3,
+ "backtest: mean error by model": {
+  "seasonal naive": 29.37,
+  "climatology, all years": 37.96,
+  "climatology, last 3 years": 28.22,
+  "level + season": 30.16,
+  "plus plain state trend": 26.62,
+  "plus like-for-like trend": 26.18,
+  "plus own-monitor trend": 27.81,
+  "level + season since last break": 30.07,
+  "gradient boosting": 24.96
+ },
+ "backtest: best model NO2": "gradient boosting",
+ "backtest: best model O3": "plus like-for-like trend",
+ "backtest: best model SO2": "gradient boosting",
+ "backtest: best model CO": "gradient boosting",
+ "backtest: late over early error ratio NO2": 1.2045639578404324,
+ "backtest: late over early error ratio O3": 1.057144969511946,
+ "backtest: late over early error ratio SO2": 0.9946016849631385,
+ "backtest: late over early error ratio CO": 1.088824103019272,
+ "backtest: like-for-like win share NO2": 0.4918032786885246,
+ "backtest: like-for-like mean gain NO2 (points)": 0.5940569011590514,
+ "backtest: like-for-like win share O3": 0.5655737704918032,
+ "backtest: like-for-like mean gain O3 (points)": 0.17844066806065403,
+ "backtest: like-for-like win share SO2": 0.5573770491803278,
+ "backtest: like-for-like mean gain SO2 (points)": 0.5848473585446348,
+ "backtest: like-for-like win share CO": 0.5327868852459017,
+ "backtest: like-for-like mean gain CO (points)": 0.3632728413528365,
+ "gain vs disagreement rank correlation": 0.07967378021189093,
+ "backtest: since-break share changed": 0.0430327868852459,
+ "backtest: since-break mean gain (points)": 0.09980990972455328,
+ "gbm importance": {
+  "h": 0.018966615222710138,
+  "s_raw": 0.02226214882443883,
+  "s_adj": 0.022449205270098117,
+  "month": 0.03427673645146398,
+  "s_own": 0.04029399714292255,
+  "vol": 0.0418981102065084,
+  "pol": 0.06200504719154294,
+  "lvl": 0.13696322467066946,
+  "sn_dev": 0.22431466430722485,
+  "season": 0.39657025071242064
+ },
+ "gbm training rows (last test)": 30092,
+ "backtest: best-in-cell counts": {
+  "gradient boosting": 9,
+  "climatology, last 3 years": 2,
+  "plus like-for-like trend": 1
+ },
+ "abstain: error cut at 80% coverage NO2": 0.05026727951102217,
+ "abstain: error cut at 80% coverage O3": 0.02322211089111914,
+ "abstain: error cut at 80% coverage SO2": 0.15881522938592563,
+ "abstain: error cut at 80% coverage CO": 0.2710756972646702,
+ "verdict: H11 seasonal naive is worst": {
+  "evidence": "worst is climatology, all years; naive rank 6 of 9",
+  "held": false
+ },
+ "verdict: H12 trend helps SO2, NO2, CO but not O3": {
+  "evidence": "NO2 -22.3%, O3 -3.1%, SO2 -13.2%, CO -11.7%",
+  "held": false
+ },
+ "verdict: H13 like-for-like slope beats plain slope": {
+  "evidence": "mean gain +0.43 points, mean error 26.18 against 26.62",
+  "held": true
+ },
+ "verdict: H14 since-break level beats 3-year window": {
+  "evidence": "mean error 30.07 against 30.16",
+  "held": true
+ },
+ "verdict: H15 boosting beats best simple rule by 3%": {
+  "evidence": "boosting 24.96 against best rule 26.18",
+  "held": true
+ },
+ "verdict: H16 error grows with horizon for every gas": {
+  "evidence": "NO2 1.20, O3 1.06, SO2 0.99, CO 1.09",
+  "held": false
+ },
+ "EXAM monitors scored NO2": 46,
+ "EXAM monitors scored O3": 46,
+ "EXAM monitors scored SO2": 46,
+ "EXAM monitors scored CO": 46,
+ "EXAM months scored": 29,
+ "EXAM naive error (%)": 30.86832668992411,
+ "EXAM locked model": "gradient boosting",
+ "EXAM locked model error (%)": 26.634868497481826,
+ "EXAM locked model range": [
+  23.15860614419755,
+  30.58253238781843
+ ],
+ "EXAM naive range": [
+  27.318503571468167,
+  34.382129011238376
+ ],
+ "EXAM skill against naive (%)": 13.714569743179993,
+ "EXAM skill NO2 (%)": 18.978483025930394,
+ "EXAM locked error NO2": 16.84793241110339,
+ "EXAM naive error NO2": 20.79439270002246,
+ "EXAM skill O3 (%)": 15.032281851036744,
+ "EXAM locked error O3": 10.006576760651587,
+ "EXAM naive error O3": 11.776915961316401,
+ "EXAM skill SO2 (%)": 13.710352433053497,
+ "EXAM locked error SO2": 53.360800919653585,
+ "EXAM naive error SO2": 61.83916892029768,
+ "EXAM skill CO (%)": 9.423257669658069,
+ "EXAM locked error CO": 26.324163898518755,
+ "EXAM naive error CO": 29.062829178059907,
+ "EXAM rank correlation with dev ranking": 0.8833333333333333,
+ "EXAM errors by model": {
+  "gradient boosting": 26.63,
+  "plus like-for-like trend": 28.56,
+  "climatology, last 3 years": 29.08,
+  "plus plain state trend": 29.1,
+  "level + season since last break": 30.37,
+  "plus own-monitor trend": 30.57,
+  "seasonal naive": 30.87,
+  "level + season": 31.58,
+  "climatology, all years": 46.85
+ },
+ "EXAM over dev error ratio (locked)": 1.033012710415032,
+ "EXAM over dev error ratio (all)": 1.0349493865484198,
+ "EXAM gases where locked model clearly beats naive": 3,
+ "EXAM like-for-like win share": 0.5380434782608695,
+ "EXAM like-for-like mean gain (points)": 0.546382751901559,
+ "EXAM like-for-like gain range": [
+  -0.014066907151243703,
+  1.1037061994431536
+ ],
+ "EXAM last-6-month bias NO2": 0.04031618086447453,
+ "EXAM last-6-month bias O3": -0.011688447586329698,
+ "EXAM last-6-month bias SO2": -0.2317259100875355,
+ "EXAM last-6-month bias CO": -0.05585798053303115,
+ "EXAM late over early error ratio NO2": 0.7742748024909638,
+ "EXAM late over early error ratio O3": 0.8302201827197213,
+ "EXAM late over early error ratio SO2": 1.3232149967565927,
+ "EXAM late over early error ratio CO": 0.9029524748131396,
+ "EXAM subgroup errors": {
+  "city_size: city with 2+ monitors": 23.08,
+  "city_size: single-monitor city": 27.75,
+  "tercile: cleanest third": 34.77,
+  "tercile: middle third": 25.5,
+  "tercile: dirtiest third": 19.69,
+  "record: 120+ months": 28.45,
+  "record: under 120 months": 24.27,
+  "shift: level shift in last 3 years": 74.19,
+  "shift: no recent shift": 24.19
+ },
+ "EXAM monitors off by more than 100%": 6,
+ "EXAM 80% range coverage NO2": 0.7597461468721668,
+ "EXAM 80% range coverage O3": 0.8059836808703535,
+ "EXAM 80% range coverage SO2": 0.7642792384406165,
+ "EXAM 80% range coverage CO": 0.8159564823209429,
+ "EXAM 80% range coverage mean": 0.78649138712602,
+ "EXAM abstain: error all": 26.63486849748183,
+ "EXAM abstain: error kept": 21.524025417942536,
+ "EXAM abstain: error refused": 43.3936795257386,
+ "EXAM abstain: kept share": 0.7663043478260869,
+ "EXAM trend step NO2 (%)": -19.382613691356312,
+ "EXAM trend step O3 (%)": 7.7516351459942765,
+ "EXAM trend step SO2 (%)": -13.147787139260577,
+ "EXAM trend step CO (%)": -0.07087026122214111,
+ "EXAM permutation importance (points)": {
+  "s_adj": 0.11,
+  "s_raw": 0.16,
+  "h": 0.27,
+  "month": 0.27,
+  "pol": 0.49,
+  "s_own": 0.63,
+  "vol": 1.03,
+  "lvl": 2.03,
+  "sn_dev": 2.76,
+  "season": 5.68
+ },
+ "EXAM boosted base error on rows": 26.117591738494934,
+ "verdict: H17 dev winner still wins and clears naive": {
+  "evidence": "best on exam: gradient boosting; locked 26.6 (range 23.2 to 30.6) against naive 30.9 (range 27.3 to 34.4)",
+  "held": false
+ },
+ "verdict: H18 exam error 10% above dev error": {
+  "evidence": "ratio 1.03",
+  "held": false
+ },
+ "verdict: H19 like-for-like slope still wins": {
+  "evidence": "mean gain +0.55 points, range -0.01 to +1.10",
+  "held": true
+ },
+ "verdict: H20 80% range covers 70 to 90%": {
+  "evidence": "coverage 79%",
+  "held": true
+ },
+ "verdict: H21 refusing the noisiest 20% lowers error": {
+  "evidence": "26.6 to 21.5",
+  "held": true
+ }
+}
