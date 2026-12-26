@@ -75,3 +75,6 @@ rad.json
 TestResults.xml
 Prompt.txt
 CODEBASE_AUDIT_REPORT.md
+# Built by CI (.github/workflows/build-reports.yml), never committed
+case_studies/*/reports/report.html
+case_studies/*/reports/report.pdf
