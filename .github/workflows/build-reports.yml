@@ -1,0 +1,32 @@
+name: Build Reports
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Install
+      run: pip install matplotlib numpy pandas reportlab
+    - name: Build every report from saved figures, captions and narrative
+      run: |
+        fail=0
+        for f in case_studies/*/build_report.py; do
+          echo "== $f"
+          python "$f" || { echo "FAILED $f"; fail=1; }
+        done
+        exit $fail
+    - uses: actions/upload-artifact@v4
+      with:
+        name: reports
+        path: |
+          case_studies/*/reports/report.html
+          case_studies/*/reports/report.pdf
