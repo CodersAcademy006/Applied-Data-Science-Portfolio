@@ -31,7 +31,7 @@ Violations will result in immediate removal from the project.
 ## Getting Started
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.11+
 - Git version control
 - Jupyter Notebook/Lab
 - Understanding of ML/DL fundamentals
