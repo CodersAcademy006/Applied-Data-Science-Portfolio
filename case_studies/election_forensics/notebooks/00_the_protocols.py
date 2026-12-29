@@ -17,7 +17,7 @@ PROJ = HERE.parent if HERE.name == "notebooks" else HERE
 sys.path[:0] = [str(PROJ / "src"), str(PROJ.parents[1])]
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from reportkit import Report
-from lib import raw, load, clean, CANDS
+from lib import raw, load, clean, region_check, CANDS
 rep = Report(PROJ)
 S = "0. What is on the table"
 d0 = raw()
@@ -63,16 +63,21 @@ rep.fig(fig, "roll_size", f"The typical station has {x.median():,.0f} voters on 
 # ## A problem with the file
 # Every Cyrillic letter is gone from the region and commission names (the downloaded file and its checksum agree, so this is how it was uploaded).
 # What is left is mostly blank space and digits. Commissions are numbered 1, 2, 3, ... inside each region, so I rebuild the regions
-# from the places where the numbering starts again. The rebuilt blocks are used as "regions" everywhere. They may be off by a few.
+# from the places where the numbering starts again (voting abroad appears twice in the file and is joined into one).
+# Then I check the result: `region_totals.csv` holds the published votes for every region, and a rebuilt block is right
+# if its eight candidate totals land on one of those rows.
 
 # %%
 names = d0.region_name.value_counts()
 w = load()
 reg = w.groupby("g").size().sort_values(ascending=False)
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
-axs[0].bar(range(len(names)), names.values, color="#c0504d"); axs[0].set_yscale("log"); axs[0].set_xlabel("distinct region names left in the file"); axs[0].set_ylabel("stations (log)")
+chk = region_check(d0)
+axs[0].hist(chk["diff"] * 100, bins=np.arange(0, 1.51, .05), color="#c0504d"); axs[0].set_yscale("log"); axs[0].set_xlabel("vote totals off from the closest published region, % of votes"); axs[0].set_ylabel("rebuilt regions (log)")
 axs[1].bar(range(len(reg)), reg.values, color="#4a6f8a"); axs[1].set_xlabel("rebuilt region (sorted by size)"); axs[1].set_ylabel("stations")
-rep.fig(fig, "names_and_regions", f"The file keeps only {len(names)} distinct region names, one of them on {names.iloc[0] / len(d0):.0%} of rows. Rebuilding from commission numbers gives {len(reg)} regions of {reg.min():,} to {reg.max():,} stations (median {reg.median():,.0f}).", S)
+rep.fig(fig, "names_and_regions", f"The file keeps only {len(names)} distinct region names, one of them on {names.iloc[0] / len(d0):.0%} of rows. Rebuilding from commission numbers gives {len(reg)} regions of {reg.min():,} to {reg.max():,} stations (median {reg.median():,.0f}). Each lands on its own published region: {(chk['diff'] == 0).sum()} match all eight vote totals exactly and the rest are off by at most {chk['diff'].max():.1%} of votes, while the second closest region is at least {chk['next'].min():.0%} away.", S)
+assert len(chk) == chk.match.nunique() == 87 and chk["diff"].max() < .02
+rep.result("regions matching published totals exactly", int((chk["diff"] == 0).sum())); rep.result("largest region total mismatch", float(chk["diff"].max()))
 rep.result("distinct region names left in file", int(len(names))); rep.result("regions", int(len(reg)))
 
 # %%

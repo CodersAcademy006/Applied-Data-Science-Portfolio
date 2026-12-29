@@ -83,7 +83,7 @@ for ax, col, name in [(axs[0], "turnout", "turnout"), (axs[1], "share", "leader 
     g = d.groupby(q)[col].quantile([.1, .5, .9]).unstack() * 100
     ax.errorbar(range(4), g[.5], yerr=[g[.5] - g[.1], g[.9] - g[.5]], fmt="o", color="#4a6f8a", capsize=4); ax.set_xticks(range(4)); ax.set_xticklabels(g.index, fontsize=7); ax.set_title(name + " (median, 10th to 90th)")
 m = d.groupby(q).turnout.median()
-rep.fig(fig, "size_effects", f"Small stations vote more: median turnout is {m.iloc[0]:.0%} in the smallest quarter and {m.iloc[-1]:.0%} in the largest, so size has to be in any honest model.", S)
+rep.fig(fig, "size_effects", f"Small stations vote more: median turnout is {m.iloc[0]:.0%} in the smallest quarter and {m.iloc[-1]:.0%} in the largest. The simulated worlds below keep each station's real roll but do not tie turnout to size, a gap in them.", S)
 
 # %%
 sp = d.groupby("g").turnout.quantile([.25, .75]).unstack(); sp = (sp[.75] - sp[.25]) * 100
@@ -102,7 +102,7 @@ sd = np.bincount(s2, minlength=10) / len(v)
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.4))
 axs[0].bar(range(10), ld * 100, color="#4a6f8a"); axs[0].axhline(10, color="#c0504d"); axs[0].set_title("last digit of leader votes (100+)"); axs[0].set_ylim(8, 12)
 axs[1].bar(range(10), sd * 100, color="#4a6f8a"); axs[1].plot(range(10), BENF2 * 100, color="#c0504d", marker="o"); axs[1].set_title("second digit (red: Benford)"); axs[1].set_ylim(0, 16)
-rep.fig(fig, "digits", f"Last digits range from {ld.min():.1%} to {ld.max():.1%} against 10% expected; second digits miss Benford's curve by up to {np.abs(sd - BENF2).max():.1%} points. Both are digit tests people run on this kind of table.", S)
+rep.fig(fig, "digits", f"Last digits range from {ld.min():.1%} to {ld.max():.1%} against 10% expected; second digits miss Benford's curve by up to {np.abs(sd - BENF2).max() * 100:.1f} percentage points. Both are digit tests people run on this kind of table.", S)
 
 # %% [markdown]
 # ## Guesses, written down before testing

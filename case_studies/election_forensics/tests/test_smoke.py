@@ -2,12 +2,18 @@
 import pathlib, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-from lib import BENF2, NAMES, detect, hit, tamper, TAMPERS
+import pandas as pd
+from lib import BENF2, NAMES, blocks, detect, hit, tamper, TAMPERS
 
 
 def test_whole_percent_hits():
     assert hit(np.array([1]), np.array([20]))[0]          # 5%
     assert not hit(np.array([1]), np.array([30]))[0]      # 3.33%
+
+
+def test_blocks_restart_with_numbering_and_join_abroad():
+    d = pd.DataFrame({"region_name": ["99", "", "", "", "99"], "tik_name": ["1", "1", "2", "1", "2"]})
+    assert list(blocks(d)[1]) == [0, 1, 1, 2, 0]
 
 
 def test_benford_second_digit_sums_to_one():

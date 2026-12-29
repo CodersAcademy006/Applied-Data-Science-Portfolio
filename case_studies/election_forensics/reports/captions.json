@@ -20,7 +20,7 @@
  "names_and_regions": {
   "n": 4,
   "file": "04_names_and_regions.png",
-  "takeaway": "The file keeps only 11 distinct region names, one of them on 90% of rows. Rebuilding from commission numbers gives 88 regions of 7 to 4,238 stations (median 934).",
+  "takeaway": "The file keeps only 11 distinct region names, one of them on 90% of rows. Rebuilding from commission numbers gives 87 regions of 7 to 4,238 stations (median 942). Each lands on its own published region: 72 match all eight vote totals exactly and the rest are off by at most 1.3% of votes, while the second closest region is at least 2% away.",
   "section": "0. What is on the table"
  },
  "local_commissions": {
@@ -98,7 +98,7 @@
  "size_effects": {
   "n": 17,
   "file": "17_size_effects.png",
-  "takeaway": "Small stations vote more: median turnout is 81% in the smallest quarter and 63% in the largest, so size has to be in any honest model.",
+  "takeaway": "Small stations vote more: median turnout is 81% in the smallest quarter and 63% in the largest. The simulated worlds below keep each station's real roll but do not tie turnout to size, a gap in them.",
   "section": "1. Cleaning and looking"
  },
  "inside_regions": {
@@ -110,13 +110,13 @@
  "digits": {
   "n": 19,
   "file": "19_digits.png",
-  "takeaway": "Last digits range from 9.8% to 10.2% against 10% expected; second digits miss Benford's curve by up to 2.5% points. Both are digit tests people run on this kind of table.",
+  "takeaway": "Last digits range from 9.8% to 10.2% against 10% expected; second digits miss Benford's curve by up to 2.5 percentage points. Both are digit tests people run on this kind of table.",
   "section": "1. Cleaning and looking"
  },
  "fingerprints_real_and_honest": {
   "n": 20,
   "file": "20_fingerprints_real_and_honest.png",
-  "takeaway": "One simulated election per honest world beside the real one. Stations above 80/80: real 21.6%, one coin 0.0%, local world W3 19.3%, closed places WX 18.8%.",
+  "takeaway": "One simulated election per honest world beside the real one. Stations above 80/80: real 21.6%, one coin 0.0%, local world W3 19.4%, closed places WX 18.8%.",
   "section": "2. Honest worlds"
  },
  "spikes_real_vs_honest": {
@@ -134,25 +134,25 @@
  "national_checks_b": {
   "n": 23,
   "file": "23_national_checks_b.png",
-  "takeaway": "National values of the other four checks. Red is the real table, dashed black the textbook threshold, dots are honest elections. Honest elections at or above the real value: turnout and share move together 0 of 200; Shpilkin excess share 40 of 200; last digit chi-square 32 of 200; second digit Benford chi-square 74 of 200.",
+  "takeaway": "National values of the other four checks. Red is the real table, dashed black the textbook threshold, dots are honest elections. Honest elections at or above the real value: turnout and share move together 0 of 200; Shpilkin excess share 40 of 200; last digit chi-square 27 of 200; second digit Benford chi-square 77 of 200.",
   "section": "2. Honest worlds"
  },
  "false_alarm_table": {
   "n": 24,
   "file": "24_false_alarm_table.png",
-  "takeaway": "False alarm rate of each textbook rule on honest region-sized samples. The worst cell is 88% (turnout and share move together (z)), and in the most realistic world W3 the rules flag between 2% and 88% of honest regions.",
+  "takeaway": "False alarm rate of each textbook rule on honest region-sized samples. The worst cell is 89% (turnout and share move together (z)), and in the most realistic world W3 the rules flag between 2% and 89% of honest regions.",
   "section": "2. Honest worlds"
  },
  "any_flag": {
   "n": 25,
   "file": "25_any_flag.png",
-  "takeaway": "Running all eight rules and reporting any hit flags 52% to 96% of honest regions, depending on the world. A long list of tests makes a flag almost certain.",
+  "takeaway": "Running all eight rules and reporting any hit flags 52% to 98% of honest regions, depending on the world. A long list of tests makes a flag almost certain.",
   "section": "2. Honest worlds"
  },
  "real_vs_honest_flag_rates": {
   "n": 26,
   "file": "26_real_vs_honest_flag_rates.png",
-  "takeaway": "Real regions are flagged more often than honest ones most clearly by 'integer peaks, 10% chance rule (z)' (62% against at most 24%), and least by 'turnout and share move together (z)' (83% against 88%).",
+  "takeaway": "Real regions are flagged more often than honest ones most clearly by 'integer peaks, 10% chance rule (z)' (62% against at most 24%), and least by 'turnout and share move together (z)' (83% against 89%).",
   "section": "2. Honest worlds"
  },
  "verdicts": {
@@ -164,43 +164,43 @@
  "textbook_catch_vs_alarm": {
   "n": 28,
   "file": "28_textbook_catch_vs_alarm.png",
-  "takeaway": "With textbook thresholds the widest gap between catching and crying wolf is integer peaks, 10% chance rule (z) (61% caught, 22% false alarms); the narrowest is second digit Benford chi-square (35% and 39%).",
+  "takeaway": "With textbook thresholds the widest gap between catching and crying wolf is turnout and share move together (z) (69% caught, 30% false alarms); the narrowest is second digit Benford chi-square (36% and 39%).",
   "section": "3. Power of each check"
  },
  "roc_single_checks": {
   "n": 29,
   "file": "29_roc_single_checks.png",
-  "takeaway": "No single check separates tampered from honest regions well across these worlds: AUC runs from 0.48 to 0.75 (0.50 is a coin toss).",
+  "takeaway": "No single check separates tampered from honest regions well across these worlds: AUC runs from 0.49 to 0.74 (0.50 is a coin toss).",
   "section": "3. Power of each check"
  },
  "threshold_gap": {
   "n": 30,
   "file": "30_threshold_gap.png",
-  "takeaway": "Thresholds that give 5% false alarms on honest regions sit above the textbook ones for 7 of 8 checks; for the integer Monte Carlo rule it is 1.8 against 1.6, and for correlation 17.1 against 1.6.",
+  "takeaway": "Thresholds that give 5% false alarms on honest regions sit above the textbook ones for 7 of 8 checks; for the integer Monte Carlo rule it is 1.7 against 1.6, and for correlation 17.3 against 1.6.",
   "section": "3. Power of each check"
  },
  "power_stuff": {
   "n": 31,
   "file": "31_power_stuff.png",
-  "takeaway": "Tampering by extra ballots for the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, 10% chance rule (z) with 51%; at 5 to 10% the best of any check catches 13%.",
+  "takeaway": "Tampering by extra ballots for the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, 10% chance rule (z) with 52%; at 5 to 10% the best of any check catches 15%.",
   "section": "3. Power of each check"
  },
  "power_switch": {
   "n": 32,
   "file": "32_power_switch.png",
-  "takeaway": "Tampering by votes moved to the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, Monte Carlo rule (z) with 7%; at 5 to 10% the best of any check catches 10%.",
+  "takeaway": "Tampering by votes moved to the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is Shpilkin excess share with 9%; at 5 to 10% the best of any check catches 9%.",
   "section": "3. Power of each check"
  },
  "power_round": {
   "n": 33,
   "file": "33_power_round.png",
-  "takeaway": "Tampering by results written up to round targets, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, Monte Carlo rule (z) with 100%; at 5 to 10% the best of any check catches 95%.",
+  "takeaway": "Tampering by results written up to round targets, every check set to 5% false alarms. At 40 to 50% of stations the best is spikes at multiples of five (z) with 100%; at 5 to 10% the best of any check catches 93%.",
   "section": "3. Power of each check"
  },
  "power_by_kind": {
   "n": 34,
   "file": "34_power_by_kind.png",
-  "takeaway": "Detection rate by type of tampering (5% false alarms). The integer checks see round targets (97%) and nearly miss stuffing (4%). Checks that never pass 15%: Shpilkin excess share, last digit chi-square, second digit Benford chi-square.",
+  "takeaway": "Detection rate by type of tampering (5% false alarms). The Monte Carlo integer check sees round targets (97%) and nearly misses stuffing (5%). Checks that never pass 15%: Shpilkin excess share, last digit chi-square, second digit Benford chi-square.",
   "section": "3. Power of each check"
  },
  "stuffing_hits_the_cap": {
@@ -212,127 +212,127 @@
  "model_ladder": {
   "n": 36,
   "file": "36_model_ladder.png",
-  "takeaway": "'Any rule fires' catches 88% of tampered regions and also flags 72% of honest ones. At 5% false alarms the best single check catches 43% and random forest catches 58%.",
+  "takeaway": "'Any rule fires' catches 89% of tampered regions and also flags 71% of honest ones. At 5% false alarms the best single check catches 44% and random forest catches 54%.",
   "section": "4. Combining the checks"
  },
  "fold_spread": {
   "n": 37,
   "file": "37_fold_spread.png",
-  "takeaway": "Across the three folds of regions the spread within one model is up to 6.2 points and the gap between the best and worst model on average is 9.7 points.",
+  "takeaway": "Across the three folds of regions the spread within one model is up to 12.7 points and the gap between the best and worst model on average is 6.3 points.",
   "section": "4. Combining the checks"
  },
  "tuning_grid": {
   "n": 38,
   "file": "38_tuning_grid.png",
-  "takeaway": "Nine settings of the boosted model give detection from 52.8% to 54.7%, so tuning moves little. The setting used (15 leaves, 0.03) scores 53.7%.",
+  "takeaway": "Nine settings of the boosted model give detection from 49.5% to 52.0%, so tuning moves little. The setting used (15 leaves, 0.03) scores 51.9%.",
   "section": "4. Combining the checks"
  },
  "drop_one_feature": {
   "n": 39,
   "file": "39_drop_one_feature.png",
-  "takeaway": "Removing one input at a time, the largest loss is 3.1 points (fingerprint corner excess), so the checks carry overlapping information.",
+  "takeaway": "Removing one input at a time from the random forest, the largest loss is 3.0 points (fingerprint corner excess), so the checks carry overlapping information.",
   "section": "4. Combining the checks"
  },
  "learning_curve": {
   "n": 40,
   "file": "40_learning_curve.png",
-  "takeaway": "Detection goes from 43% with 500 training regions to 54% with 3,456, so more simulation of the same worlds would add little.",
+  "takeaway": "Detection of the random forest goes from 47% with 500 training regions to 54% with 3,360; the last step changes it by -0.1 points, from one random draw per size.",
   "section": "4. Combining the checks"
  },
  "leave_one_world_out": {
   "n": 41,
   "file": "41_leave_one_world_out.png",
-  "takeaway": "If the real world is a kind the model never saw, the promised 5% false alarm rate moves: W0 0%, W1 0%, W2 0%, W3 90%.",
+  "takeaway": "If the real world is a kind the model never saw, the promised 5% false alarm rate moves: W0 0%, W1 0%, W2 0%, W3 93%.",
   "section": "4. Combining the checks"
  },
  "exam_bootstrap": {
   "n": 42,
   "file": "42_exam_bootstrap.png",
-  "takeaway": "Exam scores with 95% ranges from 500 resamples of whole regions: detection 47% (44% to 50%), false alarms 4.0% (2.6% to 5.6%), AUC 0.787 (0.766 to 0.805).",
+  "takeaway": "Exam scores with 95% ranges from 500 resamples of whole regions: detection 46% (43% to 49%), false alarms 4.5% (2.9% to 6.3%), AUC 0.785 (0.769 to 0.801).",
   "section": "5. Sealed exam"
  },
  "exam_scoreboard": {
   "n": 43,
   "file": "43_exam_scoreboard.png",
-  "takeaway": "On the sealed regions the combined model flags 4.0% of honest and 47% of tampered regions; 'any textbook rule' flags 76% and 91%. In the unseen honest world the combined model's false alarms are 18%.",
+  "takeaway": "On the sealed regions the combined model flags 4.5% of honest and 46% of tampered regions; 'any textbook rule' flags 74% and 90%. In the unseen honest world the combined model's false alarms are 15%.",
   "section": "5. Sealed exam"
  },
  "calibration": {
   "n": 44,
   "file": "44_calibration.png",
-  "takeaway": "Scores are off from the true tampered share by 2.7% points on average (weighted). This holds only for simulated data where half of regions are tampered; real elections have no such known mix.",
+  "takeaway": "Scores are off from the true tampered share by 3.3% points on average (weighted). This holds only for simulated data where half of regions are tampered; real elections have no such known mix.",
   "section": "5. Sealed exam"
  },
  "by_world": {
   "n": 45,
   "file": "45_by_world.png",
-  "takeaway": "False alarms by world run from 0.0% (W0) to 18.1% (WX); detection from 39% to 61%.",
+  "takeaway": "False alarms by world run from 0.0% (W0) to 14.8% (WX); detection from 39% to 57%.",
   "section": "5. Sealed exam"
  },
  "by_tamper_kind": {
   "n": 46,
   "file": "46_by_tamper_kind.png",
-  "takeaway": "Detection by type: stuff 69%, switch 5%, round 97%, careful 17%. 'careful' (red) was never in training.",
+  "takeaway": "Detection by type: stuff 63%, switch 5%, round 97%, careful 16%. 'careful' (red) was never in training.",
   "section": "5. Sealed exam"
  },
  "by_region_size": {
   "n": 47,
   "file": "47_by_region_size.png",
-  "takeaway": "Bigger regions give clearer evidence: detection is 41% in the smallest quarter of regions and 48% in the largest, with false alarms 3.8% and 4.3%.",
+  "takeaway": "Detection is 42%, 47%, 46%, 49% from the smallest quarter of regions to the largest (no steady trend), with false alarms 3.3% and 2.2%.",
   "section": "5. Sealed exam"
  },
  "by_station_size": {
   "n": 48,
   "file": "48_by_station_size.png",
-  "takeaway": "Where stations are small (first group) detection is 48% and false alarms 4.9%; where they are large, 43% and 2.5%.",
+  "takeaway": "Where stations are small (first group) detection is 48% and false alarms 4.4%; where they are large, 43% and 3.6%.",
   "section": "5. Sealed exam"
  },
  "by_fraction": {
   "n": 49,
   "file": "49_by_fraction.png",
-  "takeaway": "The model catches 31% of regions with 5 to 10% of stations tampered and 54% with 40 to 50%. Light tampering mostly passes.",
+  "takeaway": "The model catches 33% of regions with 5 to 10% of stations tampered and 50% with 40 to 50%. Light tampering mostly passes.",
   "section": "5. Sealed exam"
  },
  "shuffle_importance": {
   "n": 50,
   "file": "50_shuffle_importance.png",
-  "takeaway": "Shuffling integer peaks, 10% chance rule (z) costs 0.071 AUC and fingerprint corner excess 0.046; 5 inputs cost less than 0.005.",
+  "takeaway": "Shuffling integer peaks, 10% chance rule (z) costs 0.069 AUC and fingerprint corner excess 0.039; 5 inputs cost less than 0.005.",
   "section": "6. Reading the model"
  },
  "contributions": {
   "n": 51,
   "file": "51_contributions.png",
-  "takeaway": "Contributions put integer peaks, 10% chance rule (z) first. Rank agreement between the two methods is 0.92 (1 would be identical order).",
+  "takeaway": "Contributions put integer peaks, 10% chance rule (z) first. Rank agreement between the two methods is 0.93 (1 would be identical order).",
   "section": "6. Reading the model"
  },
  "contribution_shapes": {
   "n": 52,
   "file": "52_contribution_shapes.png",
-  "takeaway": "How the four strongest inputs push the score as their value changes: integer peaks, 10% chance rule (z): higher value raises the score on average; fingerprint corner excess: higher value raises the score on average; spikes at multiples of five (z): higher value raises the score on average; Shpilkin excess share: higher value raises the score on average.",
+  "takeaway": "Average push in the lowest / middle / highest third of each of the four strongest inputs: integer peaks, 10% chance rule (z): -0.08 / -0.07 / +0.10; fingerprint corner excess: -0.06 / -0.02 / +0.11; spikes at multiples of five (z): -0.02 / -0.04 / +0.02; turnout and share move together (z): -0.05 / +0.02 / +0.05. The dots show the shapes are far from straight lines.",
   "section": "6. Reading the model"
  },
  "real_scores": {
   "n": 53,
   "file": "53_real_scores.png",
-  "takeaway": "33 of 88 real regions score above the alarm level, against 4.0% of honest simulated ones. These regions look unlike the simulations; the score cannot say why.",
+  "takeaway": "26 of 87 real regions score above the alarm level, against 4.5% of honest simulated ones. These regions look unlike the simulations; the score cannot say why.",
   "section": "7. The real table"
  },
  "real_by_assumption": {
   "n": 54,
   "file": "54_real_by_assumption.png",
-  "takeaway": "The count of unusual real regions depends on which honest world is assumed: from 24 to 75 of 88. Quote it together with the assumption.",
+  "takeaway": "The count of unusual real regions depends on which honest world is assumed: from 20 to 71 of 87. Quote it together with the assumption.",
   "section": "7. The real table"
  },
  "real_sorted": {
   "n": 55,
   "file": "55_real_sorted.png",
-  "takeaway": "Scores of real regions cover the range from 0.21 to 1.00, with a median of 0.61. A score says how unlike the simulations a region looks and gives no cause.",
+  "takeaway": "Scores of real regions cover the range from 0.18 to 1.00, with a median of 0.60. A score says how unlike the simulations a region looks and gives no cause.",
   "section": "7. The real table"
  },
  "flags_vs_model": {
   "n": 56,
   "file": "56_flags_vs_model.png",
-  "takeaway": "84 of 88 real regions fire at least one textbook rule, and only 33 of those are also above the model's alarm level.",
+  "takeaway": "83 of 87 real regions fire at least one textbook rule, and only 26 of those are also above the model's alarm level.",
   "section": "7. The real table"
  }
 }

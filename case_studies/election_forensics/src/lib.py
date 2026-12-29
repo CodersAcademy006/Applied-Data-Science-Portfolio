@@ -48,14 +48,27 @@ def is_exam(block):
 def blocks(d):
     """The source file lost every Cyrillic letter, so region and commission names are mostly blank or repeated.
     Local commissions are numbered 1, 2, 3, ... inside each region, so a new region starts where the number drops
-    (or where what is left of the region name changes). Returns (commission id, region block id) per station."""
+    (or where what is left of the region name changes). The result is checked against published totals by region_check. Returns (commission id, region block id) per station."""
     key = d.region_name + "|" + d.tik_name
     tik = (key != key.shift()).cumsum() - 1
     first = d.groupby(tik).agg(name=("region_name", "first"), tik_name=("tik_name", "first"))
     no = first.tik_name.str.extract(r"(\d+)")[0].astype(float)
     new = (first["name"] != first["name"].shift()) | (no < no.shift())
     block = new.cumsum() - 1
+    abroad = first["name"].str.strip() == "99"   # voting abroad sits in two places in the file; it is one unit in the official results
+    if abroad.any():
+        block[abroad] = block[abroad].iloc[0]
+        block = pd.Series(pd.factorize(block)[0])
     return tik.values, block.values[tik.values]
+
+
+def region_check(d):
+    """For each rebuilt region, the closest published region (region_totals.csv) and how far off its vote totals are."""
+    official = pd.read_csv(ROOT / "region_totals.csv", comment="#")[CANDS].values
+    mine = d.assign(b=blocks(d)[1]).groupby("b")[CANDS].sum().values
+    dist = np.abs(mine[:, None, :] - official[None, :, :]).sum(2)
+    return pd.DataFrame({"match": dist.argmin(1), "diff": dist.min(1) / mine.sum(1),
+                         "next": np.sort(dist, 1)[:, 1] / mine.sum(1)})
 
 
 def load():

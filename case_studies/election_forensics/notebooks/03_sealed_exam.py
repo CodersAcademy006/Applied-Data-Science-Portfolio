@@ -101,7 +101,8 @@ def bars(key, order, name, label, text):
     t = pd.DataFrame(out, columns=[label, "false alarm", "detection"]).set_index(label)
     fig, ax = plt.subplots(figsize=(8.5, 3.6))
     x = np.arange(len(t))
-    ax.bar(x - .2, t["false alarm"].fillna(0) * 100, .4, color="#c0504d", label="false alarm"); ax.bar(x + .2, t.detection.fillna(0) * 100, .4, color="#3f6274", label="detection")
+    if t["false alarm"].notna().any(): ax.bar(x - .2, t["false alarm"] * 100, .4, color="#c0504d", label="false alarm")
+    ax.bar(x + .2, t.detection.fillna(0) * 100, .4, color="#3f6274", label="detection")
     ax.set_xticks(x); ax.set_xticklabels(t.index, fontsize=8); ax.set_ylabel("%"); ax.legend(fontsize=8); ax.set_xlabel(label)
     rep.fig(fig, name, text(t), S)
     return t
@@ -112,7 +113,7 @@ ax.bar(t.index, t * 100, color=["#3f6274"] * 3 + ["#c0504d"]); ax.set_ylabel("% 
 for i, v in enumerate(t): ax.text(i, v * 100, f"{v:.0%}", ha="center", va="bottom", fontsize=8)
 rep.fig(fig, "by_tamper_kind", f"Detection by type: {', '.join(f'{k} {v:.0%}' for k, v in t.items())}. 'careful' (red) was never in training.", S)
 q = pd.qcut(ex.stations, 4, labels=False, duplicates="drop")
-bars("region", [(f"{int(ex.stations[q == i].min())}-{int(ex.stations[q == i].max())}", (q == i).values) for i in range(4)], "by_region_size", "stations in region", lambda t: f"Bigger regions give clearer evidence: detection is {t.detection.iloc[0]:.0%} in the smallest quarter of regions and {t.detection.iloc[-1]:.0%} in the largest, with false alarms {t['false alarm'].iloc[0]:.1%} and {t['false alarm'].iloc[-1]:.1%}.")
+bars("region", [(f"{int(ex.stations[q == i].min())}-{int(ex.stations[q == i].max())}", (q == i).values) for i in range(4)], "by_region_size", "stations in region", lambda t: f"Detection is {', '.join(f'{v:.0%}' for v in t.detection)} from the smallest quarter of regions to the largest ({'a steady rise' if t.detection.is_monotonic_increasing else 'no steady trend'}), with false alarms {t['false alarm'].iloc[0]:.1%} and {t['false alarm'].iloc[-1]:.1%}.")
 q = pd.qcut(ex["size"], 4, labels=False, duplicates="drop")
 bars("region", [(f"{int(ex['size'][q == i].min())}-{int(ex['size'][q == i].max())}", (q == i).values) for i in range(4)], "by_station_size", "median voters per station", lambda t: f"Where stations are small (first group) detection is {t.detection.iloc[0]:.0%} and false alarms {t['false alarm'].iloc[0]:.1%}; where they are large, {t.detection.iloc[-1]:.0%} and {t['false alarm'].iloc[-1]:.1%}.")
 edges = [.05, .1, .2, .3, .4, .5]
@@ -149,7 +150,10 @@ rep.result("top input by shuffle test", lab(imp.index[0])); rep.result("importan
 fig, axs = plt.subplots(2, 2, figsize=(10, 6))
 for ax, k in zip(axs.ravel(), con.index[:4]):
     j = FEATURES.index(k); ax.scatter(sub[k], c[:, j], s=4, alpha=.4, color="#3f6274"); ax.set_xlabel(lab(k), fontsize=8); ax.set_ylabel("push on score"); ax.axhline(0, color="grey", lw=.8)
-rep.fig(fig, "contribution_shapes", "How the four strongest inputs push the score as their value changes: " + "; ".join(f"{lab(k)}: {'higher value raises' if np.corrcoef(sub[k], c[:, FEATURES.index(k)])[0, 1] > 0 else 'higher value lowers'} the score on average" for k in con.index[:4]) + ".", S)
+def thirds(k):
+    v = pd.Series(c[:, FEATURES.index(k)]).groupby(pd.qcut(sub[k].rank(method="first").values, 3, labels=False)).mean()
+    return " / ".join(f"{x:+.2f}" for x in v)
+rep.fig(fig, "contribution_shapes", "Average push in the lowest / middle / highest third of each of the four strongest inputs: " + "; ".join(f"{lab(k)}: {thirds(k)}" for k in con.index[:4]) + ". The dots show the shapes are far from straight lines.", S)
 
 # %% [markdown]
 # ## The real table

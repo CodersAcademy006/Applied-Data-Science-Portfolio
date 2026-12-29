@@ -93,7 +93,7 @@ ax.set_xticks(range(3)); ax.set_xticklabels(KINDS); ax.set_yticks(yy); ax.set_yt
 for i in range(len(NAMES)):
     for j in range(3): ax.text(j, i, f"{tab.values[i, j] * 100:.0f}", ha="center", va="center", fontsize=8, color="white" if tab.values[i, j] > .6 else "black")
 blind = [DETECTORS[k][0].split(" (")[0] for k in NAMES if tab.loc[k].max() < .15]
-rep.fig(fig, "power_by_kind", f"Detection rate by type of tampering (5% false alarms). The integer checks see round targets ({tab['round']['int_mc']:.0%}) and nearly miss stuffing ({tab['stuff']['int_mc']:.0%}). Checks that never pass 15%: {', '.join(blind) or 'none'}.", S)
+rep.fig(fig, "power_by_kind", f"Detection rate by type of tampering (5% false alarms). The Monte Carlo integer check sees round targets ({tab['round']['int_mc']:.0%}) and nearly misses stuffing ({tab['stuff']['int_mc']:.0%}). Checks that never pass 15%: {', '.join(blind) or 'none'}.", S)
 
 # %% [markdown]
 # ### A catch in my own planting rule
@@ -167,11 +167,11 @@ for i in range(3):
 rep.fig(fig, "tuning_grid", f"Nine settings of the boosted model give detection from {gr.values.min():.1%} to {gr.values.max():.1%}, so tuning moves little. The setting used (15 leaves, 0.03) scores {gr.loc[15, .03]:.1%}.", S)
 
 # %%
-base = det_at(y, P["boosted trees"])
-drop = pd.Series({DETECTORS.get(k, (k,))[0]: base - det_at(y, oof(MODELS["boosted trees"], [c for c in FEATURES if c != k])) for k in FEATURES}).sort_values(ascending=False)
+base = det_at(y, P[best_model])
+drop = pd.Series({DETECTORS.get(k, (k,))[0]: base - det_at(y, oof(MODELS[best_model], [c for c in FEATURES if c != k])) for k in FEATURES}).sort_values(ascending=False)
 fig, ax = plt.subplots(figsize=(8, 4.2))
 ax.barh(drop.index, drop.values * 100, color="#3f6274"); ax.invert_yaxis(); ax.set_xlabel("detection lost when removed, points")
-rep.fig(fig, "drop_one_feature", f"Removing one input at a time, the largest loss is {drop.iloc[0]*100:.1f} points ({drop.index[0]}), so the checks carry overlapping information.", S)
+rep.fig(fig, "drop_one_feature", f"Removing one input at a time from the {best_model}, the largest loss is {drop.iloc[0]*100:.1f} points ({drop.index[0]}), so the checks carry overlapping information.", S)
 
 # %%
 rs = np.random.default_rng(0)
@@ -180,21 +180,21 @@ for n in sizes:
     p = np.zeros(len(y))
     for tr, te in folds:
         sub = rs.choice(tr, min(n, len(tr)), replace=False)
-        p[te] = MODELS["boosted trees"]().fit(ex[FEATURES].iloc[sub], y[sub]).predict_proba(ex[FEATURES].iloc[te])[:, 1]
+        p[te] = MODELS[best_model]().fit(ex[FEATURES].iloc[sub], y[sub]).predict_proba(ex[FEATURES].iloc[te])[:, 1]
     curve.append(det_at(y, p))
 fig, ax = plt.subplots(figsize=(7, 3.4))
 ax.plot(sizes, np.array(curve) * 100, marker="o", color="#3f6274"); ax.set_xscale("log"); ax.set_xlabel("simulated regions used for training"); ax.set_ylabel("detection at 5% false alarms, %")
-rep.fig(fig, "learning_curve", f"Detection goes from {curve[0]:.0%} with 500 training regions to {curve[-1]:.0%} with {sizes[-1]:,}, so more simulation of the same worlds would add little.", S)
+rep.fig(fig, "learning_curve", f"Detection of the {best_model} goes from {curve[0]:.0%} with 500 training regions to {curve[-1]:.0%} with {sizes[-1]:,}; the last step changes it by {(curve[-1] - curve[-2]) * 100:+.1f} points, from one random draw per size.", S)
 
 # %%
 cross = {}
 for w in TRAIN_WORLDS:
-    m = MODELS["boosted trees"]().fit(ex[FEATURES][ex.world != w], y[ex.world != w])
+    m = MODELS[best_model]().fit(ex[FEATURES][ex.world != w], y[ex.world != w])
     s_, yy_ = m.predict_proba(ex[FEATURES][ex.world == w])[:, 1], y[ex.world == w]
     tr_w = ex[ex.world != w].reset_index(drop=True)          # alarm level comes from practice folds that never saw world w
     p_w = np.zeros(len(tr_w))
     for a_, b_ in GroupKFold(3).split(tr_w, tr_w.tampered, tr_w.region):
-        p_w[b_] = MODELS["boosted trees"]().fit(tr_w[FEATURES].iloc[a_], tr_w.tampered.iloc[a_]).predict_proba(tr_w[FEATURES].iloc[b_])[:, 1]
+        p_w[b_] = MODELS[best_model]().fit(tr_w[FEATURES].iloc[a_], tr_w.tampered.iloc[a_]).predict_proba(tr_w[FEATURES].iloc[b_])[:, 1]
     t_ = threshold(tr_w.tampered, p_w)
     cross[w] = ((s_[yy_ == 0] > t_).mean(), (s_[yy_ == 1] > t_).mean())
 cr = pd.DataFrame(cross, index=["false alarm", "detection"]).T
