@@ -6,8 +6,8 @@
 # * **B**: all of hospital B. Models trained on A meet a hospital they never saw.
 #
 # One honest warning: I ran this notebook more than once. After the first look I added the inputs "ordering, counts only" and
-# "no clock inputs" and the random alarm baseline. Read those three as follow-up checks. Model settings and thresholds were never
-# tuned on the sealed sets.
+# "no clock inputs" and the random alarm baseline. Read those three as follow-up checks. Model settings and carried thresholds were never
+# tuned on the sealed sets. The "re-set" thresholds do use exam labels, to compare inputs at equal false alarm cost. The README lists the runs.
 #
 # Thresholds are fixed on hospital A development patients with 3-fold scores, then **carried over** unchanged. That is what would happen
 # if a ward bought a model built elsewhere. I also show what happens if the threshold is re-set using the new hospital's own alarms.

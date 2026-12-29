@@ -18,6 +18,11 @@
 * Leaving out the sepsis patients labelled from their first hour removes some of the sickest arrivals.
 * EtCO2 is never recorded in hospital A, so it cannot be filled from hospital A values.
 
+## Sealed sets
+* Opened once on 1 patient in 10 (16:32), in four full runs (16:39, 16:46, 16:56, 17:04) and in one run of notebook 03 alone (17:12), all 29 December 2026. The table in the README says what changed in between.
+* No model setting, alarm assumption or carried threshold changed. Exam numbers shared by the first, second and final results files are identical.
+* The "threshold re-set" hours use exam labels to place the threshold. The carried-threshold table in the README is the version without that.
+
 ## Decisions
 * Onset = first label hour + 6. Hours from onset on are not scored.
 * Useful window 12 h, quiet time 8 h, budget 0.1 false alarms per bed per day.

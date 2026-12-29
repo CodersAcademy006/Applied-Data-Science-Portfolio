@@ -8,19 +8,35 @@ Sepsis is the body's runaway reaction to an infection, and hours matter. This st
 The most upvoted public notebook I opened for this data fills gaps forward, splits single hours at random and reports accuracy and AUC. This study scores a whole alarm policy in warning hours at a fixed false alarm budget. It separates what was **measured** from what the staff chose to **order**, adds a clock-only and a random-alarm baseline, and trains in one hospital and tests in the other. That approach cannot show that a model which only knows how long the patient has been in intensive care matches the full model on this score.
 
 ## Results
-Sealed exams: new patients of hospital A (340 with sepsis) and all of hospital B (919 with sepsis). Models and thresholds come from hospital A development patients. Warning hours use a threshold re-set to a true 0.1 budget in each exam set, with 95% ranges from resampling patients. The last column is the false alarm rate in B when the hospital A threshold is used unchanged.
+Sealed exams: new patients of hospital A (340 with sepsis) and all of hospital B (919 with sepsis). Models come from hospital A development patients. The first two columns re-set the threshold inside each exam set, using its labels, so that every input raises exactly 0.1 false alarms per bed per day there. That compares inputs at equal cost, and it is a number no ward would know in advance. The 95% ranges come from resampling patients and hold that threshold fixed. The next table carries the development thresholds over unchanged.
 
-| input | A, new patients | B, never seen | B, carried threshold: false alarms per bed per day |
-|---|---|---|---|
-| random alarms | 0.41 (0.23 to 0.61) | 0.40 (0.29 to 0.51) | 0.098 |
-| bedside rule | 0.43 (0.26 to 0.63) | 0.99 (0.84 to 1.16) | 0.053 |
-| clock only | 2.26 (1.82 to 2.67) | 2.17 (1.90 to 2.41) | 0.101 |
-| values, gaps filled | 1.29 (0.98 to 1.55) | 1.13 (0.94 to 1.32) | 0.066 |
-| values, gaps left in | 1.54 (1.20 to 1.86) | 1.51 (1.30 to 1.70) | 0.021 |
-| ordering only | 2.14 (1.69 to 2.53) | 1.97 (1.72 to 2.19) | 0.089 |
-| ordering, counts only | 1.44 (1.09 to 1.77) | 0.77 (0.61 to 0.93) | 0.005 |
-| no clock inputs | 1.78 (1.39 to 2.12) | 1.33 (1.13 to 1.51) | 0.006 |
-| everything | 2.39 (1.93 to 2.73) | 2.41 (2.14 to 2.66) | 0.094 |
+| input | A, new patients | B, never seen |
+|---|---|---|
+| random alarms | 0.41 (0.23 to 0.61) | 0.40 (0.29 to 0.51) |
+| bedside rule | 0.43 (0.26 to 0.63) | 0.99 (0.84 to 1.16) |
+| clock only | 2.26 (1.82 to 2.67) | 2.17 (1.90 to 2.41) |
+| values, gaps filled | 1.29 (0.98 to 1.55) | 1.13 (0.94 to 1.32) |
+| values, gaps left in | 1.54 (1.20 to 1.86) | 1.51 (1.30 to 1.70) |
+| ordering only | 2.14 (1.69 to 2.53) | 1.97 (1.72 to 2.19) |
+| ordering, counts only | 1.44 (1.09 to 1.77) | 0.77 (0.61 to 0.93) |
+| no clock inputs | 1.78 (1.39 to 2.12) | 1.33 (1.13 to 1.51) |
+| everything | 2.39 (1.93 to 2.73) | 2.41 (2.14 to 2.66) |
+
+The same models with the threshold fixed on hospital A development patients (no exam label used). Each cell is warning hours, then false alarms per bed per day.
+
+| input | A, new patients | B, never seen |
+|---|---|---|
+| random alarms | 0.40 at 0.095 | 0.39 at 0.098 |
+| bedside rule | 0.43 at 0.097 | 0.61 at 0.053 |
+| clock only | 2.47 at 0.109 | 2.20 at 0.101 |
+| values, gaps filled | 1.51 at 0.122 | 0.83 at 0.066 |
+| values, gaps left in | 1.65 at 0.110 | 0.43 at 0.021 |
+| ordering only | 2.08 at 0.098 | 1.88 at 0.089 |
+| ordering, counts only | 1.29 at 0.087 | 0.11 at 0.005 |
+| no clock inputs | 1.79 at 0.108 | 0.15 at 0.006 |
+| everything | 2.82 at 0.116 | 2.26 at 0.094 |
+
+At carried thresholds the two hospital B results stay close: everything 2.26 hours, clock only 2.20. On hospital A everything gives 2.82 against 2.47 for the clock, at false alarm rates of 0.116 and 0.109, both over the 0.1 budget, so those two are not at equal cost.
 
 Warning hours in hospital B by the ICU hour at which sepsis started:
 
@@ -72,6 +88,22 @@ In plain words:
 - **Consequence:** the headline average is carried by long stays.
 - **Verdict:** CLOSED
 
+## How often the sealed sets were opened
+More than once. All on 29 December 2026, Indian time:
+
+| when | what ran | what changed before the next run |
+|---|---|---|
+| 16:32 | quick run of notebooks 02 and 03 on 1 patient in 10, exam patients included, and I looked at its figures | removed some figures (among them hospital A subgroups and heart rate of missed patients) |
+| 16:39 to 16:45 | first full run | added the input "ordering, counts only" and the random alarm baseline |
+| 16:46 to 16:53 | second full run | added the input "no clock inputs", which also replaced "ordering, counts only" in the onset time figure |
+| 16:56 to 17:04 | third full run | chart layout, caption wording, a 95% range for everything minus clock only |
+| 17:04 to 17:11 | fourth full run | wording in notebook 03 |
+| 17:12 to 17:15 | notebook 03 alone | nothing |
+
+What I checked: model settings (150 trees, 31 leaves, learning rate 0.05, 30% of negative hours), the 12 hour window, the 8 quiet hours and the 0.1 budget stayed the same through all of these runs, and the carried thresholds are computed from development patients only. The results files of the first and second full runs were kept, and every exam number they share with the final file is identical. So the reruns added rows and left the existing ones as they were.
+
+What this cannot undo: the two extra inputs and the random baseline were chosen after exam numbers had been printed, so read them as follow-up checks. Before the split was written I also counted patients, record lengths and label positions over the whole file.
+
 ## Guesses written before testing
 | no. | guess | verdict | evidence |
 |---|---|---|---|
@@ -85,7 +117,7 @@ In plain words:
 | 8 | ordering only travels worse than filled values | wrong | Ordering only keeps 92% of its hours, filled values keep 88%. |
 
 ## What this study cannot state
-* That the sealed sets were looked at only once. I ran the final notebook more than once and added "ordering, counts only", "no clock inputs" and the random alarm baseline after the first look. Treat those three as follow-up checks.
+* That the sealed sets were looked at only once. See "How often the sealed sets were opened" below.
 * That any model sees sepsis before the doctors do. The label is built partly from their own orders (blood cultures and antibiotics).
 * How a model would behave on a ward. These are old records, and staff who see alarms would order differently.
 * Anything about a third hospital. Only two are public.

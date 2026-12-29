@@ -28,7 +28,7 @@
   "8. Testing my own choices": "The quiet time and the useful window are assumptions, so both are varied.",
   "9. Taking pieces away": "Parts of the input are removed one at a time.",
   "10. Tuning and stability": "How much model size, patient fold and data size matter.",
-  "11. Final exam": "Sealed patients and a sealed hospital, opened with thresholds fixed beforehand.",
+  "11. Final exam": "Sealed patients and a sealed hospital. Curves and re-set thresholds use the exam labels; carried thresholds were fixed on development patients.",
   "12. The other direction": "Training in hospital B and testing in hospital A.",
   "13. What differs between hospitals": "Measuring habits of the two hospitals.",
   "14. Calibration": "Whether the risk number means what it says.",
@@ -131,7 +131,8 @@
   "Carried thresholds can miss the budget badly for some inputs, so the threshold has to be re-checked at each hospital."
  ],
  "limitations": [
-  "The sealed sets were opened more than once: two inputs and the random alarm baseline were added after the first look.",
+  "The sealed sets were opened more than once (one quick run on 1 patient in 10, four full runs and one run of the exam notebook alone). Two inputs and the random alarm baseline were added after the first look. Model settings and carried thresholds did not change.",
+  "Headline warning hours re-set the threshold inside each exam set, using its labels, to compare inputs at equal false alarm cost. With thresholds carried from development the hours differ; the README lists both.",
   "The label is built partly from the doctors' own orders, so no model here can be shown to see sepsis before the staff did.",
   "Only two hospitals. The third hospital of the challenge is not public.",
   "The budget, quiet time and useful window are my assumptions.",
