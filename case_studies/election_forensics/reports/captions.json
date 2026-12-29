@@ -1,0 +1,338 @@
+{
+ "candidate_totals": {
+  "n": 1,
+  "file": "01_candidate_totals.png",
+  "takeaway": "The leading candidate has 77.5% of valid votes, the next one 11.9%. All checks below look at the leader only.",
+  "section": "0. What is on the table"
+ },
+ "column_totals": {
+  "n": 2,
+  "file": "02_column_totals.png",
+  "takeaway": "Column totals run from 104 to 109,024,062; 0 columns are zero everywhere, and the bookkeeping columns are tiny next to the vote columns.",
+  "section": "0. What is on the table"
+ },
+ "roll_size": {
+  "n": 3,
+  "file": "03_roll_size.png",
+  "takeaway": "The typical station has 1,012 voters on the roll; 13% have fewer than 200 and 5% more than 2,500. Small stations matter later because small numbers make round percentages by chance.",
+  "section": "0. What is on the table"
+ },
+ "names_and_regions": {
+  "n": 4,
+  "file": "04_names_and_regions.png",
+  "takeaway": "The file keeps only 11 distinct region names, one of them on 90% of rows. Rebuilding from commission numbers gives 88 regions of 7 to 4,238 stations (median 934).",
+  "section": "0. What is on the table"
+ },
+ "local_commissions": {
+  "n": 5,
+  "file": "05_local_commissions.png",
+  "takeaway": "Stations are grouped under 2,779 local commissions, typically 30 stations each. The most realistic simulated world below uses this level.",
+  "section": "0. What is on the table"
+ },
+ "how_ballots_were_given": {
+  "n": 6,
+  "file": "06_how_ballots_were_given.png",
+  "takeaway": "93.2% of ballot papers were handed out inside the station, 6.5% away from it and 0.30% early.",
+  "section": "0. What is on the table"
+ },
+ "box_accounting": {
+  "n": 7,
+  "file": "07_box_accounting.png",
+  "takeaway": "Papers found in the boxes equal valid plus invalid in 100.00% of stations, so the protocols are internally consistent almost everywhere.",
+  "section": "0. What is on the table"
+ },
+ "turnout_stations": {
+  "n": 8,
+  "file": "08_turnout_stations.png",
+  "takeaway": "Station turnout: median 68.3%, middle half 60.4% to 83.4%, and 3.0% of stations at 99.5% or more. The long right side is what the usual plots point at.",
+  "section": "0. What is on the table"
+ },
+ "share_stations": {
+  "n": 9,
+  "file": "09_share_stations.png",
+  "takeaway": "Station leader share: median 76.3%, middle half 71.8% to 83.3%, and 0.2% of stations at 99.5% or more. The long right side is what the usual plots point at.",
+  "section": "0. What is on the table"
+ },
+ "regions_medians": {
+  "n": 10,
+  "file": "10_regions_medians.png",
+  "takeaway": "Regions differ a lot: median turnout runs from 56% to 100% and median share from 65% to 96%. Red dots are the 34 regions sealed for the final exam.",
+  "section": "0. What is on the table"
+ },
+ "cleaning_rules": {
+  "n": 11,
+  "file": "11_cleaning_rules.png",
+  "takeaway": "The cleaning rules remove 1 of 97,705 stations, leaving 97,704. A rule removes a row only when a ratio cannot be computed or the protocol contradicts itself.",
+  "section": "1. Cleaning and looking"
+ },
+ "turnout_fine": {
+  "n": 12,
+  "file": "12_turnout_fine.png",
+  "takeaway": "Bins sitting exactly on a multiple of 5 hold 2.6 times as many stations as their neighbours (turnout, between 50% and 100%). Whether that is surprising depends on what an honest election would show, tested below.",
+  "section": "1. Cleaning and looking"
+ },
+ "share_fine": {
+  "n": 13,
+  "file": "13_share_fine.png",
+  "takeaway": "Bins sitting exactly on a multiple of 5 hold 1.5 times as many stations as their neighbours (leader share, between 50% and 100%). Whether that is surprising depends on what an honest election would show, tested below.",
+  "section": "1. Cleaning and looking"
+ },
+ "fingerprint": {
+  "n": 14,
+  "file": "14_fingerprint.png",
+  "takeaway": "The turnout against share picture (the usual 'fingerprint') has a tail towards the top right: 21.6% of stations are above 80% on both, and the two ratios correlate at 0.51.",
+  "section": "1. Cleaning and looking"
+ },
+ "fingerprint_by_size": {
+  "n": 15,
+  "file": "15_fingerprint_by_size.png",
+  "takeaway": "The top right corner depends on station size: stations above 80/80 are 36%, 29%, 13%, 9% from the smallest quarter to the largest.",
+  "section": "1. Cleaning and looking"
+ },
+ "arithmetic_artefact": {
+  "n": 16,
+  "file": "16_arithmetic_artefact.png",
+  "takeaway": "The share of possible counts that give a whole percentage swings from 5% to 100% with the size of the denominator, so a flat '10% by chance' rule (red line) is wrong for small stations. Real stations show 38% in the smallest band and 12% in the largest.",
+  "section": "1. Cleaning and looking"
+ },
+ "size_effects": {
+  "n": 17,
+  "file": "17_size_effects.png",
+  "takeaway": "Small stations vote more: median turnout is 81% in the smallest quarter and 63% in the largest, so size has to be in any honest model.",
+  "section": "1. Cleaning and looking"
+ },
+ "inside_regions": {
+  "n": 18,
+  "file": "18_inside_regions.png",
+  "takeaway": "Inside regions the spread of turnout ranges from 0 to 42 points, and 91% of regions show a positive link between turnout and share. Honest causes (town against village) can produce that sign too.",
+  "section": "1. Cleaning and looking"
+ },
+ "digits": {
+  "n": 19,
+  "file": "19_digits.png",
+  "takeaway": "Last digits range from 9.8% to 10.2% against 10% expected; second digits miss Benford's curve by up to 2.5% points. Both are digit tests people run on this kind of table.",
+  "section": "1. Cleaning and looking"
+ },
+ "fingerprints_real_and_honest": {
+  "n": 20,
+  "file": "20_fingerprints_real_and_honest.png",
+  "takeaway": "One simulated election per honest world beside the real one. Stations above 80/80: real 21.6%, one coin 0.0%, local world W3 19.3%, closed places WX 18.8%.",
+  "section": "2. Honest worlds"
+ },
+ "spikes_real_vs_honest": {
+  "n": 21,
+  "file": "21_spikes_real_vs_honest.png",
+  "takeaway": "On the same station rolls, the bins at multiples of 5 are 2.6 times their neighbours in the real table and 1.5 times in an honest simulated election.",
+  "section": "2. Honest worlds"
+ },
+ "national_checks_a": {
+  "n": 22,
+  "file": "22_national_checks_a.png",
+  "takeaway": "National values of four checks. Red is the real table, dashed black the textbook threshold, dots are honest elections. Honest elections at or above the real value: integer peaks, 10% chance rule 0 of 200; integer peaks, Monte Carlo rule 0 of 200; spikes at multiples of five 0 of 200; fingerprint corner excess 0 of 200.",
+  "section": "2. Honest worlds"
+ },
+ "national_checks_b": {
+  "n": 23,
+  "file": "23_national_checks_b.png",
+  "takeaway": "National values of the other four checks. Red is the real table, dashed black the textbook threshold, dots are honest elections. Honest elections at or above the real value: turnout and share move together 0 of 200; Shpilkin excess share 40 of 200; last digit chi-square 32 of 200; second digit Benford chi-square 74 of 200.",
+  "section": "2. Honest worlds"
+ },
+ "false_alarm_table": {
+  "n": 24,
+  "file": "24_false_alarm_table.png",
+  "takeaway": "False alarm rate of each textbook rule on honest region-sized samples. The worst cell is 88% (turnout and share move together (z)), and in the most realistic world W3 the rules flag between 2% and 88% of honest regions.",
+  "section": "2. Honest worlds"
+ },
+ "any_flag": {
+  "n": 25,
+  "file": "25_any_flag.png",
+  "takeaway": "Running all eight rules and reporting any hit flags 52% to 96% of honest regions, depending on the world. A long list of tests makes a flag almost certain.",
+  "section": "2. Honest worlds"
+ },
+ "real_vs_honest_flag_rates": {
+  "n": 26,
+  "file": "26_real_vs_honest_flag_rates.png",
+  "takeaway": "Real regions are flagged more often than honest ones most clearly by 'integer peaks, 10% chance rule (z)' (62% against at most 24%), and least by 'turnout and share move together (z)' (83% against 88%).",
+  "section": "2. Honest worlds"
+ },
+ "verdicts": {
+  "n": 27,
+  "file": "27_verdicts.png",
+  "takeaway": "6 of 6 guesses held; failed: none.",
+  "section": "2. Honest worlds"
+ },
+ "textbook_catch_vs_alarm": {
+  "n": 28,
+  "file": "28_textbook_catch_vs_alarm.png",
+  "takeaway": "With textbook thresholds the widest gap between catching and crying wolf is integer peaks, 10% chance rule (z) (61% caught, 22% false alarms); the narrowest is second digit Benford chi-square (35% and 39%).",
+  "section": "3. Power of each check"
+ },
+ "roc_single_checks": {
+  "n": 29,
+  "file": "29_roc_single_checks.png",
+  "takeaway": "No single check separates tampered from honest regions well across these worlds: AUC runs from 0.48 to 0.75 (0.50 is a coin toss).",
+  "section": "3. Power of each check"
+ },
+ "threshold_gap": {
+  "n": 30,
+  "file": "30_threshold_gap.png",
+  "takeaway": "Thresholds that give 5% false alarms on honest regions sit above the textbook ones for 7 of 8 checks; for the integer Monte Carlo rule it is 1.8 against 1.6, and for correlation 17.1 against 1.6.",
+  "section": "3. Power of each check"
+ },
+ "power_stuff": {
+  "n": 31,
+  "file": "31_power_stuff.png",
+  "takeaway": "Tampering by extra ballots for the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, 10% chance rule (z) with 51%; at 5 to 10% the best of any check catches 13%.",
+  "section": "3. Power of each check"
+ },
+ "power_switch": {
+  "n": 32,
+  "file": "32_power_switch.png",
+  "takeaway": "Tampering by votes moved to the leader, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, Monte Carlo rule (z) with 7%; at 5 to 10% the best of any check catches 10%.",
+  "section": "3. Power of each check"
+ },
+ "power_round": {
+  "n": 33,
+  "file": "33_power_round.png",
+  "takeaway": "Tampering by results written up to round targets, every check set to 5% false alarms. At 40 to 50% of stations the best is integer peaks, Monte Carlo rule (z) with 100%; at 5 to 10% the best of any check catches 95%.",
+  "section": "3. Power of each check"
+ },
+ "power_by_kind": {
+  "n": 34,
+  "file": "34_power_by_kind.png",
+  "takeaway": "Detection rate by type of tampering (5% false alarms). The integer checks see round targets (97%) and nearly miss stuffing (4%). Checks that never pass 15%: Shpilkin excess share, last digit chi-square, second digit Benford chi-square.",
+  "section": "3. Power of each check"
+ },
+ "stuffing_hits_the_cap": {
+  "n": 35,
+  "file": "35_stuffing_hits_the_cap.png",
+  "takeaway": "Stuffing raises the share of stations at exactly 100% turnout from 0.9% to 28.1%. The flat integer rule counts those as round results, which explains part of its success on stuffing.",
+  "section": "3. Power of each check"
+ },
+ "model_ladder": {
+  "n": 36,
+  "file": "36_model_ladder.png",
+  "takeaway": "'Any rule fires' catches 88% of tampered regions and also flags 72% of honest ones. At 5% false alarms the best single check catches 43% and random forest catches 58%.",
+  "section": "4. Combining the checks"
+ },
+ "fold_spread": {
+  "n": 37,
+  "file": "37_fold_spread.png",
+  "takeaway": "Across the three folds of regions the spread within one model is up to 6.2 points and the gap between the best and worst model on average is 9.7 points.",
+  "section": "4. Combining the checks"
+ },
+ "tuning_grid": {
+  "n": 38,
+  "file": "38_tuning_grid.png",
+  "takeaway": "Nine settings of the boosted model give detection from 52.8% to 54.7%, so tuning moves little. The setting used (15 leaves, 0.03) scores 53.7%.",
+  "section": "4. Combining the checks"
+ },
+ "drop_one_feature": {
+  "n": 39,
+  "file": "39_drop_one_feature.png",
+  "takeaway": "Removing one input at a time, the largest loss is 3.1 points (fingerprint corner excess), so the checks carry overlapping information.",
+  "section": "4. Combining the checks"
+ },
+ "learning_curve": {
+  "n": 40,
+  "file": "40_learning_curve.png",
+  "takeaway": "Detection goes from 43% with 500 training regions to 54% with 3,456, so more simulation of the same worlds would add little.",
+  "section": "4. Combining the checks"
+ },
+ "leave_one_world_out": {
+  "n": 41,
+  "file": "41_leave_one_world_out.png",
+  "takeaway": "If the real world is a kind the model never saw, the promised 5% false alarm rate moves: W0 0%, W1 0%, W2 0%, W3 90%.",
+  "section": "4. Combining the checks"
+ },
+ "exam_bootstrap": {
+  "n": 42,
+  "file": "42_exam_bootstrap.png",
+  "takeaway": "Exam scores with 95% ranges from 500 resamples of whole regions: detection 47% (44% to 50%), false alarms 4.0% (2.6% to 5.6%), AUC 0.787 (0.766 to 0.805).",
+  "section": "5. Sealed exam"
+ },
+ "exam_scoreboard": {
+  "n": 43,
+  "file": "43_exam_scoreboard.png",
+  "takeaway": "On the sealed regions the combined model flags 4.0% of honest and 47% of tampered regions; 'any textbook rule' flags 76% and 91%. In the unseen honest world the combined model's false alarms are 18%.",
+  "section": "5. Sealed exam"
+ },
+ "calibration": {
+  "n": 44,
+  "file": "44_calibration.png",
+  "takeaway": "Scores are off from the true tampered share by 2.7% points on average (weighted). This holds only for simulated data where half of regions are tampered; real elections have no such known mix.",
+  "section": "5. Sealed exam"
+ },
+ "by_world": {
+  "n": 45,
+  "file": "45_by_world.png",
+  "takeaway": "False alarms by world run from 0.0% (W0) to 18.1% (WX); detection from 39% to 61%.",
+  "section": "5. Sealed exam"
+ },
+ "by_tamper_kind": {
+  "n": 46,
+  "file": "46_by_tamper_kind.png",
+  "takeaway": "Detection by type: stuff 69%, switch 5%, round 97%, careful 17%. 'careful' (red) was never in training.",
+  "section": "5. Sealed exam"
+ },
+ "by_region_size": {
+  "n": 47,
+  "file": "47_by_region_size.png",
+  "takeaway": "Bigger regions give clearer evidence: detection is 41% in the smallest quarter of regions and 48% in the largest, with false alarms 3.8% and 4.3%.",
+  "section": "5. Sealed exam"
+ },
+ "by_station_size": {
+  "n": 48,
+  "file": "48_by_station_size.png",
+  "takeaway": "Where stations are small (first group) detection is 48% and false alarms 4.9%; where they are large, 43% and 2.5%.",
+  "section": "5. Sealed exam"
+ },
+ "by_fraction": {
+  "n": 49,
+  "file": "49_by_fraction.png",
+  "takeaway": "The model catches 31% of regions with 5 to 10% of stations tampered and 54% with 40 to 50%. Light tampering mostly passes.",
+  "section": "5. Sealed exam"
+ },
+ "shuffle_importance": {
+  "n": 50,
+  "file": "50_shuffle_importance.png",
+  "takeaway": "Shuffling integer peaks, 10% chance rule (z) costs 0.071 AUC and fingerprint corner excess 0.046; 5 inputs cost less than 0.005.",
+  "section": "6. Reading the model"
+ },
+ "contributions": {
+  "n": 51,
+  "file": "51_contributions.png",
+  "takeaway": "Contributions put integer peaks, 10% chance rule (z) first. Rank agreement between the two methods is 0.92 (1 would be identical order).",
+  "section": "6. Reading the model"
+ },
+ "contribution_shapes": {
+  "n": 52,
+  "file": "52_contribution_shapes.png",
+  "takeaway": "How the four strongest inputs push the score as their value changes: integer peaks, 10% chance rule (z): higher value raises the score on average; fingerprint corner excess: higher value raises the score on average; spikes at multiples of five (z): higher value raises the score on average; Shpilkin excess share: higher value raises the score on average.",
+  "section": "6. Reading the model"
+ },
+ "real_scores": {
+  "n": 53,
+  "file": "53_real_scores.png",
+  "takeaway": "33 of 88 real regions score above the alarm level, against 4.0% of honest simulated ones. These regions look unlike the simulations; the score cannot say why.",
+  "section": "7. The real table"
+ },
+ "real_by_assumption": {
+  "n": 54,
+  "file": "54_real_by_assumption.png",
+  "takeaway": "The count of unusual real regions depends on which honest world is assumed: from 24 to 75 of 88. Quote it together with the assumption.",
+  "section": "7. The real table"
+ },
+ "real_sorted": {
+  "n": 55,
+  "file": "55_real_sorted.png",
+  "takeaway": "Scores of real regions cover the range from 0.21 to 1.00, with a median of 0.61. A score says how unlike the simulations a region looks and gives no cause.",
+  "section": "7. The real table"
+ },
+ "flags_vs_model": {
+  "n": 56,
+  "file": "56_flags_vs_model.png",
+  "takeaway": "84 of 88 real regions fire at least one textbook rule, and only 33 of those are also above the model's alarm level.",
+  "section": "7. The real table"
+ }
+}
