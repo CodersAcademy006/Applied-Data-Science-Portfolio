@@ -1,5 +1,7 @@
 # Jena weather: how far ahead is each variable predictable beyond a simple calendar rule?
 
+**Data source:** [OpenML, data id 46219 (source: Max Planck Institute for Biogeochemistry, Jena)](https://www.openml.org/d/46219)
+
 A weather station on the roof of the Max Planck Institute for Biogeochemistry in Jena, Germany, wrote down 21 measurements every 10 minutes from 24 Nov 2003 to 24 May 2024 (1,078,742 rows, 24 columns, 20.5 years). This study forecasts six hourly variables (temperature, pressure, relative humidity, specific humidity, wind speed, sunlight) from 1 hour to 7 days ahead, plus a yes or no forecast for rain in the next 6 hours. Everything is tested in time order and the last 12 months are sealed until the final notebook.
 
 Data: OpenML dataset 46219 "Weather-Beutenberg", licence CC BY 4.0, from https://www.bgc-jena.mpg.de/wetter/ (Max-Planck-Institut fuer Biogeochemie). Citation given on the OpenML page: "Max-Planck-Institut Fuer Biogeochemie - Wetterdaten", accessed 24 May 2024. Tracked in issue #80.

@@ -1,5 +1,7 @@
 # Credit card fraud: catching 74 frauds in a sealed two-day test
 
+**Data source:** [Kaggle, mlg-ulb/creditcardfraud](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+
 Data: the ULB credit card file (284,807 transactions over two days, 492 frauds, 0.17%). The 28 `V` columns are scrambled by the bank for privacy, so I can see that a column matters but not what it means. Issue #16.
 
 ## What I found

@@ -1,0 +1,1 @@
+Exam opened on 2026-12-25 by notebook 03 with rank 1, lam 0.5, m 4.0, chosen in notebook 02.
