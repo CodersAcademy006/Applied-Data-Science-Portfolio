@@ -52,8 +52,8 @@
   "repeat_factor": "Bars of the number of monitor-days for each count of rows in the file for one monitor-day, on a log axis.",
   "repeats_disagree": "Bars of the share of monitor-days whose repeated rows disagree, for each of the four gases, with the percentage printed on each bar.",
   "site_days_per_year": "Bars of the number of monitor-days in each year.",
-  "sites_per_year": "Lines by year of the number of monitors with at least one good month, one line for each gas.",
-  "monitor_timeline": "Grey and white grid with one row for each of the 204 monitors, sorted by first month, and one column for each month. Grey marks a month with data.",
+  "sites_per_year": "Lines by year of the number of monitors with at least one good month, one line for each gas. All four gases use the same monitors, so the lines lie on top of each other.",
+  "monitor_timeline": "Black and white grid with one row for each of the 204 monitors, sorted by first month, and one column for each month. Black marks a month with data.",
   "part_year_monitors": "Heatmap of the share of its years in which a part-year monitor has a good month, for each calendar month, with one row for each monitor.",
   "days_per_month": "Histogram of the days reported in a month for NO2, with a dashed line at the minimum number of days for a good month.",
   "daily_distributions": "Four histograms, one for each gas, of the daily mean value clipped at the 99.5th percentile, with a log count axis.",
@@ -93,7 +93,7 @@
   "error_by_horizon": "Four panels of error against months ahead, one line for each of several forecasters.",
   "plain_vs_like_for_like": "Four histograms of the error difference (plain slope minus like-for-like slope) for each monitor and test, one for each gas. A black line marks zero and a dashed red line marks the mean.",
   "gain_vs_disagreement": "Bars of the average gain of the like-for-like slope in groups defined by how far the two slopes disagree.",
-  "since_break_gain": "Box plots for each gas of the error of level plus season minus the error of the since-break level.",
+  "since_break_gain": "Box plots for each gas of the error of level plus season minus the error of the since-break level, for the monitors where the two differ. O3 has no box.",
   "gbm_importance": "Horizontal bars of each input's share of the boosted model's total gain, in percent.",
   "fold_stability": "Four panels of mean error by test origin year, one line for each of five forecasters.",
   "abstain_curve": "Lines of error against the share of monitors agreed to forecast, one line for each gas, with the steadiest monitors kept first.",
@@ -108,7 +108,7 @@
   "exam_subgroups": "Four panels of grouped bars comparing naive error and model error for groups of monitors: city size, a tercile group, record length and recent level shift.",
   "worst_monitors": "Horizontal bars of the exam error of the ten monitor and gas pairs with the highest error, coloured by gas.",
   "exam_interval_coverage": "Left: bars of the share of exam values inside the 80% range for each gas. Right: lines of that share by months ahead, with a dashed line at 80%.",
-  "exam_abstain": "Lines of exam error against the share of monitors forecast, one line for each gas, when the noisiest monitors are refused first.",
+  "exam_abstain": "Left: bars of exam error for all monitors, the calmest 80% and the refused 20%, for each gas. Right: lines of exam error against the share of monitors forecast, one line for each gas.",
   "exam_ablation": "Grouped bars of exam error for four steps of an ablation ladder, one bar for each gas.",
   "exam_permutation": "Horizontal bars of the rise in exam error when each input is shuffled, with error bars.",
   "exam_by_month": "Heatmap of exam error in percent by calendar month of the target, with one row for each gas and values printed.",
@@ -121,7 +121,7 @@
   "The search found a level shift in 16% of series (36 shifts), more for SO2 (37%) than for O3 (3%). Two of 6 policy dates reach the top 10% of all dates (NOx SIP Call 2004 for NO2 and the Cross-State rule 2011 for SO2), and 1 of 4 recession control pairs also does. Timing alone cannot separate policy from the economy.",
   "Swapping the plain slope for the like-for-like slope helped by about half a point of error. On the exam it was closer for 54% of monitor-gas pairs, with a mean gain of 0.55 points and a range of -0.01 to +1.10, too small to separate from zero.",
   "Boosting beat every rule on development (25.0 against 26.2 for the best rule) and on the exam (26.6 against 28.6). The exam error was 1.03 times the development error, and the ranking of the nine forecasters on the exam correlates +0.88 with the development ranking.",
-  "The 80% ranges built on development errors covered 79% of exam values. Refusing the noisiest 20% of monitors lowered the exam error from 26.6 to 21.5, while the refused monitors had an error of 43.4. Monitors with a level shift in the last 3 years of development (9 of them) had an exam error of 74% against 24% for the rest, which is a warning rather than an estimate."
+  "The 80% ranges built on development errors covered 79% of exam values. Refusing the noisiest 20% of monitors lowered the exam error from 26.6 to 21.5, while the refused monitors had an error of 43.4. Monitors with a level shift in the last 3 years of development (9 monitor and gas pairs) had an exam error of 74% against 24% for the rest, which is a warning rather than an estimate."
  ],
  "conclusions": [
   "National averages are mostly safe: the plain and like-for-like indexes agree on the direction and rough size of change for all four gases.",
@@ -136,7 +136,7 @@
   "36 level shifts is a small count for ranking dates, and ranks near 90 move with one or two series. The policy dates were written from memory of public EPA pages, and they were not cross-checked against the original rule notices.",
   "Tuning chose the edge of its grid (slope fitted on 8 years, run forward up to 3 years, level over 5 years), and a wider grid might choose more.",
   "The exam horizon reaches 29 months while the boosted model practised up to 24.",
-  "Nine monitors had a level shift in the last 3 years of development, and their exam error is three times the rest. With 9 monitors this is a warning and not an estimate.",
+  "Nine monitor and gas pairs had a level shift in the last 3 years of development, and their exam error is three times the rest. With 9 pairs this is a warning and not an estimate.",
   "Notebook 0 describes the whole file including the exam months, though no model setting comes from it.",
   "No weather, traffic or industrial data is included, so no cause is claimed for any shift, and the exam is one origin (end of 2013).",
   "The sizes of SO2 and CO breaks are unreliable when readings sit near zero, because the percent is large when the starting level is tiny."

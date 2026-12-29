@@ -46,9 +46,9 @@
   "most_common_prices": "Bars of the number of listings at each of the 15 most common prices.",
   "raw_year_odometer_dates": "Three histograms. Left: model year after 1900. Middle: log base 10 of odometer plus 1. Right: listings per posting day.",
   "listings_by_state": "Bars of the number of listings in each state.",
-  "listing_map": "Scatter of latitude and longitude for a sample of 40,000 listings.",
+  "listing_map": "Scatter of latitude and longitude for a sample of 40,000 listings. The clusters at the far left and top left are Hawaii and Alaska, which are real places and not typos.",
   "reposts": "Left: bars of how many times the same price, year, make, model and other fields repeat, capped at 10. Right: bars of how many times the same VIN appears.",
-  "model_name_mess": "Grouped bars of the number of distinct model names for each of the biggest manufacturers, as typed and as the first word only.",
+  "model_name_mess": "Grouped bars of the number of distinct model names for each of the biggest manufacturers: as typed, after dropping punctuation and case, and first word only.",
   "description_length": "Left: histogram of log base 10 description length. Right: bars of median price for eight equal groups of description length, from short to long.",
   "junk_by_rule": "Two horizontal bar charts of listings caught by each rule. Left: price rules. Right: odometer rules.",
   "price_heaping": "Left: bars of the share of real-looking prices by their last three digits. Right: bars of the share that are multiples of 500, by price band.",
@@ -70,7 +70,7 @@
   "depreciation_by_brand": "Left: horizontal bars of the percent of price lost per year for each brand. Right: scatter of each brand's yearly loss against its median price for cars aged 2 to 6.",
   "price_vs_odometer_hexbin": "Hexbin density of log asking price against odometer in thousands of miles for cars aged 0 to 20.",
   "cost_of_10k_miles": "Bars of the percent of price lost per extra 10,000 miles within each car age band.",
-  "age_by_miles_heatmap": "Heatmap of median price in thousands of dollars for each combination of car age band and mileage band, with values printed.",
+  "age_by_miles_heatmap": "Heatmap of median price in thousands of dollars for each combination of car age band and mileage band, with values printed. The lowest cell, about 3 thousand, is the youngest age band at 200 to 300 thousand miles, not the old cars.",
   "baseline_rules": "Two bar charts of the simple rules. Left: average miss in dollars with error bars. Right: typical miss in percent.",
   "random_vs_car_grouped_split": "Two bars of the typical miss for the same model with a random split and with each car kept on one side.",
   "plain_vs_robust_loss_with_junk": "Bars of the typical miss with error bars for plain and robust loss, each trained with junk rows and on clean rows only.",
@@ -130,7 +130,7 @@
   "Region and state gaps describe listings. They do not prove a bargain, because the model can miss things a buyer would see.",
   "Collector cars and anything above $150,000 were dropped on purpose by the junk rules.",
   "The size column is empty in this scrape, so it plays no role in the model.",
-  "Some small plot fixes in the notebook source wait for one more run, and some figures were not opened again after the last fixes.",
+  "Some small plot fixes in the notebook source wait for one more run.",
   "The cheapest asks are hard to model: the worst 1% of misses are dominated by asks under $2,000."
  ]
 }

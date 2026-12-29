@@ -20,7 +20,7 @@
   "Nine guesses were written before testing and checked with computed tests.",
   "On development data, napkin rules were compared with a ladder of nine model rungs. Country averages were shrunk toward the overall average and compared with a mixed model. Outlier and weighting policies, tuning, ablation and a learning curve were tried.",
   "Linear quantile models showed how experience pays at the bottom and top. Boosted quantile models with conformal widening gave pay ranges.",
-  "The sealed exam was opened once, with 90% bootstrap ranges, error slices, range calibration, permutation importance, SHAP and hand-made partial dependence. Job satisfaction was modelled the same way, with columns from the same question block kept out of the model."
+  "The sealed exam was opened once, with 95% bootstrap ranges, error slices, range calibration, permutation importance, SHAP and hand-made partial dependence. Job satisfaction was modelled the same way, with columns from the same question block kept out of the model."
  ],
  "section_notes": {
   "00 What we have": "A first look at the raw file before any cleaning: what the columns are about, who answered which questions, how multi-select answers, currencies and typed numbers behave and who is in the sample.",
@@ -70,7 +70,7 @@
   "shrink_scatter": "Scatter of each country's shrunk average log pay against its plain average, with point size and colour showing the number of people. A dashed diagonal marks no change.",
   "shrink_weight_curve": "Line of the share of its own average a country keeps against the number of people in the country, on a log axis, with grey lines at quartiles of country size.",
   "mixedlm_check": "Scatter of the country effect from a mixed model against the shrunk country average, one point per country.",
-  "country_methods_by_size": "Grouped bars of the average miss in log pay for the plain and shrunk country methods, by the size of the person's country.",
+  "country_methods_by_size": "Grouped bars of the average miss in log pay for four country methods (none, plain mean, one-hot and shrunk), by the size of the person's country.",
   "outlier_policy": "Paired bars of the average miss in log pay for each outlier training policy, scored on all rows and on unflagged rows.",
   "weighted_training": "Paired bars of plain and weighted scores for a model trained unweighted and one trained with answer weights.",
   "tuning_grid": "Heatmap of the average miss for a grid of tree settings on a sample, with values printed in the cells.",
@@ -84,7 +84,7 @@
   "satisfaction_by_group": "Three dot charts of mean job satisfaction with 95% bars, by work setting, role level and years of experience.",
   "relative_pay_satisfaction": "Dot chart of mean job satisfaction against pay relative to what similar people earn, in log points, with a dotted line at zero.",
   "difficulty_description": "Dot chart of mean job satisfaction for each answer to what made the job harder, with 95% bars.",
-  "exam_scores": "Two horizontal bar charts on the exam. Left: average miss in log pay. Right: typical percent off. Bars cover the napkin rules and the final model, with bootstrap ranges.",
+  "exam_scores": "Two horizontal bar charts on the exam. Left: average miss in log pay. Right: typical percent off. Bars cover the napkin rules, a linear model and the final model, with bootstrap ranges.",
   "exam_pred_vs_actual": "Hexbin of actual against predicted yearly pay on the exam, on log axes, with a red dashed diagonal for a perfect prediction.",
   "exam_residuals": "Histogram of actual minus predicted log pay on the exam, with a fitted curve overlaid.",
   "exam_by_country_size": "Paired bars of the average miss in log pay for the final model and the best rule, by country size, with the number of people under each group.",
@@ -107,7 +107,7 @@
  },
  "discussion": [
   "Country carries most of the signal. It alone explains about 46% of the spread in log pay in the sample, between-country spread is 1.02 against 0.76 within a country, and country is the top SHAP driver.",
-  "A model beats the best napkin rule, but not by a wide margin. The typical miss is 28.9% against 35.2%, and the R2 gain over the rule is between 0.054 and 0.075.",
+  "A model beats the best napkin rule, but not by a wide margin. The typical miss is 28.9% against 35.2%, and the gain over the rule is between 0.054 and 0.075 in average log-pay miss.",
   "Shrinking small countries toward the overall mean gained little (0.0066 in log miss), and the shrunk effects agree closely with a mixed model (correlation 0.99).",
   "Pay is flat against the number of languages ticked (rank correlation 0.04 raw and -0.04 inside country). The raw gender gap is -7.5% and grows to -11.5% after adjusting for country, experience, education, company size and role level.",
   "Who answers the pay question matters. A model of who answers scores AUC 0.884. Plain and country-equal global medians differ ($85,096 against $73,923) because the plain median follows the countries that supplied the most answers. Weighting moved a country median by at most 5.3% and was not chosen for training.",
@@ -123,11 +123,11 @@
  ],
  "limitations": [
   "The sample is self-selected, and only 39.3% of responses carry a usable pay figure, so the results describe people who answered.",
-  "Who answers pay depends strongly on country and job type (AUC 0.884). Weights were tried but not used for training.",
+  "Who answers pay is quite predictable (AUC 0.884), with the gender answer and role level the strongest signals. Weights were tried but not used for training.",
   "Pay in dollars comes from the survey's own conversion. The audit looked for rows off a fixed rate per currency, and 57 rows are still off the rate after cleaning.",
   "The 46% of variance explained by country is measured in sample on the development data.",
   "The exam calibration slope is 1.10, so predictions are a little too bunched together.",
   "Many countries have only a handful of people, so country effects are uncertain for small countries.",
-  "Of the 75 figures only 8 were opened for review, and three had cosmetic issues (cut-off labels in two figures and tiny bars in a third)."
+  "A few figures have cosmetic issues such as cut-off or overlapping labels."
  ]
 }

@@ -76,7 +76,7 @@
   "baseline_auc_by_year": "Lines of AUC by validation year, one line for each baseline and model.",
   "baseline_logloss_by_year": "Lines of log loss by validation year, one line for each baseline and model. Lower is better.",
   "baseline_summary": "Bars of the mean AUC over the validation windows for each method, with whiskers from the lowest to the highest window.",
-  "predicted_vs_actual_rate": "Lines by validation year of the actual share followed by a profit and the boosted model's mean predicted share.",
+  "predicted_vs_actual_rate": "Lines by validation year of the actual share followed by a profit, the boosted model's mean predicted share and the share in the training period.",
   "tuning_grid": "Heatmap of log loss for tree depth (rows) and boosting rounds (columns), with values printed in the cells.",
   "tuning_logistic": "Line of log loss against the logistic regularisation setting.",
   "group_ablation": "Horizontal bars of the change in log loss when each column group is removed, with a range across windows. Red means the model got worse.",
@@ -104,7 +104,7 @@
   "err_by_season": "Dot chart of exam AUC with 95% ranges for the yearly-report months (February and March) and other months.",
   "err_by_missing": "Dot chart of exam AUC with 95% ranges for thirds of filings by number of empty cells.",
   "err_by_stale": "Dot chart of exam AUC with 95% ranges for groups of filings by amount of repeated values.",
-  "err_by_new_company": "Dot chart of exam AUC with 95% ranges for companies seen in the development rows and companies not seen, with row counts.",
+  "err_by_new_company": "A dot with a 95% range for the exam AUC of companies seen in the development rows, with the row count. There are too few new-company rows to plot.",
   "err_by_current_sign": "Dot chart of exam AUC with 95% ranges for filings that show a profit now and filings that show a loss now.",
   "sign_change_recall": "Two bars of the share of profit-to-loss events and of loss-to-profit events that the model calls right at the 0.5 cut.",
   "confident_mistakes": "Overlaid histograms of log base 10 total assets for the confident mistakes and for all exam rows.",
@@ -116,7 +116,7 @@
  },
  "discussion": [
   "The persistence rule is a strong bar. A profit is followed by a profit 89.8% of the time and a loss by a profit 22.2%, giving an AUC of 0.850 on the validation windows and 0.826 on the exam.",
-  "Boosted trees beat that bar on the exam: AUC 0.914 against 0.826, a paired gain of +0.088 (range +0.082 to +0.094) and a log loss of 0.368 against 0.464. History columns carry most of the model, and removing them costs 0.027 log loss.",
+  "Boosted trees beat that bar on the exam: AUC 0.914 against 0.826, a paired gain of +0.088 (range +0.082 to +0.094) and a log loss of 0.368 against 0.464. History columns carry most of the model, and removing them costs 0.028 log loss.",
   "The shortcuts do not all inflate equally. On the exam a random split adds 0.07 AUC points (range -0.01 to +0.18), which is small, while a company average adds 1.61 and the file-order lag adds 4.01. The damage comes from columns that carry the future.",
   "The file-order lag matches the true next sign in 87% of exam rows against 97% to 99% in most validation years, and it raises AUC while making log loss worse by 0.046. Which score looks best depends on which one is read. The reason for the lower match on 2019 filings was not found.",
   "The profit share drifts down from 73.6% (2011 to 2012) to 65.7% (2017 to 2018) to 56.7% on the exam. The boosted model predicts 57.6% on the exam, so it follows the drop.",
@@ -136,7 +136,7 @@
   "The file ends in July 2020, so the newest exam filings lack a label. Only 50 exam rows come from companies absent from the development rows, so performance on new companies is not measured.",
   "Tuning, column-group and placebo fits use a random half of each window's training rows.",
   "The ranges come from resampling companies and leave out model randomness. No second seed and no second machine were used.",
-  "Parsed values were not checked against the original SEC filings, and not every figure was opened for review.",
+  "Parsed values were not checked against the original SEC filings.",
   "The label is the sign of next net income. It says nothing about prices, returns or valuation, and nothing here is investment advice."
  ]
 }
