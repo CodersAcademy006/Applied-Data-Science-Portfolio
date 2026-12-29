@@ -5,7 +5,7 @@
  "questions": [
   "Which of eight written guesses about the data hold when tested (brand differences, diesel against petrol, claims per year against policy length, repeated rows, driver age, and others)?",
   "How does claim frequency change with driver age, car age, bonus-malus, density, area and brand?",
-  "Is the usual rate-times-exposure treatment the best way to handle policies insured for different lengths, or do the other four shortcuts score better?",
+  "Is the usual rate-times-exposure treatment the best way to handle policies insured for different lengths, or do any of the five other treatments score better?",
   "Does splitting identical-looking rows across train and test make a model look better than it is?",
   "Do boosted trees beat a Poisson model with two interaction terms, and both beat bonus-malus tiers, on a sealed exam?",
   "Where are the models wrong, by driver age, region, brand, car age, exposure and density?",
@@ -44,7 +44,7 @@
   "extreme_claim_counts": "A scatter of exposure (years) against claim count for the policies with 5 or more claims, each point labelled with its count.",
   "exposure_distribution": "Two histograms of exposure in years, one on a normal count scale and one on a log count scale with values clipped at 1.05.",
   "claims_by_exposure_band": "Two panels over exposure bands: bars of claims per policy on the left, and claims per insured year with 95% ranges on the right.",
-  "numeric_columns": "Six histograms, one per numeric column, with density on a log count scale.",
+  "numeric_columns": "Five histograms, one per numeric column. Only the density panel has a log scale.",
   "category_columns": "Four bar charts of the number of policies in each level of area, brand, region and fuel.",
   "file_order_check": "Claims per insured year with 95% ranges for 20 equal blocks of policy id, against the overall rate as a dashed line.",
   "repeated_rows": "Left, a log-scale bar chart of how many feature combinations are shared by 1, 2, and more rows. Right, claims per insured year with 95% ranges by size of the group.",
@@ -121,7 +121,7 @@
   "Both models predict 97.7% of the actual claim total.",
   "Short policies are the hardest to price: for the boosted model, 4 of 5 exposure bands have a range that misses a ratio of 1.",
   "In the simulated price war the boosted insurer earns +330,247, the Poisson insurer -52,659 and the flat insurer -1,694,354. The flat insurer keeps 99% of the riskiest tenth of customers and almost none of the safest tenth. The boosted insurer beats the Poisson insurer at all six price sensitivities tested.",
-  "Bonus-malus, car age and driver age carry most of the signal. Claim frequency falls steeply with driver age and then stays flat, with no rise for older drivers."
+  "Bonus-malus, car age and driver age carry most of the signal. Taken on its own, claim frequency falls steeply with driver age and then stays about flat, with no clear rise for older drivers. With the other columns held fixed, both models do predict a rise after age 30."
  ],
  "limitations": [
   "The file has claim counts but no claim amounts, so every money number in the price war uses an assumed cost per claim. The result is a thought experiment and says nothing about any real insurer.",

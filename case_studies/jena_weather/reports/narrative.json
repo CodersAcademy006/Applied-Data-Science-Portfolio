@@ -52,7 +52,7 @@
   "missing_by_column": "A horizontal bar chart of the share of 10-minute rows that are unknown after cleaning, one bar per column.",
   "leftover_sentinels": "A horizontal bar chart of the number of rows still holding the code -9999.99 in each affected column.",
   "duplicate_days": "A bar chart of repeated rows on each day that has repeated timestamps.",
-  "hole_lengths": "A histogram of the length of each hole in the temperature record, in hours on a log axis, with a log count.",
+  "hole_lengths": "A histogram of the length of each hole in the temperature record, in hours on a log axis, with a log count. Rounding of the bin edges leaves some holes off the chart: only 8 of the 11 are drawn, and the longest one (91 hours) is one of those missing.",
   "missing_by_year": "A bar chart of the share of hours without a usable reading in each year.",
   "availability_heatmap": "A heatmap of the share of readings present for each column and year.",
   "formula_checks": "Two histograms: reported humidity minus its formula value, and air temperature minus dew point.",
@@ -106,7 +106,7 @@
   "own_history_only": "Bars of the gain at 24 hours over the damped rule for trees that see all inputs and trees that see only the variable's own history and the calendar.",
   "group_permutation": "Four panels of horizontal bars of the skill lost when each feature group is shuffled, one panel per variable and horizon.",
   "exam_atlas": "Two heatmaps on the sealed year: the gain over the damped rule, and the lower end of its 95% range.",
-  "dev_vs_exam": "A scatter of exam gain against development gain for each variable and horizon, coloured by variable, with a reference line.",
+  "dev_vs_exam": "A scatter of exam gain against development gain for each variable and horizon, with a reference line. The legend colours do not match the points. In the points, T is blue, p green, rh purple, sh pink, wv olive and SWDR light blue.",
   "exam_atlas_by_season": "Six heatmaps, one per variable, of the exam gain in percent by season and horizon.",
   "exam_horizon_ranges": "Points for each variable showing the exam predictability horizon with its 95% range and the development value as diamonds.",
   "exam_two_rivals": "Six panels, one per variable, of exam gain against hours ahead with 95% bands, for the two rivals persistence and the damped rule, with a dashed 5% line.",
@@ -129,9 +129,9 @@
  "discussion": [
   "The choice of rival changes the story. On the validation years temperature persistence misses by 4.52 C at 12 hours and by 2.58 C at 24 hours, because a day later the sun is back at the same point of its cycle. A skill score against persistence grows for reasons that have nothing to do with the model. The damped rule cuts the 12-hour temperature miss by 48%.",
   "The trees add a few percent over the damped rule at 24 hours for most variables, and almost nothing for wind speed. At 120 and 168 hours no variable has a gain whose range sits above 2%, and trees can be worse than the damped rule.",
-  "The predictability horizon depends on the 5% bar. Moving the bar between 2% and 10% moves the average horizon from 62 to 10 hours on the validation years, and the horizon differs by one grid step between folds for 4 of 6 variables, so a single number is soft.",
+  "The predictability horizon depends on the 5% bar. Moving the bar between 2% and 10% moves the average horizon from 62 to 10 hours on the validation years, and the horizon differs between folds for 3 of 6 variables (for humidity by a wide margin, 168 hours in one fold and 12 in the other two), so a single number is soft.",
   "A shortcut inflates the gain. A stale calendar average makes temperature at 72 hours look like a 4.6% gain against 0.3% with the refresh. A random split adds 5.8 points to the trees' 24-hour temperature gain but only 0.5 points to ridge, because a straight line cannot memorise neighbouring hours.",
-  "Most of the gain comes from the other variables. Trees that see only the variable's own history and the calendar keep 26% of the 24-hour temperature gain, 83% for pressure, 37% for wind speed and 27% for sunlight.",
+  "For every variable except pressure, most of the 24-hour gain comes from the other variables. Trees that see only the variable's own history and the calendar keep 26% of the 24-hour temperature gain, 83% for pressure, 37% for wind speed and 27% for sunlight.",
   "Of the seven guesses written down before testing in notebook 01, 4 were confirmed. The rejected guesses are kept as rejected and listed in NOTES.md."
  ],
  "conclusions": [
@@ -145,7 +145,7 @@
   "One station and one climate. The result about wind speed is about this roof, hourly averages and this feature set.",
   "The models see only this station. A forecast using a regional pressure map or numerical weather prediction could push every horizon out, and this study says nothing about that.",
   "The exam was opened twice. The first run used a calendar average without the refresh, the sealed year was 1.9 C warmer than that average, so the refresh was added to every rule and all notebooks were rerun. The exam is no longer fully untouched.",
-  "The 5% bar for the predictability horizon is a choice, and the horizon differs by one grid step between folds for 4 of 6 variables.",
+  "The 5% bar for the predictability horizon is a choice, and the horizon differs between validation folds for 3 of 6 variables.",
   "For sunlight the standard rival in solar forecasting, smart persistence, was not built, so the sunlight gains are against a weaker rule than the best one known.",
   "At 120 and 168 hours the trees can be worse than the damped rule (sealed-year temperature gain -8% at 168 hours, lower range end -11%).",
   "The logger temperature column (Tlog) reads about 10 C above the air temperature, its meaning is not described and it was not used. A stuck humidity sensor shows one value for up to 112 hours in Dec 2022 and those rows were kept.",
