@@ -1,0 +1,416 @@
+{
+ "raw_rows": {
+  "n": 1,
+  "file": "01_raw_rows.png",
+  "takeaway": "Ten raw development rows out of 130,887. Each row is one hospital billing one DRG: how many patients (discharges), what the hospital billed on average, and what was paid in total and by Medicare alone, all in dollars per patient.",
+  "section": "0. What we have"
+ },
+ "drgs_per_hospital": {
+  "n": 2,
+  "file": "02_drgs_per_hospital.png",
+  "takeaway": "A typical development hospital reports 48 of the 100 DRGs; 211 hospitals report five or fewer and 362 report 90 or more. The red line is the median.",
+  "section": "0. What we have"
+ },
+ "hospitals_per_drg": {
+  "n": 3,
+  "file": "03_hospitals_per_drg.png",
+  "takeaway": "The most common DRG appears in 2,419 development hospitals and the rarest in 490. Rare DRGs have fewer hospitals to learn from.",
+  "section": "0. What we have"
+ },
+ "hospitals_per_state": {
+  "n": 4,
+  "file": "04_hospitals_per_state.png",
+  "takeaway": "CA has the most development hospitals (242) and DE the fewest (4). State-level averages for small states rest on very few hospitals.",
+  "section": "0. What we have"
+ },
+ "hospitals_per_hrr": {
+  "n": 5,
+  "file": "05_hospitals_per_hrr.png",
+  "takeaway": "A hospital referral region (a Dartmouth Atlas area around a big hospital) holds a median of 6 development hospitals; 18 regions have just one, so a region average there is that hospital alone.",
+  "section": "0. What we have"
+ },
+ "three_money_columns": {
+  "n": 6,
+  "file": "06_three_money_columns.png",
+  "takeaway": "The billed amount is spread much wider than the amounts paid. The standard deviation of log billed is 0.72 against 0.57 for total paid and 0.63 for Medicare paid.",
+  "section": "0. What we have"
+ },
+ "billed_vs_paid": {
+  "n": 7,
+  "file": "07_billed_vs_paid.png",
+  "takeaway": "Billed amounts sit almost always above paid amounts (the red line is billed = paid; 0.33% of rows fall below it). Across all rows the correlation of the two logs is 0.75.",
+  "section": "0. What we have"
+ },
+ "markup_distribution": {
+  "n": 8,
+  "file": "08_markup_distribution.png",
+  "takeaway": "The typical row is billed 3.4 times what is paid. The 10th percentile is 1.9 times and the 90th is 6.3 times, so the markup itself varies by a factor of 3.4 between a low and a high row.",
+  "section": "0. What we have"
+ },
+ "discharges_distribution": {
+  "n": 9,
+  "file": "09_discharges_distribution.png",
+  "takeaway": "Rows are built on a median of 27 discharges; the smallest allowed is 11 (CMS hides rows of ten or fewer) and the largest is 3,383. Averages on few discharges are noisier.",
+  "section": "0. What we have"
+ },
+ "family_sizes": {
+  "n": 10,
+  "file": "10_family_sizes.png",
+  "takeaway": "My tagging gives 8 families. 'heart' has the most DRGs (29) and 'heart' has the most rows (27% of the total). 24 of 100 DRGs are tagged as procedures.",
+  "section": "0. What we have"
+ },
+ "drg_median_billed_vs_paid": {
+  "n": 11,
+  "file": "11_drg_median_billed_vs_paid.png",
+  "takeaway": "Between DRGs, the median billed price follows the median paid price closely (correlation of logs 0.99). A DRG that Medicare pays more for is billed more, as you would expect.",
+  "section": "0. What we have"
+ },
+ "audit_checks": {
+  "n": 12,
+  "file": "12_audit_checks.png",
+  "takeaway": "Four sanity checks on 130,887 development rows. Missing cells: 0; repeats: 0; impossible payment order: 0; rows billed below paid: 436 (0.33%), which is odd but possible when a hospital's list price is below what insurers pay.",
+  "section": "1. Audit"
+ },
+ "zscore_within_drg": {
+  "n": 13,
+  "file": "13_zscore_within_drg.png",
+  "takeaway": "Inside a DRG the log bills are mostly bell shaped but lean right: 3 rows (0.00%) lie more than 4 standard deviations away, 1 of them on the high side. I keep them, because the high rows look like real list prices (see next plot).",
+  "section": "1. Audit"
+ },
+ "markup_extremes": {
+  "n": 14,
+  "file": "14_markup_extremes.png",
+  "takeaway": "The highest markups come from many different hospitals, so no single hospital or block of the file produces them: the 131 rows above the 99.9th percentile (markup 13.5) belong to 22 hospitals. They occur at every size of row, which points to real list prices.",
+  "section": "1. Audit"
+ },
+ "markup_floor_states": {
+  "n": 15,
+  "file": "15_markup_floor_states.png",
+  "takeaway": "2,844 rows are billed at about the paid amount (markup between 0.98 and 1.12). 84% of them are in Maryland, where 100% of all rows sit on this line. Maryland sets hospital rates by law for all payers, so list price and payment are close by design; this is an outside fact I did not test with this file.",
+  "section": "1. Audit"
+ },
+ "noise_vs_volume": {
+  "n": 16,
+  "file": "16_noise_vs_volume.png",
+  "takeaway": "Rows built on more patients sit closer to their hospital's habit: the typical gap is 0.144 for the smallest group (12 discharges) and 0.098 for the largest (113), a change of -32%.",
+  "section": "1. Audit"
+ },
+ "drg_share_by_measure": {
+  "n": 17,
+  "file": "17_drg_share_by_measure.png",
+  "takeaway": "The procedure alone explains 54% of the variation in billed price, but 86% of total paid and 86% of Medicare paid. Only 3% of the markup is explained by the DRG.",
+  "section": "2. Hypotheses"
+ },
+ "within_drg_variance": {
+  "n": 18,
+  "file": "18_within_drg_variance.png",
+  "takeaway": "In the typical DRG, the variance of billed price across hospitals is 5.3 times the variance of total paid; the ratio is above 3 in 100 of 100 DRGs.",
+  "section": "2. Hypotheses"
+ },
+ "variance_ratio_sorted": {
+  "n": 19,
+  "file": "19_variance_ratio_sorted.png",
+  "takeaway": "The ratio runs from 3.6 (DRG 286) to 7.4 (DRG 178). The red dashed line marks 3.",
+  "section": "2. Hypotheses"
+ },
+ "habit_split_half": {
+  "n": 20,
+  "file": "20_habit_split_half.png",
+  "takeaway": "Across 2,342 hospitals with 10 or more DRGs, the habit measured on one random half of the DRGs correlates 0.99 with the other half (mean over 30 shuffles 0.99, range 0.99 to 0.99).",
+  "section": "2. Hypotheses"
+ },
+ "habit_reliability_by_size": {
+  "n": 21,
+  "file": "21_habit_reliability_by_size.png",
+  "takeaway": "A habit read from few DRGs is shaky and one read from many is firm: the split-half correlation goes from 0.86 for hospitals with up to 5 DRGs to 1.00 for hospitals with 80 or more.",
+  "section": "2. Hypotheses"
+ },
+ "variance_ladder": {
+  "n": 22,
+  "file": "22_variance_ladder.png",
+  "takeaway": "Knowing only the DRG explains 54% of billed variation. Adding the state brings it to 74%, the region inside the state to 80% and the hospital itself to 94%. The hospital step is measured in-sample, so notebook 3 repeats it on unseen hospitals.",
+  "section": "2. Hypotheses"
+ },
+ "state_effects": {
+  "n": 23,
+  "file": "23_state_effects.png",
+  "takeaway": "NJ bills 2.10 times the usual for the same DRG and MD bills 0.42 times, a gap of 5.0x between the top and the bottom state. Bars are 95% ranges (row-level).",
+  "section": "2. Hypotheses"
+ },
+ "markup_vs_drg_price": {
+  "n": 24,
+  "file": "24_markup_vs_drg_price.png",
+  "takeaway": "Across the 100 DRGs the markup stays flat as the payment grows: slope 0.002 in logs (correlation 0.01). A DRG that is paid ten times more is billed with 1.00 times the markup of the cheaper one.",
+  "section": "2. Hypotheses"
+ },
+ "habit_surgical_vs_medical": {
+  "n": 25,
+  "file": "25_habit_surgical_vs_medical.png",
+  "takeaway": "Across 1,694 hospitals with at least 3 DRGs of each kind, the habit on procedures correlates 0.93 with the habit on medical stays. The slope of the cloud against the red equal line shows whether procedures are marked up more: procedures average -0.01 and medical stays +0.02.",
+  "section": "2. Hypotheses"
+ },
+ "habit_by_region": {
+  "n": 26,
+  "file": "26_habit_by_region.png",
+  "takeaway": "Within the 18 regions with the most hospitals, the middle hospital habit runs from 0.55x to 1.88x the usual, and boxes are narrower than the whole spread. Intraclass correlation over all regions: 0.49 (range 0.41 to 0.54).",
+  "section": "2. Hypotheses"
+ },
+ "habit_vs_size": {
+  "n": 27,
+  "file": "27_habit_vs_size.png",
+  "takeaway": "Habit changes little with hospital size: Spearman correlation 0.29. The smallest tenth of hospitals averages 0.71x the usual and the largest tenth 1.01x.",
+  "section": "2. Hypotheses"
+ },
+ "habit_billed_vs_paid": {
+  "n": 28,
+  "file": "28_habit_billed_vs_paid.png",
+  "takeaway": "Hospitals that bill more are paid a little more: the correlation is 0.29. A hospital that bills 10% above the usual is paid about 1.2% above the usual.",
+  "section": "2. Hypotheses"
+ },
+ "habit_distribution": {
+  "n": 29,
+  "file": "29_habit_distribution.png",
+  "takeaway": "A hospital at the 90th percentile bills 3.4 times what one at the 10th percentile bills for the same DRG mix. The middle hospital sits at 0.89x the DRG average.",
+  "section": "3. More looks"
+ },
+ "leftover_by_family": {
+  "n": 30,
+  "file": "30_leftover_by_family.png",
+  "takeaway": "After removing each hospital's habit, the spread left in a row is largest for 'other' (0.21) and smallest for 'lungs' (0.17). Hospitals do not mark up every kind of stay equally.",
+  "section": "3. More looks"
+ },
+ "family_by_habit_fifth": {
+  "n": 31,
+  "file": "31_family_by_habit_fifth.png",
+  "takeaway": "Splitting hospitals into fifths by habit, every family goes up from the lowest to the highest fifth, by different amounts: the gap is 1.38 in logs for 'lungs' and 1.16 for 'bones and joints'.",
+  "section": "3. More looks"
+ },
+ "random_vs_hospital_cut": {
+  "n": 32,
+  "file": "32_random_vs_hospital_cut.png",
+  "takeaway": "Same features, only the cut changes. R squared with random rows against whole hospitals: 0.82 against 0.78 for the small model (inflation 0.034) and 0.83 against 0.77 for the flexible model (inflation 0.056). The more room a model has to memorise, the more a random cut flatters it. The dashed line is the DRG average rule.",
+  "section": "3. Experiments"
+ },
+ "ladder_skill": {
+  "n": 33,
+  "file": "33_ladder_skill.png",
+  "takeaway": "On hospitals never seen in training (k = 0), the best rung is 'row trees (+ what is paid)' with 54.0% skill over the DRG average (range 51.5 to 56.6). DRG + state gives 40.9% and DRG + region 42.4%.",
+  "section": "3. Experiments"
+ },
+ "ladder_rmse": {
+  "n": 34,
+  "file": "34_ladder_rmse.png",
+  "takeaway": "The same ladder as typical misses: the DRG average misses by a factor of 1.64, DRG + state by 1.46, and the best rung ('row trees (+ what is paid)') by 1.40.",
+  "section": "3. Experiments"
+ },
+ "tune_shrink_m": {
+  "n": 35,
+  "file": "35_tune_shrink_m.png",
+  "takeaway": "Using the zip area and region as well as the state helps: the best of the three variants is 'state, region, zip area' with m = 4 and RMSE 0.361, against 0.386 with the state only. m = 0 (no pull) is worst or near worst for the finer variants because tiny areas then rest on one hospital.",
+  "section": "3. Experiments"
+ },
+ "tune_rank_lam": {
+  "n": 36,
+  "file": "36_tune_rank_lam.png",
+  "takeaway": "Nine settings tried (3 ranks x 3 ridge strengths). The best is rank 1 with lam 0.5, RMSE 0.202. The worst is 0.221, so the choice matters by 9.8%.",
+  "section": "3. Experiments"
+ },
+ "learning_curve_k": {
+  "n": 37,
+  "file": "37_learning_curve_k.png",
+  "takeaway": "Seeing a hospital's own prices is worth a lot. Rank 1 skill goes from 46% at k = 0 to 82% at k = 3, 85% at k = 12 and 85% at k = 30. Shaded bands are 95% ranges from resampling hospitals.",
+  "section": "3. Experiments"
+ },
+ "miss_factor_k": {
+  "n": 38,
+  "file": "38_miss_factor_k.png",
+  "takeaway": "Reading the same curve as a typical miss: a hospital we know only by location is guessed within a factor of 1.44; after 12 of its DRGs the miss shrinks to a factor of 1.21.",
+  "section": "3. Experiments"
+ },
+ "marginal_gain_k": {
+  "n": 39,
+  "file": "39_marginal_gain_k.png",
+  "takeaway": "Each extra shown DRG buys less than the one before: going to k = 1 adds 28.1 points, going from k = 12 to 20 adds 0.5 points. Ninety percent of the k = 30 skill is reached by k = 2.",
+  "section": "3. Experiments"
+ },
+ "family_transfer": {
+  "n": 40,
+  "file": "40_family_transfer.png",
+  "takeaway": "Habit carries across kinds of care. Guessing a family from DRGs of the same family gives 82% skill on average, and from a different family 79%, so most of what is learned is a hospital-wide habit and only a minority is family specific.",
+  "section": "3. Experiments"
+ },
+ "drg_sensitivity": {
+  "n": 41,
+  "file": "41_drg_sensitivity.png",
+  "takeaway": "Sensitivity runs from 0.74 (DRG 244) to 1.15 (DRG 871). A hospital with a high habit bills the DRGs at the top of this scale up more than those at the bottom.",
+  "section": "3. Experiments"
+ },
+ "habit_scree": {
+  "n": 42,
+  "file": "42_habit_scree.png",
+  "takeaway": "The first habit carries 84% of the variance of the DRG-adjusted table (holes counted as zero), the second only 7%. That is why rank 1 is enough.",
+  "section": "3. Experiments"
+ },
+ "habit_vs_payment_index": {
+  "n": 43,
+  "file": "43_habit_vs_payment_index.png",
+  "takeaway": "Hospitals that Medicare pays more than usual for the same DRGs tend to bill more (correlation 0.30). Size matters little (correlation 0.27).",
+  "section": "3. Experiments"
+ },
+ "hospital_gbm_importance": {
+  "n": 44,
+  "file": "44_hospital_gbm_importance.png",
+  "takeaway": "Of the facts the hospital-level model reads, 'geo' carries 71% of the gain and 'n_drgs' 8%.",
+  "section": "3. Experiments"
+ },
+ "variance_two_methods": {
+  "n": 45,
+  "file": "45_variance_two_methods.png",
+  "takeaway": "Two methods, one story for the billed price. Procedure: 54% by the ladder and 47% by the mixed model; state 20% and 19%; region 7% and 6%; hospital 13% and 22%; noise 6% and 6%. They differ mostly in how they credit overlap, and for what is paid the procedure share is 85% (mixed model).",
+  "section": "3. Experiments"
+ },
+ "residual_shape": {
+  "n": 46,
+  "file": "46_residual_shape.png",
+  "takeaway": "At k = 5 the misses are centred (+0.004) with spread 0.20. 4.7% of misses are beyond two standard deviations (a bell curve would give 4.6%) and the skew is -0.13.",
+  "section": "3. Experiments"
+ },
+ "error_by_family_dev": {
+  "n": 47,
+  "file": "47_error_by_family_dev.png",
+  "takeaway": "On a development fold, error at k = 5 is lowest for 'kidney and urine' (0.183) and highest for 'other' (0.237).",
+  "section": "3. Experiments"
+ },
+ "exam_vs_dev": {
+  "n": 48,
+  "file": "48_exam_vs_dev.png",
+  "takeaway": "Exam hospitals look like development hospitals: Kolmogorov-Smirnov p-values are 0.88 for size and 0.95 for DRG count (a small value would mean the two groups differ). The state shares line up on the diagonal.",
+  "section": "4. Exam"
+ },
+ "exam_ladder_skill": {
+  "n": 49,
+  "file": "49_exam_ladder_skill.png",
+  "takeaway": "On 667 unseen hospitals and 9,652 hidden cells, the best rung with no price shown is 'row trees (+ what is paid)' at 57.1% skill (range 51.5 to 62.3). DRG + state gives 43.4% and the neighbour-habit model 50.1%.",
+  "section": "4. Exam"
+ },
+ "exam_ladder_rmse": {
+  "n": 50,
+  "file": "50_exam_ladder_rmse.png",
+  "takeaway": "As a typical miss on exam hospitals: DRG average 1.66x, DRG + state 1.46x, best rung 'row trees (+ what is paid)' 1.39x.",
+  "section": "4. Exam"
+ },
+ "exam_vs_cv": {
+  "n": 51,
+  "file": "51_exam_vs_cv.png",
+  "takeaway": "Development cross-check against exam, rung by rung: the largest gap is 7.5 skill points and the order of the eight rungs agrees with a rank correlation of 1.00. Best rung on development: 'row trees (+ what is paid)'; best on exam: 'row trees (+ what is paid)'.",
+  "section": "4. Exam"
+ },
+ "exam_learning_curve": {
+  "n": 52,
+  "file": "52_exam_learning_curve.png",
+  "takeaway": "With the payment-aware start the model has 56% skill at k = 0. On exam hospitals the rank 1 model (neighbour start) reaches 50% skill at k = 0, 82% at k = 3, 85% at k = 12 and 86% at k = 30 (range at k = 12: 83 to 86).",
+  "section": "4. Exam"
+ },
+ "exam_miss_factor": {
+  "n": 53,
+  "file": "53_exam_miss_factor.png",
+  "takeaway": "A new hospital's bill for a hidden DRG is guessed within a factor of 1.43 with no price shown and within 1.22 with 12 shown. The dashed line is the DRG average rule (1.66).",
+  "section": "4. Exam"
+ },
+ "exam_ranking_curve": {
+  "n": 54,
+  "file": "54_exam_ranking_curve.png",
+  "takeaway": "Finding the high billers: with no price shown the model puts 69% of the true top-fifth billers in its predicted top fifth (guessing gives 20%); with 5 prices shown 92%, with 12 shown 96%. Rank correlation goes from 0.74 to 0.98 to 0.98.",
+  "section": "4. Exam"
+ },
+ "calibration_k0": {
+  "n": 55,
+  "file": "55_calibration_k0.png",
+  "takeaway": "No price shown (k = 0): the slope of truth on prediction is 1.03 (1.00 is perfect). The most extreme tenth is predicted at +0.64 and comes in at +0.62; the lowest tenth is predicted at -0.59 and comes in at -0.58.",
+  "section": "4. Exam"
+ },
+ "calibration_k5": {
+  "n": 56,
+  "file": "56_calibration_k5.png",
+  "takeaway": "Five prices shown (k = 5): the slope of truth on prediction is 1.01 (1.00 is perfect). The most extreme tenth is predicted at +0.80 and comes in at +0.83; the lowest tenth is predicted at -0.78 and comes in at -0.78.",
+  "section": "4. Exam"
+ },
+ "exam_error_by_state": {
+  "n": 57,
+  "file": "57_exam_error_by_state.png",
+  "takeaway": "State by state (those with at least 8 exam hospitals): the model's miss ranges from 0.24 in IA to 0.63 in AL. The red dots are the DRG-average rule; the model beats it in 26 of 30 states.",
+  "section": "4. Exam"
+ },
+ "exam_error_by_family": {
+  "n": 58,
+  "file": "58_exam_error_by_family.png",
+  "takeaway": "By kind of care: with no price shown the miss is largest for 'blood and infection' (0.38) and smallest for 'heart' (0.35); five shown prices bring the worst family down to 0.23.",
+  "section": "4. Exam"
+ },
+ "exam_error_by_size": {
+  "n": 59,
+  "file": "59_exam_error_by_size.png",
+  "takeaway": "By hospital size: with no price shown the miss is 0.41 for the smallest fifth and 0.33 for the largest fifth. Small hospitals have fewer DRGs and noisier averages.",
+  "section": "4. Exam"
+ },
+ "exam_error_by_severity": {
+  "n": 60,
+  "file": "60_exam_error_by_severity.png",
+  "takeaway": "By complication level: error at k = 0 is 0.35 for plain DRGs, 0.35 with a complication and 0.36 with a major complication.",
+  "section": "4. Exam"
+ },
+ "exam_error_by_true_habit": {
+  "n": 61,
+  "file": "61_exam_error_by_true_habit.png",
+  "takeaway": "The model is weakest on the extremes: the miss is 0.44 for the lowest-habit tenth and 0.50 for the highest tenth, against 0.26 in the middle. Without a price shown, an unusual hospital looks like its neighbours. The DRG average rule is the better guess in 4 of the 10 tenths (4, 5, 6, 7), the ones in the middle whose habit is close to average.",
+  "section": "4. Exam"
+ },
+ "permutation_importance": {
+  "n": 62,
+  "file": "62_permutation_importance.png",
+  "takeaway": "Shuffling 'state' raises the error by 0.212, the most of any column; 'log_pay' comes next at 0.201. Full model error on exam rows is 0.330.",
+  "section": "5. Interpretation"
+ },
+ "shap_importance": {
+  "n": 63,
+  "file": "63_shap_importance.png",
+  "takeaway": "SHAP also puts 'log_pay' first (0.251) and 'state' second (0.228). Rank agreement with the permutation ranking: 0.93.",
+  "section": "5. Interpretation"
+ },
+ "shap_dependence_pay": {
+  "n": 64,
+  "file": "64_shap_dependence_pay.png",
+  "takeaway": "How the model uses what is paid: the contribution of 'log_pay' ranges from -0.46 to +1.10. Most of this is the DRG level (pricier DRGs are paid more) mixed with how much the hospital is paid for that DRG.",
+  "section": "5. Interpretation"
+ },
+ "variance_dev_vs_exam": {
+  "n": 65,
+  "file": "65_variance_dev_vs_exam.png",
+  "takeaway": "The variance split holds up on hospitals that were never used: hospital 20% (development 22%), state 21% (19%), procedure 46% (47%).",
+  "section": "5. Interpretation"
+ },
+ "excess_by_state": {
+  "n": 66,
+  "file": "66_excess_by_state.png",
+  "takeaway": "Across exam hospitals 29% of all billed dollars (list prices) sit above what a median-habit hospital would bill for the same DRGs and patients. By state it runs from 0% in MD to 59% in CA (states with at least 8 exam hospitals).",
+  "section": "6. What it means"
+ },
+ "billed_vs_paid_by_habit_tenth": {
+  "n": 67,
+  "file": "67_billed_vs_paid_by_habit_tenth.png",
+  "takeaway": "From the lowest to the highest habit tenth, billed prices rise by a factor of 5.3, total paid by 1.03 and Medicare paid by 1.00. The list price gap is far bigger than the gap in money paid.",
+  "section": "6. What it means"
+ },
+ "hospital_markup_distribution": {
+  "n": 68,
+  "file": "68_hospital_markup_distribution.png",
+  "takeaway": "Weighted by patients, the middle exam hospital bills 3.1 times what is paid; the 10th percentile hospital 1.7 times and the 90th 5.7 times.",
+  "section": "6. What it means"
+ },
+ "scorecard": {
+  "n": 69,
+  "file": "69_scorecard.png",
+  "takeaway": "Of my nine guesses, 7 were right and 2 were wrong. Each verdict was computed from the development hospitals in notebook 1.",
+  "section": "7. Scorecard"
+ }
+}

@@ -1,0 +1,434 @@
+{
+ "missing_by_column": {
+  "n": 1,
+  "file": "01_missing_by_column.png",
+  "takeaway": "CO is the emptiest column (4.9% missing) and PM2.5, the thing we forecast, is missing in 2.1% of rows (8,739 of 420,768). Weather columns are almost complete (under 0.1%).",
+  "section": "0. The file"
+ },
+ "missing_heatmap": {
+  "n": 2,
+  "file": "02_missing_heatmap.png",
+  "takeaway": "Missing PM2.5 hours bunch up in a few months and stations: the worst single cell is Aotizhongxin in 2014-12 with 48% of its hours missing, while the median cell has 1.1%.",
+  "section": "0. The file"
+ },
+ "gap_lengths": {
+  "n": 3,
+  "file": "03_gap_lengths.png",
+  "takeaway": "2,837 separate holes: 58% last a single hour, 94% last 6 hours or less, and the longest runs 343 hours (14 days). Short holes can be bridged by the model's own handling of unknowns; long ones just stay unknown.",
+  "section": "0. The file"
+ },
+ "pm25_by_station": {
+  "n": 4,
+  "file": "04_pm25_by_station.png",
+  "takeaway": "Dingling is the cleanest station (median 41 ug/m3) and Dongsi the dirtiest (61); the spread across stations (1.49x) is small next to the spread across hours at one station (95th percentile 242 against median 55).",
+  "section": "0. The file"
+ },
+ "pm25_scale": {
+  "n": 5,
+  "file": "05_pm25_scale.png",
+  "takeaway": "On the raw scale the histogram is a long right tail (skewness 2.0); after the log it is much closer to symmetric (skewness -0.3), which is why models here learn the log.",
+  "section": "0. The file"
+ },
+ "pm25_above_pm10": {
+  "n": 6,
+  "file": "06_pm25_above_pm10.png",
+  "takeaway": "5.2% of rows (21,312) have PM2.5 above PM10, which cannot be true; it ranges from 3.5% to 8.6% by station and from 0.0% to 16.4% by year. I keep these rows (PM2.5 is the target and I cannot tell which of the two numbers is wrong), and PM10 is only used as a feature.",
+  "section": "0. The file"
+ },
+ "pm25_above_pm10_size": {
+  "n": 7,
+  "file": "07_pm25_above_pm10_size.png",
+  "takeaway": "When PM2.5 is above PM10 it is usually by a small amount: the median excess is 19 ug/m3 and 90% of such rows are within 52, so these look like instrument rounding and calibration noise, not wild errors.",
+  "section": "0. The file"
+ },
+ "stuck_values": {
+  "n": 8,
+  "file": "08_stuck_values.png",
+  "takeaway": "The longest run of exactly the same PM2.5 value is 41 hours (Dongsi); a real air reading rarely repeats to the decimal for that long, so a few runs look like frozen sensors, but none is long enough to matter against four years of data.",
+  "section": "0. The file"
+ },
+ "top_values": {
+  "n": 9,
+  "file": "09_top_values.png",
+  "takeaway": "The top value is 999 ug/m3 and it appears in 1 rows; no pile-up at a ceiling is visible among the 8 highest values (each appears in at most 1 rows), so I leave extremes alone.",
+  "section": "0. The file"
+ },
+ "wind_sharing": {
+  "n": 10,
+  "file": "10_wind_sharing.png",
+  "takeaway": "The 12 stations use only 8 different weather series: 5 pairs report identical wind in more than 99% of hours. So 'own wind' is really 'wind at the nearest weather station', and the wind field I can use has 8 points, not 12.",
+  "section": "0. The file"
+ },
+ "station_map": {
+  "n": 11,
+  "file": "11_station_map.png",
+  "takeaway": "The stations sit in an area about 40 km wide and 50 km tall; the typical neighbour is 7 km away and the farthest pair 60 km apart. That is close, so smog crosses between neighbours within an hour or three at city wind speeds.",
+  "section": "0. The file"
+ },
+ "wind_rose": {
+  "n": 12,
+  "file": "12_wind_rose.png",
+  "takeaway": "Winds come most often from NE (10.3% of rows) and least often from W (4.2%); the north-east to north-west half of the compass holds 52% of hours.",
+  "section": "0. The file"
+ },
+ "wind_speed": {
+  "n": 13,
+  "file": "13_wind_speed.png",
+  "takeaway": "The typical wind is 1.4 m/s; 27% of rows are nearly calm (under 1 m/s) and 6% are 4 m/s or more. Smog can only travel noticeably when the wind blows, so I will compare calm and windy hours separately.",
+  "section": "0. The file"
+ },
+ "time_plan": {
+  "n": 14,
+  "file": "14_time_plan.png",
+  "takeaway": "Three six-month validation blocks (autumn-winter 2014/15, spring-summer 2015, autumn-winter 2015/16) and one sealed exam year; every block starts 7 days after its training data ends, longer than the longest forecast (24 hours), so no training target overlaps a scored hour.",
+  "section": "0. The file"
+ },
+ "monthly_city_mean": {
+  "n": 15,
+  "file": "15_monthly_city_mean.png",
+  "takeaway": "The city average swings from 43 ug/m3 (Feb 2016) to 150 ug/m3 (Dec 2015); a yearly wave is plain, and there is no steady drift up or down across 36 months (slope -0.3 ug/m3 per month).",
+  "section": "1. Rhythms"
+ },
+ "daily_cycle": {
+  "n": 16,
+  "file": "16_daily_cycle.png",
+  "takeaway": "PM2.5 is lowest around 7:00 (74 ug/m3) and highest around 21:00 (90); the daily swing is 20% of the average, so the clock hour is a useful forecast input.",
+  "section": "1. Rhythms"
+ },
+ "weekday": {
+  "n": 17,
+  "file": "17_weekday.png",
+  "takeaway": "The weekday averages run from 74 ug/m3 (Wed) to 88 (Sat), a spread of 16.8% of the mean. Weather systems last a few days and can line up with the calendar by chance, so this spread is not proof of a real weekly habit.",
+  "section": "1. Rhythms"
+ },
+ "month_box": {
+  "n": 18,
+  "file": "18_month_box.png",
+  "takeaway": "The heating-season median (66 ug/m3) is 1.17 times the rest of the year (56); the single dirtiest calendar month (by median) is month number 3 and the cleanest is month number 8.",
+  "section": "1. Rhythms"
+ },
+ "pm_by_wind_direction": {
+  "n": 19,
+  "file": "19_pm_by_wind_direction.png",
+  "takeaway": "Smog is worst when wind comes from ESE (median 81 ug/m3) and cleanest from NW (21); a 3.9x gap that depends only on where the air comes from.",
+  "section": "2. Wind"
+ },
+ "wind_speed_by_quadrant": {
+  "n": 20,
+  "file": "20_wind_speed_by_quadrant.png",
+  "takeaway": "From the NW quadrant the median falls from 71 ug/m3 in near-calm to 12 at 6+ m/s; from the south and south-east it goes from 81 to 49. Wind speed alone does not clean the air; where the wind comes from decides it.",
+  "section": "2. Wind"
+ },
+ "corr_vs_distance": {
+  "n": 21,
+  "file": "21_corr_vs_distance.png",
+  "takeaway": "All 66 station pairs correlate at 0.81 or higher; pairs under 12 km apart average 0.94 and the farthest pairs 0.84. The fall is only 0.026 per 10 km, so even distant stations carry nearly the same information.",
+  "section": "3. Neighbours"
+ },
+ "corr_matrix": {
+  "n": 22,
+  "file": "22_corr_matrix.png",
+  "takeaway": "The lowest correlation anywhere is 0.81 (Dingling with Wanshouxigong); the three northern stations (Dingling, Changping, Huairou) correlate 0.84 on average with the other nine, against 0.92 among those nine.",
+  "section": "3. Neighbours"
+ },
+ "lead_lag_curves": {
+  "n": 23,
+  "file": "23_lead_lag_curves.png",
+  "takeaway": "With aligned wind the curve leans toward positive shifts (mean at +1..+3 h 0.325 against 0.176 at -1..-3 h); with the wind reversed it leans the other way (0.171 against 0.320); in calm air the two sides are 0.291 and 0.279.",
+  "section": "4. The compass check"
+ },
+ "lead_matrix": {
+  "n": 24,
+  "file": "24_lead_matrix.png",
+  "takeaway": "Red cells mean A leads B. With aligned wind 101 cells are clearly red (above +0.02) and 16 clearly blue; with the wind reversed the pattern is mirrored (119 blue, 7 red), and in calm air almost nothing is coloured (47 cells beyond 0.02).",
+  "section": "4. The compass check"
+ },
+ "lead_map": {
+  "n": 25,
+  "file": "25_lead_map.png",
+  "takeaway": "The strongest leaders (score up to +0.378) are not all one direction: the arrows point at bearings from 28 to 352 degrees, which fits winds that come from many sides. The map positions are approximate, so I trust the pattern more than any single arrow.",
+  "section": "4. The compass check"
+ },
+ "travel_time": {
+  "n": 26,
+  "file": "26_travel_time.png",
+  "takeaway": "Across 82 aligned pairs the best lag and the travel time have a rank correlation of +0.48 (p=0.000); travel times run from 1.0 to 6.3 hours while the best lags sit between 1 and 3 hours.",
+  "section": "4. The compass check"
+ },
+ "event_surge": {
+  "n": 27,
+  "file": "27_event_surge.png",
+  "takeaway": "Across 1075 surge events, 3 hours before the event the upwind group has moved +0.37 log units since 12 hours earlier and the downwind group +0.34 (gap +0.03); the station itself has moved +0.34.",
+  "section": "5. Events"
+ },
+ "event_clearing": {
+  "n": 28,
+  "file": "28_event_clearing.png",
+  "takeaway": "Across 2001 clearing events, 3 hours before the event the upwind group has moved -0.15 log units since 12 hours earlier and the downwind group -0.08 (gap -0.07); the station itself has moved -0.02.",
+  "section": "5. Events"
+ },
+ "surge_when_where": {
+  "n": 29,
+  "file": "29_surge_when_where.png",
+  "takeaway": "1075 surges in the development data; 57% fall in the heating months and the busiest station is Shunyi (131 surges, 63 at the quietest). Surges are rare and mostly in winter, so an alarm has to be judged by how many of its warnings come true (precision) and how many surges it catches (recall), and the overall average error says little about it.",
+  "section": "5. Events"
+ },
+ "surge_hour": {
+  "n": 30,
+  "file": "30_surge_hour.png",
+  "takeaway": "Surges reach 150 ug/m3 most often at 21:00 (97 events) and least at 7:00 (10); the 220 events between midnight and 07:00 are 20% of all.",
+  "section": "5. Events"
+ },
+ "autocorrelation": {
+  "n": 31,
+  "file": "31_autocorrelation.png",
+  "takeaway": "The correlation with the reading 1 hour ago is 0.95, 6 hours ago 0.75, 24 hours ago 0.34 and 72 hours ago -0.02; it falls fastest in the first 12 hours, which is where an extra source of information has the most to add.",
+  "section": "6. Own memory"
+ },
+ "change_size": {
+  "n": 32,
+  "file": "32_change_size.png",
+  "takeaway": "A reading typically moves by 0.33 log units in 1 hour, 0.77 in 6 and 1.24 in 24; that is a factor of about 1.40, 2.15 and 3.46, which is what any forecast of that horizon has to beat.",
+  "section": "6. Own memory"
+ },
+ "hypothesis_scoreboard": {
+  "n": 33,
+  "file": "33_hypothesis_scoreboard.png",
+  "takeaway": "5 of 9 written-down guesses were confirmed and 4 rejected; the compass check (H5 to H8) and the surge study (H9) decide whether wind-aware neighbour features have a physical reason to work.",
+  "section": "7. Scoreboard"
+ },
+ "baselines_by_horizon": {
+  "n": 34,
+  "file": "34_baselines_by_horizon.png",
+  "takeaway": "Persistence misses by 10.1 ug/m3 at 1 hour and 58.3 at 24 hours; boosted trees on the station's own columns improve on it by 1% at 1 hour, 1% at 6 hours and 10% at 24 hours.",
+  "section": "1. Simple rules"
+ },
+ "gain_by_fold": {
+  "n": 35,
+  "file": "35_gain_by_fold.png",
+  "takeaway": "The improvement over persistence at 24 hours runs from -1% to 18% across the three folds, and at 1 hour from -5% to 4%; the sign changes between folds, and the size depends on the season being scored.",
+  "section": "1. Simple rules"
+ },
+ "random_split_inflation": {
+  "n": 36,
+  "file": "36_random_split_inflation.png",
+  "takeaway": "On the same hours, a random split reports an error 2% to 16% smaller than the honest time-ordered scheme (6 hours ahead, own columns: 9% smaller). The flattery is largest at 24 hours ahead and smallest at 1 hours ahead.",
+  "section": "2. The random-split mistake"
+ },
+ "random_split_by_horizon": {
+  "n": 37,
+  "file": "37_random_split_by_horizon.png",
+  "takeaway": "With own columns the random split flatters the error by 4% at 1 hour, 9% at 6 hours and 16% at 24 hours.",
+  "section": "2. The random-split mistake"
+ },
+ "ladder_6h": {
+  "n": 38,
+  "file": "38_ladder_6h.png",
+  "takeaway": "At 6 hours ahead the error drops 5.6% with the city average, 4.8% with closeness-only weighting, 3.3% with the upwind feature, 2.4% with the downwind placebo and 3.2% with the shuffled-map placebo; the best of all is city plus upwind (6.3%).",
+  "section": "3. The neighbour ladder"
+ },
+ "ladder_by_horizon": {
+  "n": 39,
+  "file": "39_ladder_by_horizon.png",
+  "takeaway": "Neighbour information cuts the error most at 1 to 3 hours ahead (up to 7.2%) and fades with the horizon; at 24 hours the best group changes the error by only +0.8% to +0.0%.",
+  "section": "3. The neighbour ladder"
+ },
+ "wind_edge": {
+  "n": 40,
+  "file": "40_wind_edge.png",
+  "takeaway": "The upwind feature beats the downwind placebo by 0.0069 and the shuffled-map placebo by 0.0035 on average at 1 to 6 hours, but against closeness-only weighting the difference is -0.0030: wind direction helps against wrong directions and adds little over simply averaging nearby stations.",
+  "section": "3. The neighbour ladder"
+ },
+ "fold_wins": {
+  "n": 41,
+  "file": "41_fold_wins.png",
+  "takeaway": "Fold by fold, the upwind feature beats the downwind placebo in 10 of 15 horizon-fold cells, the shuffled map in 8 and closeness-only weighting in 2.",
+  "section": "3. The neighbour ladder"
+ },
+ "arrival_vs_placebos": {
+  "n": 42,
+  "file": "42_arrival_vs_placebos.png",
+  "takeaway": "The arrival feature cuts the error 3.3%, 3.6% and 2.2% at 1, 3 and 6 hours, while its downwind placebo cuts 1.3%, 1.3%, 1.5%; the city average alone gives 6.0% at 3 hours.",
+  "section": "4. The horizon-aware version"
+ },
+ "radius_power_grid": {
+  "n": 43,
+  "file": "43_radius_power_grid.png",
+  "takeaway": "The lowest error is at radius 100 km with power 1 (0.3173), but the biggest edge over the downwind placebo (0.0123) is at radius 100 km with power 1. The default (25 km, power 2) has error 0.3202, 0.9% above the best, and an edge of 0.0101. The most accurate setting is the least wind-selective one, which is already a hint that the plain neighbour average does most of the work.",
+  "section": "5. Tuning"
+ },
+ "model_size_grid": {
+  "n": 44,
+  "file": "44_model_size_grid.png",
+  "takeaway": "The best size is 60 trees with 31 leaves (0.4526); going from the smallest to the default (150 trees, 15 leaves) changes the error by +0.2%, and the default is within 0.88% of the best, so I keep the default.",
+  "section": "5. Tuning"
+ },
+ "gain_by_wind_speed": {
+  "n": 45,
+  "file": "45_gain_by_wind_speed.png",
+  "takeaway": "The upwind feature cuts the error 5.6% in near-calm air and 3.0% when the wind is 4 m/s or more; the plain city average cuts 7.9% and 3.5% in the same bins.",
+  "section": "6. Where the gain lives"
+ },
+ "gain_by_station": {
+  "n": 46,
+  "file": "46_gain_by_station.png",
+  "takeaway": "The upwind feature helps Changping most (7.1%) and Dongsi least (3.1%); the city average helps Shunyi most (7.8%).",
+  "section": "6. Where the gain lives"
+ },
+ "gain_by_season": {
+  "n": 47,
+  "file": "47_gain_by_season.png",
+  "takeaway": "The gain from the upwind feature is largest in autumn (5.6%) and smallest in spring (3.8%).",
+  "section": "6. Where the gain lives"
+ },
+ "ridge_vs_trees": {
+  "n": 48,
+  "file": "48_ridge_vs_trees.png",
+  "takeaway": "The straight-line model misses by 0.508 and 0.478 (own, city+upwind); boosted trees by 0.487 and 0.457, which is 5% worse for the straight line with the neighbour columns. Both models gain from the neighbours (5.9% for the line, 6.3% for trees).",
+  "section": "7. Model choice"
+ },
+ "history_length": {
+  "n": 49,
+  "file": "49_history_length.png",
+  "takeaway": "With 3 months of history the 6-hour miss is 0.677; with 30 months it is 0.441 (35% lower), and the curve is still falling at the end.",
+  "section": "7. Model choice"
+ },
+ "surge_prauc": {
+  "n": 50,
+  "file": "50_surge_prauc.png",
+  "takeaway": "Surges are 1.6% of clean station-hours; PR-AUC is 0.094 with own columns, 0.144 with the city average, 0.133 with upwind, 0.107 with the downwind placebo, 0.119 with the shuffled map and 0.156 with city plus upwind.",
+  "section": "8. Early warning"
+ },
+ "dev_importance": {
+  "n": 51,
+  "file": "51_dev_importance.png",
+  "takeaway": "The top column is pm (16% of the gain); the seven neighbour columns together hold 23.1% and the wind-aware ones (up_*) 6.3%.",
+  "section": "9. What the model uses"
+ },
+ "exam_headline": {
+  "n": 52,
+  "file": "52_exam_headline.png",
+  "takeaway": "On the sealed year, boosted trees on own columns miss by 9.8 ug/m3 at 1 hour (range 9.2 to 10.4) and 48.5 at 24 hours, against persistence 10.5 and 58.0; the improvement is 7% at 1 hour and 16% at 24 hours.",
+  "section": "1. Exam: forecast error"
+ },
+ "exam_neighbour_gain": {
+  "n": 53,
+  "file": "53_exam_neighbour_gain.png",
+  "takeaway": "On the exam the city average alone cuts the log-scale error by 3.3% at 1 hour and 5.0% at 6 hours; the upwind feature by 3.8% and 2.9%; the downwind placebo by 0.9% and 1.8%; city plus upwind by 4.7% and 5.4%.",
+  "section": "1. Exam: forecast error"
+ },
+ "city_share_of_gain": {
+  "n": 54,
+  "file": "54_city_share_of_gain.png",
+  "takeaway": "The plain city average delivers 71% of the full neighbour gain (city plus upwind) at 1 hour and 93% at 6 hours; the remaining 7% at 6 hours is the part wind direction can claim. Ranges are 95% from the day bootstrap.",
+  "section": "1. Exam: forecast error"
+ },
+ "exam_paired_tests": {
+  "n": 55,
+  "file": "55_exam_paired_tests.png",
+  "takeaway": "At 3 hours the upwind feature's error minus the downwind placebo's is -0.0085 (95% range -0.0101 to -0.0071), minus the shuffled map's -0.0051 (-0.0066 to -0.0038) and minus closeness-only weighting's +0.0028 (+0.0016 to +0.0040).",
+  "section": "2. Exam: wind or no wind"
+ },
+ "exam_arrival_tests": {
+  "n": 56,
+  "file": "56_exam_arrival_tests.png",
+  "takeaway": "The arrival feature's error minus the downwind placebo's is -0.0038, -0.0069 and -0.0051 at 1, 3 and 6 hours; against the shuffled map -0.0029, -0.0036, -0.0032.",
+  "section": "2. Exam: wind or no wind"
+ },
+ "exam_on_top_of_city": {
+  "n": 57,
+  "file": "57_exam_on_top_of_city.png",
+  "takeaway": "On top of the city average, upwind features change the log-scale error by -0.0026 at 1 hour (range -0.0031 to -0.0021), -0.0027 at 3 hours and -0.0017 at 6 hours; the arrival feature by -0.0014, -0.0016 and +0.0002. That is 0.9% of the 3-hour error of the city model.",
+  "section": "2. Exam: wind or no wind"
+ },
+ "exam_pr_curves": {
+  "n": 58,
+  "file": "58_exam_pr_curves.png",
+  "takeaway": "On the exam year 1,246 of 64,099 clean station-hours (1.9%) were followed by a surge. Area under the curve: own 0.124, city average 0.176, upwind 0.149, downwind placebo 0.143, shuffled map 0.139, city plus upwind 0.198.",
+  "section": "3. Exam: early warning"
+ },
+ "exam_alarm_table": {
+  "n": 59,
+  "file": "59_exam_alarm_table.png",
+  "takeaway": "With each alarm's threshold fixed so that it catches 60% of surges on the holdout, the exam gives recall 43% (own) and 42% (city+up), precision 10% and 16%, and 414 and 223 false alarms a month across the 12 stations.",
+  "section": "3. Exam: early warning"
+ },
+ "exam_cost_curve": {
+  "n": 60,
+  "file": "60_exam_cost_curve.png",
+  "takeaway": "At r = 1 the own-column alarm costs 19.3 per 1,000 hours against 19.4 for never alarming; at r = 12 it saves 12% against never alarming with own columns and 24% with city plus upwind. The downwind placebo gets 16%.",
+  "section": "3. Exam: early warning"
+ },
+ "exam_lead_time": {
+  "n": 61,
+  "file": "61_exam_lead_time.png",
+  "takeaway": "Of 386 exam surge events, an alarm was already on at least 1 hour ahead for 67% (own) and 64% (city+up), at least 3 hours ahead for 64% and 61%, and the full 6 hours ahead for 47% and 42%.",
+  "section": "3. Exam: early warning"
+ },
+ "exam_calibration": {
+  "n": 62,
+  "file": "62_exam_calibration.png",
+  "takeaway": "The model's surge probabilities are off by at most 2.1 percentage points in any decile; in the top decile it says 9% and 11% really became surges.",
+  "section": "3. Exam: early warning"
+ },
+ "exam_by_station": {
+  "n": 63,
+  "file": "63_exam_by_station.png",
+  "takeaway": "The 6-hour miss runs from 22.1 ug/m3 at Huairou to 32.0 at Dongsi; city plus upwind beats own columns at 12 of 12 stations.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_by_month": {
+  "n": 64,
+  "file": "64_exam_by_month.png",
+  "takeaway": "The 6-hour miss is largest in month 12 (47.6 ug/m3) and smallest in month 8 (14.3); it follows the pollution level, since the average level also changes by month.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_by_hour": {
+  "n": 65,
+  "file": "65_exam_by_hour.png",
+  "takeaway": "The miss is largest for forecasts made at 9:00 (30.1 ug/m3); the average signed error stays within 0.104 log units at every hour, so the model has no strong lean up or down at any time of day.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_by_wind": {
+  "n": 66,
+  "file": "66_exam_by_wind.png",
+  "takeaway": "The miss is 34.8 ug/m3 in near-calm air and 11.8 when the wind is 4 m/s or more; the neighbour columns cut the error by 8.1% in calm air and 2.1% in strong wind.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_worst_day": {
+  "n": 67,
+  "file": "67_exam_worst_day.png",
+  "takeaway": "The worst station-day for the 6-hour forecast is Wanshouxigong on 03 Jan 2017 with an average miss of 241 ug/m3; the readings that day reach 634 while the forecast peaks at 676.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_worst_days_months": {
+  "n": 68,
+  "file": "68_exam_worst_days_months.png",
+  "takeaway": "19 of the 20 worst station-days fall in Nov to Feb; the most common month is 1 with 15.",
+  "section": "4. Exam: who is wrong"
+ },
+ "exam_permutation": {
+  "n": 69,
+  "file": "69_exam_permutation.png",
+  "takeaway": "Shuffling pm_l1 hurts most (+0.014 log units); the neighbour columns together account for 16% of the total damage, and the wind-aware up_* columns for 8%.",
+  "section": "5. Exam: what the model uses"
+ },
+ "exam_shap": {
+  "n": 70,
+  "file": "70_exam_shap.png",
+  "takeaway": "SHAP ranks pm first (0.152 log units on average) and wind_n second; 2 of the top 5 columns match the permutation ranking, so the two methods agree only in part.",
+  "section": "5. Exam: what the model uses"
+ },
+ "exam_partial_dependence": {
+  "n": 71,
+  "file": "71_exam_partial_dependence.png",
+  "takeaway": "Setting every row's gap to a chosen value, the 6-hour forecast moves by 0.11 log units across the range of the upwind gap and by 0.57 across the city gap; the forecast rises with the upwind gap and rises with the city gap.",
+  "section": "5. Exam: what the model uses"
+ },
+ "exam_scoreboard": {
+  "n": 72,
+  "file": "72_exam_scoreboard.png",
+  "takeaway": "2 of 7 exam guesses were confirmed and 5 rejected; they were written down before the exam was opened and nothing was changed after seeing it.",
+  "section": "6. Scoreboard"
+ }
+}

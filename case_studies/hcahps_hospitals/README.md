@@ -1,5 +1,7 @@
 # Do patient ratings follow the hospital or its context?
 
+**Data source:** [Kaggle, abrambeyer/us-hospital-customer-satisfaction-20162020](https://www.kaggle.com/datasets/abrambeyer/us-hospital-customer-satisfaction-20162020)
+
 When US patients leave a hospital, a federal survey (HCAHPS) asks them to rate it from 0 to 10. The number that gets reported is the share of patients who gave a 9 or 10, which this study calls `top`. A hospital with `top = 72` had 72 out of 100 surveyed patients give a 9 or 10. This study uses the Kaggle file `abrambeyer/us-hospital-customer-satisfaction-20162020` (CMS data, licence CC0): five yearly files, 23,928 hospital-years, 4,944 hospitals. The raw download is 41 MB (1.1 GB unpacked), so `get_data.py` reads the zip directly and keeps a 1.7 MB table with one row per hospital and year.
 
 **The question.** How much of a hospital's rating comes from the kind of place it is (type, owner, state, size, response rate, CMS clinical comparisons), how much from the hospital itself (shown by its own past scores) and how much is luck of who answered the survey?

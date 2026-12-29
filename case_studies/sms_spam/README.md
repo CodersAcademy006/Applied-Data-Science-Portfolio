@@ -1,5 +1,7 @@
 # SMS spam: how much junk can a filter catch without blocking real messages?
 
+**Data source:** [UCI, SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+
 A case study on the UCI SMS Spam Collection: 5,574 text messages (747 spam, 4,827 real), reduced to 5,171 after dropping exact repeats. A filter has to decide for each message: deliver it, or block it as spam. Blocking a real message (a bank code, a lift from a friend) is worse than letting one spam through, so the study prices the two mistakes and builds everything around that price.
 
 **Data.** UCI Machine Learning Repository, dataset 228 (Almeida, Gomez Hidalgo and Yamakami, 2011), CC BY 4.0, 0.5 MB. `python get_data.py` puts it in `data/` (git-ignored).

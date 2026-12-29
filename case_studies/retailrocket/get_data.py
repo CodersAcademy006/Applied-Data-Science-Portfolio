@@ -5,7 +5,7 @@
                                       time span is covered); item categories are SYNTHETIC in this mode
 Files are looked for in data/raw, in the path given, and under /kaggle/input (the dataset retailrocket/ecommerce-dataset).
 """
-import os, sys
+import os, subprocess, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -27,7 +27,8 @@ def find(name, extra=None):
             hit = sorted(root.rglob(name))
             if hit:
                 return hit[0]
-    raise FileNotFoundError(f"{name} not found (looked in data/raw and /kaggle/input)")
+    subprocess.run(["kaggle", "datasets", "download", "retailrocket/ecommerce-dataset", "-p", str(DATA / "raw"), "--unzip"], check=True)
+    return DATA / "raw" / name
 
 
 def tidy(df):
