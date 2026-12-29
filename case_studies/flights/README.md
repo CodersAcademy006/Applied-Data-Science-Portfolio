@@ -1,5 +1,7 @@
 # 2015 US flight delays: what can be known 2 hours before departure?
 
+**Data source:** [Kaggle, usdot/flight-delays (US DOT on-time data)](https://www.kaggle.com/datasets/usdot/flight-delays)
+
 About 5.8 million domestic US flights in 2015 (DOT on-time file, Kaggle `usdot/flight-delays`). An airline operations desk has to decide two hours before a flight leaves whether to rebook, hold a gate or add a crew. This study asks what a model may legitimately know at that moment and how well it does with it.
 
 **Status: full run finished on Kaggle (all stages ok, no error cells). Numbers below come from `reports/results.json`.**

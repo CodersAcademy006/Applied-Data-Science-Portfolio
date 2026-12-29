@@ -1,5 +1,7 @@
 # NYC yellow taxis: impossible trips, zone maps, trip time, tips and fares
 
+**Data source:** [NYC Taxi and Limousine Commission trip records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+
 Issue #14. Data: NYC Taxi and Limousine Commission (TLC) yellow-cab trip records, public files on the TLC trip record page (no licence stated, disclaimer only). The study uses two monthly parquet files (2024-01 and 2024-02, about 50 MB and 3 million rows each) and a random 12% of their rows.
 
 ## What this study does

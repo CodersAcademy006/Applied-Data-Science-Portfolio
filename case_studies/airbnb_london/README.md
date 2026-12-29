@@ -1,5 +1,7 @@
 # Inside Airbnb London: price, busy nights and fairness across areas
 
+**Data source:** [Inside Airbnb, London](https://insideairbnb.com/get-the-data/)
+
 Issue #20. One scrape of London listings, calendar and reviews from [insideairbnb.com](https://insideairbnb.com/get-the-data/). Licence CC BY 4.0, credit Inside Airbnb. Scrape date in the file urls: 2026-09-17 (`data/meta.json` records it).
 
 ## What is different here
