@@ -1,0 +1,470 @@
+{
+ "patients_per_hospital": {
+  "n": 1,
+  "file": "01_patients_per_hospital.png",
+  "takeaway": "Hospital A has 20,336 patients and 790,215 hours; hospital B has 20,000 and 761,995.",
+  "section": "0. What we have"
+ },
+ "sepsis_share": {
+  "n": 2,
+  "file": "02_sepsis_share.png",
+  "takeaway": "Sepsis is more common in hospital A (8.8% of patients) than in B (5.7%), so a threshold tuned on A may behave differently on B.",
+  "section": "0. What we have"
+ },
+ "record_length": {
+  "n": 3,
+  "file": "03_record_length.png",
+  "takeaway": "Median record length is 39 hours without sepsis and 37 with it. The longest is 336 hours.",
+  "section": "0. What we have"
+ },
+ "vitals_fill": {
+  "n": 4,
+  "file": "04_vitals_fill.png",
+  "takeaway": "For vital signs, HR is filled most (92% of hours) and EtCO2 least (0.0%). The median column is filled in 86% of hours.",
+  "section": "0. What we have"
+ },
+ "labs_fill": {
+  "n": 5,
+  "file": "05_labs_fill.png",
+  "takeaway": "For blood tests and gas readings, FiO2 is filled most (14% of hours) and TroponinI least (0.1%). The median column is filled in 7% of hours.",
+  "section": "0. What we have"
+ },
+ "trace_sepsis": {
+  "n": 6,
+  "file": "06_trace_sepsis.png",
+  "takeaway": "A patient with sepsis: 61 hours, 66 lab results arriving in 9 of those hours; the label is on from hour 52 and onset is hour 58. Vitals are near continuous, labs come in bursts.",
+  "section": "0. What we have"
+ },
+ "trace_well": {
+  "n": 7,
+  "file": "07_trace_well.png",
+  "takeaway": "A patient without sepsis: 48 hours, 57 lab results arriving in 11 of those hours. Vitals are near continuous, labs come in bursts.",
+  "section": "0. What we have"
+ },
+ "age": {
+  "n": 8,
+  "file": "08_age.png",
+  "takeaway": "Half of hospital A development patients are between 52 and 76 years old, median 65.",
+  "section": "0. What we have"
+ },
+ "impossible_values": {
+  "n": 9,
+  "file": "09_impossible_values.png",
+  "takeaway": "563 values fall outside generous limits, most in FiO2 (210). There are 0 repeated patient hours and 0 jumps in the hour counter. I keep the values: trees handle odd numbers and a ward system would see them too.",
+  "section": "1. Audit and clean"
+ },
+ "who_stays": {
+  "n": 10,
+  "file": "10_who_stays.png",
+  "takeaway": "158 of 1405 development patients with sepsis (11%) arrive with the label already on and are dropped; 1247 remain.",
+  "section": "1. Audit and clean"
+ },
+ "onset_hour": {
+  "n": 11,
+  "file": "11_onset_hour.png",
+  "takeaway": "Median onset is ICU hour 42. 12% of onsets fall within the first 12 hours, where little history exists.",
+  "section": "1. Audit and clean"
+ },
+ "hazard_by_hour": {
+  "n": 12,
+  "file": "12_hazard_by_hour.png",
+  "takeaway": "The hourly chance of onset (6 hour average) runs from 1.0 to 21.8 per 1,000 between hour 13 and 120, so time in the ICU alone says something about risk.",
+  "section": "2. Guesses and what turned out"
+ },
+ "labs_before_onset": {
+  "n": 13,
+  "file": "13_labs_before_onset.png",
+  "takeaway": "In the last 6 hours, lab results per hour averages 1.79 for sepsis and 1.70 for others; 25 to 48 hours earlier it was 1.95 and 1.75.",
+  "section": "2. Guesses and what turned out"
+ },
+ "draws_before_onset": {
+  "n": 14,
+  "file": "14_draws_before_onset.png",
+  "takeaway": "In the last 6 hours, share of hours with any lab result averages 0.38 for sepsis and 0.31 for others; 25 to 48 hours earlier it was 0.39 and 0.31.",
+  "section": "2. Guesses and what turned out"
+ },
+ "tests_before_onset": {
+  "n": 15,
+  "file": "15_tests_before_onset.png",
+  "takeaway": "Among the 14 most common tests, FiO2 shows the biggest gap: 72% of sepsis patients tested against 43% of others.",
+  "section": "2. Guesses and what turned out"
+ },
+ "hr_before_onset": {
+  "n": 16,
+  "file": "16_hr_before_onset.png",
+  "takeaway": "In the last 6 hours, mean HR averages 89.94 for sepsis and 84.38 for others; 25 to 48 hours earlier it was 88.16 and 84.19.",
+  "section": "3. Body signals before onset"
+ },
+ "resp_before_onset": {
+  "n": 17,
+  "file": "17_resp_before_onset.png",
+  "takeaway": "In the last 6 hours, mean Resp averages 20.89 for sepsis and 18.36 for others; 25 to 48 hours earlier it was 20.27 and 18.50.",
+  "section": "3. Body signals before onset"
+ },
+ "temp_before_onset": {
+  "n": 18,
+  "file": "18_temp_before_onset.png",
+  "takeaway": "In the last 6 hours, mean Temp averages 37.25 for sepsis and 37.03 for others; 25 to 48 hours earlier it was 37.12 and 36.99.",
+  "section": "3. Body signals before onset"
+ },
+ "map_before_onset": {
+  "n": 19,
+  "file": "19_map_before_onset.png",
+  "takeaway": "In the last 6 hours, mean MAP averages 79.05 for sepsis and 78.49 for others; 25 to 48 hours earlier it was 79.85 and 78.72.",
+  "section": "3. Body signals before onset"
+ },
+ "lactate_before_onset": {
+  "n": 20,
+  "file": "20_lactate_before_onset.png",
+  "takeaway": "In the last 6 hours, mean Lactate where measured averages 2.52 for sepsis and 2.40 for others; 25 to 48 hours earlier it was 2.42 and 2.54.",
+  "section": "3. Body signals before onset"
+ },
+ "hr_change": {
+  "n": 21,
+  "file": "21_hr_change.png",
+  "takeaway": "Median change in HR is +1.6; it rose in 56% of 1004 patients with enough history and fell or stayed in the rest.",
+  "section": "3. Body signals before onset"
+ },
+ "resp_change": {
+  "n": 22,
+  "file": "22_resp_change.png",
+  "takeaway": "Median change in Resp is +0.5; it rose in 56% of 1003 patients with enough history and fell or stayed in the rest.",
+  "section": "3. Body signals before onset"
+ },
+ "lactate_order_signal": {
+  "n": 23,
+  "file": "23_lactate_order_signal.png",
+  "takeaway": "Patients with a lactate test in their first 12 hours turn septic in 12.9% of cases, against 5.8% without one. Only the fact of ordering is used here, the result is ignored.",
+  "section": "2. Guesses and what turned out"
+ },
+ "labs_by_stay_hour": {
+  "n": 24,
+  "file": "24_labs_by_stay_hour.png",
+  "takeaway": "Lab results peak at ICU hour 2 (3.5 per patient) and settle near 1.7 between hours 48 and 96.",
+  "section": "4. Measuring habits"
+ },
+ "labs_by_unit": {
+  "n": 25,
+  "file": "25_labs_by_unit.png",
+  "takeaway": "Ordering differs by unit: medical ICU 1.33, surgical ICU 2.27, unit not recorded 1.60 lab results per patient hour.",
+  "section": "4. Measuring habits"
+ },
+ "ordered_together": {
+  "n": 26,
+  "file": "26_ordered_together.png",
+  "takeaway": "Tests arrive in packs: 'BUN' and 'HCO3' are measured in the same hours with correlation 0.98.",
+  "section": "4. Measuring habits"
+ },
+ "lactate_ever": {
+  "n": 27,
+  "file": "27_lactate_ever.png",
+  "takeaway": "68% of sepsis patients ever have a lactate result against 35% of others. A blank lactate column already tells a model something.",
+  "section": "4. Measuring habits"
+ },
+ "rule_alone": {
+  "n": 28,
+  "file": "28_rule_alone.png",
+  "takeaway": "The bedside rule at 0.1 false alarms per bed per day gives 0.64 warning hours and catches 11% of sepsis patients.",
+  "section": "5. Baselines"
+ },
+ "rule_vs_clock": {
+  "n": 29,
+  "file": "29_rule_vs_clock.png",
+  "takeaway": "At the same budget, alarms at random hours give 0.30 warning hours, the bedside rule 0.64, and hours in the ICU alone, with no body signal at all, 2.47.",
+  "section": "5. Baselines"
+ },
+ "logistic_vs_trees": {
+  "n": 30,
+  "file": "30_logistic_vs_trees.png",
+  "takeaway": "At 0.1 false alarms per bed per day: bedside rule 0.64 hours, logistic regression 1.66, boosted trees on everything 2.44.",
+  "section": "5. Baselines"
+ },
+ "budget_curves": {
+  "n": 31,
+  "file": "31_budget_curves.png",
+  "takeaway": "At the 0.1 budget: clock only 2.47 h, values, gaps filled 0.98 h, values, gaps left in 1.38 h, ordering only 1.93 h, ordering, counts only 0.98 h, no clock inputs 1.32 h, everything 2.44 h.",
+  "section": "6. Values against ordering"
+ },
+ "caught_curves": {
+  "n": 32,
+  "file": "32_caught_curves.png",
+  "takeaway": "Share of sepsis patients warned before onset at the 0.1 budget: clock only 31%, values, gaps filled 16%, values, gaps left in 19%, ordering only 24%, ordering, counts only 15%, no clock inputs 19%, everything 32%.",
+  "section": "6. Values against ordering"
+ },
+ "hours_at_budget": {
+  "n": 33,
+  "file": "33_hours_at_budget.png",
+  "takeaway": "A model that sees no measured value reaches 79% of the warning hours of everything. Much of that comes from the hours-since columns, which grow with the stay: with 24 hour counts alone it gets 0.98 hours, against 0.98 for filled values.",
+  "section": "6. Values against ordering"
+ },
+ "auc_vs_hours": {
+  "n": 34,
+  "file": "34_auc_vs_hours.png",
+  "takeaway": "AUC ranges from 0.696 to 0.819 while warning hours range from 0.98 to 2.47. Best by AUC: everything; best by hours: clock only.",
+  "section": "6. Values against ordering"
+ },
+ "lead_times_everything": {
+  "n": 35,
+  "file": "35_lead_times_everything.png",
+  "takeaway": "With everything, 398 of 1247 sepsis patients are warned, median 8 hours ahead; 849 get nothing.",
+  "section": "7. Timing of alarms"
+ },
+ "lead_times_values": {
+  "n": 36,
+  "file": "36_lead_times_values.png",
+  "takeaway": "With values, gaps filled, 195 of 1247 sepsis patients are warned, median 6 hours ahead; 1052 get nothing.",
+  "section": "7. Timing of alarms"
+ },
+ "lead_times_ordering": {
+  "n": 37,
+  "file": "37_lead_times_ordering.png",
+  "takeaway": "With ordering only, 304 of 1247 sepsis patients are warned, median 8 hours ahead; 943 get nothing.",
+  "section": "7. Timing of alarms"
+ },
+ "warning_survival": {
+  "n": 38,
+  "file": "38_warning_survival.png",
+  "takeaway": "With everything, 24% of sepsis patients get 6 hours or more of warning and 32% get at least 1 hour.",
+  "section": "7. Timing of alarms"
+ },
+ "alarms_after_burst": {
+  "n": 39,
+  "file": "39_alarms_after_burst.png",
+  "takeaway": "48% of first useful alarms from the ordering model follow a lab burst, against 50% of all hours in the window: it does not wait for a fresh burst. For everything it is 45%.",
+  "section": "7. Timing of alarms"
+ },
+ "score_rise": {
+  "n": 40,
+  "file": "40_score_rise.png",
+  "takeaway": "One hour before onset the typical septic hour sits at percentile 91 for everything; 24 hours before it sat at 91, a change of +0. For filled values the change is +6. The everything score marks who is at risk and barely says when.",
+  "section": "7. Timing of alarms"
+ },
+ "quiet_time": {
+  "n": 41,
+  "file": "41_quiet_time.png",
+  "takeaway": "Warning hours with 1, 4, 8, 12 and 24 quiet hours. Everything: 0.67, 1.83, 2.44, 2.40, 1.58; clock only: 0.50, 1.41, 2.47, 2.32, 1.23. The alarm policy changes the answer as much as the choice of input.",
+  "section": "8. Testing my own choices"
+ },
+ "window_hours": {
+  "n": 42,
+  "file": "42_window_hours.png",
+  "takeaway": "Counting alarms as useful from 6, 12, 24 or 48 hours ahead gives warning hours of 0.79, 2.44, 5.95, 12.90 for everything. A longer window makes any model look better, so the window must be stated.",
+  "section": "8. Testing my own choices"
+ },
+ "window_caught": {
+  "n": 43,
+  "file": "43_window_caught.png",
+  "takeaway": "Counting alarms as useful from 6, 12, 24 or 48 hours ahead gives share of sepsis patients warned of 22%, 32%, 37%, 44% for everything. A longer window makes any model look better, so the window must be stated.",
+  "section": "8. Testing my own choices"
+ },
+ "ablations": {
+  "n": 44,
+  "file": "44_ablations.png",
+  "takeaway": "Removing the clock moves everything from 2.44 to 1.87 hours; removing ordering counts (blanks still in) gives 2.31. Vitals alone give 0.92.",
+  "section": "9. Taking pieces away"
+ },
+ "tuning_grid": {
+  "n": 45,
+  "file": "45_tuning_grid.png",
+  "takeaway": "Across the five settings tried (a cross through the default) warning hours stay between 2.25 and 2.45. I keep 31 leaves and 150 trees for the exam.",
+  "section": "10. Tuning and stability"
+ },
+ "fold_spread": {
+  "n": 46,
+  "file": "46_fold_spread.png",
+  "takeaway": "The same input scored on three separate patient groups differs by up to 0.66 hours. Gaps smaller than that are noise.",
+  "section": "10. Tuning and stability"
+ },
+ "learning_curve": {
+  "n": 47,
+  "file": "47_learning_curve.png",
+  "takeaway": "On one fold, warning hours go 1.73, 2.41, 2.20, 2.45 as training patients grow from 10% to all of them.",
+  "section": "10. Tuning and stability"
+ },
+ "false_alarms_by_hour": {
+  "n": 48,
+  "file": "48_false_alarms_by_hour.png",
+  "takeaway": "The budget holds on average, yet it is uneven: 0.01 to 2.43 false alarms per bed per day across 12 hour blocks of a stay.",
+  "section": "10. Tuning and stability"
+ },
+ "exam_curves_a": {
+  "n": 49,
+  "file": "49_exam_curves_a.png",
+  "takeaway": "On hospital A, new patients, at a true 0.1 budget: random alarms 0.41 h, bedside rule 0.43 h, clock only 2.26 h, values, gaps filled 1.29 h, values, gaps left in 1.54 h, ordering only 2.14 h, ordering, counts only 1.44 h, no clock inputs 1.78 h, everything 2.39 h.",
+  "section": "11. Final exam"
+ },
+ "exam_curves_b": {
+  "n": 50,
+  "file": "50_exam_curves_b.png",
+  "takeaway": "On hospital B, never seen, at a true 0.1 budget: random alarms 0.40 h, bedside rule 0.99 h, clock only 2.17 h, values, gaps filled 1.13 h, values, gaps left in 1.51 h, ordering only 1.97 h, ordering, counts only 0.77 h, no clock inputs 1.33 h, everything 2.41 h.",
+  "section": "11. Final exam"
+ },
+ "budget_drift": {
+  "n": 51,
+  "file": "51_budget_drift.png",
+  "takeaway": "With thresholds set in hospital A, hospital B gets from 0.00 to 0.10 false alarms per bed per day where 0.1 was bought. Everything gives 0.09, ordering only 0.09.",
+  "section": "11. Final exam"
+ },
+ "transfer_hours": {
+  "n": 52,
+  "file": "52_transfer_hours.png",
+  "takeaway": "Share of the hospital A warning hours that survive the move to B: clock only 96%, values, gaps filled 88%, values, gaps left in 98%, ordering only 92%, ordering, counts only 54%, no clock inputs 75%, everything 101%.",
+  "section": "11. Final exam"
+ },
+ "exam_auc": {
+  "n": 53,
+  "file": "53_exam_auc.png",
+  "takeaway": "Hourly AUC for everything is 0.831 on A and 0.771 on B; for ordering only 0.784 and 0.697.",
+  "section": "11. Final exam"
+ },
+ "ranges_a": {
+  "n": 54,
+  "file": "54_ranges_a.png",
+  "takeaway": "On hospital A, new patients, everything gives 2.39 hours (95% range 1.93 to 2.73).",
+  "section": "11. Final exam"
+ },
+ "gain_from_behaviour_a": {
+  "n": 55,
+  "file": "55_gain_from_behaviour_a.png",
+  "takeaway": "On hospital A, new patients, adding gaps, ordering and clock to filled values adds +1.06 hours (95% range +0.72 to +1.45). Against the clock alone, everything adds +0.11 (-0.27 to +0.48).",
+  "section": "11. Final exam"
+ },
+ "ranges_b": {
+  "n": 56,
+  "file": "56_ranges_b.png",
+  "takeaway": "On hospital B, never seen, everything gives 2.41 hours (95% range 2.14 to 2.66).",
+  "section": "11. Final exam"
+ },
+ "gain_from_behaviour_b": {
+  "n": 57,
+  "file": "57_gain_from_behaviour_b.png",
+  "takeaway": "On hospital B, never seen, adding gaps, ordering and clock to filled values adds +1.27 hours (95% range +0.96 to +1.54). Against the clock alone, everything adds +0.24 (+0.00 to +0.47).",
+  "section": "11. Final exam"
+ },
+ "b_to_a_hours": {
+  "n": 58,
+  "file": "58_b_to_a_hours.png",
+  "takeaway": "Going from B to A, warning hours move: clock only 2.15 to 2.32, values, gaps filled 1.54 to 0.74, values, gaps left in 1.69 to 1.07, ordering only 2.28 to 1.20, ordering, counts only 1.56 to 0.76, no clock inputs 1.94 to 0.91, everything 2.60 to 1.95.",
+  "section": "12. The other direction"
+ },
+ "b_to_a_budget": {
+  "n": 59,
+  "file": "59_b_to_a_budget.png",
+  "takeaway": "Thresholds set in B and used in A give: clock only 0.11, values, gaps filled 0.11, values, gaps left in 0.18, ordering only 0.11, ordering, counts only 0.59, no clock inputs 0.22, everything 0.18 false alarms per bed per day, against 0.1 bought.",
+  "section": "12. The other direction"
+ },
+ "transfer_matrix": {
+  "n": 60,
+  "file": "60_transfer_matrix.png",
+  "takeaway": "Warning hours for every train and test pair. Everything runs from 1.95 to 2.60.",
+  "section": "12. The other direction"
+ },
+ "measuring_a_vs_b": {
+  "n": 61,
+  "file": "61_measuring_a_vs_b.png",
+  "takeaway": "The two hospitals measure differently. Biggest gap: DBP is filled in 51.9% of hours in A and 86.1% in B.",
+  "section": "13. What differs between hospitals"
+ },
+ "labs_per_day": {
+  "n": 62,
+  "file": "62_labs_per_day.png",
+  "takeaway": "Mean lab results in the last 24 hours: 31.45 in A and 17.73 in B.",
+  "section": "13. What differs between hospitals"
+ },
+ "labs_per_hour": {
+  "n": 63,
+  "file": "63_labs_per_hour.png",
+  "takeaway": "Mean lab results per hour: 1.68 in A and 0.98 in B.",
+  "section": "13. What differs between hospitals"
+ },
+ "calibration_a": {
+  "n": 64,
+  "file": "64_calibration_a.png",
+  "takeaway": "On hospital A, new patients the mean predicted risk is 2.28% and the observed share 2.49%; in the highest tenth, 12.8% predicted against 13.1% seen.",
+  "section": "14. Calibration"
+ },
+ "calibration_b": {
+  "n": 65,
+  "file": "65_calibration_b.png",
+  "takeaway": "On hospital B, never seen the mean predicted risk is 1.67% and the observed share 1.41%; in the highest tenth, 10.5% predicted against 6.9% seen.",
+  "section": "14. Calibration"
+ },
+ "by_age_b": {
+  "n": 66,
+  "file": "66_by_age_b.png",
+  "takeaway": "By age (hospital B, never seen): under 50 2.26 h, 50 to 65 2.37 h, 65 to 75 2.69 h, over 75 2.31 h. Small groups are noisy.",
+  "section": "15. Subgroups and misses"
+ },
+ "by_sex_b": {
+  "n": 67,
+  "file": "67_by_sex_b.png",
+  "takeaway": "By sex (hospital B, never seen): female 2.58 h, male 2.29 h. Small groups are noisy.",
+  "section": "15. Subgroups and misses"
+ },
+ "by_unit_b": {
+  "n": 68,
+  "file": "68_by_unit_b.png",
+  "takeaway": "By ICU unit (hospital B, never seen): medical 2.09 h, surgical 2.67 h, not recorded 2.41 h. Small groups are noisy.",
+  "section": "15. Subgroups and misses"
+ },
+ "by_onset_b": {
+  "n": 69,
+  "file": "69_by_onset_b.png",
+  "takeaway": "By onset time (hospital B, never seen): by hour 12 0.00 h, hour 13 to 48 0.00 h, hour 49 to 120 3.69 h, after hour 120 7.41 h. Small groups are noisy.",
+  "section": "15. Subgroups and misses"
+ },
+ "onset_time_by_input": {
+  "n": 70,
+  "file": "70_onset_time_by_input.png",
+  "takeaway": "Hospital B, patients with onset by hour 48, best of the two early groups in warning hours: clock only 0.00, values, gaps filled 0.65, no clock inputs 0.81, everything 0.00. After hour 120: clock only 6.07, values, gaps filled 2.30, no clock inputs 2.33, everything 7.41.",
+  "section": "15. Subgroups and misses"
+ },
+ "missed_labs": {
+  "n": 71,
+  "file": "71_missed_labs.png",
+  "takeaway": "In the useful window, missed patients averaged 23.8 for lab results in the last 24 hours and warned patients 25.3.",
+  "section": "15. Subgroups and misses"
+ },
+ "shuffle_families": {
+  "n": 72,
+  "file": "72_shuffle_families.png",
+  "takeaway": "Shuffling the clock costs 1.50 warning hours. Shuffling any other family changes the total by -0.23 to -0.15 hours (a negative number means the model did slightly better without it).",
+  "section": "16. What the model learned"
+ },
+ "shap_top": {
+  "n": 73,
+  "file": "73_shap_top.png",
+  "takeaway": "The strongest column is FiO2_since (ordering counts), then ICULOS (clock).",
+  "section": "16. What the model learned"
+ },
+ "shap_families": {
+  "n": 74,
+  "file": "74_shap_families.png",
+  "takeaway": "Share of all pushes by family: lab values (with gaps) 30%, ordering counts 28%, vital values 21%, clock 18%, age and sex 3%. Blanks inside the lab values also carry ordering information.",
+  "section": "16. What the model learned"
+ },
+ "shap_over_time": {
+  "n": 75,
+  "file": "75_shap_over_time.png",
+  "takeaway": "In the last 6 hours the mean push is vital values +0.22, lab values (with gaps) +0.15, ordering counts +0.32, clock +0.91, age and sex -0.01.",
+  "section": "16. What the model learned"
+ },
+ "lactate_blank_push": {
+  "n": 76,
+  "file": "76_lactate_blank_push.png",
+  "takeaway": "A blank lactate pushes the score by -0.031 and a measured one by +0.051 on average: the model reads whether the test was ordered.",
+  "section": "16. What the model learned"
+ },
+ "quiet_ordering": {
+  "n": 77,
+  "file": "77_quiet_ordering.png",
+  "takeaway": "With the same alarm setting, real ordering gives 2.82 hours at 0.12 false alarms per bed per day, and quiet ordering gives 2.57 at 0.10. With the threshold re-set to 0.1, quiet ordering gives 2.53 against 2.39 for real ordering. Silencing the ordering columns moves the result little.",
+  "section": "17. Counterfactual"
+ },
+ "summary_slope": {
+  "n": 78,
+  "file": "78_summary_slope.png",
+  "takeaway": "Trained on A at a 0.1 budget, everything gives 2.39 hours at home and 2.41 away; filled values give 1.29 and 1.13.",
+  "section": "18. Summary"
+ }
+}
