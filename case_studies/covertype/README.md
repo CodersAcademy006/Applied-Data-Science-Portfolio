@@ -1,5 +1,7 @@
 # Covertype: naming the trees of a forest cell from terrain numbers
 
+**Data source:** [UCI, Covertype](https://archive.ics.uci.edu/dataset/31/covertype)
+
 **Question.** The US Forest Service cut a part of the Roosevelt National Forest (Colorado) into 30 m square cells and recorded height, slope, compass direction, distance to water, roads and fire points, wilderness area and soil for each. Seven tree types cover the cells. Can a model name the tree type from the terrain alone, in forest areas it has never seen?
 
 **Data.** UCI Covertype, 581,012 cells, 54 input columns, 7 classes. Source: https://archive.ics.uci.edu/dataset/31/covertype (issue #7). No empty cells. The notebooks download it with `get_data.py`.

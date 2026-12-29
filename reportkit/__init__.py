@@ -104,7 +104,7 @@ class Report:
                 s.append(Paragraph(E(items[0]), st["BodyText"]))
         if N:
             for k, h in self.PARTS:
-                if k in N: block(h, N[k])
+                if N.get(k): block(h, N[k])
         elif intro:
             s += [Paragraph(E(intro), st["BodyText"]), Spacer(1, 10)]
         if self.res:
@@ -130,7 +130,7 @@ class Report:
             s.append(Spacer(1, 12))
         if N:
             for k, h in self.TAIL:
-                if k in N: block(h, N[k])
+                if N.get(k): block(h, N[k])
         doc.build(s)
         return self.dir / "report.pdf"
 
@@ -146,9 +146,9 @@ class Report:
             items = self._items(v)
             txt = "<ul>" + "".join(f"<li>{H.escape(t)}</li>" for t in items) + "</ul>" if len(items) > 1 else f"<p>{H.escape(items[0])}</p>"
             return f"<h2>{H.escape(h)}</h2>{txt}"
-        head = "".join(block(h, N[k]) for k, h in self.PARTS if k in N) if N else f"<p>{H.escape(intro)}</p>"
+        head = "".join(block(h, N[k]) for k, h in self.PARTS if N.get(k)) if N else f"<p>{H.escape(intro)}</p>"
         nav = "".join(f'<a href="#s{i}">{H.escape(k)} <span>{len(v)}</span></a>' for i, (k, v) in enumerate(secs.items()))
-        tails = [h for k, h in self.TAIL if k in N]
+        tails = [h for k, h in self.TAIL if N.get(k)]
         nav += "".join(f'<a href="#t{i}">{H.escape(h)}</a>' for i, h in enumerate(tails))
         body = '<h1 style="font-size:22px">4. Results</h1>' if N else ""
         for i, (k, v) in enumerate(secs.items()):
@@ -161,7 +161,7 @@ class Report:
                        else f'<b>Fig {c["n"]}</b> {H.escape(found)}')
                 body += f'<figure><img loading="lazy" src="data:image/png;base64,{b64}" onclick="z(this)"><figcaption>{cap}</figcaption></figure>'
             body += "</div>"
-        tail = "".join(f'<div id="t{i}">' + block(h, N[k]) + "</div>" for i, (k, h) in enumerate((k, h) for k, h in self.TAIL if k in N))
+        tail = "".join(f'<div id="t{i}">' + block(h, N[k]) + "</div>" for i, (k, h) in enumerate((k, h) for k, h in self.TAIL if N.get(k)))
         res = "".join(f"<tr><td>{H.escape(k)}</td><td>{v:.4g}</td></tr>" if isinstance(v, float) else f"<tr><td>{H.escape(k)}</td><td>{H.escape(str(v))}</td></tr>" for k, v in self.res.items())
         page = f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{H.escape(title)}</title>
 <style>body{{margin:0;font:15px/1.5 -apple-system,system-ui,sans-serif;color:#1d1d1f;display:flex}}nav{{position:sticky;top:0;height:100vh;width:250px;flex:none;overflow:auto;padding:20px;background:#f5f5f7;box-sizing:border-box}}

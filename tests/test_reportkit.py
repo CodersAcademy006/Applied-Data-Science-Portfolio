@@ -37,3 +37,11 @@ def test_long_label_is_wrapped(tmp_path):
     ax.set_xlabel("short")
     wrap_long_labels(fig)
     assert "\n" in ax.get_ylabel() and "\n" not in ax.get_xlabel()
+
+def test_empty_narrative_sections(tmp_path):
+    import json
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "narrative.json").write_text(json.dumps({"aim": "a", "questions": [], "limitations": []}))
+    r = Report(tmp_path); f, ax = plt.subplots(); ax.plot([1, 2])
+    r.fig(f, "a", "t", "S")
+    assert r.pdf("T").exists() and "Limitations" not in r.html("T").read_text()
