@@ -33,7 +33,7 @@
   "adr_traps": "Three panels showing the distribution of the price per night, its normal range and the share of zero prices by market segment.",
   "missing_and_adults": "Left: horizontal bars of the share of cells that say NULL or NA, by column. Right: bars of the cancel rate by number of adults.",
   "country_leadtime": "Left: horizontal bars of the share of bookings from the ten biggest countries. Right: a histogram of lead time on a log axis, with a dashed line at 365 days.",
-  "volume_by_month": "A line of the number of bookings arriving each month, by hotel.",
+  "volume_by_month": "Lines of the number of bookings arriving each month, one line for each hotel.",
   "cleaning_log": "Horizontal bars on a symlog axis of the number of rows affected by each cleaning rule, with dropped rows in red.",
   "duplicates": "Left: horizontal bars of the share of rows with an identical twin by market segment. Right: bars of the cancel rate for rows with and without a twin.",
   "single_column_auc": "Horizontal bars of the AUC of each column alone, with the leaks in red and the late-info columns in orange.",
@@ -48,7 +48,7 @@
   "country_rate": "Horizontal bars of the cancel rate for the biggest countries, with Portugal in red and a dashed line at the overall rate.",
   "drift_by_month": "Lines of the monthly cancel rate for each hotel over the practice months.",
   "season_and_year": "Left: lines of the cancel rate by calendar month for each hotel. Right: bars of the cancel rate by arrival year for each hotel.",
-  "drift_mix": "Two lines of the median lead time and the median price per night by arrival month.",
+  "drift_mix": "Two panels, the median lead time and the median price per night by arrival month, with one line for each hotel.",
   "mutual_information": "Horizontal bars of the mutual information of each column with cancellation.",
   "baselines": "Two panels of horizontal bars of AUC and a second score for a blind guess, lead time alone and lead time with hotel and segment, with spread across folds.",
   "model_zoo": "Four panels of bars comparing a blind guess, logistic regression, a random forest and LightGBM on four scores, with spread across the five folds.",
@@ -67,7 +67,7 @@
   "exam_duplicates": "Horizontal bars of exam AUC on all rows and on rows without twins.",
   "drift_monthly": "Lines of monthly rates over the practice and exam months, with a dashed line where the exam starts.",
   "drift_inputs": "Horizontal bars of how different each column is between practice and exam.",
-  "exam_by_month": "Left: bars of exam AUC by arrival month. Right: lines of median lead time by month.",
+  "exam_by_month": "Left: bars of exam AUC by arrival month. Right: a line of median lead time by arrival month, with a dashed line where the exam starts.",
   "subgroup_auc": "Six panels of bars of exam AUC by hotel, market segment and other groups.",
   "subgroup_gap": "Six panels of bars of the predicted minus real cancel rate, in points, by group.",
   "worst_errors": "Left: histograms of the predicted cancel probability for kept and cancelled exam bookings. Right: horizontal bars of who gets the 500 worst mistakes.",
@@ -106,6 +106,6 @@
   "The 27% of rows that repeat an earlier row exactly were kept, which makes some scores look better than rows with no twin.",
   "The data is two hotels in Portugal over about two years, so the result may not carry to other hotels or periods.",
   "The raw cancel rate drifts from month to month, and a small hint that a recent training window helps lies inside the fold spread.",
-  "A local rerun matched the Kaggle run apart from rounding, but only 5 of the 54 figures were opened against their captions in the notes."
+  "A local rerun matched the Kaggle run apart from rounding."
  ]
 }

@@ -104,14 +104,14 @@
   "exam_error_by_size": "Paired bars of the average miss and the luck-only noise for each fifth by number of answers.",
   "exam_bias_state": "Dots with 95% ranges of the average error for each of the 29 states with 60 or more known hospitals.",
   "exam_raw_vs_adjusted": "A scatter of each hospital's percentile by raw 2020 score against its percentile after adjustment, coloured by hospital type.",
-  "exam_top_decile_makeup": "Stacked bars of the hospital type makeup of the raw and the adjusted top decile.",
+  "exam_top_decile_makeup": "Stacked bars for the raw top decile, the adjusted top decile and all sealed hospitals, split by hospital type on the left and by owner on the right.",
   "perm_importance": "Horizontal bars of the rise in average miss when each column is shuffled.",
   "shap_importance": "Horizontal bars of the average size of the SHAP push on a prediction for each column.",
   "partial_dependence": "Three lines showing the average prediction as one input varies and the others are held equal.",
   "exam_context_vs_hospital_vs_luck": "A single stacked bar of the variance of a known hospital's 2020 score split into context, own history, stable but unexplained and luck."
  },
  "discussion": [
-  "Sampling luck matters most for small hospitals. Hospitals with under 150 surveys have a standard deviation of 9.7 points, those with over 1,500 have 5.8, and the miss of the exam model falls from 5.5 points for the smallest fifth to 2.1 for the largest.",
+  "Sampling luck matters most for small hospitals. Hospitals with under 150 surveys have a standard deviation of 9.7 points, those with over 1,500 have 5.8, and the miss of the exam model falls from 5.6 points for the smallest fifth to 2.1 for the largest.",
   "Stable hospital differences dominate: 84% of the variance of one year's score, with a correlation of 0.84 between 2017 and 2018. That is why a hospital's own history beats context alone.",
   "Shrinkage helps where history is thin. On the exam it saves 0.18 points for the quarter with the fewest answers but does not improve the ranking of the top: it finds 62.7% of the true top 10% against 66.8% for the raw history average.",
   "The overlap trap is real. Copying the 2019 score misses by 2.29 points on the 2020 exam against 3.67 for copying 2018, because the two windows share half their patients. This is why 2019 is kept out of every training step.",
@@ -126,7 +126,7 @@
   "For a known hospital in 2020, context explains 41% of the spread of a score, own history adds 31%, 12% is stable but unexplained and about 16% is luck or change.",
   "Critical access hospitals score 5.7 points above acute care hospitals and state averages run 15.3 points from best to worst. Owner type barely matters (non-profit 0.2 points above government).",
   "Of the 13 guesses in notebook 1, 9 held and 4 failed. One of those that failed was that clinical quality is unrelated to patient scores: timeliness shows a 6.3 point gap.",
-  "The calibration slope is 0.996 (range 0.97 to 1.01) on the exam."
+  "The calibration slope is 0.996 (range 0.98 to 1.02) on the exam."
  ],
  "limitations": [
   "The file has no patient mix (age, diagnosis, income), so context means type, owner, place, size, response rate and clinical comparisons, and patient mix can only enter through proxies.",
