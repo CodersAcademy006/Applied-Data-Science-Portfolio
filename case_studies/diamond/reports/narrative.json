@@ -70,7 +70,7 @@
   "model_race": "The typical miss in percent and in dollars for each model family and target scale, with bars showing the spread across the five splits.",
   "fold_spread": "The same comparison drawn per split, so that models can be compared on how steady they are as well as how accurate.",
   "log_vs_dollars": "The same model trained on dollars and on log price, scored in percent and in dollars.",
-  "feature_groups": "The typical miss for each group of columns on its own, and how much worse the full model gets when each group is removed.",
+  "feature_groups": "The typical miss as each group of columns is added on top of the earlier ones, and how much worse the full model gets when each group is removed.",
   "tuning_grid": "A heatmap of the typical miss for each pair of leaves per tree and learning rate.",
   "learning_curve": "The typical miss against the number of training rows on a log scale, with error bars across splits.",
   "exam_vs_practice": "The practice estimate beside the score on the sealed exam.",
