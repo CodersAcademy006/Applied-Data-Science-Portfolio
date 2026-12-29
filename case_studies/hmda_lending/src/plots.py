@@ -51,15 +51,15 @@ def heat(t, title, fmt="{:.1f}", cmap="Blues", size=None, center=False):
     fig, ax = plt.subplots(figsize=size or (1.2 * t.shape[1] + 3, .45 * t.shape[0] + 1.6))
     v = t.to_numpy(float)
     m = np.nanmax(np.abs(v))
-    ax.imshow(v, cmap=cmap, aspect="auto", vmin=-m if center else None, vmax=m if center else None)
+    im = ax.imshow(v, cmap=cmap, aspect="auto", vmin=-m if center else None, vmax=m if center else None)
     ax.set_xticks(range(t.shape[1]), [str(c) for c in t.columns], rotation=30, ha="right", fontsize=8)
     ax.set_yticks(range(t.shape[0]), [str(i) for i in t.index], fontsize=8)
     ax.grid(False)
-    lim = .6 * m
     for i in range(t.shape[0]):
         for j in range(t.shape[1]):
             if np.isfinite(v[i, j]):
+                r, g, b, _ = im.cmap(im.norm(v[i, j]))
                 ax.text(j, i, fmt.format(v[i, j]), ha="center", va="center", fontsize=8,
-                        color="white" if (v[i, j] > lim if not center else abs(v[i, j]) > lim) else "black")
+                        color="white" if .299 * r + .587 * g + .114 * b < .5 else "black")
     ax.set_title(title)
     return fig

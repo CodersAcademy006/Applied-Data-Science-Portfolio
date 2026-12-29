@@ -145,18 +145,18 @@ fig, ax = plt.subplots(figsize=(9, 4.6))
 for g in GROUPS:
     ax.plot(range(len(steps)), gap[g], marker="o", label=g, color=colors[g])
 ax.axhline(0, color="black", lw=.8); ax.set_xticks(range(len(steps)), steps, rotation=25, ha="right"); ax.set_ylabel("gap to White (points)"); ax.legend(fontsize=8); ax.set_title("The gap as more of the file is matched")
-rep.fig(fig, "ladder", "Gap in points from nothing matched to everything matched: " + ", ".join(f"{g} {gap[g].iloc[0]:.1f} to {gap[g].iloc[-1]:.1f}" for g in GROUPS) + ".", "8. The matching ladder")
+rep.fig(fig, "ladder", "Gap in points from nothing matched to everything matched, on the 80% development rows: " + ", ".join(f"{g} {gap[g].iloc[0]:.1f} to {gap[g].iloc[-1]:.1f}" for g in GROUPS) + ".", "8. The matching ladder")
 
 # %%
 fig, ax = plt.subplots(figsize=(9, 4))
 for g in GROUPS:
     ax.plot(range(len(steps)), share[g], marker="o", label=g, color=colors[g])
 ax.set_xticks(range(len(steps)), steps, rotation=25, ha="right"); ax.set_ylabel("% of group still matched"); ax.legend(fontsize=8); ax.set_title("Price of matching: people lost")
-rep.fig(fig, "ladder_share", f"At the last rung {share.iloc[-1].min():.0f}% to {share.iloc[-1].max():.0f}% of each group still has a White twin.", "8. The matching ladder")
+rep.fig(fig, "ladder_share", f"On the 80% development rows, at the last rung {share.iloc[-1].min():.0f}% to {share.iloc[-1].max():.0f}% of each group still has a White twin.", "8. The matching ladder")
 
 # %%
 rep.fig(heat(gap.set_axis(steps), "Gap to White (points) by rung", "{:.1f}", "RdBu_r", center=True), "ladder_table",
-        f"Black: {gap.Black.iloc[0]:.1f} points raw, {gap.Black.iloc[-1]:.1f} after the last rung; Hispanic: {gap.Hispanic.iloc[0]:.1f} and {gap.Hispanic.iloc[-1]:.1f}.", "8. The matching ladder")
+        f"On the 80% development rows, Black: {gap.Black.iloc[0]:.1f} points raw, {gap.Black.iloc[-1]:.1f} after the last rung; Hispanic: {gap.Hispanic.iloc[0]:.1f} and {gap.Hispanic.iloc[-1]:.1f}.", "8. The matching ladder")
 
 # %% [markdown]
 # A shrinking gap could come from matching, or only from dropping the hard-to-match people. To separate
@@ -172,7 +172,7 @@ for g in GROUPS:
     rows[g] = {"raw gap, everyone": gap[g].iloc[0], "raw gap, matchable only": 100 * (y[m].mean() - y[w_ok].mean()), "matched gap": gap[g].iloc[-1]}
 S = pd.DataFrame(rows).T
 ax = S.plot.barh(figsize=(8, 4.2), color=[GREY, ORANGE, BLUE]); ax.invert_yaxis(); ax.set_xlabel("points"); ax.set_title("Dropping people against holding columns fixed"); ax.legend(fontsize=8)
-rep.fig(ax.figure, "selection_split", f"Black: raw {S.iloc[0,0]:.1f}, raw among the matchable {S.iloc[0,1]:.1f}, matched {S.iloc[0,2]:.1f}. Part of the fall comes only from who can be matched.", "8. The matching ladder")
+rep.fig(ax.figure, "selection_split", f"On the 80% development rows, Black: raw {S.iloc[0,0]:.1f}, raw among the matchable {S.iloc[0,1]:.1f}, matched {S.iloc[0,2]:.1f}. Part of the fall comes only from who can be matched.", "8. The matching ladder")
 
 # %% [markdown]
 # The order of the rungs decides who gets the credit. Here each block is added alone to nothing, and
@@ -186,9 +186,9 @@ def gap_for(cols, g):
 alone = pd.DataFrame({g: {k: gap_for(c, g) - gap[g].iloc[0] for k, c in parts.items()} for g in GROUPS})
 drop = pd.DataFrame({g: {k: gap_for([x for x in full if x not in c], g) - gap[g].iloc[-1] for k, c in parts.items()} for g in GROUPS})
 rep.fig(heat(alone, "Change in gap when only this block is matched", "{:+.1f}", "RdBu_r", center=True), "block_alone_gap",
-        f"Alone, the block that lowers the Black gap most is '{alone.Black.idxmin()}' ({alone.Black.min():+.1f} points); for Hispanic applicants it is '{alone.Hispanic.idxmin()}' ({alone.Hispanic.min():+.1f}).", "8. The matching ladder")
+        f"On the 80% development rows, alone, the block that lowers the Black gap most is '{alone.Black.idxmin()}' ({alone.Black.min():+.1f} points); for Hispanic applicants it is '{alone.Hispanic.idxmin()}' ({alone.Hispanic.min():+.1f}).", "8. The matching ladder")
 rep.fig(heat(drop, "Change in gap when this block is left out of the full match", "{:+.1f}", "RdBu_r", center=True), "block_drop_gap",
-        f"Leaving out '{drop.Black.abs().idxmax()}' moves the Black gap most ({drop.Black[drop.Black.abs().idxmax()]:+.1f} points). Leaving a column out is also a rehearsal for a column the file never had.", "8. The matching ladder")
+        f"On the 80% development rows, leaving out '{drop.Black.abs().idxmax()}' moves the Black gap most ({drop.Black[drop.Black.abs().idxmax()]:+.1f} points). Leaving a column out is also a rehearsal for a column the file never had.", "8. The matching ladder")
 rep.result("H2 lender moves gap (points, Black, leave out)", float(drop.Black["+ lender"]))
 rep.result("H2 income moves gap (points, Black, leave out)", float(drop.Black["+ income"]))
 
@@ -202,7 +202,7 @@ def rebanded(q_inc, q_amt):
     return {g: 100 * hmda.matched(c, y.astype(float), (e.group == g).to_numpy(), is_w)[2] for g in GROUPS}
 B = pd.DataFrame({"coarse (3 and 3)": rebanded(3, 3), "used (10 and 8)": rebanded(10, 8), "fine (20 and 16)": rebanded(20, 16)}).T
 rep.fig(heat(B, "Matched gap under three band widths", "{:.1f}"), "bandwidth",
-        f"The Black matched gap is {B.Black.min():.1f} to {B.Black.max():.1f} points across band choices, Hispanic {B.Hispanic.min():.1f} to {B.Hispanic.max():.1f}.", "9. Testing my own choices")
+        f"On the 80% development rows, the Black matched gap is {B.Black.min():.1f} to {B.Black.max():.1f} points across band choices, Hispanic {B.Hispanic.min():.1f} to {B.Hispanic.max():.1f}.", "9. Testing my own choices")
 
 # %% [markdown]
 # Balance check: after matching, the group and its twins should look alike on the recorded columns.
@@ -257,7 +257,7 @@ for g in GROUPS:
     est[g] = {"exact matching": gap[g].iloc[-1], "outcome model": 100 * (y[ig].mean() - pred_white_model[ig].mean()), "weighting": 100 * (y[ig].mean() - np.average(y[white], weights=w))}
 E = pd.DataFrame(est).T
 ax = E.plot.barh(figsize=(8, 4.4), color=[BLUE, ORANGE, GREEN]); ax.invert_yaxis(); ax.set_xlabel("adjusted gap (points)"); ax.set_title("Three estimators"); ax.legend(fontsize=8)
-rep.fig(ax.figure, "estimators", "Adjusted gap across three methods: " + ", ".join(f"{g} {E.loc[g].min():.1f} to {E.loc[g].max():.1f}" for g in GROUPS) + ".", "9. Testing my own choices")
+rep.fig(ax.figure, "estimators", "Adjusted gap across three methods on the 80% development rows: " + ", ".join(f"{g} {E.loc[g].min():.1f} to {E.loc[g].max():.1f}" for g in GROUPS) + ".", "9. Testing my own choices")
 rep.fig(barh(pd.Series(ess), "effective number of White applicants", "What the weights leave to work with"), "weight_ess",
         f"Weighting behaves like a sample of {min(ess.values()):,.0f} to {max(ess.values()):,.0f} White applicants, so the weights are not dominated by a handful of rows.", "9. Testing my own choices")
 

@@ -136,6 +136,23 @@ def cluster_weights(codes, reps, seed=0):
         yield np.bincount(rng.integers(0, k, k), minlength=k)[codes].astype(float)
 
 
+def shuffle_null(cell, y, is_g, is_ref, draws=5000, seed=0):
+    """Matched gaps to expect if, inside each cell, the group label had nothing to do with who was denied:
+    the cell's denials are dealt at random between its group members and its reference applicants."""
+    n = int(cell.max()) + 1
+    k = np.bincount(cell, is_g.astype(float), n)
+    r = np.bincount(cell, is_ref.astype(float), n)
+    use = (k > 0) & (r > 0)
+    yes = np.bincount(cell, y * (is_g | is_ref), n)[use].astype(np.int64)
+    k, r = k[use].astype(np.int64), r[use].astype(np.int64)
+    rng = np.random.default_rng(seed)
+    out = np.empty(draws)
+    for i in range(draws):
+        x = rng.hypergeometric(yes, k + r - yes, k)
+        out[i] = (x - k * (yes - x) / r).sum() / k.sum()
+    return out
+
+
 def bias_gap(extra_share, effect):
     """Denial gap an unrecorded trait produces: (share gap between groups) x (rise in denial chance it causes)."""
     return extra_share * effect

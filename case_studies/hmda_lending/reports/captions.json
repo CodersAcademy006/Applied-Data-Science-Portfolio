@@ -242,43 +242,43 @@
  "ladder": {
   "n": 41,
   "file": "41_ladder.png",
-  "takeaway": "Gap in points from nothing matched to everything matched: Black 9.2 to 5.8, Hispanic 7.8 to 5.6, Asian 0.7 to 3.7, Am. Indian 11.1 to 2.4, Pacific Isl. 5.9 to 1.0.",
+  "takeaway": "Gap in points from nothing matched to everything matched, on the 80% development rows: Black 9.2 to 5.8, Hispanic 7.8 to 5.6, Asian 0.7 to 3.7, Am. Indian 11.1 to 2.4, Pacific Isl. 5.9 to 1.0.",
   "section": "8. The matching ladder"
  },
  "ladder_share": {
   "n": 42,
   "file": "42_ladder_share.png",
-  "takeaway": "At the last rung 12% to 19% of each group still has a White twin.",
+  "takeaway": "On the 80% development rows, at the last rung 12% to 19% of each group still has a White twin.",
   "section": "8. The matching ladder"
  },
  "ladder_table": {
   "n": 43,
   "file": "43_ladder_table.png",
-  "takeaway": "Black: 9.2 points raw, 5.8 after the last rung; Hispanic: 7.8 and 5.6.",
+  "takeaway": "On the 80% development rows, Black: 9.2 points raw, 5.8 after the last rung; Hispanic: 7.8 and 5.6.",
   "section": "8. The matching ladder"
  },
  "selection_split": {
   "n": 44,
   "file": "44_selection_split.png",
-  "takeaway": "Black: raw 9.2, raw among the matchable 5.2, matched 5.8. Part of the fall comes only from who can be matched.",
+  "takeaway": "On the 80% development rows, Black: raw 9.2, raw among the matchable 5.2, matched 5.8. Part of the fall comes only from who can be matched.",
   "section": "8. The matching ladder"
  },
  "block_alone_gap": {
   "n": 45,
   "file": "45_block_alone_gap.png",
-  "takeaway": "Alone, the block that lowers the Black gap most is '+ lender' (-1.8 points); for Hispanic applicants it is '+ income' (-2.8).",
+  "takeaway": "On the 80% development rows, alone, the block that lowers the Black gap most is '+ lender' (-1.8 points); for Hispanic applicants it is '+ income' (-2.8).",
   "section": "8. The matching ladder"
  },
  "block_drop_gap": {
   "n": 46,
   "file": "46_block_drop_gap.png",
-  "takeaway": "Leaving out '+ lender' moves the Black gap most (+3.6 points). Leaving a column out is also a rehearsal for a column the file never had.",
+  "takeaway": "On the 80% development rows, leaving out '+ lender' moves the Black gap most (+3.6 points). Leaving a column out is also a rehearsal for a column the file never had.",
   "section": "8. The matching ladder"
  },
  "bandwidth": {
   "n": 47,
   "file": "47_bandwidth.png",
-  "takeaway": "The Black matched gap is 5.7 to 6.4 points across band choices, Hispanic 5.7 to 6.6.",
+  "takeaway": "On the 80% development rows, the Black matched gap is 5.7 to 6.4 points across band choices, Hispanic 5.7 to 6.6.",
   "section": "9. Testing my own choices"
  },
  "balance_Black": {
@@ -296,7 +296,7 @@
  "estimators": {
   "n": 50,
   "file": "50_estimators.png",
-  "takeaway": "Adjusted gap across three methods: Black 5.8 to 7.3, Hispanic 5.5 to 5.9, Asian 2.4 to 3.7, Am. Indian 2.4 to 5.8, Pacific Isl. 1.0 to 4.2.",
+  "takeaway": "Adjusted gap across three methods on the 80% development rows: Black 5.8 to 7.3, Hispanic 5.5 to 5.9, Asian 2.4 to 3.7, Am. Indian 2.4 to 5.8, Pacific Isl. 1.0 to 4.2.",
   "section": "9. Testing my own choices"
  },
  "weight_ess": {
@@ -392,7 +392,7 @@
  "gap_vs_size": {
   "n": 66,
   "file": "66_gap_vs_size.png",
-  "takeaway": "Black: average 5.7 points on random fifths of the data against 7.5 on all rows; single fifths range from -1.0 to 12.9. The last rung number is soft.",
+  "takeaway": "200 random slices of each size, middle 95% of the last rung gap: Black 5.8 to 8.7 on 80% of rows and -1.4 to 17.9 on 20%; Hispanic 3.6 to 6.2 on 80% of rows and -0.7 to 11.0 on 20%. The exact size of this number is soft.",
   "section": "13. The gap, checked and bounded"
  },
  "gap_ranges": {
@@ -470,7 +470,7 @@
  "verdicts": {
   "n": 79,
   "file": "79_verdicts.png",
-  "takeaway": "3 of 6 guesses held.",
+  "takeaway": "On all rows 3 of 6 guesses held. Unstable across random 80% slices (same answer in under 95%): H2, H5.",
   "section": "17. Summary"
  },
  "summary": {

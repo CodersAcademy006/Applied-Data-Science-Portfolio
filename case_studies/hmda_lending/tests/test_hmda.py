@@ -19,6 +19,14 @@ def test_member_without_a_match_is_dropped():
     assert share == 0.5 and gap == 1.0
 
 
+def test_shuffle_null_centres_on_zero_and_flags_a_real_gap():
+    cell = np.repeat(np.arange(200), 4)
+    is_g = np.tile([True, False, False, False], 200)
+    y = is_g.astype(float)  # only group members are denied
+    null = hmda.shuffle_null(cell, y, is_g, ~is_g, draws=500)
+    assert abs(null.mean()) < 0.03 and null.max() < hmda.matched(cell, y, is_g, ~is_g)[2]
+
+
 def test_e_value():
     assert abs(hmda.e_value(2.0) - (2 + 2 ** 0.5)) < 1e-12
     assert hmda.e_value(0.5) == hmda.e_value(2.0)

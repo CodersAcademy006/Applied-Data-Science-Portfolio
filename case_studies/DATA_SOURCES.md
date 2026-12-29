@@ -21,6 +21,7 @@ Original page of the dataset behind each case study. Check the licence on the li
 | [flights](flights/) | Kaggle, usdot/flight-delays (US DOT on-time data) | <https://www.kaggle.com/datasets/usdot/flight-delays> |
 | [genshin_sentiment](genshin_sentiment/) | Public Google Play reviews, shipped in this repository (original collection page not recorded) | none |
 | [hcahps_hospitals](hcahps_hospitals/) | Kaggle, abrambeyer/us-hospital-customer-satisfaction-20162020 | <https://www.kaggle.com/datasets/abrambeyer/us-hospital-customer-satisfaction-20162020> |
+| [hmda_lending](hmda_lending/) | Kaggle, miker400/washington-state-home-mortgage-hdma2016 (HMDA 2016, CC0) | <https://www.kaggle.com/datasets/miker400/washington-state-home-mortgage-hdma2016> |
 | [hotel_cancel](hotel_cancel/) | Kaggle, jessemostipak/hotel-booking-demand | <https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand> |
 | [insurance_freq](insurance_freq/) | OpenML, data id 41214 | <https://www.openml.org/d/41214> |
 | [jena_weather](jena_weather/) | OpenML, data id 46219 (source: Max Planck Institute for Biogeochemistry, Jena) | <https://www.openml.org/d/46219> |

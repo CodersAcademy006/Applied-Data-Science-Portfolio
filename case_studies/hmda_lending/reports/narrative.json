@@ -103,7 +103,7 @@
   "shap_income": "Push of income on the prediction.",
   "exam_ladder": "Last rung gap on development and exam rows, with the exam range.",
   "gap_vs_coverage": "The gap at each rung against the share of the group still matched.",
-  "gap_vs_size": "The last rung gap on random slices of different sizes.",
+  "gap_vs_size": "The last rung gap on 200 random slices of each size.",
   "gap_ranges": "Raw and matched gaps with ranges from resampling lenders.",
   "survives": "The share of each raw gap left after matching.",
   "gap_purpose": "Matched gap inside each loan purpose.",
@@ -121,7 +121,7 @@
  },
  "discussion": [
   "Matching on loan kind, income, loan size and county hardly changes the Black gap, so those differences are not what produces it.",
-  "The lender and neighbourhood rungs lower it, but they keep few applicants and give noisy values on slices of the data.",
+  "Only the last rung, with neighbourhood and lender, lowers it clearly. It keeps few applicants and its value moves a lot between slices of the data, though it stays above zero.",
   "Nearly half of denials carry no reason, so the stated reasons cannot settle the question."
  ],
  "conclusions": [
@@ -131,7 +131,7 @@
  ],
  "limitations": [
   "No credit score or debt ratios in the file.",
-  "The last rung covers a fifth of the group or less and is unstable.",
+  "The last rung covers a fifth of the group or less. Its size is soft, and two of the written guesses flip between random slices.",
   "One state and one year.",
   "Race is missing for 14% of decided applications."
  ]

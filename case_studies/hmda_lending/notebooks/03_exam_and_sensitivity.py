@@ -147,36 +147,101 @@ rep.fig(fig, "gap_vs_coverage", f"Black: {100*ta.gap['Black', 4]:.1f} points at 
 for g in GROUPS:
     rep.result(f"county rung gap {g} (points)", float(100 * ta.gap[g, 4])); rep.result(f"county rung share {g}", float(ta.share[g, 4]))
 
+# %% [markdown]
+# ## How stable is the strictest rung?
+# It keeps about one applicant in five, so it gets its own stress test before anything is claimed from it.
+# Three checks: match 200 random slices of the rows on their own (80%, 50% and 20%, a new random seed each
+# time), redo the match on all rows with 36 choices of band width, and shuffle the group labels inside every
+# matched cell to see how big a gap luck alone would give. Band edges stay fixed while the rows are sliced.
+
 # %%
-fracs = [.2, .4, .6, .8, 1.0]
-S = []
+yf = full_d.denied.to_numpy(float)
+cell_full = hmda.cells(full_d, hmda.rung_cols(last))
+cell_county = hmda.cells(full_d, hmda.rung_cols(4))
+cell_no_lender = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c != "lender"])
+cell_no_income = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c != "income_band"])
+is_w = (full_d.group == "White").to_numpy()
+ig_ = {g: (full_d.group == g).to_numpy() for g in GROUPS}
+female, male = (full_d.sex == "Female").to_numpy(), (full_d.sex == "Male").to_numpy()
+purchase, refi = [(full_d.purpose == p).to_numpy().astype(float) for p in ["Home purchase", "Refinancing"]]
+denied_for = {k: ((yf == 1) & (full_d.reason == k).to_numpy()).astype(float) for k in ["No reason given", "Credit history"]}
+
+def gap(cell, g, w=None, y=yf):
+    return 100 * hmda.matched(cell, y, ig_[g], is_w, w)[2]
+
+def one_slice(w):
+    """Every quantity a claim rests on, for one set of rows (w is 1 for rows in the slice)."""
+    o = {g: gap(cell_full, g, w) for g in GROUPS}
+    for g in ["Black", "Hispanic"]:
+        o["county " + g] = gap(cell_county, g, w)
+        o["no lender " + g] = gap(cell_no_lender, g, w)
+    o["no income Black"] = gap(cell_no_income, "Black", w)
+    rg, rr, _, _ = hmda.matched(cell_full, yf, ig_["Black"], is_w, w)
+    o["E Black"] = hmda.e_value(rg / rr)
+    o["raw Black"] = gap(np.zeros(len(full_d), dtype=np.int64), "Black", w)
+    o["purchase"], o["refi"] = gap(cell_full, "Black", w * purchase), gap(cell_full, "Black", w * refi)
+    o["female"] = 100 * hmda.matched(cell_full, yf, female, male, w)[2]
+    for k, v in denied_for.items():
+        o[k] = gap(cell_full, "Black", w, v)
+    return o
+
+# The claims, each written as a yes or no that can be asked of any slice
+CLAIMS = {
+    "Black gap stays above zero": lambda s: s["Black"] > 0,
+    "Hispanic gap stays above zero": lambda s: s["Hispanic"] > 0,
+    "adding neighbourhood and lender lowers the Black county gap": lambda s: s["Black"] < s["county Black"],
+    "matching removes less than half of the Black gap": lambda s: s["Black"] > s["raw Black"] / 2,
+    "leaving out lender moves the Black gap more than leaving out income": lambda s: (s["no lender Black"] - s["Black"]).abs() > (s["no income Black"] - s["Black"]).abs(),
+    "blank reasons carry more of the Black gap than credit history": lambda s: s["No reason given"] > s["Credit history"],
+    "Black gap is bigger for refinancing than for purchase": lambda s: s["refi"] > s["purchase"],
+    "Black E-value is 2 or more": lambda s: s["E Black"] >= 2,
+    "women and men are within 2 points": lambda s: s["female"].abs() < 2,
+}
 srng = np.random.default_rng(21)
-for f in fracs:
-    for k in range(1 if f == 1 else 8):
-        t = full_d if f == 1 else full_d.iloc[srng.choice(len(full_d), int(f * len(full_d)), replace=False)]
-        c = hmda.cells(t, hmda.rung_cols(last)); wt = (t.group == "White").to_numpy()
-        for g in ["Black", "Hispanic"]:
-            res_ = hmda.matched(c, t.denied.to_numpy(float), (t.group == g).to_numpy(), wt)
-            S.append((f, g, 100 * res_[2], 100 * res_[3]))
-S = pd.DataFrame(S, columns=["f", "group", "gap", "share"])
-fig, ax = plt.subplots(figsize=(8, 4))
-for g, c in [("Black", RED), ("Hispanic", ORANGE)]:
-    t = S[S.group == g]
-    ax.scatter(100 * t.f, t.gap, color=c, alpha=.4, s=15)
-    ax.plot([100 * f for f in fracs], t.groupby("f").gap.mean(), color=c, marker="o", label=g)
-ax.set_xlabel("% of all rows used"); ax.set_ylabel("last rung gap (points)"); ax.legend(); ax.set_title("Does the matched gap depend on how much data there is?")
-m = S.groupby(["group", "f"]).gap.mean()
-rep.fig(fig, "gap_vs_size", f"Black: average {m['Black', .2]:.1f} points on random fifths of the data against {m['Black', 1.0]:.1f} on all rows; single fifths range from {S[(S.f==.2)&(S.group=='Black')].gap.min():.1f} to {S[(S.f==.2)&(S.group=='Black')].gap.max():.1f}. The last rung number is soft.", "13. The gap, checked and bounded")
-rep.result("Black last rung gap, mean over random fifths", float(m["Black", .2])); rep.result("Hispanic last rung gap, mean over random fifths", float(m["Hispanic", .2]))
+SL = {f: pd.DataFrame([one_slice((srng.permutation(len(full_d)) < f * len(full_d)).astype(float)) for _ in range(200)]) for f in [.8, .5, .2]}
+holds = pd.DataFrame({f: {k: 100 * fn(s).mean() for k, fn in CLAIMS.items()} for f, s in SL.items()})
+holds
+
+# %%
+whole = {g: gap(cell_full, g) for g in GROUPS}
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+for ax, g, c in zip(axes, ["Black", "Hispanic"], [RED, ORANGE]):
+    ax.boxplot([SL[f][g] for f in [.2, .5, .8]], tick_labels=["20%", "50%", "80%"], whis=(2.5, 97.5), showfliers=False)
+    ax.axhline(whole[g], color=c, label="all rows, last rung"); ax.axhline(gap(cell_county, g), color=GREY, ls="--", label="all rows, county rung")
+    ax.axhline(0, color="black", lw=.8); ax.set_title(g); ax.set_xlabel("share of rows in each slice"); ax.legend(fontsize=8)
+axes[0].set_ylabel("last rung gap (points)")
+rng95 = {(f, g): np.percentile(SL[f][g], [2.5, 97.5]) for f in SL for g in ["Black", "Hispanic"]}
+rep.fig(fig, "gap_vs_size", "200 random slices of each size, middle 95% of the last rung gap: " + "; ".join(f"{g} {rng95[.8, g][0]:.1f} to {rng95[.8, g][1]:.1f} on 80% of rows and {rng95[.2, g][0]:.1f} to {rng95[.2, g][1]:.1f} on 20%" for g in ["Black", "Hispanic"]) + ". The exact size of this number is soft.", "13. The gap, checked and bounded")
+for f in SL:
+    for g in ["Black", "Hispanic"]:
+        k = f"last rung {g}, {int(100*f)}% slices"
+        rep.result(k + " mean", float(SL[f][g].mean())); rep.result(k + " low", float(rng95[f, g][0])); rep.result(k + " high", float(rng95[f, g][1]))
+for k in CLAIMS:
+    for f in SL:
+        rep.result(f"holds in % of {int(100*f)}% slices: {k}", float(holds.loc[k, f]))
+
+# %%
+band = []
+for qi in [5, 8, 10, 12, 15, 20]:
+    for qa in [4, 6, 8, 10, 12, 16]:
+        v = full_d.assign(income_band=hmda.qband(full_d.income, qi), amount_band=hmda.qband(full_d.amount, qa), lti_band=hmda.qband(full_d.lti, qa))
+        c = hmda.cells(v, hmda.rung_cols(last))
+        band.append({g: gap(c, g) for g in ["Black", "Hispanic"]})
+band = pd.DataFrame(band)
+p_luck = {}
+for g in ["Black", "Hispanic"]:
+    null = 100 * hmda.shuffle_null(cell_full, yf, ig_[g], is_w, draws=5000, seed=31)
+    p_luck[g] = (1 + (np.abs(null) >= abs(whole[g])).sum()) / (1 + len(null))
+    rep.result(f"shuffle test p-value, last rung {g}", float(p_luck[g]))
+    rep.result(f"shuffle test largest luck gap {g} (points)", float(np.abs(null).max()))
+    rep.result(f"band choices {g} low", float(band[g].min())); rep.result(f"band choices {g} high", float(band[g].max()))
+print(band.describe(), p_luck)
 
 # %% [markdown]
 # For the headline numbers all decided applications are used.
 
 # %%
-yf = full_d.denied.to_numpy(float)
 codes = pd.factorize(full_d.lender)[0]
-cell_full = hmda.cells(full_d, hmda.rung_cols(last))
-is_w = (full_d.group == "White").to_numpy()
 zero = np.zeros(len(full_d), dtype=np.int64)
 point, draws = {}, {g: [] for g in GROUPS}
 for g in GROUPS:
@@ -292,9 +357,9 @@ for g in ["Black", "Hispanic"]:
     ax.plot(xs, 100 * target / xs, color=RED, lw=2, label=f"explains all {target:.1f} points")
     ax.plot(xs, 50 * target / xs, color=RED, ls="--", label="explains half")
     pts = {k: trait(m, g) for k, m in traits.items()}
-    for k, (dx, dy) in pts.items():
+    for (k, (dx, dy)), c, mk in zip(pts.items(), [BLUE, ORANGE, GREEN, "black", GREY], "osD^v"):
         if dx > 0 and dy > 0:
-            ax.scatter(dx, dy, color=BLUE); ax.annotate(k, (dx, dy), fontsize=8, xytext=(4, -12 if k.startswith("loan/income") else 5), textcoords="offset points")
+            ax.scatter(dx, dy, color=c, marker=mk, label=k, zorder=3)
     ax.set_xlim(0, 60); ax.set_ylim(0, 60); ax.set_xlabel(f"how much more common among {g} applicants (points)"); ax.set_ylabel("rise in denial chance it causes (points)"); ax.legend(); ax.set_title(f"What a missing trait must do, {g}")
     best = max(pts.items(), key=lambda kv: max(kv[1][0], 0) * max(kv[1][1], 0))
     strength = max(best[1][0], 0) * max(best[1][1], 0) / 100
@@ -355,14 +420,26 @@ V = {"H1 matching removes over half of the Black gap": (mat_b < raw_b / 2, f"{ra
      "H4 bigger for purchase than refinancing": (r["H4 Black gap home purchase"] > r["H4 Black gap refinancing"], f"purchase {r['H4 Black gap home purchase']:.1f}, refinancing {r['H4 Black gap refinancing']:.1f}"),
      "H5 E-value of 2 or more": (r["E-value Black"] >= 2, f"E-value {r['E-value Black']:.2f}"),
      "H6 women and men within 2 points": (abs(r["H6 matched gap female (points)"]) < 2, f"{r['H6 matched gap female (points)']:+.1f} points")}
+# share of 80% slices giving the same answer as all rows; under 95 counts as unstable
+SAME = dict(zip(V, ["matching removes less than half of the Black gap", "leaving out lender moves the Black gap more than leaving out income",
+                    "blank reasons carry more of the Black gap than credit history", "Black gap is bigger for refinancing than for purchase",
+                    "Black E-value is 2 or more", "women and men are within 2 points"]))
+same = {}
 for k, (ok, why) in V.items():
-    rep.result("verdict " + k[:2], ("held: " if ok else "failed: ") + why)
-fig, ax = plt.subplots(figsize=(9, 3.6))
-ax.barh(list(V), [1] * len(V), color=[GREEN if ok else RED for ok, _ in V.values()]); ax.invert_yaxis(); ax.set_xticks([]); ax.grid(False)
-for i, (ok, why) in enumerate(V.values()):
-    ax.text(.5, i, ("held: " if ok else "failed: ") + why, ha="center", va="center", color="white", fontsize=9)
-ax.set_title("Guesses written in notebook 01")
-rep.fig(fig, "verdicts", f"{sum(ok for ok, _ in V.values())} of {len(V)} guesses held.", "17. Summary")
+    h = holds.loc[SAME[k], .8]
+    positive = k[:2] in ("H2", "H5", "H6")   # for these the claim being true means the guess held
+    same[k] = h if ok == positive else 100 - h
+    if k[:2] == "H3":   # the guess failed; the slices ask whether blank reasons still beat credit history
+        same[k] = h
+    rep.result("verdict " + k[:2], ("held" if ok else "failed") + (", unstable" if same[k] < 95 else "") + ": " + why)
+fig, ax = plt.subplots(figsize=(10, 4))
+ax.barh(list(V), [1] * len(V), color=[ORANGE if same[k] < 95 else GREEN if ok else RED for k, (ok, _) in V.items()]); ax.invert_yaxis(); ax.set_xticks([]); ax.grid(False)
+for i, (k, (ok, why)) in enumerate(V.items()):
+    ax.text(.5, i, ("held: " if ok else "failed: ") + why + f" (same answer in {same[k]:.0f}% of slices)", ha="center", va="center", color="white", fontsize=8)
+ax.set_title("Guesses written in notebook 01 (orange: the answer flips between slices)")
+shaky = [k[:2] for k in V if same[k] < 95]
+rep.fig(fig, "verdicts", f"On all rows {sum(ok for ok, _ in V.values())} of {len(V)} guesses held. Unstable across random 80% slices (same answer in under 95%): {', '.join(shaky) or 'none'}.", "17. Summary")
+rep.result("unstable verdicts", ", ".join(shaky) or "none")
 
 # %%
 fig, ax = plt.subplots(figsize=(8.5, 4))

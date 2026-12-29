@@ -8,7 +8,10 @@
 * Refinancing carries a much larger matched gap than purchase.
 
 ## What went wrong
-* The full ladder is too fine for this file. The sealed rows gave 2.5 points where development gave 5.8, with a range that spans zero. I added the coverage and data size figures and report the county rung beside the last one.
+* The full ladder is too fine for this file. The sealed rows gave 2.5 points where development gave 5.8, with a range that spans zero. I added the coverage and stability figures and report the county rung beside the last one.
+* A second pass put numbers on this with 200 random slices per size. The gap stays above zero, but two guesses that held on all rows (lender over income, E-value of 2 or more) flip between slices and are now marked unstable.
+* The tuning heatmap had white numbers on white cells, the sensitivity plots had labels on top of each other, and several captions from the 80% development rows did not say so. All fixed.
+* An earlier draft said the neighbourhood rung lowers the gap. On the development rows it raises it (9.0 to 9.4); only the lender rung lowers it.
 * The first learning curve came out empty: the file is sorted by outcome and the test slice took the first rows, which had one class. The slice is now random.
 * "Share of the gap that survives" is meaningless for Asian applicants, whose raw gap is close to zero, so that group is left off that chart.
 * The first guess about denial reasons was too hopeful: nearly half of denials have no reason.
