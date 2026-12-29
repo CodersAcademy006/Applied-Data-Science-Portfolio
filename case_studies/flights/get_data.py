@@ -6,7 +6,7 @@
 Order of work: read all rows -> repair numeric airport codes -> clocks -> aircraft chain and airport state (on ALL rows, so a
 flight's previous leg is never lost to sampling) -> sample: every departure from ATL, ORD, DFW (weight 1) plus a random 5% of the
 rest (weight 20) -> save parquet and a few facts about the full file."""
-import glob, json, os, sys, time
+import glob, json, os, subprocess, sys, time
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
@@ -18,7 +18,9 @@ def find_raw():
         hit = glob.glob(pat) if pat else []
         if hit:
             return Path(hit[0])
-    raise SystemExit("flights.csv not found: attach the Kaggle dataset usdot/flight-delays or set FLIGHTS_RAW")
+    raw = D.DATA / "raw"   # not on disk: fetch it with the official Kaggle CLI (needs your API token)
+    subprocess.run(["kaggle", "datasets", "download", "usdot/flight-delays", "-p", str(raw), "--unzip"], check=True)
+    return raw / "flights.csv"
 
 
 def main(synthetic):
