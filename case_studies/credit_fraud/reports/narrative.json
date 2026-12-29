@@ -52,7 +52,7 @@
   "oversampling_paired": "Two line charts, one per model, of the fold-by-fold PR-AUC difference between each imbalance fix and class weights, with a line at zero.",
   "tuning": "Left: PR-AUC with error bars for each of 8 LightGBM settings, with the default marked by a line. Right: scatter of PR-AUC against number of leaves, coloured by learning rate times trees.",
   "learning_curve": "Line chart of PR-AUC against the number of frauds in the learning set, with the number of rows written above each point.",
-  "careless_split": "Horizontal bars of mean PR-AUC with error bars for the time split, a shuffled split and a time split that keeps duplicate rows.",
+  "careless_split": "Horizontal bars of mean PR-AUC with error bars for the time split, a shuffled split with duplicate rows removed and a shuffled split that keeps them.",
   "pooled_pr_curves": "Precision-recall curves for each model, pooling the checking rows of all folds. A dotted line marks the fraud rate.",
   "model_agreement": "Heatmap of the rank correlation between pairs of models over the same rows.",
   "test_pr_auc_intervals": "Points with 95% bootstrap ranges of PR-AUC on the sealed test, one row per model, with values written beside them.",
@@ -72,7 +72,7 @@
   "shap_importance": "Horizontal bars of the mean absolute SHAP value for the top 15 columns.",
   "shap_dependence": "Three scatter plots, one per top column, of the column value against its SHAP push on the log-odds, with normal rows and frauds in different colours.",
   "partial_dependence": "Partial dependence curves of the average raw predicted risk for the three top columns, over the range covered by ordinary rows.",
-  "alerts_per_hour": "Bars of the number of alerts raised in each hour of the test period, with a second bar for the number of those that were real frauds."
+  "alerts_per_hour": "Bars of the number of alerts raised in each hour of the test period, with a second bar for the number of those that were real frauds and a dot for all frauds in that hour."
  },
  "discussion": [
   "Accuracy hides the problem. Saying never fraud scores 99.83% and catches 0% of the 473 frauds, so ranking quality (PR-AUC) is the right score.",

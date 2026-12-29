@@ -39,7 +39,7 @@
   "6. Interpretation": "Two methods show which columns the final model relies on."
  },
  "figures": {
-  "missing_codes_by_column": "Horizontal stacked bars, one per column, giving the share of rows with no code and with each of the codes 97, 98 and 99 that stand for missing or not applicable.",
+  "missing_codes_by_column": "Horizontal stacked bars, one per column, giving the share of rows with each of the codes 97, 98 and 99 that stand for missing or not applicable.",
   "rows_per_record_day": "Bar chart of the number of rows written on each record day.",
   "onset_per_week": "Bar chart of the number of people whose symptoms started in each week. Weeks that belong to the sealed exam are in red.",
   "death_to_record_gap": "Histogram of the days between a death and the day its row was written. Gaps over 40 days are lumped into the last bar.",
@@ -100,7 +100,7 @@
   "The naive trend and the 14-day trend disagree on timing. The naive death share peaks in the week of 23 March and falls 43% to the week of 4 May. The weighted 14-day share peaks in the week of 13 April and falls 30%.",
   "Who gets tested changes. Share positive rose from 10.6% to 42.9%, and the hospital share among the tested fell from 29.2% to 24.0%. Sentinel clinics kept 40% of their people in hospital against 19% elsewhere. Test-negative people have a 14-day death share of 1.34% against 3.65% for positives, and a model trained on negatives only scores AUC 0.869 on positives, the same as a model trained on positives. So the ranking carries over to people with the other test result, and a score for COVID deaths here also reflects general frailty.",
   "The split matters less than the label. A random split gives AUC 0.905 against 0.896 for a time split. The naive label changes the level of predicted risk by a factor of 2.30 against 1.13 for the 14-day label, while AUC moves from 0.921 to 0.932.",
-  "Drift is visible. A model frozen on 31 March predicts 0.79 times the observed risk in the week of 4 May, a weekly refit gives 1.03 and a 3-week refit 1.16.",
+  "Refitting matters. A model frozen on 31 March predicts 0.79 times the observed risk in the week of 4 May, a weekly refit gives 1.03 and a 3-week refit 1.16.",
   "On the exam the boosted Queue model beats the logistic and points models, and all five paired differences between neighbouring models stay above zero. The Queue columns describe how the person got into the file, so part of their lift comes from the health system. Sector and state lift AUC by 0.013 and the test result adds nothing.",
   "Calibration is imperfect. The boosted model predicts 1.13 times the observed share and logistic 0.97. In 3 of 10 risk tenths the predicted risk misses the range, and 7 of 20 scored groups have a range that misses 1. The weakest ranking is inside age 80 and over (AUC 0.765).",
   "Used as a list, the score captures 53% of 14-day deaths in the riskiest 5%, 75% in the riskiest 10% and 92% in the riskiest 20%. In a decision curve the boosted model beats the hand score at 98% of cut-offs."
@@ -110,7 +110,7 @@
   "The usual exam against the naive label makes the model look 2.30 times too high in predicted risk. The 14-day label gives 1.13. The clock barely changes ranking and changes the level of risk by a factor of about two.",
   "Eight of the ten written hypotheses held and two failed.",
   "A model trained only on test-negative people ranks test-positive people as well as one trained on positives (AUC 0.869 for both), so part of the score is general frailty.",
-  "A frozen model drifts within weeks and a weekly refit keeps predicted risk close to observed (1.03 against 0.79)."
+  "A model frozen on 31 March predicts too little risk in every test week. In the last week it predicts 0.79 times the observed risk, against 1.03 for a weekly refit, which also predicted too little in earlier weeks."
  ],
  "limitations": [
   "The file holds only tested people, so nothing here says anything about people who were never tested.",

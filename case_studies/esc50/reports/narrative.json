@@ -80,7 +80,7 @@
   "augmentation_clean": "Left: dots of accuracy in each fold for each augmentation variant on clean clips. Right: box plots of the gain over no augmentation, with a line at zero.",
   "noise_robustness": "Line chart of accuracy on fold 4 against the noise added to the test clips (clean, then lower dB means louder noise), one line for each training variant.",
   "dev_per_class_accuracy": "Bars of development accuracy for each class, sorted and coloured by group.",
-  "dev_group_confusion": "Heatmap of the share of clips of each true group predicted as each group, with rows adding to 1.",
+  "dev_group_confusion": "Heatmap meant to show where the clips of each true group go on the development folds. The predicted group is looked up wrongly in notebook 02 (a class number is used as a clip number), so the values are not right and should not be used.",
   "exam_scoreboard": "Points with 95% ranges of the accuracy of each model on fold 5, with guessing and the best simple rule shown for reference.",
   "dev_vs_exam": "Bars comparing development accuracy over 4 folds with exam accuracy on fold 5, with a 95% range on the exam bar.",
   "paired_differences": "Points with ranges of the difference in accuracy between the final model and each other model on the same clips, with a line at zero.",
@@ -91,7 +91,7 @@
   "alike_vs_confused": "Scatter with one point per pair of classes: how alike they are in the sound-alike map on the horizontal axis and how often they were confused on the exam on the vertical axis.",
   "per_class_exam": "Bars of exam accuracy for each class, sorted and coloured by group.",
   "esc10_subset": "Bars comparing exam accuracy on the ESC-10 classes with the other classes.",
-  "accuracy_by_activity": "Bars of exam accuracy for clips grouped by how much of the clip is sound, in quarters.",
+  "accuracy_by_activity": "Bars of exam accuracy for clips grouped by how much of the clip is sound. The quarter edges collapse, so only two groups are drawn.",
   "accuracy_by_loudness": "Bars of exam accuracy for clips grouped by recording level, in quarters.",
   "source_leak_check": "Bars comparing exam accuracy for clips from a recording that also supplied training clips and for clips from recordings only in fold 5.",
   "mistake_gallery": "A grid of ten spectrograms of wrong exam answers, with the true and the heard class in each title.",
@@ -109,15 +109,15 @@
   "Recording leaks are real in a random split. A plain random split scores 12.2 points above the official folds with the SVM, and grouping by recording scores 4.5 points above. For 20.1% of test clips under a random split the closest training clip is from the same recording, against 0.0% with the official folds.",
   "Averages over non-silent frames gain 2.5 points and are better in 4 of 4 folds. Shift-and-gain copies gain 1.0 point on clean clips. Noise copies lift accuracy at 0 dB noise from 4.5% to 17.0% on fold 4, with clean accuracy 67.2% against 65.0%. The final model falls to 2.2% at 0 dB white noise.",
   "Of the 10 hypotheses in notebook 01, 6 were confirmed and 4 rejected. For example, 9.75% of clips are clipped, far more than the guessed 1%.",
-  "The sound-alike map built on folds 1 to 4 predicts exam mistakes only weakly (rank correlation -0.29). The most confused pair is door wood creaks and fireworks. The model is overconfident by 9.7 points.",
-  "Permutation importance says mel bands matter most and SHAP ranks them last (rank correlation -0.37), so the group ranking should be read with care.",
+  "The sound-alike map built on folds 1 to 4 predicts exam mistakes only weakly (rank correlation -0.29). The most confused pair is door wood creaks and fireworks. Plain logistic regression is overconfident by 9.7 points.",
+  "Permutation importance says mel bands matter most and SHAP per number ranks them last (rank correlation -0.37), although summed over the whole group SHAP ranks them first, so the group ranking should be read with care.",
   "The easy ESC-10 subset is not easier for this model (58.8% against 62.8% on the other classes). Only 3 exam clips share a recording with training folds, and they score 66.7% against 62.0% overall."
  ],
  "conclusions": [
   "A logistic regression on 207 hand-made numbers names the sound class of unseen clips 62.0% of the time (95% range 56.9% to 67.4%), against 2.0% for guessing and 39.2% for the best simple rule.",
   "A plain random split overstates the score by 12.2 points with the SVM, so the official folds or a recording-grouped split are the fair test.",
   "Silence-aware averages and shift-and-gain copies help a little (+2.5 and +1.0 points), and noise copies help a lot when the test clips are noisy.",
-  "27.0% of wrong answers land in the right group of five. The sound-alike map predicts the mistakes only weakly (rank correlation -0.29), and the model is overconfident by 9.7 points.",
+  "27.0% of wrong answers land in the right group of five. The sound-alike map predicts the mistakes only weakly (rank correlation -0.29), and plain logistic regression is overconfident by 9.7 points.",
   "No CNN result exists in this version, so nothing is concluded about a CNN against classic models."
  ],
  "limitations": [
