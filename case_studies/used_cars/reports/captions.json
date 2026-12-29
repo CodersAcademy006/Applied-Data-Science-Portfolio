@@ -32,7 +32,7 @@
  "listing_map": {
   "n": 6,
   "file": "06_listing_map.png",
-  "takeaway": "895 of 40,000 plotted listings (2.24%) have coordinates outside the lower 48 states, so their location fields are typos or wrong pins.",
+  "takeaway": "895 of 40,000 plotted listings (2.24%) have coordinates outside the lower 48 states. 894 of them are listed in Alaska or Hawaii, where that is expected; the other 1 are wrong pins or typos.",
   "section": "0. First look at the raw listings"
  },
  "reposts": {
@@ -176,7 +176,7 @@
  "age_by_miles_heatmap": {
   "n": 30,
   "file": "30_age_by_miles_heatmap.png",
-  "takeaway": "Median price runs from $38,985 (young, few miles) to $3,197 (old, many miles). Reading across a row shows the cost of miles at one age, down a column the cost of age at one mileage.",
+  "takeaway": "Median price runs from $38,985 (age 0-2 years, 0-25 thousand miles) down to $3,197 (age 0-2 years, 200-300 thousand miles). Reading across a row shows the cost of miles at one age, down a column the cost of age at one mileage.",
   "section": "2. Brand depreciation and the cost of miles"
  },
  "baseline_rules": {
@@ -206,7 +206,7 @@
  "model_families": {
   "n": 35,
   "file": "35_model_families.png",
-  "takeaway": "'Gradient boosting' has the lowest typical miss (17.6% against 30.7% for the best rule). It puts 55% of listings within 20% of the asking price. Fit time for 3 folds runs from 0.7 to 6.6 seconds.",
+  "takeaway": "'Gradient boosting' has the lowest typical miss (17.6% against 30.7% for the best rule). It puts 55% of listings within 20% of the asking price. Fit time for 3 folds runs from 0.8 to 7.6 seconds.",
   "section": "5. Models, experiments and tuning"
  },
  "experiments": {

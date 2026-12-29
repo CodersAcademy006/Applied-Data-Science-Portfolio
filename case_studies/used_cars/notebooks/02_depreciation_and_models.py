@@ -114,7 +114,7 @@ top = D.make.value_counts(); top = top[top >= (30 if SMOKE else 400)].head(14).i
 bl = D[D.make.isin(top) & D.age.between(1, 15)].groupby("make").apply(lambda g: 1 - np.exp(np.polyfit(g.age, g.y, 1)[0])).sort_values()
 bp = D[D.make.isin(top) & D.age.between(2, 6)].groupby("make").price.median().reindex(bl.index)
 fig, ax = plt.subplots(1, 2, figsize=(13, 4.8)); ax[0].barh(bl.index, 100 * bl.values, color="#4c78a8"); ax[0].set_xlabel("% of price lost per year (ages 1 to 15)")
-ax[1].scatter(100 * bl.values, bp.values, s=40, color="#c0504d"); [ax[1].annotate(m, (100 * bl[m], bp[m]), fontsize=8, xytext=(3, 3), textcoords="offset points") for m in bl.index]
+ax[1].scatter(100 * bl.values, bp.values, s=40, color="#c0504d"); [ax[1].annotate(m, (100 * bl[m], bp[m]), fontsize=8, xytext=(-3 if m == "mercedes-benz" else 3, 3), ha="right" if m == "mercedes-benz" else "left", textcoords="offset points") for m in bl.index]
 ax[1].set_xlabel("% of price lost per year"); ax[1].set_ylabel("median price of 2 to 6 year old cars ($)")
 rep.fig(fig, "depreciation_by_brand", f"Yearly loss runs from {100*bl.iloc[0]:.1f}% ('{bl.index[0]}') to {100*bl.iloc[-1]:.1f}% ('{bl.index[-1]}') among the {len(bl)} biggest brands. The right panel plots speed of loss against the price of young cars: the correlation is {np.corrcoef(bl.values, bp.values)[0,1]:+.2f}.", "2. Brand depreciation and the cost of miles")
 
@@ -133,10 +133,10 @@ fig, ax = plt.subplots(figsize=(7.5, 4)); ax.bar(mc["age band"], mc.pct, color="
 rep.fig(fig, "cost_of_10k_miles", f"Within the youngest age band ({mc['age band'].iloc[0]}) another 10,000 miles costs {mc.pct.iloc[0]:.1f}% of the price; within the oldest ({mc['age band'].iloc[-1]}) it costs {mc.pct.iloc[-1]:.1f}%. Inside a band, age is held roughly steady, so this is the cost of miles alone.", "2. Brand depreciation and the cost of miles")
 
 # %%
-ob = pd.cut(oo.odometer / 1000, [0, 25, 50, 75, 100, 150, 200, 300]); ab_ = pd.cut(oo.age, [-1, 2, 4, 7, 10, 15, 20])
+ob = pd.cut(oo.odometer / 1000, [0, 25, 50, 75, 100, 150, 200, 300], labels=["0-25", "25-50", "50-75", "75-100", "100-150", "150-200", "200-300"]); ab_ = pd.cut(oo.age, [-1, 2, 4, 7, 10, 15, 20], labels=["0-2", "3-4", "5-7", "8-10", "11-15", "16-20"])
 hm = oo.assign(o=ob, a=ab_).groupby(["a", "o"], observed=True).price.median().unstack()
 fig, ax = plt.subplots(figsize=(9, 5)); sns.heatmap(hm / 1000, annot=True, fmt=".0f", cmap="YlGnBu", ax=ax, cbar_kws={"label": "median price ($ thousands)"}); ax.set_xlabel("odometer (thousand miles)"); ax.set_ylabel("car age (years)")
-rep.fig(fig, "age_by_miles_heatmap", f"Median price runs from {usd(1000*np.nanmax(hm.values/1000))} (young, few miles) to {usd(1000*np.nanmin(hm.values/1000))} (old, many miles). Reading across a row shows the cost of miles at one age, down a column the cost of age at one mileage.", "2. Brand depreciation and the cost of miles")
+rep.fig(fig, "age_by_miles_heatmap", f"Median price runs from {usd(hm.stack().max())} (age {hm.stack().idxmax()[0]} years, {hm.stack().idxmax()[1]} thousand miles) down to {usd(hm.stack().min())} (age {hm.stack().idxmin()[0]} years, {hm.stack().idxmin()[1]} thousand miles). Reading across a row shows the cost of miles at one age, down a column the cost of age at one mileage.", "2. Brand depreciation and the cost of miles")
 
 # %% [markdown]
 # ## 3. Dumb rules first

@@ -50,7 +50,7 @@
  "fx_rate_consistency": {
   "n": 9,
   "file": "09_fx_rate_consistency.png",
-  "takeaway": "For the 8 biggest currencies the converted value equals typed pay times one rate for 100% of rows. 130 rows (0.96% of all with pay) sit off that line by more than 2%, so the dollar column is almost a pure unit change and I can trust it as a target after I remove the odd rows.",
+  "takeaway": "For the 8 biggest currencies the converted value equals typed pay times one rate for 99.80% of rows (22 of 10,753 are off). 130 rows (0.96% of all with pay) sit off that line by more than 2%, so the dollar column is almost a pure unit change and I can trust it as a target after I remove the odd rows.",
   "section": "00 What we have"
  },
  "fx_off_rows": {
@@ -326,7 +326,7 @@
  "difficulty_description": {
   "n": 55,
   "file": "55_difficulty_description.png",
-  "takeaway": "People who name 'Lack of support from teammates, managers, or' are the least satisfied (6.07) and those who name 'Nothing has made my job harder in the past 6' the most (8.03), a gap of 2.0 points. For comparison the largest work-setting gap is 0.38 points. The question is asked in the same breath as satisfaction, so I use it only to describe and keep it out of the model.",
+  "takeaway": "People who name 'Lack of support from teammates, managers, or mentors' are the least satisfied (6.07) and those who name 'Nothing has made my job harder in the past 6 months' the most (8.03), a gap of 2.0 points. For comparison the largest work-setting gap is 0.38 points. The question is asked in the same breath as satisfaction, so I use it only to describe and keep it out of the model.",
   "section": "02 Models on dev data"
  },
  "exam_scores": {

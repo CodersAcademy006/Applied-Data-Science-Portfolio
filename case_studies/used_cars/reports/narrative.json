@@ -70,7 +70,7 @@
   "depreciation_by_brand": "Left: horizontal bars of the percent of price lost per year for each brand. Right: scatter of each brand's yearly loss against its median price for cars aged 2 to 6.",
   "price_vs_odometer_hexbin": "Hexbin density of log asking price against odometer in thousands of miles for cars aged 0 to 20.",
   "cost_of_10k_miles": "Bars of the percent of price lost per extra 10,000 miles within each car age band.",
-  "age_by_miles_heatmap": "Heatmap of median price in thousands of dollars for each combination of car age band and mileage band, with values printed. The lowest cell, about 3 thousand, is the youngest age band at 200 to 300 thousand miles, not the old cars.",
+  "age_by_miles_heatmap": "Heatmap of median price in thousands of dollars for each combination of car age band and mileage band, with values printed. The lowest cell, about 3 thousand, is the youngest age band at 200 to 300 thousand miles.",
   "baseline_rules": "Two bar charts of the simple rules. Left: average miss in dollars with error bars. Right: typical miss in percent.",
   "random_vs_car_grouped_split": "Two bars of the typical miss for the same model with a random split and with each car kept on one side.",
   "plain_vs_robust_loss_with_junk": "Bars of the typical miss with error bars for plain and robust loss, each trained with junk rows and on clean rows only.",

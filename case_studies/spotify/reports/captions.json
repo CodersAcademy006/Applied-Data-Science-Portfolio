@@ -308,7 +308,7 @@
  "training_time_genre": {
   "n": 52,
   "file": "52_training_time_genre.png",
-  "takeaway": "Cost matters too: nearest average sound takes 0 s and boosted trees, flat takes 8 s for the three folds. The best model is boosted trees, flat at 14.7% top-1.",
+  "takeaway": "Cost matters too: nearest average sound takes 0 s and boosted trees, flat takes 7 s for the three folds. The best model is boosted trees, flat at 14.7% top-1.",
   "section": "8. Genre models"
  },
  "exam_popularity_scores": {

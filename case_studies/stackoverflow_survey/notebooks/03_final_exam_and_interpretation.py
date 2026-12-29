@@ -64,7 +64,7 @@ ci_pct = {k: M.boot_ci(lambda i, v=v: (np.exp(np.median(np.abs(ye[i] - v[i]))) -
 ci_r2 = {k: M.boot_ci(lambda i, v=v: M.scores(ye[i], v[i])["r2"], N, REPS) for k, v in P.items()}
 best_base = SC.loc[["overall median", "country median", "country + experience rule"]].mae_log.idxmin()
 ci_diff = M.boot_ci(lambda i: np.abs(ye[i] - P[best_base][i]).mean() - np.abs(ye[i] - p_model[i]).mean(), N, REPS)
-fig, axs = plt.subplots(1, 2, figsize=(12, 3.8)); ks = list(P)
+fig, axs = plt.subplots(1, 2, figsize=(12, 3.8), layout="constrained"); ks = list(P)
 axs[0].barh(ks[::-1], [SC.mae_log[k] for k in ks[::-1]], xerr=[[max(SC.mae_log[k] - ci_mae[k][0], 0) for k in ks[::-1]], [max(ci_mae[k][1] - SC.mae_log[k], 0) for k in ks[::-1]]], color="#4c72b0", capsize=3); axs[0].set_xlabel("average miss in log pay (95% bootstrap range)")
 axs[1].barh(ks[::-1], [SC.typical_pct_off[k] for k in ks[::-1]], xerr=[[max(SC.typical_pct_off[k] - ci_pct[k][0], 0) for k in ks[::-1]], [max(ci_pct[k][1] - SC.typical_pct_off[k], 0) for k in ks[::-1]]], color="#55a868", capsize=3); axs[1].set_xlabel("typical percent off")
 fm = "final model (trees)"
@@ -165,17 +165,17 @@ common = [c_ for c_ in pi.index if c_ in ms.index]; rk = pd.DataFrame({"perm": p
 topn = lambda s, k=10: set(s.sort_values().head(k).index)
 overlap = len(topn(rk.perm) & topn(rk.shap))
 fig, ax = plt.subplots(figsize=(5.8, 5.4)); ax.scatter(rk.perm, rk.shap, s=14, color="#8172b2"); mx = rk.values.max(); ax.plot([0, mx], [0, mx], "k--", lw=1)
-for nm in list(rk.sort_values("perm").head(5).index): ax.annotate(nm[:16], (rk.perm[nm], rk.shap[nm]), fontsize=7)
+for k_, nm in enumerate(rk.sort_values("perm").head(5).sort_values("shap").index): ax.annotate(nm, (rk.perm[nm], rk.shap[nm]), xytext=(0.6, 0.06 + 0.055 * k_), textcoords="axes fraction", fontsize=7, arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
 ax.set_xlabel("rank by permutation importance (1 = most)"); ax.set_ylabel("rank by SHAP importance"); ax.set_title("Do the two methods agree?")
 rep.fig(fig, "importance_agreement", f"The two rankings agree with rank correlation {rho:.2f} over {len(rk)} columns, and {overlap} of their top 10 are shared. {'They agree well, so the main drivers are safe to report.' if rho > .8 else 'The agreement is only moderate, so report the main drivers cautiously; correlated columns share credit differently in the two methods.'}", SEC)
 rep.result("importance rank agreement (Spearman)", float(rho)); rep.result("top driver (SHAP)", top.index[0])
 
 # %%
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.6)); Xg = Xs_.copy(); Xg["country_dummy"] = 0
+fig, axs = plt.subplots(1, 3, figsize=(13, 3.6), layout="constrained"); Xg = Xs_.copy(); Xg["country_dummy"] = 0
 def pdp_curve(col, grid):
     return M.pdp(lambda Z: mdl.predict(Z, cs2), Xs_, col, grid)
 pd_out = {}
-for ax, col, title, mult in zip(axs, ["yrs", "org_log", "edu"], ["Years coding", "Company size (log of employees)", "Education rank (1 = primary, 7 = professional)"], [1, 1, 1]):
+for ax, col, title, mult in zip(axs, ["yrs", "org_log", "edu"], ["Years coding", "Company size (log employees)", "Education rank (1 to 7)"], [1, 1, 1]):
     g = np.linspace(Xs_[col].quantile(.02), Xs_[col].quantile(.98), 12); v = pdp_curve(col, g); pd_out[col] = (g, v)
     ax.plot(g, np.exp(v - v[0]), "o-", color="#4c72b0"); ax.set_title(title); ax.set_ylabel("pay relative to the lowest grid value")
 gy, vy = pd_out["yrs"]; go, vo = pd_out["org_log"]; ge, ve = pd_out["edu"]
@@ -194,7 +194,7 @@ for lg in prev:
     ans = Xs_[lg].notna().values; Z0 = Xs_[ans].copy(); Z0[lg] = 0; Z1 = Z0.copy(); Z1[lg] = 1; cz = cs2[ans]
     adj = float(np.mean(mdl.predict(Z1, cz) - mdl.predict(Z0, cz)))
     dd = dev[dev[lg].notna()]; dd = dd.assign(cc=dd.ly - dd.groupby("country").ly.transform("mean")); rw = float(dd[dd[lg] == 1].cc.mean() - dd[dd[lg] == 0].cc.mean())
-    rows.append((D.LABELS[lg][:18], rw, adj))
+    rows.append((D.LABELS[lg].split(" (")[0], rw, adj))
 LP = pd.DataFrame(rows, columns=["lang", "gap", "model"]).sort_values("gap")
 fig, ax = plt.subplots(figsize=(8.2, 4.4)); yy = np.arange(len(LP)); ax.barh(yy + .2, LP.gap, .4, color="#bbb", label="simple gap inside country (dev)"); ax.barh(yy - .2, LP.model, .4, color="#4c72b0", label="model: switch the language on"); ax.axvline(0, color="k", lw=.8)
 ax.set_yticks(yy); ax.set_yticklabels(LP.lang); ax.legend(fontsize=7); ax.set_xlabel("effect on log pay"); ax.set_title("Language effects: simple gap and model-adjusted")
@@ -218,7 +218,7 @@ SP = {"overall mean": np.full(len(yse), ysd.mean()), "mean by work setting": sat
 def ss(y_, p_): return {"mae": float(np.mean(np.abs(y_ - p_))), "r2": float(1 - np.sum((y_ - p_) ** 2) / np.sum((y_ - y_.mean()) ** 2)), "rho": float(stats.spearmanr(y_, p_)[0]) if np.std(p_) > 0 else 0.0}
 NS = len(yse); SS = pd.DataFrame({k: ss(yse, v) for k, v in SP.items()}).T; display(SS.round(3))
 cis = {k: {m: M.boot_ci(lambda i, v=v, m=m: ss(yse[i], v[i])[m], NS, REPS) for m in ("mae", "r2", "rho")} for k, v in SP.items()}
-fig, axs = plt.subplots(1, 3, figsize=(13, 3.4))
+fig, axs = plt.subplots(1, 3, figsize=(13, 3.4), layout="constrained")
 for ax, m, ttl in zip(axs, ["mae", "r2", "rho"], ["average miss (points of 10)", "R2", "rank correlation"]):
     ax.barh(list(SP)[::-1], [SS[m][k] for k in list(SP)[::-1]], xerr=[[max(SS[m][k] - cis[k][m][0], 0) for k in list(SP)[::-1]], [max(cis[k][m][1] - SS[m][k], 0) for k in list(SP)[::-1]]], color="#8172b2", capsize=3); ax.set_xlabel(ttl)
 axs[0].set_xlim(SS.mae.min() * .9, SS.mae.max() * 1.05); fig.suptitle("Exam: predicting job satisfaction (95% bootstrap ranges)")
