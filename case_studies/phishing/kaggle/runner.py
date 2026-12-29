@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones branch case/phishing, runs the unit tests, smoke-runs each notebook on a tiny sample
+"""Kaggle script kernel (private, CPU). Clones main, runs the unit tests, smoke-runs each notebook on a tiny sample
 (all code paths), then runs the four notebooks in full, builds the report, and copies everything to /kaggle/working/out.
 Every stage has a timeout and the whole run has a deadline, so a stuck stage ends itself and the outputs are still saved."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -7,7 +7,7 @@ from pathlib import Path
 T0, DEADLINE = time.time(), 90 * 60            # whole run ends itself after 90 minutes (the work itself is a few minutes)
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
 REPO = Path("/kaggle/working/repo")
-PROJ = REPO / "Case_Studies" / "phishing"
+PROJ = REPO / "case_studies" / "phishing"
 NOTEBOOKS = ["00_the_inbox", "01_clones_and_leaks", "02_cost_of_being_wrong", "03_exam_and_attacker"]
 LOG = OUT / "run_log.txt"
 STATUS = {"stages": {}}
@@ -52,7 +52,7 @@ def execute(src, dst_dir, name, env=None, timeout=1500):
 
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/phishing", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm", "pytest"], 600)

@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones the case/paysim branch, smokes every notebook on a small synthetic frame first
+"""Kaggle script kernel (private, CPU). Clones main, smokes every notebook on a small synthetic frame first
 (a code failure then costs minutes), builds the real data files from the attached dataset ealaxi/paysim1, runs the four notebooks
 top to bottom, builds the report and copies everything to /kaggle/working/out. Every stage has a timeout; the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -6,7 +6,7 @@ from pathlib import Path
 
 T0, DEADLINE = time.time(), 4 * 3600
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
-REPO = Path("/kaggle/working/repo"); PROJ = REPO / "Case_Studies" / "paysim"
+REPO = Path("/kaggle/working/repo"); PROJ = REPO / "case_studies" / "paysim"
 NOTEBOOKS = ["00_what_we_have", "01_audit_and_eda", "02_models_on_dev_period", "03_sealed_exam_and_interpretation"]
 LOG, STATUS = OUT / "run_log.txt", {"stages": {}}
 ENV = {"OMP_NUM_THREADS": "2", "N_JOBS": "2", "MPLBACKEND": "Agg"}
@@ -40,7 +40,7 @@ def collect():
     (OUT / "status.json").write_text(json.dumps(STATUS, indent=1))
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/paysim", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "pyarrow"], 600)
     # 1. smoke every notebook on the synthetic stand-in (writes only under /tmp/paysim_smoke)
@@ -62,5 +62,5 @@ except BaseException:
     say(traceback.format_exc())
 finally:
     collect(); say(f"finished in {time.time()-T0:.0f}s", json.dumps(STATUS))
-    shutil.rmtree(REPO / "Case_Studies" / "paysim" / "data", ignore_errors=True)   # raw data and parquet are not saved with the outputs
+    shutil.rmtree(REPO / "case_studies" / "paysim" / "data", ignore_errors=True)   # raw data and parquet are not saved with the outputs
     shutil.rmtree(REPO, ignore_errors=True)

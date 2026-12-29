@@ -1,9 +1,9 @@
-"""Private Kaggle kernel: clone the pushed branch, smoke all notebooks, then run them in full, build the report, save outputs to /kaggle/working/out."""
+"""Private Kaggle kernel: clone main, smoke all notebooks, then run them in full, build the report, save outputs to /kaggle/working/out."""
 import glob, os, shutil, subprocess, time, traceback
 from pathlib import Path
 T0, DEADLINE = time.time(), 3 * 3600          # whole run must end itself after 3 hours
 W, OUT = Path("/kaggle/working"), Path("/kaggle/working/out"); OUT.mkdir(exist_ok=True)
-REPO, BR = "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", "case/hotel-cancel"
+REPO, BR = "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", "main"
 LOG = []
 def log(*a):
     s = f"[{time.time()-T0:6.0f}s] " + " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s); (OUT / "runlog.txt").write_text("\n".join(LOG))
@@ -15,7 +15,7 @@ def sh(cmd, timeout, cwd=None, env=None):
     if r.stdout.strip(): log(r.stdout[-1500:])
     if r.returncode: log("STDERR:", r.stderr[-3000:]); raise RuntimeError(cmd)
     return r
-P = W / "repo/Case_Studies/hotel_cancel"
+P = W / "repo/case_studies/hotel_cancel"
 try:
     sh(f"git clone --depth 1 -b {BR} {REPO} {W}/repo", 300)
     (P / "data").mkdir(exist_ok=True)

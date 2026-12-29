@@ -1,9 +1,9 @@
-"""Kaggle runner (private CPU kernel). Clones the branch, downloads the data inside the kernel, runs notebooks 00-03
+"""Kaggle runner (private CPU kernel). Clones main, downloads the data inside the kernel, runs notebooks 00-03
 top to bottom, and leaves only the executed notebooks, figures and reports in /kaggle/working/out. Every stage has a timeout and the run has a deadline."""
 import os, shutil, subprocess, sys, time, pathlib, json
 T0 = time.time(); DEADLINE = 3 * 3600
 W = pathlib.Path("/kaggle/working"); REPO = W / "repo"; OUT = W / "out"; OUT.mkdir(exist_ok=True)
-PROJ = REPO / "Case_Studies" / "diabetes_readmission"
+PROJ = REPO / "case_studies" / "diabetes_readmission"
 LOG = OUT / "run_log.txt"; STATUS = {}
 
 
@@ -39,7 +39,7 @@ def finish():
 
 try:
     if REPO.exists(): shutil.rmtree(REPO)
-    if not sh(["git", "clone", "--depth", "1", "-b", "case/diabetes_readmission", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300, name="git clone"): raise SystemExit
+    if not sh(["git", "clone", "--depth", "1", "-b", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300, name="git clone"): raise SystemExit
     log("commit", subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout.strip())
     missing = [m for m in ["lightgbm", "shap", "statsmodels", "reportlab", "jupytext", "seaborn", "nbconvert"] if subprocess.run([sys.executable, "-c", f"import {m}"], capture_output=True).returncode]
     log("missing packages", missing)

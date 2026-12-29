@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones the case/stackoverflow_survey branch, SMOKES EVERY notebook on a real-data sample first
+"""Kaggle script kernel (private, CPU). Clones main, SMOKES EVERY notebook on a real-data sample first
 (collecting every failure in one pass, never stopping at the first), and only if all four pass runs the full study.
 Every stage has a timeout; the whole run has a deadline. Outputs go to /kaggle/working/out."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -6,7 +6,7 @@ from pathlib import Path
 
 T0, DEADLINE = time.time(), 3 * 3600
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
-REPO = Path("/kaggle/working/repo"); PROJ = REPO / "Case_Studies" / "stackoverflow_survey"
+REPO = Path("/kaggle/working/repo"); PROJ = REPO / "case_studies" / "stackoverflow_survey"
 NOTEBOOKS = ["00_what_we_have", "01_audit_and_eda", "02_models_on_dev_data", "03_final_exam_and_interpretation"]
 LOG = OUT / "run_log.txt"; STATUS = {"smoke": {}, "full": {}, "stages": {}}
 
@@ -44,7 +44,7 @@ def collect():
 
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/stackoverflow_survey", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "statsmodels", "lightgbm", "seaborn"], 600)
     base = {"OMP_NUM_THREADS": "2", "MPLBACKEND": "Agg"}

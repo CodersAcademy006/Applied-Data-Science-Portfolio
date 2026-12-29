@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private). Clones the case/flights branch, smokes every notebook on a small made-up frame, then builds the
+"""Kaggle script kernel (private). Clones main, smokes every notebook on a small made-up frame, then builds the
 real sample from the attached dataset (usdot/flight-delays), runs the four notebooks top to bottom, builds the report and copies
 everything to /kaggle/working/out. Every stage has a timeout; the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -7,7 +7,7 @@ from pathlib import Path
 T0, DEADLINE = time.time(), 5 * 3600           # the whole run ends itself after 5 hours
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
 REPO = Path("/kaggle/working/repo")
-PROJ = REPO / "Case_Studies" / "flights"
+PROJ = REPO / "case_studies" / "flights"
 NOTEBOOKS = ["00_what_we_have", "01_audit_and_eda", "02_baselines_and_models", "03_final_exam_and_interpretation"]
 LOG = OUT / "run_log.txt"
 STATUS = {"stages": {}}
@@ -46,7 +46,7 @@ def collect():
 
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/flights", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm", "pytest"], 600)
