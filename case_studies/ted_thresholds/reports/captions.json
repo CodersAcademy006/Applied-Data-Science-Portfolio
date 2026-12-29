@@ -1,0 +1,308 @@
+{
+ "empty_cells": {
+  "n": 1,
+  "file": "01_empty_cells.png",
+  "takeaway": "award_est_value_euro is empty most often (59%); notice value is empty in 40% of award rows.",
+  "section": "1. The raw file"
+ },
+ "rows_per_notice": {
+  "n": 2,
+  "file": "02_rows_per_notice.png",
+  "takeaway": "565,163 award rows collapse to 172,594 notices; 71% of notices have a single row. The thresholds apply to a whole purchase, so I count notices.",
+  "section": "1. The raw file"
+ },
+ "countries": {
+  "n": 3,
+  "file": "03_countries.png",
+  "takeaway": "Most common of the countries: FR with 21% of notices.",
+  "section": "1. The raw file"
+ },
+ "buyer_codes": {
+  "n": 4,
+  "file": "04_buyer_codes.png",
+  "takeaway": "Most common of the buyer type codes: 3 with 28% of notices.",
+  "section": "1. The raw file"
+ },
+ "contract_types": {
+  "n": 5,
+  "file": "05_contract_types.png",
+  "takeaway": "Most common of the contract types (U supplies, S services, W works): S with 44% of notices.",
+  "section": "1. The raw file"
+ },
+ "procedures": {
+  "n": 6,
+  "file": "06_procedures.png",
+  "takeaway": "Most common of the procedure codes: OPE with 76% of notices.",
+  "section": "1. The raw file"
+ },
+ "all_values": {
+  "n": 7,
+  "file": "07_all_values.png",
+  "takeaway": "Values run from EUR 0 to EUR 1,148,095,080,641; the middle one is EUR 338,442. The extremes look like typing mistakes, so I keep EUR 1,000 to 1 billion.",
+  "section": "1. The raw file"
+ },
+ "filter_steps": {
+  "n": 8,
+  "file": "08_filter_steps.png",
+  "takeaway": "97,944 of 172,594 notices (57%) have a usable value.",
+  "section": "1. The raw file"
+ },
+ "value_columns_agree": {
+  "n": 9,
+  "file": "09_value_columns_agree.png",
+  "takeaway": "The two value columns agree within 1% for 86% of notices, so neither can be taken on trust. I use the notice value.",
+  "section": "1. The raw file"
+ },
+ "favourite_values": {
+  "n": 10,
+  "file": "10_favourite_values.png",
+  "takeaway": "The most typed value is EUR 300,000 (105 notices). 6.7% of values are exact multiples of 5,000.",
+  "section": "2. Tidy numbers"
+ },
+ "zoom_central": {
+  "n": 11,
+  "file": "11_zoom_central.png",
+  "takeaway": "Between EUR 100,000 and EUR 170,000, 5% of notices are exact multiples of 5,000.",
+  "section": "2. Tidy numbers"
+ },
+ "zoom_other": {
+  "n": 12,
+  "file": "12_zoom_other.png",
+  "takeaway": "Between EUR 170,000 and EUR 250,000, 6% of notices are exact multiples of 5,000.",
+  "section": "2. Tidy numbers"
+ },
+ "zoom_utilities": {
+  "n": 13,
+  "file": "13_zoom_utilities.png",
+  "takeaway": "Between EUR 370,000 and EUR 460,000, 8% of notices are exact multiples of 5,000.",
+  "section": "2. Tidy numbers"
+ },
+ "rounding_by_country": {
+  "n": 14,
+  "file": "14_rounding_by_country.png",
+  "takeaway": "Tidy euro values range from 0% (BG) to 53% (FI). Countries with their own currency look untidy partly because values were converted to euro.",
+  "section": "2. Tidy numbers"
+ },
+ "values_central": {
+  "n": 15,
+  "file": "15_values_central.png",
+  "takeaway": "central: supplies and services: 7,321 notices, 27% of them below EUR 134,000. Publishing below the line is voluntary, so the left side is only what buyers chose to send.",
+  "section": "3. Each group and its line"
+ },
+ "near_central": {
+  "n": 16,
+  "file": "16_near_central.png",
+  "takeaway": "Within 5% of EUR 134,000: 81 notices just below and 103 just above.",
+  "section": "3. Each group and its line"
+ },
+ "values_other_public_bodies": {
+  "n": 17,
+  "file": "17_values_other_public_bodies.png",
+  "takeaway": "other public bodies: supplies and services: 29,623 notices, 37% of them below EUR 207,000. Publishing below the line is voluntary, so the left side is only what buyers chose to send.",
+  "section": "3. Each group and its line"
+ },
+ "near_other_public_bodies": {
+  "n": 18,
+  "file": "18_near_other_public_bodies.png",
+  "takeaway": "Within 5% of EUR 207,000: 475 notices just below and 485 just above.",
+  "section": "3. Each group and its line"
+ },
+ "values_utilities": {
+  "n": 19,
+  "file": "19_values_utilities.png",
+  "takeaway": "utilities: supplies and services: 4,302 notices, 32% of them below EUR 414,000. Publishing below the line is voluntary, so the left side is only what buyers chose to send.",
+  "section": "3. Each group and its line"
+ },
+ "near_utilities": {
+  "n": 20,
+  "file": "20_near_utilities.png",
+  "takeaway": "Within 5% of EUR 414,000: 68 notices just below and 57 just above.",
+  "section": "3. Each group and its line"
+ },
+ "values_works": {
+  "n": 21,
+  "file": "21_values_works.png",
+  "takeaway": "works: 7,630 notices, 82% of them below EUR 5,186,000. Publishing below the line is voluntary, so the left side is only what buyers chose to send.",
+  "section": "3. Each group and its line"
+ },
+ "near_works": {
+  "n": 22,
+  "file": "22_near_works.png",
+  "takeaway": "Within 5% of EUR 5,186,000: 66 notices just below and 53 just above.",
+  "section": "3. Each group and its line"
+ },
+ "quick_test_real": {
+  "n": 23,
+  "file": "23_quick_test_real.png",
+  "takeaway": "The quick test passes 1.96 for 0 of 4 groups. Notebook 02 asks how much that means.",
+  "section": "4. The quick test"
+ },
+ "quick_test_fake_lines": {
+  "n": 24,
+  "file": "24_quick_test_fake_lines.png",
+  "takeaway": "At 400 made-up lines the quick test still fires 26% of the time, against 2.5% for a test that works. H2 holds.",
+  "section": "4. The quick test"
+ },
+ "quick_test_by_line": {
+  "n": 25,
+  "file": "25_quick_test_by_line.png",
+  "takeaway": "The strongest false alarm is at EUR 504,404 (score 4.9), a place with no rule I know of.",
+  "section": "4. The quick test"
+ },
+ "sim_no_rounding": {
+  "n": 26,
+  "file": "26_sim_no_rounding.png",
+  "takeaway": "With no rounding and no rule at all, the quick test fires 18% of the time and the curve test 3%. The middle curve-test score is 0.0.",
+  "section": "5. Invented data"
+ },
+ "sim_some_rounding": {
+  "n": 27,
+  "file": "27_sim_some_rounding.png",
+  "takeaway": "With some rounding and no rule at all, the quick test fires 16% of the time and the curve test 0%. The middle curve-test score is -2.1, far below zero: rounding pushes this test down, so it is biased and could miss a real pile.",
+  "section": "5. Invented data"
+ },
+ "sim_heavy_rounding": {
+  "n": 28,
+  "file": "28_sim_heavy_rounding.png",
+  "takeaway": "With heavy rounding and no rule at all, the quick test fires 17% of the time and the curve test 0%. The middle curve-test score is -4.8, far below zero: rounding pushes this test down, so it is biased and could miss a real pile.",
+  "section": "5. Invented data"
+ },
+ "false_alarm_summary": {
+  "n": 29,
+  "file": "29_false_alarm_summary.png",
+  "takeaway": "Worst false-alarm rate: quick test 18%, curve test 3%; the target is 2.5%. It fires 18% with no tidy numbers at all, so tidy numbers are not the cause: the counts naturally slope across the line. H1 fails.",
+  "section": "5. Invented data"
+ },
+ "setting_choice": {
+  "n": 30,
+  "file": "30_setting_choice.png",
+  "takeaway": "Best setting: window 5%, curve degree 2, all values kept. With it a score has to pass 1.9; the worst setting needs 4.1, against a textbook 1.96.",
+  "section": "6. Choosing settings"
+ },
+ "tidy_values_effect": {
+  "n": 31,
+  "file": "31_tidy_values_effect.png",
+  "takeaway": "Scores at made-up lines near EUR 207,000 with and without tidy values. The chosen setting keeps them.",
+  "section": "6. Choosing settings"
+ },
+ "power_central": {
+  "n": 32,
+  "file": "32_power_central.png",
+  "takeaway": "central: supplies and services: the first share I tried that clears the bar is 30%.",
+  "section": "7. What could it even see"
+ },
+ "power_other_public_bodies": {
+  "n": 33,
+  "file": "33_power_other_public_bodies.png",
+  "takeaway": "other public bodies: supplies and services: the first share I tried that clears the bar is 10%.",
+  "section": "7. What could it even see"
+ },
+ "power_utilities": {
+  "n": 34,
+  "file": "34_power_utilities.png",
+  "takeaway": "utilities: supplies and services: the first share I tried that clears the bar is 20%.",
+  "section": "7. What could it even see"
+ },
+ "power_works": {
+  "n": 35,
+  "file": "35_power_works.png",
+  "takeaway": "works: the first share I tried that clears the bar is 20%.",
+  "section": "7. What could it even see"
+ },
+ "exam_curve_central": {
+  "n": 36,
+  "file": "36_exam_curve_central.png",
+  "takeaway": "central: supplies and services: 106 notices in the window below the line, 135 expected (0.79 times).",
+  "section": "8. Sealed half"
+ },
+ "exam_placebo_central": {
+  "n": 37,
+  "file": "37_exam_placebo_central.png",
+  "takeaway": "central: supplies and services: real line scores -2.5 (red), the bar is 2.1; 98% of made-up lines score as high. Nothing unusual.",
+  "section": "8. Sealed half"
+ },
+ "exam_curve_other_public_bodies": {
+  "n": 38,
+  "file": "38_exam_curve_other_public_bodies.png",
+  "takeaway": "other public bodies: supplies and services: 704 notices in the window below the line, 643 expected (1.09 times).",
+  "section": "8. Sealed half"
+ },
+ "exam_placebo_other_public_bodies": {
+  "n": 39,
+  "file": "39_exam_placebo_other_public_bodies.png",
+  "takeaway": "other public bodies: supplies and services: real line scores 2.4 (red), the bar is 2.8; 3% of made-up lines score as high. Nothing unusual.",
+  "section": "8. Sealed half"
+ },
+ "exam_curve_utilities": {
+  "n": 40,
+  "file": "40_exam_curve_utilities.png",
+  "takeaway": "utilities: supplies and services: 73 notices in the window below the line, 89 expected (0.82 times).",
+  "section": "8. Sealed half"
+ },
+ "exam_placebo_utilities": {
+  "n": 41,
+  "file": "41_exam_placebo_utilities.png",
+  "takeaway": "utilities: supplies and services: real line scores -1.7 (red), the bar is 2.8; 96% of made-up lines score as high. Nothing unusual.",
+  "section": "8. Sealed half"
+ },
+ "exam_curve_works": {
+  "n": 42,
+  "file": "42_exam_curve_works.png",
+  "takeaway": "works: 96 notices in the window below the line, 82 expected (1.16 times).",
+  "section": "8. Sealed half"
+ },
+ "exam_placebo_works": {
+  "n": 43,
+  "file": "43_exam_placebo_works.png",
+  "takeaway": "works: real line scores 1.5 (red), the bar is 2.7; 8% of made-up lines score as high. Nothing unusual.",
+  "section": "8. Sealed half"
+ },
+ "exam_summary": {
+  "n": 44,
+  "file": "44_exam_summary.png",
+  "takeaway": "0 of 4 lines beat their own bar (black marks). H3 fails.",
+  "section": "8. Sealed half"
+ },
+ "sensitivity_window_3": {
+  "n": 45,
+  "file": "45_sensitivity_window_3.png",
+  "takeaway": "With a 3% window the largest score is 3.1 (other public bodies: supplies and services). Each window needs its own bar from made-up lines, built here only for the 5% window, so a score above 2.8 at another width is a reason for caution.",
+  "section": "9. How fragile"
+ },
+ "sensitivity_window_5": {
+  "n": 46,
+  "file": "46_sensitivity_window_5.png",
+  "takeaway": "With a 5% window the largest score is 2.4 (other public bodies: supplies and services). Each window needs its own bar from made-up lines, built here only for the 5% window, so a score above 2.8 at another width is a reason for caution.",
+  "section": "9. How fragile"
+ },
+ "sensitivity_window_8": {
+  "n": 47,
+  "file": "47_sensitivity_window_8.png",
+  "takeaway": "With a 8% window the largest score is 2.6 (other public bodies: supplies and services). Each window needs its own bar from made-up lines, built here only for the 5% window, so a score above 2.8 at another width is a reason for caution.",
+  "section": "9. How fragile"
+ },
+ "exam_by_country": {
+  "n": 48,
+  "file": "48_exam_by_country.png",
+  "takeaway": "By country the ratio runs from 0.70 to 1.83. FR is highest. Bars are rough counting error only and eight looks invite a chance hit; the follow-up below looks at France.",
+  "section": "9. How fragile"
+ },
+ "offers_near_line": {
+  "n": 49,
+  "file": "49_offers_near_line.png",
+  "takeaway": "Average number of offers just below the line: 9.9; just above: 6.5. This is a description; many things differ on the two sides.",
+  "section": "9. How fragile"
+ },
+ "france_working": {
+  "n": 50,
+  "file": "50_france_working.png",
+  "takeaway": "France, working half: 1.45 times the expected count below the line (score 3.2, bar 1.5); without tidy values 1.11 times (score 0.7, bar 1.7). 24 notices are exactly EUR 200,000.",
+  "section": "10. Follow-up on France"
+ },
+ "france_sealed": {
+  "n": 51,
+  "file": "51_france_sealed.png",
+  "takeaway": "France, sealed half: 1.83 times the expected count below the line (score 5.5, bar 2.8); without tidy values 1.44 times (score 2.6, bar 1.2). 27 notices are exactly EUR 200,000.",
+  "section": "10. Follow-up on France"
+ }
+}
