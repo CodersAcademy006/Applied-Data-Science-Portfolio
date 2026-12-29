@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.10', '3.11']   # the pinned numpy 1.24 and tensorflow 2.13 have no Python 3.12 build
+        python-version: ['3.11']   # the pinned numpy 2.4 and scikit-learn 1.9 need 3.11 or newer
     
     steps:
     - name: Checkout Repository
@@ -67,10 +67,10 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
     
-    - name: Set up Python 3.10
+    - name: Set up Python 3.11
       uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
         cache: 'pip'
     
     - name: Install Dependencies
@@ -148,10 +148,10 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
     
-    - name: Set up Python 3.10
+    - name: Set up Python 3.11
       uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
     
     - name: Install pip-audit
       run: |
@@ -175,10 +175,10 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
     
-    - name: Set up Python 3.10
+    - name: Set up Python 3.11
       uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
         cache: 'pip'
     
     - name: Install Dependencies
