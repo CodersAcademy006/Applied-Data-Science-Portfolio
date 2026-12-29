@@ -129,7 +129,7 @@ fig, ax = plt.subplots(1, 2, figsize=(11, 3.9)); bins_ = np.linspace(0, 1, 41)
 ax[0].hist(p0[y == 0], bins=bins_, weights=w[y == 0], color=BLUE, alpha=.8); ax[0].set_yscale("log"); ax[0].set_title("Scores of normal rows (real-scale counts)"); ax[0].set_xlabel("model score")
 ax[1].hist(p0[y == 1], bins=bins_, color=RED, alpha=.8); ax[1].set_yscale("log"); ax[1].set_title("Scores of fraud rows"); ax[1].set_xlabel("model score")
 mid_f = float(((p0[y == 1] > .2) & (p0[y == 1] < .8)).mean()); lowf = float((p0[y == 1] < thr).mean())
-rep.fig(fig, "score_separation", f"{pct(1 - lowf, 0)} of exam frauds score above the alert line and {pct(mid_f, 0)} sit in the middle (0.2 to 0.8). " + pick(lowf > .3, "A large block of frauds hides among low scores: the model cannot see them.", "Fraud scores pile up on the high side."), SEC)
+rep.fig(fig, "score_separation", f"{pct(1 - lowf, 1)} of exam frauds score at or above the alert line ({int((p0[y == 1] < thr).sum())} of {int((y == 1).sum())} fall below it) and {pct(mid_f, 1)} sit in the middle (0.2 to 0.8). " + pick(lowf > .3, "A large block of frauds hides among low scores: the model cannot see them.", "Fraud scores pile up on the high side."), SEC)
 
 # %% [markdown]
 # ## 6. Are the probabilities believable?
@@ -161,7 +161,10 @@ rep.fig(fig, "missed_vs_caught", f"{len(ms_)} sample frauds are missed and {len(
 fpp = ex[alert & (y == 0)]; nn = ex[(y == 0)]
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.9)); cl = ["amount_eq_old", "dest_zero_old", "dest_new", "is_transfer"]
 ax[0].bar(np.arange(4) - .2, [np.average(nn[c], weights=nn.w) for c in cl], .4, color=BLUE, label="all normal rows"); ax[0].bar(np.arange(4) + .2, [fpp[c].mean() if len(fpp) else 0 for c in cl], .4, color=ORANGE, label="false alerts"); ax[0].set_xticks(range(4), cl, fontsize=8); ax[0].legend(); ax[0].set_title("What false alerts look like")
-ax[1].hist(np.log10(fpp.amount.clip(lower=1)) if len(fpp) else [], bins=30, color=ORANGE, alpha=.8, label="false alerts"); ax[1].hist(np.log10(ex[y == 1].amount.clip(lower=1)), bins=30, color=RED, alpha=.5, label="frauds"); ax[1].legend(); ax[1].set_title("Amount (log10)")
+amt = [(np.log10(ex[y == 1].amount.clip(lower=1)), RED, "frauds")] + ([(np.log10(fpp.amount.clip(lower=1)), ORANGE, "false alerts")] if len(fpp) else [])
+eb = np.histogram_bin_edges(np.concatenate([v for v, *_ in amt]), bins=30)
+for v, c_, lab in amt: ax[1].hist(v, bins=eb, weights=np.full(len(v), 1 / len(v)), histtype="step", lw=1.8, color=c_, label=f"{lab} (n={len(v):,})")
+ax[1].legend(); ax[1].set_ylabel("share of the group"); ax[1].set_title("Amount (log10)")
 share_fp_big = (fpp.amount_eq_old.mean() if len(fpp) else 0)
 fa_txt = ("No sample normal row triggers an alert, so there is no false-alert profile to describe; the figure shows the normal rows only." if len(fpp) == 0 else
           f"{n_(len(fpp))} sample normal rows trigger alerts (about {n_(fpp.w.sum())} at real scale). {pct(share_fp_big, 0)} of them also empty the sender's account against {pct(np.average(nn.amount_eq_old, weights=nn.w), 1)} of all normal rows" + (", so false alerts are mostly look-alike cash-outs." if share_fp_big > .5 else ", so they do not mostly look like the fraud pattern."))

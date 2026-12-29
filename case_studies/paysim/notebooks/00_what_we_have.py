@@ -110,7 +110,7 @@ for i in range(zs.shape[0]):
     for j in range(zs.shape[1]): ax.text(j, i, f"{zs.values[i, j]*100:.0f}%", ha="center", va="center", color="white" if zs.values[i, j] > .6 else "black")
 ax.set_title("Share of rows where the balance is exactly 0"); fig.colorbar(im)
 m_zero = df[df.dest_merchant]
-rep.fig(fig, "zero_balances_by_type", f"For merchant receivers (PAYMENT, DEBIT rows) the receiver balance is 0 in {pct((m_zero.old_dest == 0).mean(), 0)} of rows, so the simulator keeps no merchant balances. For the rest it is a real number, with old_dest at zero in {pct((df[~df.dest_merchant].old_dest == 0).mean(), 0)} of those rows.", SEC)
+rep.fig(fig, "zero_balances_by_type", f"For merchant receivers ({' and '.join(t for t in order if (m_zero.type == t).any())} rows) the receiver balance is 0 in {pct((m_zero.old_dest == 0).mean(), 0)} of rows, so the simulator keeps no merchant balances. For the rest it is a real number, with old_dest at zero in {pct((df[~df.dest_merchant].old_dest == 0).mean(), 0)} of those rows.", SEC)
 
 # %% [markdown]
 # **Note 4.** A zero receiver balance means two different things here: "merchant, nothing recorded" and "customer with an empty account". Any feature built on it must say which, so later features use `dest_merchant` next to the zero checks.

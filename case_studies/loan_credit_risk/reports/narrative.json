@@ -87,7 +87,7 @@
   "exp_transform_features": "Two panels: AUC with log income against raw income in logistic regression, and with four engineered columns added to the boosted model.",
   "exp_cliff": "Two panels: ROC curves with and without the renter-cliff rows, and AUC with and without them for several models.",
   "exp_weights_monotone": "Three panels of AUC, Brier score and calibration gap for the base model, balanced class weights and monotone constraints.",
-  "learning_curve": "AUC on the held-out fold against the number of training rows, with a shaded band. The 0.0017 quoted below is the step from 80% to 100% of the rows; from 60% to 100% the chart shows about 0.004.",
+  "learning_curve": "AUC on the held-out fold against the number of training rows, with a shaded band. The step quoted below runs from 60% to 100% of the rows.",
   "exp_synthetic": "Two panels: the effect of adding look-alike rows to training, and score histograms by outcome from a model trained on look-alike rows only.",
   "tuning_search": "Two panels: 3-fold AUC for each of fourteen random settings, and where the working settings lie on leaves per tree against learning rate times trees.",
   "final_contenders": "Two panels: 5-fold AUC of logistic regression against its strength C, and the final contenders compared.",

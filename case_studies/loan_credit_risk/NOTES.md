@@ -25,7 +25,7 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 - Every renter or "OTHER" applicant with loan percent income above 0.30 defaulted (1,883 practice rows, 33% of all defaults). Just below 0.30 renters default about 28%.
 - Applicants under 20,000 a year default 81% (822 rows); inside that group a loan burden above 0.15 pushes default very high.
 - Real lending data rarely behaves this way, so these may be rules built into how the file was made. Notebook 02 and 03 report skill with and without the first rule's rows.
-- A single decision tree needs 10 yes/no questions in a row to come within 0.01 AUC of the boosted model; depth 4 gets 0.876, about the same as logistic regression.
+- No single decision tree up to 10 yes/no questions in a row comes within 0.01 AUC of the boosted model (depth 10 gets 0.918 against 0.944); depth 4 gets 0.876, about the same as logistic regression.
 
 ## Experiments in notebook 02 (5 folds, noise floor 0.0027)
 - Best simple rule: grade table plus the renter rule (AUC 0.845). Grade table alone 0.720.

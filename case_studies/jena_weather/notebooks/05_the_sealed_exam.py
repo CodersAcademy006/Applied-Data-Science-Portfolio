@@ -79,10 +79,10 @@ rep.result("exam cells with range above zero (of 54)", nz)
 # %%
 D0 = DEV[DEV.season == "all"]; dev = jw.skill_table(D0, "lgbm", "damped", by=("var", "h")).unstack("h").loc[jw.VARS]
 x, y = dev.values.ravel() * 100, pt.values.ravel() * 100
-fig, ax = plt.subplots(figsize=(5.6, 5)); cols = np.repeat(np.arange(6), len(HZ)); sc = ax.scatter(x, y, c=cols, cmap="tab10", s=26); lim = [min(x.min(), y.min()) - 1, max(x.max(), y.max()) + 1]; ax.plot(lim, lim, "k--", lw=1)
+fig, ax = plt.subplots(figsize=(5.6, 5)); cols = np.repeat(np.arange(6), len(HZ)); ax.scatter(x, y, color=plt.get_cmap("tab10")(cols), s=26); lim = [min(x.min(), y.min()) - 1, max(x.max(), y.max()) + 1]; ax.plot(lim, lim, "k--", lw=1)
 ax.set_xlabel("development gain (%, mean of folds A to C)"); ax.set_ylabel("exam gain (%)"); ax.set_title("Did the development numbers carry over?")
 from matplotlib.lines import Line2D
-ax.legend([Line2D([0], [0], marker="o", color="w", markerfacecolor=plt.get_cmap("tab10")(i / 9), ms=6) for i in range(6)], jw.VARS, fontsize=7, loc="upper left")
+ax.legend([Line2D([0], [0], marker="o", color="w", markerfacecolor=plt.get_cmap("tab10")(i), ms=6) for i in range(6)], jw.VARS, fontsize=7, loc="upper left")
 diff = (pt.values - dev.values) * 100; med = float(np.median(diff)); r = float(np.corrcoef(x, y)[0, 1])
 rep.fig(fig, "dev_vs_exam", f"Across the 54 cells the correlation between development and exam gain is {r:.2f}; the median change is {med:+.2f} points, and the largest drop is {diff.min():.1f} points ({jw.VARS[np.unravel_index(diff.argmin(), diff.shape)[0]]} at {HZ[np.unravel_index(diff.argmin(), diff.shape)[1]]} hours) while the largest rise is {diff.max():+.1f} points.", "1. The exam atlas")
 rep.result("dev vs exam correlation of gains", round(r, 3)); rep.result("median exam minus dev gain (points)", round(med, 3))

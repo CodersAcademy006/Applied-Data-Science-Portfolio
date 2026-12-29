@@ -72,7 +72,7 @@
   "speed_duration_hour": "Two panels of lines by pickup hour: median speed by pickup borough, and median trip minutes for weekdays and weekends.",
   "log_target": "Two histograms: trip minutes and log of trip minutes, each titled with its skew.",
   "same_distance_spread": "Median trip minutes against meter miles as a line, with a shaded band for the middle 80% of trips.",
-  "regimes_box": "Box plots of fare dollars, trip minutes and meter miles for five fare regimes. The regime labels of the three panels overlap.",
+  "regimes_box": "Box plots of fare dollars, trip minutes and meter miles for five fare regimes. The three panels share the regime labels on the left.",
   "fare_vs_distance": "A hexbin of fare dollars against meter miles with log counts, a line for the fast-driving rate and a line at the $70 JFK flat fare.",
   "formula_residual": "A histogram of the actual fare minus the published meter formula for metered city trips.",
   "cash_trap": "Three panels: the share of trips with a tip above zero by payment type, the mean tip share for all payment types against card payers only, and the mean tip share by payment type.",

@@ -236,7 +236,7 @@
  "relative_target": {
   "n": 40,
   "file": "40_relative_target.png",
-  "takeaway": "Predicting growth minus that year's average across countries lifts boosted skill from +9.8% to +6.9% and ridge from +10.3% to +7.6%. The year average itself is a forecast of the world, which a country-level model cannot make. (The year average uses future data, so this is a diagnostic only.)",
+  "takeaway": "Predicting growth minus that year's average across countries lowers boosted skill from +9.8% to +6.9%, and ridge goes from +10.3% to +7.6%. The year average itself is a forecast of the world, which a country-level model cannot make. (The year average uses future data, so this is a diagnostic only.)",
   "section": "5. Experiments"
  },
  "skill_by_income": {
@@ -374,7 +374,7 @@
  "miss_by_income": {
   "n": 63,
   "file": "63_miss_by_income.png",
-  "takeaway": "Rank correlation between a country's income gap and its average forecast miss is +0.16: poorer countries were forecast too low (mean miss across countries -1.50 points).",
+  "takeaway": "Rank correlation between a country's income gap and its average forecast miss is +0.16: actual growth beat the forecast by more in richer countries than in poorer ones (mean miss across countries -1.50 points).",
   "section": "7. Who converges"
  },
  "headline_boosted": {
