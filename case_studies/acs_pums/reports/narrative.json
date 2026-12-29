@@ -1,6 +1,6 @@
 {
  "title": "ACS PUMS: pay, jobs and commutes with honest survey error bars",
- "abstract": "This study asks how much people in Pennsylvania earn per hour, how they commute, whether pay and model errors differ by sex and race, and how much the survey weights change the picture. It uses the 2024 American Community Survey 1-Year person file for one state: 134,347 person rows in 63,027 households, standing for about 13.1 million people. Every error bar comes from the 80 replicate weights that the Census Bureau supplies, and train and test splits keep whole households together. A boosting model of log hourly pay was built and then scored once on 8,698 untouched workers. On that exam it explains 43.0% of the variation in log hourly pay (90% range 40.8% to 45.2%), against 29.3% for the best one-line rule, and 41.7% of predictions land within 25% of the true hourly pay. Women's median hourly pay is 86.6% of men's, and 12.2 log points of the gap remain after controls. The model gives lower scores on areas it has not seen (0.348 against 0.430), so part of its skill is local. The study covers one state and one year, and part of the wage answers were filled in by the Census.",
+ "abstract": "This study asks how much people in Pennsylvania earn per hour, how they commute, whether pay and model errors differ by sex and race, and how much the survey weights change the picture. It uses the 2024 American Community Survey 1-Year person file for one state: 134,347 person rows in 63,027 households, standing for about 13.1 million people. Every error bar comes from the 80 replicate weights that the Census Bureau supplies, and train and test splits keep whole households together. A boosting model of log hourly pay was built and then scored once on 8,698 untouched workers. On that exam it explains 43.0% of the variation in log hourly pay (90% range 40.8% to 45.2%), against 29.3% for the best one-line rule, and 41.7% of predictions land within 25% of the true hourly pay. Women's median hourly pay is 86.6% of men's, and 12.2 log points of the gap remain after controls. The model gives lower scores on areas it has not seen (0.348 against 0.423 in development tests), so part of its skill is local. The study covers one state and one year, and part of the wage answers were filled in by the Census.",
  "aim": "The aim is to describe pay, jobs and commutes in one US state with error bars that respect the survey design, to test how much the survey weights matter, and to build a pay model whose errors are checked by sex, race, age, education and occupation. A further aim is to say how much of the pay gaps a model reproduces.",
  "questions": [
   "Do the survey weights change headline numbers, or can they be ignored (H1)?",
@@ -9,7 +9,7 @@
   "Does median pay rise with each education step, and does it peak in mid-career (H5, H6)?",
   "Does occupation group explain more of the spread in pay than sex and race combined (H7)?",
   "Do at least 80% of commuters drive, and does the share using public transit differ between areas by more than sampling noise (H8)?",
-  "Do higher-paid areas have longer commutes, and does working from home rise with education (H9, H10)?",
+  "Do higher-paid workers have longer commutes, and does working from home rise with education (H9, H10)?",
   "How big are the pay gaps for Black and Hispanic workers, before and after controls (H11)?",
   "Is the employment gap between women and men visible at ages 25 to 34 and 35 to 44 (H12)?",
   "How well can a model predict hourly pay for workers it has not seen, and does it make larger errors for some groups?"
@@ -41,7 +41,7 @@
   "household_size": "A bar chart of the number of households by how many people from that household appear in the file.",
   "empty_cells": "Horizontal bars of the share of rows that are empty in the 18 columns with the most empty cells.",
   "age_weighted_vs_rows": "Paired bars by 5-year age band: the share of rows without weights beside the share of people with weights.",
-  "weights": "Left, a histogram of person weights on a log axis. Right, the cumulative share of weight carried by rows sorted from smallest to largest weight, with a diagonal for equal weights.",
+  "weights": "Left, a histogram of person weights on a log axis. Right, the cumulative share of weight carried by rows sorted from largest to smallest weight, with a diagonal for equal weights.",
   "replicates_mean_age": "A histogram of the weighted mean age from each of the 80 replicate weights, with a line at the main estimate.",
   "allocation_flags": "Horizontal bars of the weighted share of each answer that the Census filled in, with 90% ranges.",
   "wage_column": "Left, a histogram of positive wages on a log axis. Right, bars for the share of rows with an empty, a zero and a positive wage.",
@@ -51,7 +51,7 @@
   "puma_rows_vs_people": "A scatter with one point per PUMA, rows in the file against the number of people they represent.",
   "funnel": "Horizontal bars of the number of rows left after each filtering step from all people to wage workers.",
   "hourly_trim": "Two histograms of hourly pay: before the $4 to $400 rule with the cut-offs marked, and after the rule with weights on a log axis.",
-  "allocated_wage": "Left, the weighted histogram of hourly pay. Right, the weighted median log hourly wage for filled-in and reported wages with 90% ranges.",
+  "allocated_wage": "Weighted median log hourly wage for filled-in and reported wages, with 90% ranges.",
   "weighted_vs_unweighted": "One point per headline number: the gap between the plain and the weighted average in standard errors, with a grey band for sampling noise.",
   "four_error_bars": "Horizontal bars of four error sizes for the mean log hourly wage: plain, textbook weighted, replicate weights and household bootstrap.",
   "se_ratio_by_stat": "Horizontal bars of the ratio of the replicate-weight error to the textbook error for each of nine statistics, with a line at 1.",
@@ -74,9 +74,9 @@
   "occupation_education_heatmap": "A heatmap of median hourly wage for each occupation group and education level, blank where there are few workers.",
   "pay_by_industry": "Median hourly pay for each industry group with 90% ranges.",
   "mode_shares": "Bars of the share of commuters using each travel mode, with 90% ranges.",
-  "transit_by_puma": "Points with 90% ranges for the public transit share in a selection of PUMAs.",
+  "transit_by_puma": "Points with 90% ranges for the public transit share in the 15 PUMAs where it is highest.",
   "commute_time_by_mode": "Median one-way commute time for each travel mode with 90% ranges.",
-  "commute_time_distribution": "Overlaid histograms of one-way commute minutes for several travel modes, each as a share of that mode's commuters.",
+  "commute_time_distribution": "Overlaid histograms of one-way commute minutes for people who drive alone and people who use public transit, each as a share of that mode's commuters.",
   "commute_by_pay_fifth": "Mean commute minutes for each fifth of the pay distribution with 90% ranges.",
   "wfh_by_education": "Percent of commuters working from home at each education level with 90% ranges.",
   "wfh_by_occupation": "Percent working from home in each occupation group with 90% ranges.",
@@ -88,7 +88,7 @@
   "model_comparison": "Two sets of horizontal bars for each model: the share of pay spread explained and the typical miss, with spread across folds.",
   "weighted_training": "Grouped bars comparing a model trained with weights and one trained without, on share explained, 1 minus MAE and 1 minus RMSE, with fold spread.",
   "tuning_grid": "A heatmap with the share explained for each pair of tuning settings, with the value written in each cell.",
-  "ablation_blocks": "Horizontal bars of how much the score drops when each block of columns is removed.",
+  "ablation_blocks": "Horizontal bars of how much the score drops when each block of columns is removed. A negative bar means the score went up without that block.",
   "blind_vs_aware": "Left, the score of a model without and with sex and race. Right, bars of the women minus men gap in log points for the actual data and for the model predictions.",
   "leak_canary": "Two bars: the score with clean features and the score after adding a leaked total earnings column.",
   "geography_check": "Two bars: the score for new households in known areas and for whole areas held out.",
@@ -110,9 +110,9 @@
   "predicted_vs_actual_gap": "Two bars: the actual women minus men gap on the exam and the gap the model predicts, in log points.",
   "errors_by_age": "Typical miss and bias for each age band with 90% ranges.",
   "errors_by_education": "Typical miss and bias for each education group with 90% ranges.",
-  "errors_by_occupation": "Typical miss for each occupation group on the exam with 90% ranges.",
+  "errors_by_occupation": "Typical miss and bias for each occupation group on the exam with 90% ranges.",
   "permutation_importance": "Horizontal bars of how much the typical miss rises when each block of columns is shuffled, with spread.",
-  "shap_summary": "A SHAP summary plot: one dot per worker for each column, placed by its push on the prediction and coloured by the column's value.",
+  "shap_summary": "A SHAP summary plot: one dot per worker for each column, placed by its push on the prediction and coloured by the column's value. Category columns are drawn in grey.",
   "shap_blocks": "Horizontal bars of the summed average SHAP push for each block of columns.",
   "shap_dependence": "Scatter plots of the SHAP push against age and against usual weekly hours, coloured by sex.",
   "partial_dependence": "Lines of predicted hourly wage as one column varies with others averaged, drawn for men and for women in each panel.",
@@ -121,8 +121,8 @@
  "discussion": [
   "Weights change some numbers and leave others alone. Mean age and the Hispanic share move by more than sampling noise when weights are ignored, while pay and commute minutes barely move. For this survey a weighted number is the safe default.",
   "The replicate-weight error bar for mean log wage (0.469) came out a bit smaller than the textbook one (0.506), so the guess that it would be larger (H2) was not supported. The household bootstrap gave 0.525.",
-  "Occupation carries more of the spread in pay than sex and race together (21.2% against 4.2%), and it is the block whose shuffling raises the model's miss the most. The pay gap by sex is therefore tied to which occupations men and women hold: about 39% of women and men would have to switch occupation to even out the sexes.",
-  "The shipped model leaves out sex and race because adding them lifted the score by only 0.010, below the bar set in advance. It still reproduces 49% of the actual sex gap through the other columns, and it predicts women's pay about 10.6 log points too high.",
+  "Occupation carries more of the spread in pay than sex and race together (21.2% against 4.2%), and it is the block whose shuffling raises the model's miss the most. The pay gap by sex is therefore tied to which occupations men and women hold: about 39% of women (or of men) would have to switch occupation to even out the sexes.",
+  "The shipped model leaves out sex and race because adding them lifted the score by only 0.010, below the bar set in advance. It still reproduces 49% of the actual sex gap through the other columns, and compared with men it predicts women's pay about 10.6 log points too high (women 3.9 too high, men 6.7 too low).",
   "H8 guessed that at least 80% of commuters drive and that transit use differs between areas. It was not supported because 76.4% drive (range 75.9% to 76.8%), although the between-area spread in transit use is 19.1 times what sampling noise alone would give.",
   "Permutation importance and SHAP rank the columns almost the same way (Spearman 0.98), which supports the reading of what the model uses."
  ],
@@ -130,17 +130,17 @@
   "On 8,698 untouched workers the final model explains 43.0% of the variation in log hourly pay (range 40.8% to 45.2%), against 29.3% for the best one-line rule (education by occupation group). The gain is at least 12.1 points in 95% of bootstrap draws. 41.7% of predictions fall within 25% of the true hourly pay.",
   "Women's median hourly pay is 86.6% of men's (range 83.5% to 89.6%). The raw gap is 15.2 log points and 12.2 remain after the full set of controls (range 11.2 to 13.2).",
   "Black workers have a raw gap of -27.0 log points against White workers and -11.1 after controls. Hispanic workers have -25.7 raw and -4.4 after controls.",
-  "76.4% of commuters drive. The top income fifth of areas travels 32.8 minutes against 25.3 for the bottom fifth. Working from home is 22.7% for bachelor degrees against 7.7% for high school.",
+  "76.4% of commuters drive. The best-paid fifth of workers travels 32.8 minutes against 25.3 for the lowest-paid fifth. Working from home is 22.7% for bachelor degrees against 7.7% for high school.",
   "7 of 10 headline numbers move by more than 1.645 standard errors if weights are ignored. 10 of 12 written guesses were supported.",
   "No race group has a bias that differs from White workers on the exam."
  ],
  "limitations": [
   "One state (Pennsylvania) and one year (2024). Nothing here says the same holds elsewhere.",
   "Wages exclude tips, and the Census filled in part of the wage answers (21.2% of wage workers).",
-  "Scores on whole areas the model never saw are 0.348 against 0.430 on the exam, so part of the skill is local.",
+  "Scores on whole areas the model never saw are 0.348 against 0.423 for new households in known areas, so part of the skill is local.",
   "The model describes the pay patterns that exist. It says nothing about what pay should be.",
   "The worker definition (employees aged 25 to 64) and the $4 to $400 hourly rule are choices, and the self-employed are left out.",
   "Development notebooks read only the 80% development households, so their ranges are a little wider than a full-file number.",
-  "Of 79 figures, 11 were opened by hand to check them against their captions, so the rest were not checked by eye."
+  "Some chart labels overlap in the model comparison figure and one chart title is garbled around the dollar signs."
  ]
 }

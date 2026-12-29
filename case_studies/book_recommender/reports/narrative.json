@@ -1,6 +1,6 @@
 {
  "title": "Goodbooks-10k: do personalised book lists beat most popular?",
- "abstract": "This study asks whether personalised book recommendations beat a most popular list, and how much of their accuracy comes from books the reader would have found anyway (the popularity trap). It uses Goodbooks-10k: about one million star ratings by 53,424 Goodreads readers on 10,000 books. For every reader a random 20% of their own ratings is hidden, each recommender proposes 10 books, and a hit means one of them is a book the reader later rated 4 or 5 stars. On a sealed exam of 6,000 readers the hybrid model scores hit@10 0.508 (95% range 0.496 to 0.520), against 0.003 for the Goodreads-popular list, but the file keeps about 100 ratings per book, so this gap is an upper bound. 41% of held-out likes are easy to find and 83% of the hybrid's hits are easy. Re-ranking with an author penalty lifts hits on hard-to-find books from 0.134 to 0.176 at a cost of 0.035 on any like. The file has no timestamps, so a time split was not possible, and the popularity result depends on how the file was built.",
+ "abstract": "This study asks whether personalised book recommendations beat a most popular list, and how much of their accuracy comes from books the reader would have found anyway (the popularity trap). It uses Goodbooks-10k: about one million star ratings by 53,424 Goodreads readers on 10,000 books. For every reader a random 20% of their own ratings is hidden, each recommender proposes 10 books, and a hit means one of them is a hidden book the reader rated 4 or 5 stars. On a sealed exam of 6,000 readers the hybrid model scores hit@10 0.508 (95% range 0.496 to 0.520), against 0.003 for the Goodreads-popular list, but the file keeps about 100 ratings per book, so this gap is an upper bound. 41% of held-out likes are easy to find and 83% of the hybrid's hits are easy. Re-ranking with an author penalty lifts hits on hard-to-find books from 0.134 to 0.176 at a cost of 0.035 on any like. The file has no timestamps, so a time split was not possible, and the popularity result depends on how the file was built.",
  "aim": "The aim is to compare simple and personalised book recommenders on one honest per-reader holdout, to measure how much of their accuracy is the popularity trap, and to test whether re-ranking can shift lists toward hard-to-find books at an acceptable price. A further aim is to check cold readers, cold books and rating prediction.",
  "questions": [
   "Do personalised lists beat a most popular list, and by how much?",
@@ -74,10 +74,10 @@
   "tag_weights": "Horizontal bars of the weight of the 15 heaviest tags, with shelf tags in red.",
   "tags_after_cleaning": "Left, a histogram of content tags kept per book. Right, a histogram of the number of books carrying each tag, on a log axis.",
   "tag_map": "A scatter of books placed by two directions of the cleaned tag vectors and coloured by genre.",
-  "sparsity_groups": "Left, bars of the share of readers by number of ratings. Right, bars of the share of books by number of ratings.",
+  "sparsity_groups": "Left, bars of the share of readers by number of ratings. Right, bars of the share of all ratings given by the same reader groups.",
   "liked_per_reader": "A histogram of the number of liked books per reader, on a log count axis.",
   "hypothesis_verdicts": "Bars, one per hypothesis, in green if confirmed and red if not.",
-  "split_parts": "Bars of the number of ratings in the train, validation and exam parts, with percent labels.",
+  "split_parts": "Bars of the number of ratings in each part of the split: train, light readers, validation, exam, and the two cold-book parts, with percent labels.",
   "holdout_sizes": "Left, a histogram of training ratings per tested reader. Right, a histogram of held-out exam ratings per reader.",
   "baselines_hit": "Bars with 95% ranges of hit@10 for each simple rule on validation readers.",
   "likes_by_popularity_decile": "Bars of the share of held-out likes in each Goodreads popularity decile, with a line at 10%.",
@@ -99,7 +99,7 @@
   "trap_sweet_spot": "A scatter of coverage against hard-to-find accuracy for each penalty setting, coloured by any-like accuracy, with the chosen sweet spot circled.",
   "cold_user_curve": "Lines with shaded ranges of hit@10 against the number of ratings the reader is allowed to keep, one line per model.",
   "cold_item_models": "Bars of hit@10 among 500 cold books for each model, with 95% ranges.",
-  "cold_item_by_history": "Grouped bars of hit@10 on cold books by number of ratings in the reader's history.",
+  "cold_item_by_history": "Grouped bars of hit@10 on cold books by number of ratings in the reader's history. The groups are drawn out of order, with the 4-9 group last.",
   "rating_rmse": "Horizontal bars of RMSE for each rating predictor.",
   "split_stability": "Grouped bars of hit@10 for each model across three new splits.",
   "exam_hit": "Bars with 95% ranges of hit@10 for each model on the sealed exam.",
@@ -109,7 +109,7 @@
   "exam_beyond": "Small panels of horizontal bars comparing models on coverage and popularity measures.",
   "exposure_lorenz": "Curves of the cumulative share of top-10 slots by the share of books, least shown first, with a diagonal for an even spread.",
   "exam_trap_models": "Left, paired bars of exam hit@10 on any like and on hard-to-find likes for each model. Right, the share of hits that are easy.",
-  "exam_trap_sweetspot": "Two sets of bars for the hybrid before and after re-ranking: hit@10 on any like and hit@10 on hard-to-find likes.",
+  "exam_trap_sweetspot": "Three sets of bars for the hybrid with no penalty, each penalty alone and both together: hit@10 on any like, hit@10 on hard-to-find likes, and coverage.",
   "threshold_sensitivity": "Grouped bars of hit rate under different definitions of a relevant book.",
   "hit_by_history": "Grouped bars of exam hit rate by number of ratings in the reader's history.",
   "recall_by_item_popularity": "Lines of the percent of held-out likes found by each model, by Goodreads popularity decile of the liked book.",
@@ -119,16 +119,16 @@
   "cold_user_exam": "Lines with shaded ranges of exam hit@10 against the number of ratings the reader keeps, one line per model.",
   "cold_item_exam": "Bars of exam hit@10 among the 500 cold books for each model.",
   "exam_rmse": "Horizontal bars of RMSE on exam ratings for each rating predictor.",
-  "rating_calibration": "A line of average actual rating against average predicted rating by prediction decile, with a diagonal.",
+  "rating_calibration": "Lines of average actual rating against average predicted rating by prediction decile, for the neighbour model and the offset model, with a diagonal.",
   "rmse_by_history": "Paired bars of RMSE by number of training ratings of the reader, for the offset model and the neighbour model.",
-  "tamper_history": "Left, bars of the hybrid's hit@10 with the reader's own history, with someone else's history and for the popular list. Right, a line of the loss in hit@10 against the share of the reader's history hidden.",
+  "tamper_history": "Left, bars of the hybrid's hit@10 with the reader's own history, with someone else's history and for the popular list. Right, a line of hit@10 against the share of the reader's history hidden.",
   "component_ablation": "Left, bars with ranges of hit@10 for each hybrid variant. Right, horizontal bars of the loss from removing each component.",
   "svd_factor_genres": "A heatmap of correlations between each of the first SVD factors and genre labels.",
   "exam_summary": "Points with 95% ranges of hit@10 on the exam for each model, from best to worst."
  },
  "discussion": [
   "The gap between personalised lists and the popular list is large, and part of the reason is how the file was built. The file keeps about 100 ratings per book, so held-out likes spread evenly over popular and unpopular books (the most popular tenth holds 10.0% of the likes). A popularity list has no reason to hit here, so the +0.505 gap is an upper bound for a real site.",
-  "Item-item cosine and the hybrid are level. Cosine scores 0.502 and the hybrid 0.508, a paired gap of +0.006 (+0.002 to +0.011). The tuned hybrid put weight 0 on SVD and on the author rule, so it is neighbours plus tags plus a small popularity weight.",
+  "Item-item cosine and the hybrid are very close. Cosine scores 0.502 and the hybrid 0.508, a paired gap of +0.006 (+0.002 to +0.011). The tuned hybrid put weight 0 on SVD and on the author rule, so it is neighbours plus tags plus a small popularity weight.",
   "Most of the accuracy is the trap. 41% of held-out likes are easy to find and 83% of the hybrid's hits are easy. On hard-to-find likes only, the hybrid scores 0.134 (0.125 to 0.143). The easy definition is a choice, and other cut-offs would move these shares.",
   "Re-ranking trades any-like accuracy for hard-to-find accuracy. Nearly all of the gain comes from the author penalty: the author penalty alone gives 0.175 and the popularity penalty alone 0.138. The best author penalty is the largest value tried, so the true optimum may be higher.",
   "The reader's own history matters most. Giving readers someone else's history drops the hybrid from 0.508 to 0.004. Switching off the neighbour part costs 0.152, and switching off tags costs 0.004.",
@@ -140,7 +140,7 @@
   "The re-ranking sweet spot chosen on validation (popularity penalty 1, author penalty 6) lifts exam hard-to-find hit@10 from 0.134 to 0.176 (gap +0.043, range +0.037 to +0.047) and lowers any-like hit@10 from 0.508 to 0.473. Easy slots fall from 52% to 30%, and coverage stays near 76%.",
   "The hybrid shows 77% of the catalogue to someone (popularity list 0.23%), with a Gini of exposure of 0.57.",
   "With no ratings the hybrid scores 0.002, with 1 rating 0.207, with 3 ratings 0.316 and with the full history 0.494.",
-  "9 of 10 guesses held. H5 did not: the books a reader rated sit on average at popularity percentile 0.44, so readers lean away from the most popular books in this file."
+  "9 of 10 guesses held. H5 did not: the books a reader rated sit on average at popularity percentile 0.32 over all readers (0.44 for readers with 10 or more ratings), so readers lean away from the most popular books in this file."
  ],
  "limitations": [
   "The file keeps about 100 ratings per book, so popularity inside the file is not real popularity, and the gap to the popular list is an upper bound.",

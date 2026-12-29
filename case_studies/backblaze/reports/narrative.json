@@ -1,6 +1,6 @@
 {
  "title": "Backblaze Drive Stats: how long do hard drives live, and can SMART warn 30 days ahead?",
- "abstract": "This study asks how long hard drives live and whether a drive's own health counters (SMART) can warn of a failure 30 days ahead. It uses Backblaze Drive Stats for the first two quarters of 2025: 327,906 drives and 2,128 failures over 181 days. Drive lives are analysed as time-to-event data, so drives still running are kept as censored, using Kaplan-Meier curves with delayed entry, a log-rank test, failure rate by age and a Cox model. The chance that a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years, and the whole-fleet yearly failure rate is 1.37%. Drives that show SMART 197 above zero on their first day fail at 10.1 times the rate of the others. For the 30-day warning, a logistic regression was frozen on development data and scored once on an exam of 179,555 rows and 381 failing drives. It reaches average precision 0.075 (95% range 0.053 to 0.160) and AUC 0.846 against 0.0010 for no skill, catching 37% of failing drives with a median warning of 19.5 days. The exam is small and the range is wide, and the cost figures rest on assumed prices.",
+ "abstract": "This study asks how long hard drives live and whether a drive's own health counters (SMART) can warn of a failure 30 days ahead. It uses Backblaze Drive Stats for the first two quarters of 2025: 327,906 drives and 2,128 failures over 181 days. Drive lives are analysed as time-to-event data, so drives still running are kept as censored, using Kaplan-Meier curves with delayed entry, a log-rank test, failure rate by age and a Cox model. The chance that a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years, and the whole-fleet yearly failure rate is 1.37%. In the Cox model, drives that show SMART 197 above zero on their first day fail at 10.1 times the rate of the others, with the other factors held fixed. For the 30-day warning, a logistic regression was frozen on development data and scored once on an exam of 179,555 rows and 381 failing drives. It reaches average precision 0.075 (95% range 0.053 to 0.160) and AUC 0.846 against 0.0010 for no skill, catching 37% of failing drives with a median warning of 19.5 days. The exam is small and the range is wide, and the cost figures rest on assumed prices.",
  "aim": "The aim is to describe how drive failure depends on maker, model, size and age with methods that handle drives still running, and to test whether SMART readings can raise an alert 30 days before a failure at a fixed alert budget. A further aim is to check that the prediction score is not inflated by leaks, and to put an assumed price on the alerts.",
  "questions": [
   "Do young drives (under 1 year) fail more often than drives aged 1 to 3 years (H1)?",
@@ -42,8 +42,8 @@
  },
  "figures": {
   "weights_before_after": "Two sets of horizontal bars of the share of rows by drive status, unweighted and weighted, showing how the 1-in-40 sample is corrected.",
-  "fleet_and_failures_per_day": "Top, a line of the estimated number of drives reporting each day. Bottom, bars of the number of drives that failed each day.",
-  "models_biggest": "Horizontal bars of the number of drives in the 15 biggest models, coloured by maker.",
+  "fleet_and_failures_per_day": "Top, a line of the estimated number of drives reporting each day, with one day in early May dropping to about 240 thousand. Bottom, bars of the number of drives that failed each day.",
+  "models_biggest": "Horizontal bars of the number of drives in the 15 biggest models, coloured by maker. The colour key is drawn wrongly, all in blue: orange is Seagate, green HGST, purple Western Digital and pink Toshiba.",
   "capacity_and_maker": "Left, bars of the number of drives by capacity in TB. Right, bars of the number of drives per maker.",
   "smart_filled_share": "Bars of the percent of kept rows in which each SMART attribute is filled, with well-filled attributes in blue.",
   "four_failed_drives": "Four panels, one per randomly picked failing drive, of the log of selected SMART counters in the days before failure.",
@@ -59,8 +59,8 @@
   "hazard_by_age": "Points with 95% ranges of failures per 100 drive-years (AFR) by drive age, with a dashed line at the whole-fleet rate.",
   "hazard_by_age_maker": "Lines of failure rate (AFR) by age for each maker, showing only bands with enough drive-years.",
   "afr_per_model": "Horizontal bars of AFR for each of the larger models with exact 95% ranges and a dashed line at the whole-fleet rate.",
-  "afr_funnel": "A scatter of each model's AFR against its drive-days, with a funnel for the 95% range expected if every model had the fleet rate.",
-  "afr_capacity_and_maker_age": "Left, AFR by capacity. Right, a heatmap of AFR by maker and age band, with n/a where there are too few drive-years.",
+  "afr_funnel": "A scatter of each model's AFR against its drive-days, with a funnel for the 95% range expected if every model had the fleet rate. The lower edge of the funnel is computed too high for fleets expected to have less than one failure, so many models with no failures look outside it when they are not, and the count of models outside is too high.",
+  "afr_capacity_and_maker_age": "Left, AFR by capacity. Right, a heatmap of AFR by maker and age band.",
   "afr_by_month": "Points with 95% ranges of AFR for each month.",
   "cox_forest": "A forest plot of Cox hazard ratios with 95% ranges, with a line at 1.",
   "smart_coverage_by_maker": "A heatmap of the percent of drive-days in which each SMART attribute is filled, for each maker.",
@@ -85,7 +85,7 @@
   "exam_bootstrap_ranges": "Points with 95% ranges from drive redraws for each model's exam scores.",
   "dev_vs_exam": "Left, bars of average precision on development folds and on the exam. Right, bars of the alert budget and the alerts rung on the exam.",
   "exam_lead_time": "Left, a histogram of days between first alarm and failure on the exam. Right, the share of failing drives with at least each lead time.",
-  "exam_weekly_alerts": "Bars of alerts per 1,000 drive-days in each week of the exam.",
+  "exam_weekly_alerts": "Bars of alerts per 1,000 drive-days in each week of the exam, with a line of the number of drives with a failure ahead.",
   "exam_score_distribution": "Overlaid histograms of risk score for rows with and without a failure within 30 days, with a line at the alarm level.",
   "exam_error_by_maker": "Bars by maker of the share of failing drives caught and the false alarm share, with ranges.",
   "exam_error_by_age": "Bars by age band of the share of failing drives alarmed and of false alarms.",
@@ -104,13 +104,13 @@
   "Failure rate rises with age. Old drives (5 years or more) fail more than mid-life drives (H2 confirmed), while young drives are not clearly worse (H1 unclear). Because age comes from SMART 9 and different drives are joined at different ages, a model that is both old and a bad batch mixes into the age curve.",
   "Makers differ (log-rank p = 3.9e-18). In the Cox model, hazard ratios against Seagate are 1.52 for HGST, 1.50 for Toshiba and 0.92 for Western Digital.",
   "H4 (12 TB and larger drives fail more) was rejected on the simple comparison, while the Cox model gives 1.19 per 4 TB once maker and day-one counters are held fixed. Both are computed correctly, but the Cox number holds maker and first-day counters fixed and the simple comparison does not.",
-  "A random row split would have looked 0.32 better in average precision than the honest whole-drive split, so every later number uses whole drives. The exam range for the champion (0.053 to 0.160) overlaps that of the any-of-five rule, so the exam cannot rank them on average precision.",
-  "The champion catches 37% of failing drives with a median warning of 19.5 days, while the any-of-five rule catches 79% but rings far more false alarms. 34% of the failures the champion missed had all five warning counters at zero on their last day.",
+  "A random row split would have looked 0.32 better in average precision than the honest whole-drive split, so every later number uses whole drives. The exam range for the champion (0.053 to 0.160) overlaps that of the counter rule, so the exam cannot rank them on average precision.",
+  "The champion catches 37% of failing drives with a median warning of 19.5 days, while the counter rule catches 79% but rings far more false alarms. 34% of the failures the champion missed had all five warning counters at zero on their last day.",
   "Permutation importance and SHAP only partly agree (rank correlation 0.42). Both put SMART 198 first and SMART 197 and 187 in the top four."
  ],
  "conclusions": [
   "The chance a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years. The whole-fleet AFR is 1.37%.",
-  "Drives with SMART 5 above zero on their first day have a failure rate 6.5 times higher, SMART 197 above zero 10.1 times and SMART 187 above zero 2.5 times.",
+  "In the Cox model, with the other factors held fixed, drives with SMART 5 above zero on their first day have a failure rate 6.5 times higher, SMART 197 above zero 10.1 times and SMART 187 above zero 2.5 times.",
   "Small fleets scatter more (H6 confirmed), counters 187 and 188 exist for only some makers (H7 confirmed) and reading the failure-day row is a leak risk (H8 confirmed).",
   "On the exam the champion logistic regression reaches average precision 0.075 (95% range 0.053 to 0.160) and AUC 0.846, against 0.029 for the best rule and 0.0010 for no skill. Boosted trees scored 0.039.",
   "The frozen threshold rang 3.3 alerts per 1,000 drive-days on the exam against a budget of 5.",
@@ -118,11 +118,11 @@
  ],
  "limitations": [
   "Two quarters show only a slice of each drive's life. Age comes from SMART 9 and the survival curve joins different drives at different ages, so cohort effects mix into the age curve.",
-  "The exam holds 381 failing drives, so the ranges are wide and lopsided, and the champion and the any-of-five rule cannot be ranked on average precision.",
+  "The exam holds 381 failing drives, so the ranges are wide and lopsided, and the champion and the counter rule cannot be ranked on average precision.",
   "Cost figures use assumed prices, not measured ones.",
   "SMART 187 and 188 are filled only for some makers, so the logistic regression reads a missing value as zero.",
   "SHAP pushes for SMART 198 reach tens of log-odds because the straight-line model extrapolates on raw counter values, so the order of the columns is informative and the size of the pushes is not.",
   "Drives that leave the files without a failure flag are treated as censored or healthy.",
-  "The lifelines cross-check of the Cox model ran on a 40,000-drive subset, not on all drives."
+  "The lifelines cross-check of the Cox model ran on a 40,000-drive subset, not on all drives. The funnel chart and its count of models outside the funnel are wrong for small fleets and need a fix in the notebook; the small-fleet verdict (H6) rests on a rank correlation and not on that count."
  ]
 }
