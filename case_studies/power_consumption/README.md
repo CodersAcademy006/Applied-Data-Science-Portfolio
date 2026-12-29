@@ -1,5 +1,7 @@
 # Household electricity use: forecasting tomorrow, and how far ahead is too far
 
+**Data source:** [UCI, Individual household electric power consumption](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)
+
 One home near Paris, one meter reading every minute for almost four years (16 Dec 2006 to 26 Nov 2010). The study asks how much electricity the home will use tomorrow and in the days after, and whether a model beats simple rules such as "same weekday last week".
 
 Data: UCI "Individual Household Electric Power Consumption" (2,075,259 rows, 9 columns), licence CC BY 4.0, https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption . Citation: Hebrail, G. and Berard, A. (2006), UCI Machine Learning Repository. Tracked in issue #9.

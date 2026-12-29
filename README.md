@@ -28,6 +28,8 @@ docs/                   Plan and project notes
 
 Every study lives in `case_studies/<name>/` with `notebooks/`, `src/`, `reports/` (figures, captions, results, HTML, PDF), a README and plain-words NOTES. Each one is a pull request that is reviewed before it is merged. Draft means the final rerun on the full data is still in progress.
 
+The original dataset page for every study is listed in [Case_Studies/DATA_SOURCES.md](Case_Studies/DATA_SOURCES.md).
+
 | Case study | Task | Pull request | Status |
 |---|---|---|---|
 | [Diamond price prediction](case_studies/diamond/) | Regression | [#30](https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio/pull/30) | Ready |

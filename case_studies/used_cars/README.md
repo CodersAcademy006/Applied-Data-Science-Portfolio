@@ -1,5 +1,7 @@
 # Used cars: what is a fair asking price, and how sure can we be?
 
+**Data source:** [Kaggle, austinreese/craigslist-carstrucks-data](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data)
+
 295,451 Craigslist car and truck listings posted in the US between 2026-09-30 and 2026-11-03 (the copy of the Kaggle dataset `austinreese/craigslist-carstrucks-data` attached to the run, CC0). The study predicts the asking price of a listing, gives a price range with a checked coverage, and looks at which states and regions list cheaper or dearer than the model expects.
 
 **Status: the full Kaggle run passed every stage (1,004 seconds in total) on the corrected dates (cars aged from the posting year 2026, model years up to 2027). Every number below comes from `reports/results.json`. A few small plot fixes in the notebook source wait for one more run; see NOTES.md.**

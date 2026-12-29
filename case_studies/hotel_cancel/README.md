@@ -1,5 +1,7 @@
 # Hotel booking cancellations: who will cancel, and what to trust
 
+**Data source:** [Kaggle, jessemostipak/hotel-booking-demand](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand)
+
 Data: Hotel Booking Demand (119,390 bookings from a city hotel and a resort hotel in Portugal, arrivals July 2015 to August 2017). 37.0% were cancelled. Issue #12.
 
 ## What I found
