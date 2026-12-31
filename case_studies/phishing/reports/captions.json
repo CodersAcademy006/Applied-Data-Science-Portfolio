@@ -302,7 +302,7 @@
  "latency_size_cost": {
   "n": 51,
   "file": "51_latency_size_cost.png",
-  "takeaway": "Speed, size and cost side by side. Scoring 1,000 pages takes 0.2 ms for the fastest model (Depth-3 tree (8 columns)) and 14 ms for the slowest (Random forest); sizes run from 2 KB to 8966 KB. Times depend on the machine and are for comparison only.",
+  "takeaway": "Speed, size and cost side by side. Scoring 1,000 pages takes 0.2 ms for the fastest model (Depth-3 tree (8 columns)) and 13 ms for the slowest (Random forest); sizes run from 2 KB to 8966 KB. Times depend on the machine and are for comparison only.",
   "section": "5. Tuning and size"
  },
  "calibration_dev": {

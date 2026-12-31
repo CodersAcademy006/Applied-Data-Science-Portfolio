@@ -244,8 +244,8 @@ if rows:
 b_ = pd.DataFrame({n_: {"cov": res["view"][n_]["beyond"]["coverage10"], "pop": res["view"][n_]["beyond"]["pop_pct10"], "hit": V.get(tv, n_, "hit", 10)} for n_ in names}).T
 real = b_.drop(index="Random items", errors="ignore")
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.8)); ax[0].scatter(100 * b_["cov"], b_.hit, s=60)
-OFF = [(4, 3, "left"), (4, -10, "left"), (-5, 3, "right")]  # the three best points sit close together, so their labels go to different sides
-for i_, (n_, r_) in enumerate(b_.sort_values("hit", ascending=False).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 16).replace("\n", " "), (100 * r_["cov"], r_.hit), fontsize=6.5, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
+OFF = [(-6, -4, "right"), (-6, 7, "right"), (6, -8, "left")]  # the three best points sit close together; by coverage order their labels go left, up-left and right
+for i_, (n_, r_) in enumerate(pd.concat([b_.nlargest(3, "hit").sort_values("cov"), b_.drop(b_.nlargest(3, "hit").index)]).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 16).replace("\n", " "), (100 * r_["cov"], r_.hit), fontsize=6.5, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
 ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xticks([.1, 1, 10]); ax[0].set_xticklabels(["0.1", "1", "10"]); fig.subplots_adjust(wspace=.7); ax[0].set_xlabel("coverage at 10 (% of catalogue)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("EXAM accuracy against coverage")
 ax[1].barh([V.short(i, 22).replace("\n", " ") for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of top 10"); ax[1].set_title("Popularity bias")
 rep.fig(fig, "exam_coverage_popularity", f"'{real['cov'].idxmax()}' has the widest coverage among non-random models ({100*real['cov'].max():.2f}%), and every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so that scale hardly separates them. The exam winner '{top}' covers {100*b_['cov'][top]:.2f}% of the catalogue.", "16. Error analysis")
@@ -292,14 +292,14 @@ if len(ex):
 if len(ex):
     i = (hits + miss)[0]; hist = H_[i].indices[np.argsort(-H_[i].data)][:5]
     recs_ = ex_rec[i][:3]
-    fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
+    fig, ax = plt.subplots(1, 2, figsize=(13, 3.8), layout="constrained")
     cm = np.array([[cv.C[h, j] for j in recs_] for h in hist], float)
     im = ax[0].imshow(cm, cmap="Blues"); ax[0].set_xticks(range(len(recs_))); ax[0].set_xticklabels([f"rec {k+1}" for k in range(len(recs_))]); ax[0].set_yticks(range(len(hist))); ax[0].set_yticklabels([f"history {k+1}" for k in range(len(hist))])
     for a_ in range(cm.shape[0]):
         for b2 in range(cm.shape[1]): ax[0].text(b2, a_, f"{int(cm[a_, b2])}", ha="center", va="center", fontsize=9)
     ax[0].set_title("Sessions containing both items (co-visit counts)"); ax[0].grid(False)
     ctr = R.contributions(lin, H_[i], int(recs_[0])); ks_c = list(ctr)
-    ax[1].barh([f"history item {label(k)[:16]}" for k in ks_c][::-1], [ctr[k] for k in ks_c][::-1], color="#54a24b"); ax[1].set_xlabel("share of the cosine score of recommendation 1"); ax[1].set_title("Score split by history item (exact for a linear model)")
+    ax[1].barh([f"history item {label(k)}" for k in ks_c][::-1], [ctr[k] for k in ks_c][::-1], color="#54a24b"); ax[1].set_xlabel("share of the cosine score of recommendation 1"); ax[1].set_title("Score split by history item (exact for a linear model)")
     tot = sum(ctr.values()) or 1
     rep.fig(fig, "why_this_recommendation", f"For visitor {int(K_[i])}, recommendation 1 ({label(int(recs_[0]))}) gets {100*max(ctr.values(), default=0)/tot:.0f}% of its score from a single history item, and its best-matching history item shares {int(cm[:, 0].max())} session(s) with it in the training data. Larger counts mean more sessions agree; small counts mean the pick rests on thin evidence.", "17. Interpretation")
 

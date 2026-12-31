@@ -61,7 +61,7 @@ per_day = ev.groupby(ev.ts.dt.normalize()).size()
 fig, ax = plt.subplots(figsize=(11, 3.4))
 for lo, hi, c, lab in [(sp_["start"], sp_["valid_start"], "#4c78a8", "train"), (sp_["valid_start"], sp_["exam_start"], "#f58518", "validation"), (sp_["exam_start"], sp_["end"] + pd.Timedelta(days=1), "#c0504d", "exam (sealed)")]:
     s = per_day[(per_day.index >= lo.normalize()) & (per_day.index < hi)]; ax.bar(s.index, s.values, color=c, label=lab, width=1.0)
-ax.set_ylabel("events per day"); ax.legend(); ax.set_title("Train, validation and exam windows")
+ax.set_ylabel("events per day"); ax.legend(); ax.set_title("Train, validation and exam windows"); ax.xaxis.set_major_locator(plt.matplotlib.dates.MonthLocator()); ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%b %Y"))
 tr_days = (sp_["valid_start"] - sp_["start"]).days
 rep.fig(fig, "time_split", f"Train covers {tr_days} days ({len(train):,} events), validation {D.WINDOW_DAYS} days ({len(valid):,} events) and the sealed exam the last {D.WINDOW_DAYS} days ({int((ev.ts >= sp_['exam_start']).sum()):,} events). The validation and exam windows hold {100*len(valid)/len(ev):.0f}% and {100*(ev.ts >= sp_['exam_start']).mean():.0f}% of the cleaned log.", "7. Time split and cold start")
 
@@ -165,9 +165,9 @@ b_ = pd.DataFrame({m.name: {"coverage": res_v[m.name]["beyond"]["coverage10"], "
                             "hit": V.get(tab_v, m.name, "hit", 10)} for m in models}).T
 fig, ax = plt.subplots(1, 2, figsize=(11.5, 3.8))
 ax[0].scatter(100 * b_.coverage, b_.hit, s=60, color="#4c78a8")
-OFF = [(4, 3, "left"), (4, -10, "left"), (-5, 3, "right")]  # the three best points sit close together, so their labels go to different sides
-for i_, (n_, r_) in enumerate(b_.sort_values("hit", ascending=False).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 18), (100 * r_.coverage, r_.hit), fontsize=7, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
-ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xticks([.1, 1, 10]); ax[0].set_xticklabels(["0.1", "1", "10"]); fig.subplots_adjust(wspace=.7); ax[0].set_xlabel("catalogue coverage at k=10 (% of items ever recommended, log-ish)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("Accuracy against coverage")
+OFF = [(-6, -4, "right"), (-6, 7, "right"), (6, -8, "left")]  # the three best points sit close together; by coverage order their labels go left, up-left and right
+for i_, (n_, r_) in enumerate(pd.concat([b_.nlargest(3, "hit").sort_values("coverage"), b_.drop(b_.nlargest(3, "hit").index)]).iterrows()): ox_, oy_, ha_ = OFF[i_] if i_ < 3 else (4, 3, "left"); ax[0].annotate(V.short(n_, 18), (100 * r_.coverage, r_.hit), fontsize=7, xytext=(ox_, oy_), textcoords="offset points", ha=ha_)
+ax[0].set_xscale("symlog", linthresh=.1); ax[0].set_xticks([.1, 1, 10]); ax[0].set_xticklabels(["0.1", "1", "10"]); fig.subplots_adjust(wspace=.7); ax[0].set_xlabel("catalogue coverage at k=10 (% of items ever recommended, log-ish)"); ax[0].set_ylabel("hit@10"); ax[0].set_title("Accuracy against coverage"); ax[0].set_ylim(top=b_.hit.max() * 1.18)
 ax[1].barh([V.short(i, 22) for i in b_.index][::-1], b_["pop"].values[::-1], color="#c0504d"); ax[1].set_xlim(0, 1); ax[1].set_xlabel("popularity percentile of the top 10 (1 = most popular)"); ax[1].set_title("Popularity bias")
 real = b_.drop(index="Random items", errors="ignore"); bh = b_.hit.idxmax()
 rep.fig(fig, "coverage_and_popularity_bias", f"'{real.coverage.idxmax()}' reaches the widest coverage among the non-random models ({100*real.coverage.max():.2f}% of the catalogue). Every non-random model recommends items from the very top of the popularity ranking (average percentile {real['pop'].min():.2f} to {real['pop'].max():.2f}), so this scale hardly separates them; coverage tells them apart better. The most accurate model, '{bh}', covers {100*b_.coverage[bh]:.2f}% of the catalogue (average popularity percentile {b_['pop'][bh]:.2f}).", "10. Model comparison")

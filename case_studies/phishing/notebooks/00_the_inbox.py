@@ -38,7 +38,7 @@ n_rows, n_cols = raw.shape
 rep.result("raw rows", n_rows); rep.result("raw columns", n_cols)
 fig, ax = plt.subplots(figsize=(11, 3.2)); ax.axis("off")
 t = ax.table(cellText=show.assign(url=show.url.str.slice(0, 48)).values, colLabels=list(show.columns), loc="center", cellLoc="left")
-t.auto_set_font_size(False); t.set_fontsize(7); t.scale(1, 1.25)
+t.auto_set_font_size(False); t.set_fontsize(7); t.scale(1, 1.25); t.auto_set_column_width(list(range(show.shape[1])))
 rep.fig(fig, "raw_rows", f"Ten raw rows, five per label. The file has {n_rows:,} rows and {n_cols} columns; the first column is the web address itself, which later lets me group rows by website.", "0. What we have")
 
 # %% [markdown]

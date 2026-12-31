@@ -111,7 +111,7 @@ wk = ev.assign(week=ev.ts.dt.to_period("W").dt.start_time).groupby("week").agg(v
 wk = wk.iloc[1:-1] if len(wk) > 4 else wk
 fig, ax = plt.subplots(figsize=(10, 3.4))
 ax.plot(wk.index, 100 * wk.c / wk.v, label="cart adds per 100 views", color="#f58518"); ax.plot(wk.index, 100 * wk.b / wk.v, label="purchases per 100 views", color="#54a24b")
-ax.set_ylabel("per 100 views"); ax.legend(); ax.set_title("Weekly conversion")
+ax.set_ylabel("per 100 views"); ax.legend(); ax.set_title("Weekly conversion"); ax.xaxis.set_major_locator(plt.matplotlib.dates.MonthLocator()); ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%b %Y"))
 cvr = 100 * wk.b / wk.v
 rep.fig(fig, "weekly_conversion", f"Purchases per 100 views run between {cvr.min():.2f} and {cvr.max():.2f} across weeks (average {cvr.mean():.2f}); the spread is {100*(cvr.max()-cvr.min())/cvr.mean():.0f}% of the average, so the buy rate {'drifts noticeably' if (cvr.max()-cvr.min())/cvr.mean() > .3 else 'is fairly steady'} week to week. A model fitted on old weeks and tested on new ones faces that drift.", "2. Funnel and long tails")
 
@@ -181,9 +181,10 @@ gaps = dd.sort_values(["user", "ts"]).assign(g=lambda d: d.groupby("user").ts.di
 gaps["abn"] = gaps.user.map(us.n).ge(BOT_EVENTS)
 fig, ax = plt.subplots(figsize=(8, 3.5))
 bins = np.logspace(-1, 6, 60)
-ax.hist(gaps.g[~gaps.abn].clip(.1), bins=bins, alpha=.6, density=True, label="ordinary visitors", color="#4c78a8")
-if gaps.abn.any(): ax.hist(gaps.g[gaps.abn].clip(.1), bins=bins, alpha=.6, density=True, label=f"{BOT_EVENTS}+ events", color="#c0504d")
-ax.set_xscale("log"); ax.set_xlabel("seconds since the same visitor's previous event"); ax.set_ylabel("share of gaps"); ax.legend(); ax.set_title("Pauses between events")
+share = lambda s: np.full(len(s), 1 / len(s))   # share of that group's pauses per bin; a density would squash the long pauses on log bins
+ax.hist(gaps.g[~gaps.abn].clip(.1), bins=bins, alpha=.6, weights=share(gaps.g[~gaps.abn]), label="ordinary visitors", color="#4c78a8")
+if gaps.abn.any(): ax.hist(gaps.g[gaps.abn].clip(.1), bins=bins, alpha=.6, weights=share(gaps.g[gaps.abn]), label=f"{BOT_EVENTS}+ events", color="#c0504d")
+ax.set_xscale("log"); ax.set_xlabel("seconds since the same visitor's previous event"); ax.set_ylabel("share of that group's pauses"); ax.legend(); ax.set_title("Pauses between events")
 mo, mb = gaps.g[~gaps.abn].median(), (gaps.g[gaps.abn].median() if gaps.abn.any() else np.nan)
 rep.fig(fig, "gap_by_visitor_type", f"The median pause between a visitor's events is {mo:.0f} s for ordinary visitors" + (f" and {mb:.0f} s for the heavy group, {'much shorter, as a program or a very fast user would show' if mb < mo / 3 else 'not much shorter'}." if gaps.abn.any() else "; there is no heavy group in this data so no comparison."), "3. Abnormal visitors")
 
@@ -264,7 +265,7 @@ nu = wk2.assign(new=wk2.user.map(first_user).dt.to_period("W").dt.start_time == 
 ni, nu = (ni.iloc[1:-1], nu.iloc[1:-1]) if len(ni) > 4 else (ni, nu)
 fig, ax = plt.subplots(figsize=(10, 3.5))
 ax.plot(ni.index, 100 * ni, "o-", label="events on items first seen that week"); ax.plot(nu.index, 100 * nu, "s-", label="events by visitors first seen that week")
-ax.set_ylabel("% of the week's events"); ax.legend(); ax.set_title("New items and new visitors keep arriving")
+ax.set_ylabel("% of the week's events"); ax.legend(); ax.set_title("New items and new visitors keep arriving"); ax.xaxis.set_major_locator(plt.matplotlib.dates.MonthLocator()); ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%b %Y"))
 rep.fig(fig, "churn_over_time", f"In a typical week {100*ni.mean():.0f}% of events are on items first seen that week and {100*nu.mean():.0f}% are by visitors first seen that week. In the last 3 weeks, {100*new_item_share:.0f}% of the viewed items and {100*new_user_share:.0f}% of the active visitors are new. A model trained on the past cannot say anything about these.", "6. Change over time")
 verdict("H7", new_item_share >= .15, f"{100*new_item_share:.0f}% of items viewed in the last 3 weeks were new (guess: at least 15%).")
 verdict("H8", new_user_share >= .5, f"{100*new_user_share:.0f}% of the visitors active in the last 3 weeks were new (guess: at least 50%).")
@@ -296,7 +297,7 @@ cv = cat_ev.groupby("root").agg(events=("ev", "size"), items=("item", "nunique")
 unk = cat_ev.root.isna().mean()
 top = cv.head(12)
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
-ax[0].barh(top.index.astype(int).astype(str)[::-1], top.events.values[::-1], color="#b279a2"); ax[0].set_xlabel("events"); ax[0].set_ylabel("top-level category id"); ax[0].set_title("Events per top-level category")
+ax[0].barh(top.index.astype(int).astype(str)[::-1], top.events.values[::-1], color="#b279a2"); ax[0].set_xlabel("events"); ax[0].set_ylabel("top-level category id"); ax[0].set_title("Events per top-level category"); ax[0].xaxis.set_major_formatter(lambda v, _: f"{v/1000:.0f}k")
 ax[1].barh(top.index.astype(int).astype(str)[::-1], (100 * top.buys / top.events).values[::-1], color="#54a24b"); ax[1].set_xlabel("purchase rows per 100 events"); ax[1].set_title("Buying rate per category")
 rep.fig(fig, "root_categories", f"{len(cv):,} top-level categories cover the events; the 12 biggest hold {100*top.events.sum()/cv.events.sum():.0f}% of them and {100*unk:.1f}% of events are on items with no category. Buying rates in the 12 biggest range from {(100*top.buys/top.events).min():.2f} to {(100*top.buys/top.events).max():.2f} per 100 events. {'SMOKE MODE: categories are synthetic here.' if SMOKE else ''}", "6. Change over time")
 

@@ -129,7 +129,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 bw = e.groupby("dow")["abs"].mean(); ax[0].bar(DOW, [bw.get(i, np.nan) for i in range(7)], color="#3182bd"); ax[0].set_ylabel("average miss (kWh)")
 cw = e.groupby("dow").in90.mean(); ax[1].bar(DOW, [cw.get(i, np.nan) for i in range(7)], color="#9ecae1"); ax[1].axhline(.9, color="k", ls="--"); ax[1].set_ylabel("90% interval coverage")
 rep.fig(fig, "error_by_weekday", f"The largest average miss is on {DOW[int(bw.idxmax())]} ({bw.max():.2f} kWh) and the smallest on {DOW[int(bw.idxmin())]} ({bw.min():.2f} kWh). Interval coverage by weekday runs from {cw.min():.0%} to {cw.max():.0%}.", "3. Error analysis")
-fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
+fig, ax = plt.subplots(1, 2, figsize=(12, 3.8), layout="constrained")
 bm_ = e.groupby("month")["abs"].mean(); ax[0].bar(bm_.index.astype(str), bm_.values, color="#e6550d"); ax[0].set_xlabel("month"); ax[0].set_ylabel("average miss (kWh)")
 bp = e.groupby("period").agg(m=("abs", "mean"), n=("abs", "size")); ax[1].barh(bp.index, bp.m, color="#fd8d3c"); ax[1].set_xlabel("average miss (kWh)"); ax[1].invert_yaxis()
 rep.fig(fig, "error_by_month_period", f"By month the miss runs from {bm_.min():.2f} kWh (month {int(bm_.idxmin())}, {int(e.groupby('month').size()[bm_.idxmin()])} days) to {bm_.max():.2f} kWh (month {int(bm_.idxmax())}, {int(e.groupby('month').size()[bm_.idxmax()])} days). Months with few days are noisy. By period: " + ", ".join(f"{k} {r_.m:.2f} kWh ({int(r_.n)} days)" for k, r_ in bp.iterrows()) + ".", "3. Error analysis")
@@ -198,13 +198,15 @@ nlow, nodd = int((w["what happened"].str.startswith("much lower")).sum()), int(w
 rep.fig(fig, "worst_days", f"The eight biggest misses range from {w['abs'].min():.1f} to {w['abs'].max():.1f} kWh. {nlow} of them are days far below the usual level, {nodd} were already flagged as odd days in part 1, and {int(w['holiday/break'].sum())} fall in a holiday or break period.", "6. Mistakes")
 rep.result("EXAM worst-8 days: share flagged odd in part 1 (%)", round(100 * nodd / len(w), 0))
 od = e.index.isin(odd.index)
-fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
 if od.any():
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
     ax[0].bar(["odd days", "other days"], [e["abs"][od].mean(), e["abs"][~od].mean()], color=["#c0504d", "#3182bd"]); ax[0].set_ylabel("average miss (kWh)")
     ax[1].bar(["odd days", "other days"], [e.in90[od].mean(), e.in90[~od].mean()], color=["#c0504d", "#3182bd"]); ax[1].axhline(.9, color="k", ls="--"); ax[1].set_ylabel("90% interval coverage")
     txt = f"Inside the exam, {int(od.sum())} days were flagged odd in part 1. Their average miss is {e['abs'][od].mean():.2f} kWh against {e['abs'][~od].mean():.2f} kWh on other days, and their interval coverage is {e.in90[od].mean():.0%} against {e.in90[~od].mean():.0%}."
 else:
-    txt = "No day inside the exam was flagged odd in part 1, so there is nothing to compare."
+    fig, ax = plt.subplots(figsize=(10, 3.2)); ax.plot(odd.index, odd.kwh, "o", color="#c0504d", label=f"odd days from part 1 ({len(odd)})")
+    ax.axvspan(e.index.min(), e.index.max(), color="#9ecae1", alpha=.4, label="exam window"); ax.set_ylabel("energy per day (kWh)"); ax.legend(fontsize=8); ax.set_title("Where the odd days fall against the exam window")
+    txt = f"None of the {len(odd)} days flagged odd in part 1 falls inside the exam window ({e.index.min():%d %b %Y} to {e.index.max():%d %b %Y}), so the exam cannot show how the forecast copes with them."
 rep.fig(fig, "odd_days_exam", txt, "6. Mistakes")
 
 # %% [markdown]

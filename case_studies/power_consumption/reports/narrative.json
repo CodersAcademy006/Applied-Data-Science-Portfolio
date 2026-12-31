@@ -99,7 +99,7 @@
   "hour_weekday_error": "A heatmap of the average hourly exam miss by weekday and hour of the day.",
   "horizon_curve_exam": "Lines of the average exam miss against the number of days ahead for several methods.",
   "worst_days": "Paired bars of actual and forecast energy for the worst exam days, labelled with date and weekday.",
-  "odd_days_exam": "Two empty panels meant to compare odd days with other days. No exam day was flagged odd, so there are no bars.",
+  "odd_days_exam": "A scatter of the daily energy of the odd days from part 1 against date, with the exam window shaded. None of them falls inside the window.",
   "permutation_importance": "Horizontal bars of how much the exam miss grows when each feature is shuffled, with error bars.",
   "shap_summary": "A SHAP beeswarm with one dot per exam day for the 11 strongest features and one row summing the other 21, coloured by feature value.",
   "shap_dependence": "A scatter of the SHAP effect of the top feature against its value, one point per day.",

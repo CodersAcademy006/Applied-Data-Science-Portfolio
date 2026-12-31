@@ -59,7 +59,7 @@
   "visitor_long_tail": "Events against visitor rank on log axes.",
   "bot_threshold": "Left, the share of events and of purchase rows against the event threshold for flagging visitors. Right, the number of visitors flagged at each threshold.",
   "bot_vs_rest": "Three bar charts by events per visitor bucket, with the abnormal bucket in red.",
-  "gap_by_visitor_type": "Overlaid histograms of the seconds since a visitor's previous event, for ordinary and abnormal visitors, on a log axis. The bar heights are densities per second, so longer pauses look close to zero.",
+  "gap_by_visitor_type": "Overlaid histograms of the seconds since a visitor's previous event, for ordinary and abnormal visitors, on a log axis. Each bar is the share of that group's pauses.",
   "session_gap_choice": "Left, a histogram of pause lengths between consecutive events on log axes with the chosen pause marked. Right, the number of sessions against the pause that ends a session.",
   "session_shapes": "Three histograms of events per session, minutes per session and distinct items per session.",
   "session_size_vs_conversion": "Paired bars by distinct items in the session of the percentage of sessions with a cart add and with a purchase.",

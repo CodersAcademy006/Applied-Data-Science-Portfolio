@@ -260,7 +260,7 @@
  "speed_size": {
   "n": 44,
   "file": "44_speed_size.png",
-  "takeaway": "Fit time, scoring time and size (log axes). Fastest to score: Naive Bayes (0.014 ms per message); smallest: Logistic regression (248 KB). Timings come from one run on one machine.",
+  "takeaway": "Fit time, scoring time and size (log axes). Fastest to score: Naive Bayes (0.015 ms per message); smallest: Logistic regression (248 KB). Timings come from one run on one machine.",
   "section": "10. Speed and size"
  },
  "exam_roc": {

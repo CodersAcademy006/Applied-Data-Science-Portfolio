@@ -133,7 +133,7 @@ q = out[out.kind == "question_marks"]
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 ax[0].hist(q.minutes, bins=np.logspace(0, np.log10(q.minutes.max() + 1), 30), color="#c0504d"); ax[0].set_xscale("log")
 ax[0].set_xlabel("length of one blank stretch (minutes, log scale)"); ax[0].set_ylabel("number of stretches")
-ax[1].scatter(q.start, q.minutes / 60, s=18, color="#c0504d"); ax[1].set_yscale("log"); ax[1].set_ylabel("stretch length (hours, log scale)"); ax[1].set_title("When each blank stretch started")
+ax[1].scatter(q.start, q.minutes / 60, s=18, color="#c0504d"); ax[1].set_yscale("log"); ax[1].set_ylabel("stretch length (hours, log scale)"); ax[1].set_title("When each blank stretch started"); ax[1].xaxis.set_major_locator(plt.matplotlib.dates.YearLocator()); ax[1].xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%Y"))
 big = q[q.minutes >= 1440]
 rep.fig(fig, "blank_stretches", f"The file has {len(q)} blank stretches. The median one lasts {q.minutes.median():.0f} minute(s), but {len(big)} last a day or more and the longest runs {q.minutes.max():,} minutes ({q.minutes.max()/1440:.1f} days). Those {len(big)} long stretches hold {100*big.minutes.sum()/q.minutes.sum():.0f}% of all blank minutes.", "0. What the meter wrote")
 rep.result("blank stretches", int(len(q))); rep.result("stretches of a day or longer", int(len(big))); rep.result("longest blank stretch (days)", round(float(q.minutes.max() / 1440), 1))

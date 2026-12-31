@@ -104,7 +104,7 @@ verdict("boosted trees beat logistic regression by more than the fold spread", t
 tab.round(4)
 
 # %%
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True, layout="constrained")
 order = tab.sort_values("auc mean").index
 for ax, key, lab in ((axs[0], "aucs", "AUC (higher is better)"), (axs[1], "costs", "cost per 1,000 (lower is better)")):
     for j, nm in enumerate(order):
@@ -122,7 +122,7 @@ for nm, c in zip(["Logistic regression", "Random forest", "LightGBM"], ["#9db4c0
 slope = C_FP * (1 - PI) / (C_FN * PI)
 for k_ in (0.0, 0.08, 0.2):
     ax.plot(fpr_g, np.clip(k_ + slope * fpr_g, 0, 1), ls=":", c="k", lw=1)
-ax.text(.55, .5 * slope + .02, "dotted: equal-cost lines", fontsize=8)
+ax.text(.04, .24, "dotted: equal-cost lines", fontsize=8)
 for nm, r_ in bt.iterrows():
     if nm not in ("flag nothing", "flag everything"): ax.scatter(r_.fpr, r_.tpr, color="k", s=14)
 ax.set_xlabel("false alarm rate (FPR)"); ax.set_ylabel("share of phishing caught (TPR)"); ax.legend(loc="lower right", fontsize=8); ax.set_xlim(0, 1); ax.set_ylim(0, 1.01)
@@ -212,9 +212,9 @@ print(f"ablations {time.time()-t0:.1f}s")
 ab = pd.DataFrame({"only": {f: only[f]["cost"] for f in FAMILIES}, "dropped": {f: drop[f]["cost"] for f in FAMILIES}, "only_auc": {f: only[f]["auc"] for f in FAMILIES}, "dropped_auc": {f: drop[f]["auc"] for f in FAMILIES}})
 worst_drop = ab.dropped.idxmax()
 verdict("dropping the lookups hurts the most", worst_drop == "Outside lookups", f"cost with everything {full['cost']:.0f}; dropping each family gives " + ", ".join(f"{f} {ab.dropped[f]:.0f}" for f in FAMILIES) + f". Largest rise: {worst_drop}.")
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.6))
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.6), sharey=True, layout="constrained")
 axs[0].barh(list(FAMILIES), [only[f]["cost"] for f in FAMILIES], color=[FAMC[f] for f in FAMILIES]); axs[0].axvline(full["cost"], c="k", lw=1); axs[0].axvline(BASE_COST, c="k", ls="--", lw=1); axs[0].set_title("only this family", fontsize=10); axs[0].invert_yaxis(); axs[0].set_xlabel("cost per 1,000 (solid line: all columns, dashed: dumb answer)")
-axs[1].barh(list(FAMILIES), [drop[f]["cost"] for f in FAMILIES], color=[FAMC[f] for f in FAMILIES]); axs[1].axvline(full["cost"], c="k", lw=1); axs[1].set_title("everything except this family", fontsize=10); axs[1].invert_yaxis(); axs[1].set_xlabel("cost per 1,000")
+axs[1].barh(list(FAMILIES), [drop[f]["cost"] for f in FAMILIES], color=[FAMC[f] for f in FAMILIES]); axs[1].axvline(full["cost"], c="k", lw=1); axs[1].set_title("everything except this family", fontsize=10); axs[1].set_xlabel("cost per 1,000")
 rep.fig(fig, "family_ablation_cost", f"Cost per 1,000 with one family alone (left) and with one family removed (right). All columns: {full['cost']:.0f}. The family whose removal raises cost most is {worst_drop} ({ab.dropped[worst_drop]:.0f}); the best single family alone is {ab.only.idxmin()} ({ab.only.min():.0f}).", "4. Which columns carry it")
 for f in FAMILIES: R[f"ablation cost, only {f}"] = float(ab.only[f]); R[f"ablation cost, without {f}"] = float(ab.dropped[f])
 R["CV cost, all columns (fast model)"] = float(full["cost"])
@@ -222,7 +222,7 @@ R["CV cost, all columns (fast model)"] = float(full["cost"])
 # %%
 fig, ax = plt.subplots(figsize=(7, 3.8))
 x = np.arange(4); ax.bar(x - .2, ab.only_auc, .4, color=[FAMC[f] for f in FAMILIES], label="only this family"); ax.bar(x + .2, ab.dropped_auc, .4, color=[FAMC[f] for f in FAMILIES], alpha=.45, label="without this family")
-ax.axhline(full["auc"], c="k", lw=1); ax.set_xticks(x, list(FAMILIES)); ax.set_ylim(.8, 1); ax.set_ylabel("AUC"); ax.legend(fontsize=8)
+ax.axhline(full["auc"], c="k", lw=1); ax.set_xticks(x, list(FAMILIES)); ax.set_ylim(.8, 1); ax.set_ylabel("AUC"); ax.legend(fontsize=8, ncol=2, loc="lower center", bbox_to_anchor=(.5, 1.01), frameon=False)
 rep.fig(fig, "family_ablation_auc", f"The same ablations in AUC. All columns: {full['auc']:.4f}. Lowest 'only' family: {ab.only_auc.idxmin()} at {ab.only_auc.min():.4f}; lowest 'without' family: {ab.dropped_auc.idxmin()} at {ab.dropped_auc.min():.4f}.", "4. Which columns carry it")
 
 # %% [markdown]
@@ -231,8 +231,8 @@ rep.fig(fig, "family_ablation_auc", f"The same ablations in AUC. All columns: {f
 # %%
 ladder = {"address text": FAMILIES["URL text"] + FAMILIES["Host name"], "+ page content": FAMILIES["URL text"] + FAMILIES["Host name"] + FAMILIES["Page content"], "+ outside lookups": FEATS}
 lad = {k: run(v) for k, v in ladder.items()}
-fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
-axs[0].bar(list(lad), [v["cost"] for v in lad.values()], color=["#5c7c8a", "#c9a45c", PHI]); axs[0].axhline(BASE_COST, c="k", ls="--", lw=1); axs[0].set_ylabel("cost per 1,000")
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.6), layout="constrained")
+axs[0].bar(["address text", "+ page\ncontent", "+ outside\nlookups"], [v["cost"] for v in lad.values()], color=["#5c7c8a", "#c9a45c", PHI]); axs[0].axhline(BASE_COST, c="k", ls="--", lw=1); axs[0].set_ylabel("cost per 1,000")
 for i, v in enumerate(lad.values()): axs[0].text(i, v["cost"], f"{v['cost']:.0f}", ha="center", va="bottom")
 fp_ = [roc_curve(y, v["p"]) for v in lad.values()]
 for (f_, t_, _), nm, c in zip(fp_, lad, ["#5c7c8a", "#c9a45c", PHI]): axs[1].plot(f_, t_, color=c, label=nm)
@@ -310,8 +310,8 @@ for k in ks:
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
 for nm, c in zip(out, ["#c9a45c", "#7fa6a0", PHI]):
     o = np.array(out[nm]); axs[0].plot(o[:, 0], o[:, 1], marker="o", color=c, label=nm); axs[1].plot(o[:, 0], o[:, 2], marker="o", color=c)
-axs[0].axhline(res["LightGBM"]["cost"], c="k", lw=1, ls="--"); axs[0].text(ks[-1], res["LightGBM"]["cost"], "all 87 columns", ha="right", va="bottom", fontsize=8)
-for ax_, lab in zip(axs, ["cost per 1,000", "AUC"]): ax_.set_xscale("log"); ax_.set_xticks(ks, ks); ax_.set_xlabel("number of columns used"); ax_.set_ylabel(lab)
+axs[0].axhline(res["LightGBM"]["cost"], c="k", lw=1, ls="--"); axs[0].text(ks[0], res["LightGBM"]["cost"], "all 87 columns", ha="left", va="bottom", fontsize=8)
+for ax_, lab in zip(axs, ["cost per 1,000", "AUC"]): ax_.set_xscale("log"); ax_.set_xticks(ks, ks); ax_.minorticks_off(); ax_.set_xlabel("number of columns used"); ax_.set_ylabel(lab)
 axs[0].legend(fontsize=8)
 sm = np.array(out["Logistic, top-k columns"]); c8 = [r_[1] for r_ in out["Logistic, top-k columns"] if r_[0] == 8][0]; t8 = [r_[1] for r_ in out["Depth-3 tree, top-k columns"] if r_[0] == 8][0]; g8 = [r_[1] for r_ in out["LightGBM, top-k columns"] if r_[0] == 8][0]
 rep.fig(fig, "small_model_curve", f"Cost against the number of columns. With 8 columns the logistic model costs {c8:.0f}, the depth-3 tree {t8:.0f} and LightGBM {g8:.0f} per 1,000; with all 87 columns LightGBM costs {res['LightGBM']['cost']:.0f}.", "5. Tuning and size")
@@ -369,7 +369,7 @@ for s in seeds:
     for a, b in fl: pe[b] = clone(FAST).set_params(random_state=s).fit(X.iloc[a], y.iloc[a]).predict_proba(X.iloc[b])[:, 1]
     sd.append((roc_auc_score(y, pe), best_threshold(y, pe)[1], best_threshold(y, pe)[0]))
 sd = pd.DataFrame(sd, columns=["auc", "cost", "thr"])
-fig, axs = plt.subplots(1, 2, figsize=(8, 3.2))
+fig, axs = plt.subplots(1, 2, figsize=(9, 3.2), layout="constrained")
 axs[0].scatter(range(len(sd)), sd.cost, color=PHI); axs[0].set_xlabel("random seed"); axs[0].set_ylabel("cost per 1,000"); axs[1].scatter(range(len(sd)), sd.thr, color=LEG); axs[1].set_xlabel("random seed"); axs[1].set_ylabel("best threshold")
 rep.fig(fig, "seed_variation", f"Five seeds, same folds: cost ranges from {sd.cost.min():.0f} to {sd.cost.max():.0f} and the best threshold from {sd.thr.min():.2f} to {sd.thr.max():.2f}. This is the part of the spread that comes from the training randomness alone.", "5. Tuning and size")
 R["seed spread of cost"] = float(sd.cost.max() - sd.cost.min())

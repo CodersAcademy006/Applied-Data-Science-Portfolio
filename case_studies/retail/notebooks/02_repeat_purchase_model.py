@@ -5,7 +5,7 @@
 #
 # **Who cares.** The shop can send one reminder or discount to the people most likely to drift away and skip the rest. A good ranking saves money. A bad one wastes it or annoys loyal buyers.
 #
-# **How the data is set up.** I pick a **cutoff date**. Everything that happened *before* it becomes the customer's features (how recently, how often, how much, ...). The 90 days *after* it gives the answer (bought again: yes or no). I repeat this on the 9th of every month from March 2010 to June 2011 (16 cutoffs) and stack the results. The final exam date, 9 Sep 2011, is **not used anywhere in this notebook**. Notebook 03 opens it once.
+# **How the data is set up.** I pick a **cutoff date**. Everything that happened *before* it becomes the customer's features (how recently, how often, how much, ...). The 90 days *after* it gives the answer (bought again: yes or no). I repeat this on the 9th of every month from April 2010 to June 2011 (15 cutoffs) and stack the results. The final exam date, 9 Sep 2011, is **not used anywhere in this notebook**. Notebook 03 opens it once.
 #
 # **Why time-ordered checking.** Customers behave differently in different seasons, and a model is always used on the future. So every check below trains on earlier dates and tests on a later date. Mixing dates at random would let the model peek at the future.
 #
@@ -41,8 +41,8 @@ assert max(DEV_CUTOFFS) + pd.Timedelta(days=HORIZON) <= EXAM_CUTOFF, "developmen
 
 # %% [markdown]
 # ## 1. Build the table
-# One row = one customer at one cutoff. I use 16 monthly cutoffs, so the same customer appears many times, once for each cutoff at which they had already ordered at least once.
-# **Why many cutoffs:** one cutoff gives a single season and a single answer. Sixteen give me 11 separate time-ordered checks, which shows how stable a model is.
+# One row = one customer at one cutoff. I use 15 monthly cutoffs, so the same customer appears many times, once for each cutoff at which they had already ordered at least once.
+# **Why many cutoffs:** one cutoff gives a single season and a single answer. Fifteen give me 10 separate time-ordered checks, which shows how stable a model is.
 
 # %%
 with stage("build", 900): data = stack(sales, ret, DEV_CUTOFFS)

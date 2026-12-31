@@ -278,7 +278,7 @@
  "fit_time": {
   "n": 47,
   "file": "47_fit_time.png",
-  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (9.4 s in total) and the quickest 'Own recent items' (0.00 s). All fits together took 36 s on this machine.",
+  "takeaway": "The slowest model to fit was 'Co-visit (also viewed)' (10.0 s in total) and the quickest 'Random items' (0.00 s). All fits together took 38 s on this machine.",
   "section": "12. Ablations"
  },
  "exam_hit_at_k": {
