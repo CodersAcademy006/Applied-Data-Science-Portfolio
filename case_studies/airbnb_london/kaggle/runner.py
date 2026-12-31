@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU, internet on). Clones branch case/airbnb_london, downloads the three Inside Airbnb files with curl
+"""Kaggle script kernel (private, CPU, internet on). Clones main, downloads the three Inside Airbnb files with curl
 (get_data.py streams them into small tables), SMOKES EVERY notebook on a real-data sample first and collects all failures in one pass,
 then runs the four notebooks in full, builds the report and copies everything to /kaggle/working/out.
 Every stage has a timeout; the whole run has a deadline and saves outputs when it ends."""
@@ -8,7 +8,7 @@ from pathlib import Path
 T0, DEADLINE = time.time(), 4 * 3600
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
 REPO = Path("/kaggle/working/repo")
-PROJ = REPO / "Case_Studies" / "airbnb_london"
+PROJ = REPO / "case_studies" / "airbnb_london"
 NOTEBOOKS = ["00_what_we_have", "01_audit_and_eda", "02_models_on_training_data", "03_sealed_exam_fairness_interpretation"]
 LOG = OUT / "run_log.txt"
 STATUS = {"stages": {}, "smoke_failures": []}
@@ -52,7 +52,7 @@ def collect():
 
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/airbnb_london", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm"], 600)

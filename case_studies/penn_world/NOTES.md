@@ -20,6 +20,7 @@
 - Final model rule (fixed before the exam): higher mean of held-out-country and forward-in-time skill; ridge won (6.6 against 3.4).
 - Exam: all models lose to or tie with the plain mean. Beta line +0.4%, ridge -6.5%, boosted -12.8%. The cause is a level shift (exam growth 1.3% a year against 2.2% in development) plus a few collapses.
 - Of the six exam guesses, 4 held. Wrong: E4 (hidden countries did better than seen ones, because the worst miss, Venezuela, is a seen country) and E5 (intervals covered more than 80%, not less).
+- Venezuela exam years checked against `data/pwt.parquet`. Exam origins are 2014 to 2018 (windows end 2019 to 2023), as intended. Average yearly log growth per person on `rgdpo` for origins 2014 to 2018: -0.64, -0.66, -0.53, -0.21, -0.35. On `rgdpna`: -0.18, -0.24, -0.20, -0.15, -0.10. PWT flags 2015 to 2023 as `i_outlier = Outlier` and the exchange rate as estimated from 2014, so the output-side size of the collapse is shaky.
 - Of the six validation guesses, 4 held. Wrong: G2 (the buffer got within 0.03 of the held-out-country score; it ended 3.9 points below) and G5 (predicting growth relative to the year average gave lower skill, not higher; the two skills have different baselines, so I read this as inconclusive).
 - Two importance methods agree only moderately (rank correlation +0.55 ridge, +0.40 boosted).
 
@@ -29,6 +30,5 @@
 
 ## Checks not run
 - No second machine, no Kaggle run.
-- No check that PWT 11.0 output-side GDP for Venezuela is a data error; I only report that it dominates.
 - No longer-horizon (10-year) or monthly variant.
 - Not every figure was opened.

@@ -201,9 +201,9 @@ with stage("feature groups", 1200):
     for g, cols in GROUPS.items():
         keep = [c for c in ALL if c not in cols]; drop[g] = cv_table(lg3, train[keep], ytr).miss_pct.mean() if keep else np.nan
 fig, ax = plt.subplots(1, 2, figsize=(14, 4.2))
-ax[0].barh(list(add)[::-1], list(add.values())[::-1], color="C0"); ax[0].set_title("typical miss (%) as groups are ADDED (top to bottom: cumulative)"); ax[0].set_xlabel("typical miss (%)")
+ax[0].barh(list(add)[::-1], list(add.values())[::-1], color="C0"); ax[0].set_title("typical miss (%) as groups are ADDED\n(top to bottom: cumulative)"); ax[0].set_xlabel("typical miss (%)")
 dd = pd.Series(drop) - full
-ax[1].barh(dd.index[::-1], dd.values[::-1], color="C3"); ax[1].axvline(0, color="k", lw=.7); ax[1].set_title("how much WORSE the miss gets (percentage points) when a group is REMOVED"); ax[1].set_yticklabels([])
+ax[1].barh(dd.index[::-1], dd.values[::-1], color="C3"); ax[1].axvline(0, color="k", lw=.7); ax[1].set_title("how much WORSE the miss gets when a group\nis REMOVED (percentage points)"); ax[1].set_yticklabels([]); fig.tight_layout(w_pad=3)
 rep.fig(fig, "feature_groups", f"Weight alone gives {list(add.values())[0]:.1f}% typical miss; adding the grades takes it to {list(add.values())[1]:.1f}%. Removing the grades from the full set hurts by {dd['grades (cut, colour, clarity)']:.1f} points, more than removing any other group; removing sizes, depth/table or the round-weight flags changes it by {dd['sizes x, y, z']:+.2f}, {dd['depth and table']:+.2f} and {dd['round-weight flags']:+.2f}.", "9. What the model uses")
 rep.result("full feature set typical miss (%) in CV", float(full))
 

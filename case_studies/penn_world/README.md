@@ -56,7 +56,7 @@ python -m pytest tests -q
 Each notebook runs in under 30 seconds on one thread.
 
 ## Limits
-- Growth numbers in the final years rest on more estimated price levels (25% of 2014 to 2023 rows have extrapolated prices), and one country (Venezuela) shows a fall in the PWT series so large (about -65% a year in log growth for one exam window) that it dominates squared-error scores. I did not check whether that fall is real or a data issue.
+- Growth numbers in the final years rest on more estimated price levels (25% of 2014 to 2023 rows have extrapolated prices). Venezuela dominates the squared-error scores: its exam windows starting 2014 and 2015 show about -64% and -66% a year on the output-side series used here (`rgdpo`). The fall is real in direction, and its size depends on the series. The national-accounts series in the same file (`rgdpna`) gives about -18% and -24% a year for those windows, and PWT marks Venezuela from 2015 on as an outlier with estimated exchange rates. I kept `rgdpo` and report the scores with and without Venezuela.
 - The exam is one short era with a world shock. Its result says what happened to these forecasts in 2019 to 2023 and says little about other eras.
 - The development average growth (2.2%) is far above the exam average (1.3%), so every model over-predicts. A model that could forecast the level shift would win, and none of these can.
 - Country groups use 1990 income as the cut; that is one of several reasonable cuts.

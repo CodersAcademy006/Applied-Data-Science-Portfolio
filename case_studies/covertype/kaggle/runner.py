@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones the case/covertype branch, downloads the UCI file, smoke-tests every notebook on a
+"""Kaggle script kernel (private, CPU). Clones main, downloads the UCI file, smoke-tests every notebook on a
 20,000-row sample first (all code paths), then runs the four notebooks in full, builds the report and copies everything to
 /kaggle/working/out. Every stage has a timeout and the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -7,7 +7,7 @@ from pathlib import Path
 T0, DEADLINE = time.time(), 4 * 3600           # the whole run ends itself after 4 hours
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
 REPO = Path("/kaggle/working/repo")
-PROJ = REPO / "Case_Studies" / "covertype"
+PROJ = REPO / "case_studies" / "covertype"
 NOTEBOOKS = ["00_what_we_have", "01_reading_the_terrain", "02_which_model_validated_how", "03_final_exam_unseen_areas"]
 LOG = OUT / "run_log.txt"
 STATUS = {"stages": {}}
@@ -38,7 +38,7 @@ def collect():
     (OUT / "status.json").write_text(json.dumps(STATUS, indent=1))
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/covertype", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm", "pyarrow"], 600)

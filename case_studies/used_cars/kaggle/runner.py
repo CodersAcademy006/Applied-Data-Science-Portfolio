@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private). Clones branch case/used_cars, builds the real-data sample, smokes all four notebooks on it
+"""Kaggle script kernel (private). Clones main, builds the real-data sample, smokes all four notebooks on it
 (tiny run, every code path), then runs them in full, builds the report and copies everything to /kaggle/working/out.
 Every stage has a timeout; the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -6,7 +6,7 @@ from pathlib import Path
 
 T0, DEADLINE = time.time(), 4 * 3600
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
-REPO = Path("/kaggle/working/repo"); PROJ = REPO / "Case_Studies" / "used_cars"
+REPO = Path("/kaggle/working/repo"); PROJ = REPO / "case_studies" / "used_cars"
 NOTEBOOKS = ["00_listing_autopsy", "01_junk_hunt", "02_depreciation_and_models", "03_exam_ranges_and_maps"]
 LOG, STATUS = OUT / "run_log.txt", {"stages": {}}
 SMOKE_DIR = Path("/tmp/usedcars_smoke")
@@ -38,7 +38,7 @@ def notebook(nb, env, tag):
                       900 if tag == "smoke" else 3600, cwd=PROJ / "notebooks", env=env)
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/used_cars", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "pyarrow"], 600)
     if not run("data", [sys.executable, "get_data.py"], 3000, cwd=PROJ): raise SystemExit("data failed")

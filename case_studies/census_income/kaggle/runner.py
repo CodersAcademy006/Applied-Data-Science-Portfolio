@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private). Clones branch case/census_income, downloads the data from UCI with curl,
+"""Kaggle script kernel (private). Clones main, downloads the data from UCI with curl,
 smokes every notebook first (tiny real sample, all code paths), then runs the four notebooks in full, builds the report
 and copies everything to /kaggle/working/out. Every stage has a timeout and the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -7,7 +7,7 @@ from pathlib import Path
 T0, DEADLINE = time.time(), 3 * 3600           # the whole run ends itself after 3 hours
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
 REPO = Path("/kaggle/working/repo")
-PROJ = REPO / "Case_Studies" / "census_income"
+PROJ = REPO / "case_studies" / "census_income"
 NOTEBOOKS = ["00_the_file_and_its_codes", "01_weights_twins_and_who_is_counted", "02_simplicity_ladder_encodings_and_proxies", "03_the_exam_who_it_fails_and_why"]
 LOG = OUT / "run_log.txt"
 STATUS = {"stages": {}}
@@ -46,7 +46,7 @@ def execute(nb, env, timeout, outdir=None):
     return run(f"{'smoke' if outdir else 'execute'} {nb}", cmd + [f"{nb}.ipynb"], timeout, cwd=PROJ / "notebooks", env=env)
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/census_income", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm"], 600)

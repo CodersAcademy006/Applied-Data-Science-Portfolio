@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones case/esc50, downloads a 100-clip REAL sample, smokes ALL four notebooks on it and collects every
+"""Kaggle script kernel (private, CPU). Clones main, downloads a 100-clip REAL sample, smokes ALL four notebooks on it and collects every
 failure in one pass, then (only if the smoke is clean) downloads the full data, runs the notebooks in full, builds the report and copies
 everything to /kaggle/working/out. Every stage has a timeout and the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -6,7 +6,7 @@ from pathlib import Path
 
 T0, DEADLINE = time.time(), 6 * 3600
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
-REPO = Path("/kaggle/working/repo"); PROJ = REPO / "Case_Studies" / "esc50"
+REPO = Path("/kaggle/working/repo"); PROJ = REPO / "case_studies" / "esc50"
 LOG = OUT / "run_log.txt"; STATUS = {"stages": {}}
 NJ = str(max(1, (os.cpu_count() or 2)))
 
@@ -34,7 +34,7 @@ def collect():
     (OUT / "status.json").write_text(json.dumps(STATUS, indent=1))
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/esc50", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300): raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap"], 900)
     say("torch present:", subprocess.run([sys.executable, "-c", "import torch;print(torch.__version__, torch.get_num_threads())"], capture_output=True, text=True).stdout)
@@ -53,4 +53,4 @@ try:
 except BaseException:
     say(traceback.format_exc())
 finally:
-    collect(); say(f"finished in {time.time()-T0:.0f}s", json.dumps(STATUS)); shutil.rmtree(REPO / "Case_Studies" / "esc50" / "data", ignore_errors=True)
+    collect(); say(f"finished in {time.time()-T0:.0f}s", json.dumps(STATUS)); shutil.rmtree(REPO / "case_studies" / "esc50" / "data", ignore_errors=True)

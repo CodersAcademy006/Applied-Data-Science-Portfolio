@@ -1,4 +1,4 @@
-"""Kaggle script kernel (private, CPU). Clones the case/criteo_uplift branch, smokes all four notebooks on 30,000 synthetic rows
+"""Kaggle script kernel (private, CPU). Clones main, smokes all four notebooks on 30,000 synthetic rows
 first, then downloads the real data (297 MB csv.gz from Hugging Face, streamed, fixed ~1.5M-row sample), runs the four notebooks
 top to bottom, builds the report and copies everything to /kaggle/working/out. Every stage has a timeout; the whole run has a deadline."""
 import json, os, shutil, subprocess, sys, time, traceback
@@ -6,7 +6,7 @@ from pathlib import Path
 
 T0, DEADLINE = time.time(), 4 * 3600           # the whole run ends itself after 4 hours
 OUT = Path("/kaggle/working/out"); OUT.mkdir(parents=True, exist_ok=True)
-REPO = Path("/kaggle/working/repo"); PROJ = REPO / "Case_Studies" / "criteo_uplift"
+REPO = Path("/kaggle/working/repo"); PROJ = REPO / "case_studies" / "criteo_uplift"
 NOTEBOOKS = ["00_what_we_have", "01_experiment_audit_and_effects", "02_uplift_models_and_validation", "03_final_exam_and_decisions"]
 FULL_LIMIT = {"00_what_we_have": 900, "01_experiment_audit_and_effects": 1800, "02_uplift_models_and_validation": 5400, "03_final_exam_and_decisions": 6000}
 LOG = OUT / "run_log.txt"; STATUS = {"stages": {}}
@@ -51,7 +51,7 @@ def collect():
 
 
 try:
-    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "case/criteo_uplift", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
+    if not run("clone", ["git", "clone", "--depth", "1", "--branch", "main", "https://github.com/CodersAcademy006/Applied-Data-Science-Portfolio", str(REPO)], 300):
         raise SystemExit("clone failed")
     say(subprocess.run(["git", "log", "-1", "--oneline"], cwd=REPO, capture_output=True, text=True).stdout)
     run("pip", [sys.executable, "-m", "pip", "install", "-q", "jupytext", "reportlab", "shap", "lightgbm"], 900)

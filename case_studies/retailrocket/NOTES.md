@@ -11,8 +11,8 @@ Findings come from the full Kaggle run (`reports/results.json`, `reports/caption
 - A fancy method losing: SVD and the session next-item model score below the two co-counting models. SVD is only about twice the best popularity rule. The headline model was picked on validation (Co-visit) and ties the exam winner.
 - Few buyers: 197 warm buyers in validation and 171 in the exam, so purchase gaps are not trustworthy. Co-visit leads on carts (0.075) and buys (0.035) but ranges overlap.
 - Coverage: the widest reach is cosine at 4.5% of the catalogue; the exam winner Co-visit reaches 3.5%; every model sits at popularity percentile 0.99 to 1.00. Co-visit finds 0.099 of wanted top-1% pairs and 0.009 of bottom-half pairs.
-- Activity: hit@10 for Co-visit goes 0.044 (1 item, n=889), 0.052, 0.076 (5-19 items), 0.061 (20+, n=33). Not a clean climb, ranges overlap at the ends.
-- Freshness: 0.176 when the last event was under a day ago, 0.028 at 14+ days.
+- Activity: hit@10 for Co-visit goes 0.045 (1 item, n=889), 0.052, 0.076 (5-19 items), 0.091 (20+, n=33). It climbs, but the first and last ranges overlap, so the rise may be noise.
+- Freshness: 0.176 when the last event was under a day ago, 0.031 at 14+ days.
 - Hit rule: allowing repeats lets a list of the shopper's own recent items score 0.193 (views), so headline numbers exclude seen items.
 - Interpretation: hiding the newest item costs 0.027; shuffled histories give 0.001. Median top pick shares 1 session with the newest history item (39 shoppers checked).
 - Sample: view scoring uses 20,000 sampled exam shoppers; all buyers and carts are scored in full.
