@@ -101,7 +101,7 @@ The sealed 20% of rows gave 2.5 points (range -9.2 to 14.7). That sits inside th
 * The last rung uses bands, so people in one cell are alike without being identical.
 
 ## Notebooks
-`notebooks/00_what_we_have`, `01_audit_and_eda`, `02_experiments`, `03_exam_and_sensitivity` (jupytext `.py` sources with executed `.ipynb`). 80 figures with computed captions; `python build_report.py` writes the HTML and PDF reports.
+`notebooks/00_what_we_have`, `01_audit_and_eda`, `02_experiments`, `03_exam_and_sensitivity` (jupytext `.py` sources with executed `.ipynb`). 80 figures with computed captions; `python build_report.py` writes the HTML and PDF reports. The figures themselves are in [reports/figures](reports/figures/); the notebooks print text only.
 
 ## Run it
 ```
