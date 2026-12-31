@@ -91,7 +91,7 @@ rep.fig(fig, "listings_by_state", f"'{by_state.index[0]}' has the most listings 
 geo = raw.dropna(subset=["lat", "long"]); geo = geo.sample(min(40000, len(geo)), random_state=0)
 fig, ax = plt.subplots(figsize=(9, 5)); ax.scatter(geo.long, geo.lat, s=2, alpha=.25, color="#4c78a8"); ax.set_xlabel("longitude"); ax.set_ylabel("latitude"); ax.grid(False)
 off = ~(geo.lat.between(24, 50) & geo.long.between(-125, -66))
-rep.fig(fig, "listing_map", f"{int(off.sum())} of {len(geo):,} plotted listings ({100*off.mean():.2f}%) have coordinates outside the lower 48 states, so their location fields are typos or wrong pins.", "0. First look at the raw listings")
+rep.fig(fig, "listing_map", f"{int(off.sum())} of {len(geo):,} plotted listings ({100*off.mean():.2f}%) have coordinates outside the lower 48 states. {int((off & geo.state.isin(['ak', 'hi'])).sum())} of them are listed in Alaska or Hawaii, where that is expected; the other {int((off & ~geo.state.isin(['ak', 'hi'])).sum())} are wrong pins or typos.", "0. First look at the raw listings")
 
 # %% [markdown]
 # **Note 0.5.** Listings follow where people live. Coordinates outside the US box are wrong, so they are set to empty in the cleaning step and the rest of the row is kept.

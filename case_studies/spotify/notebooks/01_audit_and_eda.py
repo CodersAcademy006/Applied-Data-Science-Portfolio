@@ -3,7 +3,7 @@
 #
 # **What this notebook does.** It cleans the file with logged rules, sets aside the final exam, writes down guesses (hypotheses) *before* testing them, then tests each one and prints a verdict that follows the numbers. The second half draws a map of genres by how they sound.
 #
-# **The exam is set aside first.** About one artist in five (picked by a fixed hash of the artist name) goes into a final exam that nothing in this notebook looks at. Whole artists are held out because the same artist, and often the same song, appears many times in the file.
+# **The exam is set aside first.** About one artist in five (picked by a fixed hash of the artist name) goes into a final exam. This notebook never looks at its popularity values; its genre labels and audio columns are read once, to check that the exam resembles the rest. Whole artists are held out because the same artist, and often the same song, appears many times in the file.
 #
 # **Words used here**
 # * **Spearman correlation**: how well two columns move together in rank order, from -1 to 1. 0 means no relationship.
@@ -335,9 +335,31 @@ rep.result("t-SNE same-family neighbour share", nbr_same); rep.result("same-fami
 
 # %%
 cp = PCA(2, random_state=0).fit_transform(cent.values)
-fig, ax = plt.subplots(figsize=(10, 7.5))
+def place_labels(ax, xy, names, size=6.5):
+    """Put every name near its dot without covering another name or dot; a thin line ties moved names back."""
+    fig_ = ax.figure; fig_.canvas.draw(); rd = fig_.canvas.get_renderer(); px = fig_.dpi / 72
+    frame = ax.get_window_extent(rd)
+    used = [plt.matplotlib.transforms.Bbox.from_bounds(u - 4 * px, v - 4 * px, 8 * px, 8 * px) for u, v in ax.transData.transform(xy)]
+    crowd = np.argsort([-np.sum(np.linalg.norm(xy - q, axis=1) < 0.25) for q in xy])
+    spots = [(r * np.cos(a), r * np.sin(a)) for r in (5, 10, 16, 23, 31, 40, 50, 62, 76, 92) for a in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+    for k in crowd:
+        t_ = ax.annotate(names[k], xy[k], xytext=(0, 0), textcoords="offset points", fontsize=size, va="center")
+        for dx, dy in spots:
+            t_.set_position((dx, dy)); t_.set_ha("left" if dx >= -1e-6 else "right")
+            bb = t_.get_window_extent(rd)
+            if bb.x0 >= frame.x0 and bb.x1 <= frame.x1 and bb.y0 >= frame.y0 and bb.y1 <= frame.y1 and not any(bb.overlaps(u) for u in used):
+                break
+        else:
+            raise ValueError(f"no free spot for label {names[k]}")
+        used.append(bb)
+        if np.hypot(dx, dy) > 8:
+            ax.annotate("", xy[k], xytext=(dx, dy), textcoords="offset points", arrowprops=dict(arrowstyle="-", color="#aaa", lw=0.5, shrinkA=0, shrinkB=3))
+
+fig, ax = plt.subplots(figsize=(13, 10))
 for g, (x, y) in zip(cent.index, cp):
-    ax.scatter(x, y, s=40, color=COLORS[FAMILY_OF[g]]); ax.text(x, y, g, fontsize=6.5, ha="left", va="bottom")
+    ax.scatter(x, y, s=30, color=COLORS[FAMILY_OF[g]])
+ax.margins(0.08)
+place_labels(ax, np.asarray(cp, dtype=float), list(cent.index))
 ax.set_xlabel("axis 1 of genre averages"); ax.set_ylabel("axis 2"); ax.set_title("114 genres placed by average sound (colour = family)")
 dd = pd.Series(cp[:, 0], index=cent.index)
 Dn = D + np.eye(len(D)) * 1e9; n_odd = int((fam_arr[Dn.argmin(1)] != fam_arr).sum())

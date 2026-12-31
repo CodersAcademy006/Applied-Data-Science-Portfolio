@@ -82,7 +82,7 @@ rep.result("outlier share % (dev)", round(100 * t.outlier.mean(), 2))
 
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.6), sharey=True)
-axs[0].hist(t.usd.clip(upper=400000), bins=60, color="#dd8452"); axs[0].set_xlabel("yearly pay in USD (capped at 400,000 for display)"); axs[0].set_title("Dollars"); axs[0].set_ylabel("people")
+axs[0].hist(t.usd.clip(upper=400000), bins=60, color="#dd8452"); axs[0].set_xlabel("yearly pay in USD (capped at 400,000 for display)"); axs[0].set_title("Dollars"); axs[0].set_ylabel("people"); axs[0].xaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}k")
 axs[1].hist(t.ly, bins=60, color="#4c72b0"); axs[1].set_xlabel("log of yearly pay"); axs[1].set_title("Log of dollars")
 sk0, sk1 = stats.skew(t.usd), stats.skew(t.ly)
 rep.fig(fig, "pay_log_scale", f"Skew (0 means symmetric) is {sk0:.1f} for pay in dollars and {sk1:.1f} on the log scale, so the log scale is {'closer to symmetric' if abs(sk1) < abs(sk0) else 'no more symmetric'}. I model log pay, so a 10% raise counts the same for a 40k and a 160k earner. Errors then read as percentages.", SEC)
@@ -176,13 +176,13 @@ lang_cols = [c for c in d.columns if c.startswith("lang_")]
 ans = dev_all[lang_cols].notna().all(axis=1) if lang_cols else None
 L = dev_all.loc[dev_all[lang_cols[0]].notna(), lang_cols]
 prev = L.mean().sort_values(ascending=False).head(20)
-fig, ax = plt.subplots(figsize=(8, 5)); ax.barh([D.LABELS[c][:26] for c in prev.index][::-1], prev.values[::-1], color="#4c72b0")
+fig, ax = plt.subplots(figsize=(8, 5)); ax.barh([D.LABELS[c] for c in prev.index][::-1], prev.values[::-1], color="#4c72b0")
 ax.set_xlabel(f"share of the {len(L):,} people who answered the question"); ax.set_title("Languages used in the last year")
 rep.fig(fig, "language_prevalence", f"{D.LABELS[prev.index[0]]} leads at {pct(prev.iloc[0])}, then {D.LABELS[prev.index[1]]} ({pct(prev.iloc[1])}) and {D.LABELS[prev.index[2]]} ({pct(prev.iloc[2])}). Shares are among people who answered; {pct(dev_all[lang_cols[0]].isna().mean())} of rows skipped the question and are not counted as 'uses nothing'.", SEC)
 
 # %%
 top12 = prev.head(12).index; Lt = L[top12]; pa = Lt.mean(); co = (Lt.T @ Lt) / len(Lt); lift = co / np.outer(pa, pa); np.fill_diagonal(lift.values, np.nan)
-lift.index = lift.columns = [D.LABELS[c][:12] for c in top12]
+lift.index = lift.columns = [D.LABELS[c].split(" (")[0] for c in top12]
 fig, ax = plt.subplots(figsize=(8, 6.4)); sns.heatmap(lift, annot=True, fmt=".1f", cmap="RdBu_r", center=1, ax=ax, cbar=False, annot_kws={"size": 7}); ax.set_title("Lift: do two languages go together more than chance?")
 pos = lift.stack().sort_values(); hi, lo = pos.index[-1], pos.index[0]
 rep.fig(fig, "language_lift", f"The most over-paired languages are {hi[0]} and {hi[1]} (lift {pos.iloc[-1]:.1f}); the most avoided pair is {lo[0]} and {lo[1]} (lift {pos.iloc[0]:.1f}). Lift above 1 means ticked together more than chance. These links are why a single language cannot be read alone in a model.", SEC)
@@ -205,7 +205,7 @@ for c in prev.index[:20]:
     u = t2[t2[c] == 1]; nu = t2[t2[c] == 0]
     if len(u) < 40 or len(nu) < 40: continue
     raw_p = u.ly.mean() - nu.ly.mean(); adj = u.ly_c.mean() - nu.ly_c.mean()
-    se = np.sqrt(u.ly_c.var() / len(u) + nu.ly_c.var() / len(nu)); rows.append((D.LABELS[c][:20], raw_p, adj, se, len(u)))
+    se = np.sqrt(u.ly_c.var() / len(u) + nu.ly_c.var() / len(nu)); rows.append((D.LABELS[c].split(" (")[0], raw_p, adj, se, len(u)))
 P = pd.DataFrame(rows, columns=["lang", "raw", "adj", "se", "n"]).sort_values("raw")
 fig, ax = plt.subplots(figsize=(8.5, 5.4)); yy = np.arange(len(P)); ax.barh(yy + .2, P.raw, .4, color="#bbb", label="raw gap")
 ax.barh(yy - .2, P.adj, .4, color="#4c72b0", label="inside own country", xerr=1.96 * P.se); ax.axvline(0, color="k", lw=.8)
@@ -216,7 +216,7 @@ rep.fig(fig, "language_premium_raw_vs_adj", f"For {len(P)} languages with 40+ us
 # %%
 role_cols = [c for c in d.columns if c.startswith("role_")]
 Rr = dev_all.loc[dev_all[role_cols[0]].notna(), role_cols].mean().sort_values(ascending=False).head(14)
-fig, ax = plt.subplots(figsize=(8, 4.4)); ax.barh([D.LABELS[c][:34] for c in Rr.index][::-1], Rr.values[::-1], color="#8172b2"); ax.set_xlabel("share of people who answered"); ax.set_title("Job roles ticked")
+fig, ax = plt.subplots(figsize=(8, 4.4)); ax.barh([D.LABELS[c] for c in Rr.index][::-1], Rr.values[::-1], color="#8172b2"); ax.set_xlabel("share of people who answered"); ax.set_title("Job roles ticked")
 rep.fig(fig, "role_prevalence", f"'{D.LABELS[Rr.index[0]]}' is the most ticked role at {pct(Rr.iloc[0])}. Roles overlap (people tick about {dev_all[role_cols].sum(axis=1, min_count=1).mean():.1f} each), so each role is its own yes/no column and none is a mutually exclusive group.", SEC)
 
 # %% [markdown]

@@ -266,7 +266,7 @@
  "since_break_gain": {
   "n": 45,
   "file": "45_since_break_gain.png",
-  "takeaway": "The since-break forecast differs from the plain 3-year level for 4% of monitor-tests (the rest had no break to cut at). Mean gain over all monitor-tests +0.10 points; among the monitors it changed +2.32.",
+  "takeaway": "The since-break forecast differs from the plain 3-year level for 4% of monitor-tests (the rest had no break to cut at). Mean gain over all monitor-tests +0.10 points; among the monitors it changed +2.32. O3 had no monitor with a break to cut at, so there is no box.",
   "section": "3. Forecasters"
  },
  "gbm_importance": {

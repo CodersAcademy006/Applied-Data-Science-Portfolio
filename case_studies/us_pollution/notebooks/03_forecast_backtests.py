@@ -220,8 +220,10 @@ bd = pd.concat([(ER[(f, p, "level + season")] - ER[(f, p, "level + season since 
 nz = bd[bd.d.abs() > 1e-9]
 fig, ax = plt.subplots(figsize=(7, 3.8))
 sns.boxplot(data=nz, x="pol", y="d", order=POLS, palette=PC, ax=ax, showfliers=False); ax.axhline(0, color="k"); ax.set_ylabel("level+season error minus since-break error (points)"); ax.set_xlabel("")
+same = [p for p in POLS if not (nz.pol == p).any()]
+for p in same: ax.text(POLS.index(p), 0, "no monitor\nhad a break\nto cut at", ha="center", va="bottom", fontsize=8)
 chg_share = float((bd.d.abs() > 1e-9).mean()); mb = float(bd.d.mean())
-rep.fig(fig, "since_break_gain", f"The since-break forecast differs from the plain 3-year level for {chg_share*100:.0f}% of monitor-tests (the rest had no break to cut at). Mean gain over all monitor-tests {mb:+.2f} points; among the monitors it changed {nz.d.mean():+.2f}.", "3. Forecasters")
+rep.fig(fig, "since_break_gain", f"The since-break forecast differs from the plain 3-year level for {chg_share*100:.0f}% of monitor-tests (the rest had no break to cut at). Mean gain over all monitor-tests {mb:+.2f} points; among the monitors it changed {nz.d.mean():+.2f}." + (f" {', '.join(same)} had no monitor with a break to cut at, so there is no box." if same else ""), "3. Forecasters")
 rep.result("backtest: since-break share changed", chg_share); rep.result("backtest: since-break mean gain (points)", mb)
 
 # %% [markdown]

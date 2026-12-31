@@ -17,6 +17,7 @@
 # * **Typical percent off**: the middle value of the size of the miss, written as a percentage of pay.
 
 # %%
+import textwrap
 import sys, pathlib, warnings, json
 warnings.filterwarnings("ignore")
 HERE = pathlib.Path.cwd(); PROJ = HERE.parent if HERE.name == "notebooks" else HERE
@@ -301,7 +302,7 @@ for nm, mk2 in {"ridge": lambda: M.WithCountry(M.ridge(), "eb"), "trees": lambda
         m = mk2().fit(Xs.iloc[tr], ys[tr], cs[tr]); r.append(sat_scores(ys[va], m.predict(Xs.iloc[va], cs[va])))
     sres[nm] = pd.DataFrame(r)
 SR = pd.DataFrame({k: v.mean() for k, v in sres.items()}).T; SR["mae_sd"] = [v.mae.std() for v in sres.values()]; display(SR.round(3))
-fig, axs = plt.subplots(1, 2, figsize=(10, 3.4)); axs[0].barh(SR.index, SR.mae, xerr=SR.mae_sd, color="#bbb", capsize=3); axs[0].set_xlim(SR.mae.min() * .9, SR.mae.max() * 1.03); axs[0].set_xlabel("average miss in satisfaction points")
+fig, axs = plt.subplots(1, 2, figsize=(10, 3.4), layout="constrained"); axs[0].barh(SR.index, SR.mae, xerr=SR.mae_sd, color="#bbb", capsize=3); axs[0].set_xlim(SR.mae.min() * .9, SR.mae.max() * 1.03); axs[0].set_xlabel("average miss in satisfaction points")
 axs[1].barh(SR.index, SR.r2, color="#4c72b0"); axs[1].set_xlabel("R2 (share of spread explained)"); axs[1].axvline(0, color="k", lw=.8); fig.suptitle("Predicting job satisfaction (cross-validated)")
 bs = SR.r2.idxmax()
 rep.fig(fig, "satisfaction_models", f"The best model ('{bs}') explains {pct(max(SR.r2[bs], 0))} of the spread in satisfaction (R2 {SR.r2[bs]:.2f}, rank correlation {SR.rho[bs]:.2f}) and misses by {SR.mae[bs]:.2f} points against {SR.mae['overall mean']:.2f} for the overall mean. {'This is a modest gain: ' if SR.r2[bs] < .2 else ''}most of what makes a person happy at work is not in the survey.", SEC)
@@ -325,8 +326,8 @@ rep.fig(fig, "relative_pay_satisfaction", f"People paid {abs(mid.iloc[0]):.2f} l
 rep.result("rank corr relative pay vs satisfaction (dev)", float(rho))
 
 # %%
-dsc = sat_all.dropna(subset=["job_hard"]).copy(); dsc["short"] = dsc.job_hard.str.slice(0, 44); gm = dsc.groupby("short").jobsat.agg(["mean", "sem", "size"]); gm = gm[gm["size"] >= 40].sort_values("mean")
-fig, ax = plt.subplots(figsize=(9, 4.2)); ax.errorbar(gm["mean"], range(len(gm)), xerr=1.96 * gm["sem"], fmt="o", color="#8172b2"); ax.set_yticks(range(len(gm))); ax.set_yticklabels(gm.index, fontsize=7); ax.set_xlabel("mean job satisfaction"); ax.set_title("What made the job harder (described, NOT used as a predictor)")
+dsc = sat_all.dropna(subset=["job_hard"]).copy(); dsc["short"] = dsc.job_hard; gm = dsc.groupby("short").jobsat.agg(["mean", "sem", "size"]); gm = gm[gm["size"] >= 40].sort_values("mean")
+fig, ax = plt.subplots(figsize=(9, 4.2)); ax.errorbar(gm["mean"], range(len(gm)), xerr=1.96 * gm["sem"], fmt="o", color="#8172b2"); ax.set_yticks(range(len(gm))); ax.set_yticklabels([textwrap.fill(s, 60) for s in gm.index], fontsize=7); ax.set_xlabel("mean job satisfaction"); ax.set_title("What made the job harder (described, NOT used as a predictor)")
 rep.fig(fig, "difficulty_description", f"People who name '{gm.index[0]}' are the least satisfied ({gm['mean'].iloc[0]:.2f}) and those who name '{gm.index[-1]}' the most ({gm['mean'].iloc[-1]:.2f}), a gap of {gm['mean'].iloc[-1] - gm['mean'].iloc[0]:.1f} points. For comparison the largest work-setting gap is {gs['mean'].max() - gs['mean'].min():.2f} points. The question is asked in the same breath as satisfaction, so I use it only to describe and keep it out of the model.", SEC)
 rep.result("satisfaction gap across 'what made job harder' answers", float(gm["mean"].iloc[-1] - gm["mean"].iloc[0]))
 print(rep.count(), "figures so far")

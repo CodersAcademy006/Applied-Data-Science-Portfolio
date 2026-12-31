@@ -158,7 +158,7 @@ vocab = fit_vocab(dev)
 
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
-ax[0].hist(dev.price, bins=100, color="#4c78a8"); ax[0].set_xlabel("asking price ($), clean listings"); ax[0].set_ylabel("listings")
+ax[0].hist(dev.price, bins=100, color="#4c78a8"); ax[0].set_xlabel("asking price ($), clean listings"); ax[0].set_ylabel("listings"); ax[0].xaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}k")
 ax[1].hist(dev.y, bins=100, color="#f58518"); ax[1].set_xlabel("log of asking price"); ax[1].set_title("Same prices on a log scale")
 from scipy.stats import skew
 rep.fig(fig, "clean_price_hist", f"On a dollar scale the clean price leans right (skew {skew(dev.price):.2f}), with a long tail past {usd(dev.price.quantile(.95))}. On a log scale the skew is {skew(dev.y):.2f}, " + ("so a model that predicts log price weighs misses in proportion to the price." if abs(skew(dev.y)) < abs(skew(dev.price)) else "so the log scale does not even out the shape here."), "4. What the clean listings look like")

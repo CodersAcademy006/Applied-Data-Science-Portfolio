@@ -352,7 +352,8 @@ rep.result("EXAM mix-ups vs sound distance (rank correlation)", rho_d)
 nearest = np.sort(Dc + np.eye(NG) * 1e9, 1)[:, 0]; rec5 = np.array([topk(Pb[yge == k], np.full((yge == k).sum(), k), 5) if (yge == k).sum() else np.nan for k in range(NG)])
 msk = ~np.isnan(rec5); rho_n = stats.spearmanr(nearest[msk], rec5[msk])[0]
 fig, ax = plt.subplots(figsize=(7.5, 5)); ax.scatter(nearest[msk], rec5[msk], c=[COLORS[FAMILY_OF[g]] for g, m in zip(GEN, msk) if m], s=22)
-for k in np.argsort(-rec5)[:3].tolist() + np.argsort(rec5)[:3].tolist(): ax.text(nearest[k], rec5[k], GEN[k], fontsize=7)
+for row, k in enumerate(np.argsort(-rec5)[:3].tolist() + np.argsort(rec5)[:3][::-1].tolist()):
+    ax.annotate(GEN[k], (nearest[k], rec5[k]), xytext=(0.62, 0.95 - 0.06 * row if row < 3 else 0.2 - 0.06 * (row - 3)), textcoords="axes fraction", fontsize=7, arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
 ax.set_xlabel("distance to the genre's nearest neighbour in sound"); ax.set_ylabel("share of its exam tracks found in the top 5")
 rep.fig(fig, "isolation_vs_recall", f"{'Genres with a close neighbour are harder to find' if rho_n > .2 else 'A close neighbour does not clearly make a genre harder to find'}: rank correlation between nearest-neighbour distance and top-5 recall is {rho_n:+.2f}. The best top-5 recall is {np.nanmax(rec5):.0%} ({GEN[int(np.nanargmax(rec5))]}); the worst is {np.nanmin(rec5):.0%} ({GEN[int(np.nanargmin(rec5))]}).", SEC["n"])
 

@@ -7,7 +7,7 @@
 Data: OpenML dataset 43586 "U.S.-Pollution-Data" v1 (a copy of the Kaggle dataset `sogun3/uspollution`, collected from the US EPA download pages). OpenML lists the licence as the Open Database Licence (ODbL) with database contents under their own terms; the numbers were produced by a US government agency. The file is 26 MB, `get_data.py` downloads it and no rows are republished here, only charts and summary numbers. Tracked in issue #69.
 
 ## What is different here
-Most public notebooks on this file draw state maps and yearly averages, then fit a Prophet or ARIMA model on one city or on the pile of all rows. They add up whoever reported in a given month and call it "the air". They also split rows at random, which hurts here because **the file writes about 76% of its monitor-days several times** (a typical day appears 4 times), so a random split puts an exact twin of every test row into the training part.
+Most public notebooks on this file draw state maps and yearly averages, then fit a Prophet or ARIMA model on one city or on the pile of all rows. They add up whoever reported in a given month and call it "the air". They also split rows at random, which hurts here because **about 76% of the file's rows are repeats** (a typical monitor-day appears 4 times), so a random split puts an exact twin of every test row into the training part.
 
 This study builds everything around one question the usual notebooks skip: **how much of an apparent trend, break or forecast gain comes from which monitors happened to be switched on?**
 * The **like-for-like index** compares every monitor only with itself (log value = monitor level + month effect, the matched-model idea from price statistics) and sets it against the plain average.

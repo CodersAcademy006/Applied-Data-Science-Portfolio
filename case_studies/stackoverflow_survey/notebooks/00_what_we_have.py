@@ -143,7 +143,7 @@ top8 = g.head(8).index.tolist(); xr8 = xr[xr.cur.isin(top8)].copy(); xr8["rel"] 
 fig, ax = plt.subplots(figsize=(9, 3.8)); sns.stripplot(data=xr8, x="cur", y="rel", size=2, alpha=.4, order=top8, ax=ax, color="#4c72b0")
 ax.set_ylim(-0.3, 0.3); ax.set_ylabel("rate vs the currency's median rate"); ax.set_xlabel(""); ax.set_title("Does the dollar conversion use one fixed rate per currency?")
 off = xr.off.mean()
-rep.fig(fig, "fx_rate_consistency", f"For the 8 biggest currencies the converted value equals typed pay times one rate for {pct(1 - xr8.off.mean())} of rows. {xr.off.sum()} rows ({100*off:.2f}% of all with pay) sit off that line by more than 2%, so the dollar column is almost a pure unit change and I can trust it as a target after I remove the odd rows.", SEC)
+rep.fig(fig, "fx_rate_consistency", f"For the 8 biggest currencies the converted value equals typed pay times one rate for {100 * (1 - xr8.off.mean()):.2f}% of rows ({int(xr8.off.sum())} of {len(xr8):,} are off). {xr.off.sum()} rows ({100*off:.2f}% of all with pay) sit off that line by more than 2%, so the dollar column is almost a pure unit change and I can trust it as a target after I remove the odd rows.", SEC)
 
 # %%
 offrows = xr[xr.off]; fig, ax = plt.subplots(figsize=(8, 3.6))
@@ -186,7 +186,7 @@ rep.result("countries", int(len(cn)))
 # %%
 ag = raw.Age.value_counts(); order = [a for a in sorted(ag.index, key=lambda s: D.parse_range_mid(s)[0] if D.parse_range_mid(s)[0] == D.parse_range_mid(s)[0] else 99)]
 gd = d.gender.value_counts(normalize=True)
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.6)); axs[0].bar([o[:11] for o in order], ag[order] / ag.sum(), color="#4c72b0"); axs[0].tick_params(axis="x", rotation=45); axs[0].set_title("Age band"); axs[0].set_ylabel("share")
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.6)); axs[0].bar([o.replace(" years old", "").replace(" years or older", "+").replace(" years", "").replace("Prefer not to say", "no answer") for o in order], ag[order] / ag.sum(), color="#4c72b0"); axs[0].tick_params(axis="x", rotation=45); axs[0].set_title("Age band"); axs[0].set_ylabel("share")
 axs[1].bar(gd.index, gd.values, color="#55a868"); axs[1].set_title("Gender (as answered)")
 rep.fig(fig, "age_gender", f"The biggest age band is {order[int(np.argmax(ag[order].values))]} at {pct(ag.max() / ag.sum())}. {pct(gd.get('man', 0))} of respondents say 'Man' and {pct(gd.get('woman', 0))} say 'Woman'. A self-selected sample this lopsided can describe developers who answer surveys, and it should not be read as all developers.", SEC)
 
