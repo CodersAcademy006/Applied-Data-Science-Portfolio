@@ -1,0 +1,79 @@
+{
+ "title": "What can orbit say about a scoop of Moon soil?",
+ "abstract": "Three orbit maps (iron, titanium, thorium) are turned into soil types and provinces with no sample or published value read by the code, then tested against soil from nine landing sites. The gamma ray blur is measured with a sharper iron map. Iron and titanium beat a whole Moon average clearly, thorium barely; two of three published terranes are a hit and one is partial.",
+ "aim": "Find out what orbit data alone can say about lunar soil, and how much of that survives a comparison with returned samples.",
+ "questions": [
+  "Does iron split the surface into two clean groups?",
+  "How wide is the instrument blur and what does it invent?",
+  "Can a few extreme soils describe every pixel?",
+  "Can orbit predict returned soil chemistry?",
+  "Are the published terranes found blind?"
+ ],
+ "data": [
+  "Lunar Prospector gamma ray abundances with errors, NASA PDS.",
+  "Kaguya multiband imager FeO, USGS.",
+  "LOLA topography, NASA PDS.",
+  "Lunar Sourcebook Table 7.15 for returned soils, read only in the last notebook."
+ ],
+ "method": [
+  "Area weighted statistics on the sphere.",
+  "Gaussian blur of the sharp map at many widths.",
+  "Four end members as the largest tetrahedron, then non-negative mixing.",
+  "Claims and tolerances written to a file and hashed before the comparison."
+ ],
+ "section_notes": {
+  "What we have": "The raw maps.",
+  "Audit": "Pixel areas, errors, shapes and hypotheses.",
+  "Footprint": "What the blur does.",
+  "Soil types": "Mixtures first, with a k-means map for readability.",
+  "Frozen claims": "Written before the comparison.",
+  "Sample test": "Nine sites on the near side.",
+  "Scoop against footprint": "Scale mismatch and sample coverage.",
+  "Terranes": "A weaker test than the sample one, since position rules were set in the last notebook."
+ },
+ "figures": {
+  "map_feo": "Global gamma ray FeO, Mollweide, near side in the middle.",
+  "map_tio2": "Global gamma ray TiO2.",
+  "map_th": "Global gamma ray thorium.",
+  "map_topography": "LOLA heights above a sphere.",
+  "pixels_by_latitude": "Number of pixels in each latitude band.",
+  "error_feo": "Stated 1 sigma error of iron per pixel.",
+  "error_tio2": "Stated 1 sigma error of titanium per pixel.",
+  "feo_histogram": "Share of the surface at each iron value.",
+  "element_pairs": "Titanium and thorium against iron, coloured by area.",
+  "th_hotspot": "Only the thorium richest twentieth of the surface.",
+  "kaguya_feo": "The sharper iron map from reflected light.",
+  "hypothesis_verdicts": "Each hypothesis, what was measured and the verdict.",
+  "footprint_width": "Mismatch between blurred sharp map and gamma ray map for each blur width.",
+  "three_iron_maps": "Sharp, blurred and gamma ray iron side by side.",
+  "blur_histogram": "Iron histograms of the three maps; the grey band is the middle range.",
+  "kmeans_stability": "How well k-means groups from one half of the pixels agree with the other half.",
+  "end_members": "Chemistry of the four extreme soils.",
+  "fraction_maps": "Share of each extreme soil in every pixel.",
+  "province_map": "Pixels labelled by the soil that makes up at least 60% of them.",
+  "kmeans_provinces": "Four hard groups with their average chemistry, added after the mixture map.",
+  "misfit_map": "Where four soils fail to reproduce the pixel.",
+  "label_firmness": "How often a label survives when noise of the stated size is added.",
+  "frozen_claims": "The claims written to file and hashed.",
+  "sites_feo": "Predicted and returned iron at nine sites.",
+  "sites_tio2": "Predicted and returned titanium.",
+  "sites_th": "Predicted and returned thorium.",
+  "scorecard_sites": "Hit, partial or miss for every predictor, element and site.",
+  "within_site_spread": "Soil groups collected at one site against what orbit reads there.",
+  "sample_coverage": "How far each pixel is from the nearest returned soil.",
+  "scorecard_terranes": "Blind findings against three published terranes.",
+  "sites_on_map": "Landing sites and blind findings on the iron map."
+ },
+ "discussion": "A gamma ray value is a regional average, so it predicts sites inside a uniform region well and sites near a boundary poorly. The sharp optical map is better for iron on average, yet fails at Apollo 16. Extreme pixel end members are too unusual to make good provinces.",
+ "conclusions": [
+  "Iron and titanium at the sites are predicted far better than by the Moon average; thorium only slightly.",
+  "The effective blur is wider than the nominal 150 km.",
+  "Orbit finds the highlands and South Pole-Aitken patterns, and only the hot core of the thorium terrane."
+ ],
+ "limitations": [
+  "Instrument calibration is not fully independent of samples.",
+  "All sample sites are on the near side and there are nine of them.",
+  "The author knew the broad story of the Moon when choosing methods.",
+  "Terrane position rules were set in the last notebook."
+ ]
+}

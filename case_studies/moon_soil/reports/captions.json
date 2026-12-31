@@ -1,0 +1,188 @@
+{
+ "map_feo": {
+  "n": 1,
+  "file": "01_map_feo.png",
+  "takeaway": "Area weighted FeO (wt%) averages 9.81 on the near side and 5.01 on the far side.",
+  "section": "What we have"
+ },
+ "map_tio2": {
+  "n": 2,
+  "file": "02_map_tio2.png",
+  "takeaway": "Area weighted TiO2 (wt%) averages 1.64 on the near side and 0.42 on the far side.",
+  "section": "What we have"
+ },
+ "map_th": {
+  "n": 3,
+  "file": "03_map_th.png",
+  "takeaway": "Area weighted Th (ppm) averages 2.63 on the near side and 0.85 on the far side.",
+  "section": "What we have"
+ },
+ "map_topography": {
+  "n": 4,
+  "file": "04_map_topography.png",
+  "takeaway": "Heights run from -8.9 to 10.5 km; the lowest point is at -70\u00b0, -172\u00b0E.",
+  "section": "What we have"
+ },
+ "pixels_by_latitude": {
+  "n": 5,
+  "file": "05_pixels_by_latitude.png",
+  "takeaway": "Pixel areas differ by up to 1.33 times between bands, so every average and share below is weighted by area.",
+  "section": "Audit"
+ },
+ "error_feo": {
+  "n": 6,
+  "file": "06_error_feo.png",
+  "takeaway": "Typical error is 1.00 wt%, and 1% of the surface has a value below twice its own error.",
+  "section": "Audit"
+ },
+ "error_tio2": {
+  "n": 7,
+  "file": "07_error_tio2.png",
+  "takeaway": "Typical error is 0.52 wt%, and 76% of the surface has a value below twice its own error.",
+  "section": "Audit"
+ },
+ "feo_histogram": {
+  "n": 8,
+  "file": "08_feo_histogram.png",
+  "takeaway": "Area weighted FeO shows 1 hump(s), the tallest at 4.7 wt%.",
+  "section": "Audit"
+ },
+ "element_pairs": {
+  "n": 9,
+  "file": "09_element_pairs.png",
+  "takeaway": "FeO correlates 0.81 with TiO2 and 0.73 with Th, so thorium carries information iron does not.",
+  "section": "Audit"
+ },
+ "th_hotspot": {
+  "n": 10,
+  "file": "10_th_hotspot.png",
+  "takeaway": "100% of the thorium richest ground lies within 45 degrees of 20\u00b0, -33\u00b0E.",
+  "section": "Audit"
+ },
+ "kaguya_feo": {
+  "n": 11,
+  "file": "11_kaguya_feo.png",
+  "takeaway": "The sharp map resolves individual dark plains; 0.0% of its cells are empty or out of range.",
+  "section": "Audit"
+ },
+ "hypothesis_verdicts": {
+  "n": 12,
+  "file": "12_hypothesis_verdicts.png",
+  "takeaway": "3 of 4 hypotheses held.",
+  "section": "Audit"
+ },
+ "footprint_width": {
+  "n": 13,
+  "file": "13_footprint_width.png",
+  "takeaway": "A blur of 340 km fits best: mismatch 2.11 wt% against 2.80 with no blur, and 2.21 at the nominal 150 km.",
+  "section": "Footprint"
+ },
+ "three_iron_maps": {
+  "n": 14,
+  "file": "14_three_iron_maps.png",
+  "takeaway": "After a 150 km blur the sharp map tracks the gamma ray map with correlation 0.92.",
+  "section": "Footprint"
+ },
+ "blur_histogram": {
+  "n": 15,
+  "file": "15_blur_histogram.png",
+  "takeaway": "Of the area that reads 9 to 13 wt% after blurring, 40% reads outside that range on the sharp map.",
+  "section": "Footprint"
+ },
+ "kmeans_stability": {
+  "n": 16,
+  "file": "16_kmeans_stability.png",
+  "takeaway": "k-means repeats itself at 0.71 to 0.99 agreement for 2 to 7 groups, so stability alone does not pick a number of soil types.",
+  "section": "Soil types"
+ },
+ "end_members": {
+  "n": 17,
+  "file": "17_end_members.png",
+  "takeaway": "The search found soils at 2/0.0/0, 15/6.9/11, 23/8.9/1, 21/0.0/7 (FeO wt% / TiO2 wt% / Th ppm).",
+  "section": "Soil types"
+ },
+ "fraction_maps": {
+  "n": 18,
+  "file": "18_fraction_maps.png",
+  "takeaway": "Averaged over the whole Moon the mixture is 70% A, 5% B, 9% C, 16% D.",
+  "section": "Soil types"
+ },
+ "province_map": {
+  "n": 19,
+  "file": "19_province_map.png",
+  "takeaway": "79% of the surface is dominated by the iron poor soil and 18% is left as mixed.",
+  "section": "Soil types"
+ },
+ "kmeans_provinces": {
+  "n": 20,
+  "file": "20_kmeans_provinces.png",
+  "takeaway": "k-means splits the Moon into provinces holding 71%, 16%, 7%, 6% of the surface, from the iron poorest to the iron richest.",
+  "section": "Soil types"
+ },
+ "misfit_map": {
+  "n": 21,
+  "file": "21_misfit_map.png",
+  "takeaway": "The typical misfit is 0.063 of an element's spread; 11.9% of the surface misses by more than a quarter.",
+  "section": "Soil types"
+ },
+ "label_firmness": {
+  "n": 22,
+  "file": "22_label_firmness.png",
+  "takeaway": "Adding the stated errors 20 times, 85% of the surface keeps its label in at least 18 runs.",
+  "section": "Soil types"
+ },
+ "frozen_claims": {
+  "n": 23,
+  "file": "23_frozen_claims.png",
+  "takeaway": "Claims frozen with hash 318b584019a2 before any sample or published value was read by the code.",
+  "section": "Frozen claims"
+ },
+ "sites_feo": {
+  "n": 24,
+  "file": "24_sites_feo.png",
+  "takeaway": "Gamma ray pixels score 3 hit, 2 partial, 4 miss; mean error 3.68 against 6.07 for the Moon average.",
+  "section": "Sample test"
+ },
+ "sites_tio2": {
+  "n": 25,
+  "file": "25_sites_tio2.png",
+  "takeaway": "Gamma ray pixels score 7 hit, 1 partial, 1 miss; mean error 1.02 against 1.84 for the Moon average.",
+  "section": "Sample test"
+ },
+ "sites_th": {
+  "n": 26,
+  "file": "26_sites_th.png",
+  "takeaway": "Gamma ray pixels score 6 hit, 1 partial, 2 miss; mean error 1.33 against 1.47 for the Moon average.",
+  "section": "Sample test"
+ },
+ "scorecard_sites": {
+  "n": 27,
+  "file": "27_scorecard_sites.png",
+  "takeaway": "The most hits come from 'TiO2: gamma ray pixel' with 7 of 9.",
+  "section": "Sample test"
+ },
+ "within_site_spread": {
+  "n": 28,
+  "file": "28_within_site_spread.png",
+  "takeaway": "Soil groups at Apollo 17 differ by 7.9 wt% FeO, far more than a single 150 km pixel can express.",
+  "section": "Scoop against footprint"
+ },
+ "sample_coverage": {
+  "n": 29,
+  "file": "29_sample_coverage.png",
+  "takeaway": "91% of the surface is within twice the hit band of some returned soil on all three elements; the rest has no close match among nine sites.",
+  "section": "Scoop against footprint"
+ },
+ "scorecard_terranes": {
+  "n": 30,
+  "file": "30_scorecard_terranes.png",
+  "takeaway": "Terranes: 2 hit, 1 partial, 0 miss.",
+  "section": "Terranes"
+ },
+ "sites_on_map": {
+  "n": 31,
+  "file": "31_sites_on_map.png",
+  "takeaway": "All nine sample sites are on the near side, within 86 degrees of longitude and 26 degrees of the equator.",
+  "section": "Terranes"
+ }
+}

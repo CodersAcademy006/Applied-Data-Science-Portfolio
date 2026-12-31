@@ -1,0 +1,17 @@
+{
+ "lpgrs_high1_elem_abundance_2deg.tab": {
+  "url": "https://pds-geosciences.wustl.edu/lunar/lp-l-grs-5-elem-abundance-v1/lp_9001/data/lpgrs_high1_elem_abundance_2deg.tab",
+  "bytes": 9949280,
+  "sha256": "e866953499813ec089067f1985dfb92fe7adc8957a2121bb115a3b27ea14e946"
+ },
+ "ldem_4.img": {
+  "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+  "bytes": 2073600,
+  "sha256": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476"
+ },
+ "Lunar_Kaguya_MIMap_MineralDeconv_FeOWeightPercent_50N50S.tif": {
+  "url": "https://planetarymaps.usgs.gov/mosaic/Lunar_MI_mineral_maps/4ppd/Lunar_Kaguya_MIMap_MineralDeconv_FeOWeightPercent_50N50S.tif",
+  "bytes": 2308635,
+  "sha256": "6cd9aac8812caf7e1bf560fa3d05da31c6426b59297edae120ac94c801539b7d"
+ }
+}

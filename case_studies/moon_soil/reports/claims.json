@@ -1,0 +1,57 @@
+{
+ "end_members": [
+  [
+   0.3081266105047235,
+   0.0,
+   0.04004046779904177
+  ],
+  [
+   2.9544398970026586,
+   4.6280036831859785,
+   5.496990231060988
+  ],
+  [
+   4.713111659317524,
+   5.965844870606721,
+   0.6714105959948471
+  ],
+  [
+   4.12889810864457,
+   0.0,
+   3.563775013885095
+  ]
+ ],
+ "far_side_iron_patch": {
+  "centre": [
+   -45.89033943908668,
+   166.55030970465387
+  ]
+ },
+ "iron_poor": {
+  "area_share": 0.7878543789016702,
+  "far_side_part": 0.622153281756541
+ },
+ "scale": [
+  4.974208483614577,
+  1.4862563798274289,
+  1.9494777231815468
+ ],
+ "scoring_rules": {
+  "sites": "per element: hit if |predicted - sample| is within FeO 2, TiO2 1 wt%, Th 1 ppm; partial within twice that; else miss",
+  "terranes": "three published terranes, rules in notebook 03"
+ },
+ "th_region": {
+  "area_share": 0.005918859789818239,
+  "centre": [
+   6.847036797540348,
+   -20.49133917449784
+  ],
+  "mean_th": 9.563751867485614
+ },
+ "types": [
+  "iron poor",
+  "thorium rich",
+  "iron and titanium rich",
+  "iron rich, low titanium"
+ ]
+}
