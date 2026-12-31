@@ -15,12 +15,14 @@ Original page of the dataset behind each case study. Check the licence on the li
 | [credit-fraud](credit-fraud/) | Kaggle, mlg-ulb/creditcardfraud | <https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud> |
 | [criteo_uplift](criteo_uplift/) | Criteo AI Lab, uplift prediction dataset | <https://ailab.criteo.com/criteo-uplift-prediction-dataset/> |
 | [diabetes_readmission](diabetes_readmission/) | UCI, Diabetes 130-US hospitals | <https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008> |
+| [election_forensics](election_forensics/) | OpenML, data id 43661; region totals checked against Central Election Commission figures tabled on Wikipedia | <https://www.openml.org/d/43661> |
 | [esc50](esc50/) | ESC-50 repository | <https://github.com/karoldvl/ESC-50> |
 | [ethereum_forecast](ethereum_forecast/) | CoinMarketCap daily export, shipped in this repository (original download page not recorded) | <https://coinmarketcap.com/currencies/ethereum/historical-data/> |
 | [fitbit_activity](fitbit_activity/) | Zenodo record 53894 | <https://zenodo.org/records/53894> |
 | [flights](flights/) | Kaggle, usdot/flight-delays (US DOT on-time data) | <https://www.kaggle.com/datasets/usdot/flight-delays> |
 | [genshin_sentiment](genshin_sentiment/) | Public Google Play reviews, shipped in this repository (original collection page not recorded) | none |
 | [hcahps_hospitals](hcahps_hospitals/) | Kaggle, abrambeyer/us-hospital-customer-satisfaction-20162020 | <https://www.kaggle.com/datasets/abrambeyer/us-hospital-customer-satisfaction-20162020> |
+| [hmda_lending](hmda_lending/) | Kaggle, miker400/washington-state-home-mortgage-hdma2016 (HMDA 2016, CC0) | <https://www.kaggle.com/datasets/miker400/washington-state-home-mortgage-hdma2016> |
 | [hotel_cancel](hotel_cancel/) | Kaggle, jessemostipak/hotel-booking-demand | <https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand> |
 | [insurance_freq](insurance_freq/) | OpenML, data id 41214 | <https://www.openml.org/d/41214> |
 | [jena_weather](jena_weather/) | OpenML, data id 46219 (source: Max Planck Institute for Biogeochemistry, Jena) | <https://www.openml.org/d/46219> |
