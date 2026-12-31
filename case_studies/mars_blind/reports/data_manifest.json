@@ -1,0 +1,32 @@
+{
+ "am8e8_dbr_360x180.bin": {
+  "bytes": 259200,
+  "sha256": "1a05c84cf4531b9824a9ea59424cba5eb687454e985c09ce5a580a31ab25dac8",
+  "url": "https://mgs-mager.gsfc.nasa.gov/publications/pnas_102_42_connerney/data/am8e8_dbr_360x180.bin"
+ },
+ "global_albedo_8ppd.img": {
+  "bytes": 16588800,
+  "sha256": "47ee17fc9aca6aa9fd5d49e383c1acc366d4cb31cab4635bc823bc27a33283c7",
+  "url": "http://tes.asu.edu/mineral_map/global_albedo_8ppd.img"
+ },
+ "gmm3_120_sha.tab": {
+  "bytes": 900604,
+  "sha256": "eb4913b1afb6682406e6a9dad5be7918a162fa8462473c9a2e7aae258d4c2c9c",
+  "url": "https://pds-geosciences.wustl.edu/mro/mro-m-rss-5-sdp-v1/mrors_1xxx/data/shadr/gmm3_120_sha.tab"
+ },
+ "megt90n000eb.img": {
+  "bytes": 33177600,
+  "sha256": "d18d9b9ab8c5516d02e157dd2cde0f1d0d160c21940e953ba22391269a545e7b",
+  "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img"
+ },
+ "robbins_craters.csv": {
+  "bytes": 11878754,
+  "sha256": "2d04c1cae8a49966c499b16f897e7c199a4fdec11726d68f929f526ec4282cd8",
+  "url": "https://astrogeology.usgs.gov/pygeoapi/collections/mars/robbinsv1/items?f=json&limit=10000&offset=0"
+ },
+ "ti_nmap2003.bin": {
+  "bytes": 51847200,
+  "sha256": "ce28ab69365023cf3d85d8a12d9758f38d61f77c9b0af7580b5fbc186c3e1379",
+  "url": "http://tes.asu.edu/mineral_map/ti_nmap2003.bin"
+ }
+}

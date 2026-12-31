@@ -1,0 +1,530 @@
+{
+ "map_elevation": {
+  "n": 1,
+  "file": "01_map_elevation.png",
+  "takeaway": "Heights run from -7.7 to 20.9 km at half degree resolution, and half of the surface lies below -0.14 km.",
+  "section": "What we have"
+ },
+ "map_relief": {
+  "n": 2,
+  "file": "02_map_relief.png",
+  "takeaway": "Typical cell relief is 69 m; the roughest 5% of the surface exceeds 485 m.",
+  "section": "What we have"
+ },
+ "map_albedo": {
+  "n": 3,
+  "file": "03_map_albedo.png",
+  "takeaway": "Brightness is patchy: the darkest tenth of the surface is below 0.132 and the brightest tenth above 0.283.",
+  "section": "What we have"
+ },
+ "map_thermal_inertia": {
+  "n": 4,
+  "file": "04_map_thermal_inertia.png",
+  "takeaway": "Thermal inertia has a median of 225 and is missing over 1.1% of the area.",
+  "section": "What we have"
+ },
+ "map_magnetic": {
+  "n": 5,
+  "file": "05_map_magnetic.png",
+  "takeaway": "Magnetic signal is concentrated: the strongest 10% of the area holds 58% of the total.",
+  "section": "What we have"
+ },
+ "map_freeair": {
+  "n": 6,
+  "file": "06_map_freeair.png",
+  "takeaway": "Gravity departs from a smooth planet by up to 3152 mGal; the area weighted spread is 116 mGal.",
+  "section": "What we have"
+ },
+ "map_bouguer": {
+  "n": 7,
+  "file": "07_map_bouguer.png",
+  "takeaway": "Once the visible topography is subtracted the spread is 129 mGal; negative values point to thicker light crust under the ground.",
+  "section": "What we have"
+ },
+ "map_craters": {
+  "n": 8,
+  "file": "08_map_craters.png",
+  "takeaway": "Of 10,893 craters at least 20 km wide, 72% sit south of the equator.",
+  "section": "What we have"
+ },
+ "globes_equator": {
+  "n": 9,
+  "file": "09_globes_equator.png",
+  "takeaway": "Mean elevation of the four faces runs from -1.03 to -0.07 km, so the planet looks different depending on where you stand.",
+  "section": "What we have"
+ },
+ "globes_poles": {
+  "n": 10,
+  "file": "10_globes_poles.png",
+  "takeaway": "North of 45\u00b0N the mean height is -3.97 km and south of 45\u00b0S it is 1.03 km, a gap of 5.0 km between the two polar views.",
+  "section": "What we have"
+ },
+ "layer_histograms": {
+  "n": 11,
+  "file": "11_layer_histograms.png",
+  "takeaway": "The elevation histogram shows 4 main peaks in 500 m bins, while the gravity layers have a single hump with long tails.",
+  "section": "What we have"
+ },
+ "crater_sizes": {
+  "n": 12,
+  "file": "12_crater_sizes.png",
+  "takeaway": "Small craters dominate: 88% are under 5 km and only 304 reach 100 km.",
+  "section": "What we have"
+ },
+ "projection_distortion": {
+  "n": 13,
+  "file": "13_projection_distortion.png",
+  "takeaway": "On the plain grid the circle at 60\u00b0 looks 2.0 times wider than at the equator although both cover the same ground.",
+  "section": "What we have"
+ },
+ "area_weighting_error": {
+  "n": 14,
+  "file": "14_area_weighting_error.png",
+  "takeaway": "Averaging cells without area weights shifts thermal inertia by 14% of its spread, so every statistic here is area weighted.",
+  "section": "What we have"
+ },
+ "ti_orientation_test": {
+  "n": 15,
+  "file": "15_ti_orientation_test.png",
+  "takeaway": "The 'columns flipped' reading matches the albedo pattern with |r| 0.61 against 0.19 for the next best, so that one is used.",
+  "section": "Audit"
+ },
+ "missing_data": {
+  "n": 16,
+  "file": "16_missing_data.png",
+  "takeaway": "Thermal inertia is missing over 1.1% of the area and the magnetic map is exactly zero over 0.2%, mostly near the poles.",
+  "section": "Audit"
+ },
+ "topo_range_check": {
+  "n": 17,
+  "file": "17_topo_range_check.png",
+  "takeaway": "The native grid spans -8.18 to 21.17 km, matching the label to within 0.0 m, and averaging cuts the highest point by 0.3 km.",
+  "section": "Audit"
+ },
+ "gravity_error_spectrum": {
+  "n": 18,
+  "file": "18_gravity_error_spectrum.png",
+  "takeaway": "At degree 90 the signal is 1.8 times the uncertainty (they meet near degree 99), so the study stops at degree 90, about 118 km.",
+  "section": "Audit"
+ },
+ "topo_power_spectrum": {
+  "n": 19,
+  "file": "19_topo_power_spectrum.png",
+  "takeaway": "One term, degree 1 (one side high, the other low), carries 44% of all elevation variance; rebuilding the grid to degree 90 leaves 230 m of error.",
+  "section": "Audit"
+ },
+ "gravity_topo_coherence": {
+  "n": 20,
+  "file": "20_gravity_topo_coherence.png",
+  "takeaway": "Gravity and elevation agree with mean r 0.85 at degrees 30 to 70 and 0.56 at degrees 2 to 10, so small hills are held up by a stiff crust and the broad shape is partly balanced underneath.",
+  "section": "Audit"
+ },
+ "crater_size_frequency": {
+  "n": 21,
+  "file": "21_crater_size_frequency.png",
+  "takeaway": "The slope is -1.5 near 1.5 km and -1.0 near 8 km; counts from 5 km up are used to reduce missed and secondary craters.",
+  "section": "Audit"
+ },
+ "crater_density_latitude": {
+  "n": 22,
+  "file": "22_crater_density_latitude.png",
+  "takeaway": "Density of 5 km craters in the southern mid latitudes is 2.7 times that in the matching northern bands.",
+  "section": "Audit"
+ },
+ "crater_density_map": {
+  "n": 23,
+  "file": "23_crater_density_map.png",
+  "takeaway": "Crater density spans 42 to 694 per million km$^2$ (5th to 95th percentile), a wide spread in surface age.",
+  "section": "Audit"
+ },
+ "layer_correlations": {
+  "n": 24,
+  "file": "24_layer_correlations.png",
+  "takeaway": "The strongest link between layers is albedo with logti (rank r -0.66).",
+  "section": "Audit"
+ },
+ "albedo_vs_inertia": {
+  "n": 25,
+  "file": "25_albedo_vs_inertia.png",
+  "takeaway": "Bright ground tends to have low thermal inertia (r -0.61), and the points fall in more than one cloud.",
+  "section": "Audit"
+ },
+ "hypsometry": {
+  "n": 26,
+  "file": "26_hypsometry.png",
+  "takeaway": "Two bell curves centred at -3.7 and 1.0 km fit the surface far better than one (BIC lower by 5514).",
+  "section": "Audit"
+ },
+ "zonal_elevation": {
+  "n": 27,
+  "file": "27_zonal_elevation.png",
+  "takeaway": "Away from the polar caps the median height changes fastest around latitude 0\u00b0, falling from 1.6 km in the far south to -4.1 km in the far north.",
+  "section": "Audit"
+ },
+ "bouguer_vs_elevation": {
+  "n": 28,
+  "file": "28_bouguer_vs_elevation.png",
+  "takeaway": "High ground sits on negative Bouguer values (r -0.50), which is what a thicker low density crust under the high side would give.",
+  "section": "Audit"
+ },
+ "rotation_test_magnetic": {
+  "n": 29,
+  "file": "29_rotation_test_magnetic.png",
+  "takeaway": "The real correlation is 0.52; random rotations reach that size with probability 0.002.",
+  "section": "Hypotheses"
+ },
+ "hypothesis_verdicts": {
+  "n": 30,
+  "file": "30_hypothesis_verdicts.png",
+  "takeaway": "4 of 5 guesses held; failed: high ground has more craters.",
+  "section": "Hypotheses"
+ },
+ "split_centre_search": {
+  "n": 31,
+  "file": "31_split_centre_search.png",
+  "takeaway": "The best low region is centred at 80\u00b0, 141\u00b0E and explains 36% of all height variance.",
+  "section": "Two-sided planet"
+ },
+ "split_size_curve": {
+  "n": 32,
+  "file": "32_split_size_curve.png",
+  "takeaway": "The best size is 41% of the surface; sizes from 27% to 46% come within 3% of that score.",
+  "section": "Two-sided planet"
+ },
+ "split_boundary_map": {
+  "n": 33,
+  "file": "33_split_boundary_map.png",
+  "takeaway": "Ground inside the white circle averages -2.6 km and outside it 0.9 km, a step of 3.5 km.",
+  "section": "Two-sided planet"
+ },
+ "split_baselines": {
+  "n": 34,
+  "file": "34_split_baselines.png",
+  "takeaway": "The free circle explains 0.36 against 0.32 for the equator; a two-class cut of any shape could reach 0.71.",
+  "section": "Two-sided planet"
+ },
+ "split_vs_fakes": {
+  "n": 35,
+  "file": "35_split_vs_fakes.png",
+  "takeaway": "Fake planets reach 0.38 in the middle case and the real one 0.36 (p 0.67), so the spectrum alone, which keeps the strong degree 1 term, can produce a split this clean.",
+  "section": "Two-sided planet"
+ },
+ "hypsometry_centre_shift": {
+  "n": 36,
+  "file": "36_hypsometry_centre_shift.png",
+  "takeaway": "The height distribution has 2 peaks as measured and 1 once the one-sided term is removed.",
+  "section": "Two-sided planet"
+ },
+ "degree_one_pattern": {
+  "n": 37,
+  "file": "37_degree_one_pattern.png",
+  "takeaway": "Degree 1 alone swings from -3.3 to 3.3 km with its low point at 66\u00b0, 82\u00b0E, 1,244 km from the centre of the circle fit.",
+  "section": "Two-sided planet"
+ },
+ "split_bootstrap": {
+  "n": 38,
+  "file": "38_split_bootstrap.png",
+  "takeaway": "Resampling 30 degree blocks moves the centre by 976 km (middle case) and the size between 25% and 50%.",
+  "section": "Two-sided planet"
+ },
+ "province_count": {
+  "n": 39,
+  "file": "39_province_count.png",
+  "takeaway": "7 groups are the most repeatable choice from 4 to 8, with agreement 0.63 between models fit on separate blocks.",
+  "section": "Terrain provinces"
+ },
+ "province_map": {
+  "n": 40,
+  "file": "40_province_map.png",
+  "takeaway": "7 provinces cover the band between 80\u00b0S and 80\u00b0N; the largest, P2, takes 28% of it.",
+  "section": "Terrain provinces"
+ },
+ "province_profiles": {
+  "n": 41,
+  "file": "41_province_profiles.png",
+  "takeaway": "The most distinctive trait is freeair in P7 (+12.9 standard deviations).",
+  "section": "Terrain provinces"
+ },
+ "province_pca": {
+  "n": 42,
+  "file": "42_province_pca.png",
+  "takeaway": "Two axes hold 54% of the variation; provinces are regions of a continuous cloud with soft borders.",
+  "section": "Terrain provinces"
+ },
+ "crater_witness": {
+  "n": 43,
+  "file": "43_crater_witness.png",
+  "takeaway": "Provinces explain 0.43 of crater density variation, height bands 0.21 and latitude bands 0.26; provinces wins.",
+  "section": "Terrain provinces"
+ },
+ "surface_unit_peaks": {
+  "n": 44,
+  "file": "44_surface_unit_peaks.png",
+  "takeaway": "The albedo and thermal inertia points form 3 separate humps holding 46%, 32%, 22% of the area.",
+  "section": "Surface materials"
+ },
+ "surface_unit_bic": {
+  "n": 45,
+  "file": "45_surface_unit_bic.png",
+  "takeaway": "The mixture score keeps improving up to 8 curves and gains little after 5, so it cannot count materials on its own and the hump count is used.",
+  "section": "Surface materials"
+ },
+ "surface_unit_map": {
+  "n": 46,
+  "file": "46_surface_unit_map.png",
+  "takeaway": "The brightest, lowest inertia material U3 covers 22% of the mapped area in large connected patches, the pattern that loose fine material settling over wide regions would leave.",
+  "section": "Surface materials"
+ },
+ "province_ages": {
+  "n": 47,
+  "file": "47_province_ages.png",
+  "takeaway": "Among provinces with at least 1% of the area, the most cratered holds 174 craters of 16 km per million km$^2$ and the least 31, a factor of 5.5.",
+  "section": "Crater ages"
+ },
+ "province_size_frequency": {
+  "n": 48,
+  "file": "48_province_size_frequency.png",
+  "takeaway": "The province order at 5 km has rank agreement 0.86 with the order at 2 km, 0.96 with 16 km and 1.00 with 32 km.",
+  "section": "Crater ages"
+ },
+ "province_r_plot": {
+  "n": 49,
+  "file": "49_province_r_plot.png",
+  "takeaway": "Craters of 64 km and up number 12.3 per million km$^2$ in P1 and 2.9 in P6, so the gap between provinces holds at large sizes too.",
+  "section": "Crater ages"
+ },
+ "age_map": {
+  "n": 50,
+  "file": "50_age_map.png",
+  "takeaway": "Outside the low region there are 137 large craters per million km$^2$ and inside it 49, so the high side is 2.8 times more crowded.",
+  "section": "Crater ages"
+ },
+ "basin_null": {
+  "n": 51,
+  "file": "51_basin_null.png",
+  "takeaway": "Fake planets reach a top score of 4.5 one time in twenty; 5 real candidate(s) pass that and 2 more pass the halfway mark.",
+  "section": "Impact basins"
+ },
+ "basin_scale_maps": {
+  "n": 52,
+  "file": "52_basin_scale_maps.png",
+  "takeaway": "Small radii light up many modest bowls; the strongest single response at 1,000 km or more is 6.5 standard deviations.",
+  "section": "Impact basins"
+ },
+ "basin_map": {
+  "n": 53,
+  "file": "53_basin_map.png",
+  "takeaway": "Leading candidates: B1 at -9\u00b0, 287\u00b0E, 600 km across; B2 at -41\u00b0, 67\u00b0E, 2,000 km across; B3 at -15\u00b0, 313\u00b0E, 600 km across.",
+  "section": "Impact basins"
+ },
+ "basin_radial_profiles": {
+  "n": 54,
+  "file": "54_basin_radial_profiles.png",
+  "takeaway": "Ring averages show floor to rim rises from 2.4 to 6.1 km for the leading candidates.",
+  "section": "Impact basins"
+ },
+ "basin_gravity_map": {
+  "n": 55,
+  "file": "55_basin_gravity_map.png",
+  "takeaway": "Gravity alone yields 8 round highs, 5 of them with no matching bowl in topography: candidates for buried basins.",
+  "section": "Impact basins"
+ },
+ "basin_gravity_step": {
+  "n": 56,
+  "file": "56_basin_gravity_step.png",
+  "takeaway": "6 of 7 topographic bowls have denser material or a shallower mantle under the floor than under the ring.",
+  "section": "Impact basins"
+ },
+ "basin_magnetic": {
+  "n": 57,
+  "file": "57_basin_magnetic.png",
+  "takeaway": "Magnetism is weaker on the floor than in the ring for 3 of 3 bowls of radius 500 km or more.",
+  "section": "Impact basins"
+ },
+ "basin_depth_age": {
+  "n": 58,
+  "file": "58_basin_depth_age.png",
+  "takeaway": "Crater crowding around the leading bowls runs from 5 to 120 per million km$^2$, a spread that points to different ages or to later resurfacing for some of them.",
+  "section": "Impact basins"
+ },
+ "dome_null": {
+  "n": 59,
+  "file": "59_dome_null.png",
+  "takeaway": "12 isolated mountains were found and 9 stand higher than the tallest one that 95% of fake planets produce (3,210 m).",
+  "section": "Volcanoes"
+ },
+ "dome_map": {
+  "n": 60,
+  "file": "60_dome_map.png",
+  "takeaway": "7 of the 12 mountains lie within 3,500 km of the most prominent one, so they are clustered.",
+  "section": "Volcanoes"
+ },
+ "dome_closeups": {
+  "n": 61,
+  "file": "61_dome_closeups.png",
+  "takeaway": "The eight strongest detections stand 3.3 to 17.2 km above their surroundings; the detector only measures the drop around a summit, so rims and canyon walls can pass it.",
+  "section": "Volcanoes"
+ },
+ "dome_ages": {
+  "n": 62,
+  "file": "62_dome_ages.png",
+  "takeaway": "9 of 12 mountains carry fewer craters than the planet median of 287 per million km$^2$, so their surfaces are young.",
+  "section": "Volcanoes"
+ },
+ "dome_globes": {
+  "n": 63,
+  "file": "63_dome_globes.png",
+  "takeaway": "10 of the 12 mountains are on the same half of the planet as V1.",
+  "section": "Volcanoes"
+ },
+ "magnetic_smoothed": {
+  "n": 64,
+  "file": "64_magnetic_smoothed.png",
+  "takeaway": "The strongest region is centred at -51\u00b0, 173\u00b0E with 42 times the median signal.",
+  "section": "Magnetised crust"
+ },
+ "magnetic_by_province": {
+  "n": 65,
+  "file": "65_magnetic_by_province.png",
+  "takeaway": "Among provinces with at least 1% of the area, P1 carries 28 times the magnetic signal of P4.",
+  "section": "Magnetised crust"
+ },
+ "magnetic_vs_age": {
+  "n": 66,
+  "file": "66_magnetic_vs_age.png",
+  "takeaway": "Crowded ground carries 4.9 times the magnetic signal of fresh ground (r 0.46, p 0.004), which suggests the magnetising field had stopped before the young surfaces formed.",
+  "section": "Magnetised crust"
+ },
+ "age_model_cv": {
+  "n": 67,
+  "file": "67_age_model_cv.png",
+  "takeaway": "random forest scores highest with mean R$^2$ 0.62; the straight line on height reaches -0.02.",
+  "section": "Predicting age"
+ },
+ "age_model_tuning": {
+  "n": 68,
+  "file": "68_age_model_tuning.png",
+  "takeaway": "Settings move R$^2$ only between 0.59 and 0.61; 15 leaves and 50 points per leaf are kept.",
+  "section": "Predicting age"
+ },
+ "frozen_claims": {
+  "n": 69,
+  "file": "69_frozen_claims.png",
+  "takeaway": "Claims frozen with hash b22418f2ab7f before any published value was read.",
+  "section": "Frozen claims"
+ },
+ "scorecard": {
+  "n": 70,
+  "file": "70_scorecard.png",
+  "takeaway": "Out of 16 published findings the blind survey scored 13 hits, 1 partial and 2 misses.",
+  "section": "Scorecard"
+ },
+ "score_totals": {
+  "n": 71,
+  "file": "71_score_totals.png",
+  "takeaway": "Counting a partial as half, the score is 13.5 out of 16.",
+  "section": "Scorecard"
+ },
+ "unmatched_detections": {
+  "n": 72,
+  "file": "72_unmatched_detections.png",
+  "takeaway": "4 of 7 bowls, 5 of 8 gravity highs and 7 of 12 mountains match nothing in the short reference list, so a detection on its own is only a candidate.",
+  "section": "Scorecard"
+ },
+ "compare_split": {
+  "n": 73,
+  "file": "73_compare_split.png",
+  "takeaway": "The found centre is 1,244 km (21 degrees) from the published one.",
+  "section": "Side by side"
+ },
+ "compare_basins": {
+  "n": 74,
+  "file": "74_compare_basins.png",
+  "takeaway": "3 of 4 published basins were found at least partly: Hellas, Argyre, Isidis.",
+  "section": "Side by side"
+ },
+ "compare_instruments": {
+  "n": 75,
+  "file": "75_compare_instruments.png",
+  "takeaway": "Basins seen by gravity and missed by topography: none.",
+  "section": "Side by side"
+ },
+ "compare_volcanoes": {
+  "n": 76,
+  "file": "76_compare_volcanoes.png",
+  "takeaway": "5 of 6 published volcanoes were found, and 7 of the 12 detected mountains match none of them (crater rims and ridges are the usual suspects).",
+  "section": "Side by side"
+ },
+ "compare_magnetic": {
+  "n": 77,
+  "file": "77_compare_magnetic.png",
+  "takeaway": "The found peak sits 12 degrees from the middle of the published box.",
+  "section": "Side by side"
+ },
+ "false_alarm_rate": {
+  "n": 78,
+  "file": "78_false_alarm_rate.png",
+  "takeaway": "On 100 unused fake planets the strong tier fires 4% of the time and the tentative tier 39%, before the sector test.",
+  "section": "Detector checks"
+ },
+ "injected_basin_recovery": {
+  "n": 79,
+  "file": "79_injected_basin_recovery.png",
+  "takeaway": "A 2,000 km bowl 4 km deep is recovered 92% of the time and a 600 km bowl 1 km deep 0% of the time, which bounds what the survey could have missed.",
+  "section": "Detector checks"
+ },
+ "recovery_by_size": {
+  "n": 80,
+  "file": "80_recovery_by_size.png",
+  "takeaway": "Recovery averages 31% at the weakest size and 56% at the best one, so the detector has a preferred scale.",
+  "section": "Detector checks"
+ },
+ "sensitivity_k": {
+  "n": 81,
+  "file": "81_sensitivity_k.png",
+  "takeaway": "The crater witness stays between 0.34 and 0.49 for 3 to 10 provinces.",
+  "section": "Sensitivity"
+ },
+ "sensitivity_materials": {
+  "n": 82,
+  "file": "82_sensitivity_materials.png",
+  "takeaway": "Three humps come out in 13 of 15 settings, with counts from 3 to 6.",
+  "section": "Sensitivity"
+ },
+ "interpret_leave_layer_out": {
+  "n": 83,
+  "file": "83_interpret_leave_layer_out.png",
+  "takeaway": "Removing logmag changes the province map most (agreement 0.54).",
+  "section": "Interpretation"
+ },
+ "interpret_permutation": {
+  "n": 84,
+  "file": "84_interpret_permutation.png",
+  "takeaway": "A forest that imitates the map leans most on topo; its ranking agrees with the leave-one-out ranking at rank r 0.61.",
+  "section": "Interpretation"
+ },
+ "exam_bootstrap": {
+  "n": 85,
+  "file": "85_exam_bootstrap.png",
+  "takeaway": "On the 14 held-back blocks the model scores R$^2$ 0.38 (90% range 0.20 to 0.52) against -0.09 for province averages.",
+  "section": "Held-back exam"
+ },
+ "exam_calibration": {
+  "n": 86,
+  "file": "86_exam_calibration.png",
+  "takeaway": "Predicted and observed crowding differ by 0.07 in log10 units on average across tenths, a factor of 1.19.",
+  "section": "Held-back exam"
+ },
+ "exam_subgroups": {
+  "n": 87,
+  "file": "87_exam_subgroups.png",
+  "takeaway": "The error is largest in the north band (0.43) and smallest in the far south band (0.21).",
+  "section": "Held-back exam"
+ },
+ "exam_interpretation": {
+  "n": 88,
+  "file": "88_exam_interpretation.png",
+  "takeaway": "Shuffling points to topo and retraining without a layer points to topo; both methods agree.",
+  "section": "Interpretation"
+ }
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "guess":"two elevation levels",
+  "measured":"BIC gain 5514, gap 4.8 km",
+  "held":true
+ },
+ {
+  "guess":"levels follow the side of the planet",
+  "measured":"degree 1 share 0.44",
+  "held":true
+ },
+ {
+  "guess":"high ground has more craters",
+  "measured":"density ratio 1.67",
+  "held":false
+ },
+ {
+  "guess":"bright ground has low inertia*",
+  "measured":"r -0.61",
+  "held":true
+ },
+ {
+  "guess":"magnetism follows old ground",
+  "measured":"r 0.52, p 0.002",
+  "held":true
+ }
+]

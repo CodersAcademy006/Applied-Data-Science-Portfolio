@@ -1,0 +1,29 @@
+{
+ "note": "Published values used only by notebook 03, after the claims file is frozen. Coordinates are latitude north, longitude east, degrees. Sizes are diameters in km.",
+ "lowland_cap": {"lat": 67, "lon": 208, "fraction_low": 0.33, "fraction_high": 0.42,
+   "source": "Andrews-Hanna, Zuber and Banerdt 2008, Nature 453:1212 (centre, about 40 percent of the surface); about one third in https://en.wikipedia.org/wiki/Martian_dichotomy"},
+ "hypsometry": {"bimodal": true, "unimodal_after_centre_shift": true,
+   "source": "Aharonson, Zuber and Rothman 2001, JGR 106: two elevation peaks that merge into one when elevation is measured from the centre of figure"},
+ "surface_units": {"count": 3,
+   "source": "Mellon et al. 2000 and Putzig et al. 2005, Icarus 173:325: two main thermal inertia and albedo units plus a third intermediate one"},
+ "magnetic": {"lat": -40, "lon": 180, "half_width_lat": 30, "half_width_lon": 60,
+   "weak_in_large_basins": true,
+   "source": "Acuna et al. 1999, Science 284:790; NASA/JPL image PIA02819: strongest fields in the southern highlands centred near 40 S 180 E; large basins show almost none"},
+ "oldest_hemisphere": {"hemisphere": "south",
+   "source": "Tanaka et al. 2014, USGS Scientific Investigations Map 3292: the southern highlands carry the oldest (Noachian) surfaces, northern plains and volcanic provinces are younger"},
+ "basins": [
+   {"name": "Utopia", "lat": 46.7, "lon": 117.5, "diameter": 3300, "source": "https://en.wikipedia.org/wiki/Utopia_Planitia"},
+   {"name": "Hellas", "lat": -42.4, "lon": 70.5, "diameter": 2300, "source": "https://en.wikipedia.org/wiki/Hellas_Planitia"},
+   {"name": "Argyre", "lat": -49.7, "lon": 316.0, "diameter": 1700, "source": "https://en.wikipedia.org/wiki/Argyre_Planitia"},
+   {"name": "Isidis", "lat": 12.9, "lon": 87.0, "diameter": 1200, "source": "IAU Gazetteer of Planetary Nomenclature, feature 2735"}
+ ],
+ "volcanoes": [
+   {"name": "Olympus Mons", "lat": 18.65, "lon": 226.2},
+   {"name": "Ascraeus Mons", "lat": 11.92, "lon": 255.92},
+   {"name": "Pavonis Mons", "lat": 1.48, "lon": 247.04},
+   {"name": "Arsia Mons", "lat": -8.4, "lon": 239.91},
+   {"name": "Elysium Mons", "lat": 25.02, "lon": 147.21},
+   {"name": "Alba Mons", "lat": 41.1, "lon": 249.3}
+ ],
+ "volcano_source": "https://en.wikipedia.org/wiki/List_of_mountains_on_Mars"
+}

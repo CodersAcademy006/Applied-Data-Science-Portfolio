@@ -1,0 +1,11 @@
+{
+ "title": "Reading Mars from raw grids",
+ "abstract": "This study asks what can be learned about Mars from global grids of height, gravity, albedo, thermal inertia and magnetism, plus a crater catalogue, when the code is given no names or textbook facts. Findings were frozen with a hash and then scored against published values: 13 hits, 1 partial and 2 misses out of 16.",
+ "aim": "To measure how much of the known picture of the planet can be rediscovered by stated rules, and to show where the rules fail.",
+ "questions": ["Is the planet two-sided?", "Which ground is older?", "Where are the giant impact basins and volcanoes?", "Where is the crust magnetised?", "Can the other layers predict crater age on unseen regions?"],
+ "data": "MOLA topography, GMM-3 gravity, TES albedo and thermal inertia, MGS magnetic field map and the Robbins catalogue of 384,343 craters.",
+ "method": ["All statistics are area weighted.", "Detectors are calibrated on random planets with the same spectrum.", "Claims are frozen before published values are read."],
+ "discussion": "Large, sharp features are recovered well. Broad shallow ones are missed, and the detectors also report features that are on no list.",
+ "conclusions": "The south is older and magnetised, three surface materials and most of the large basins and volcanoes come out of the data. The exact shape of the two-sided split is weakly constrained.",
+ "limitations": ["The rules were written by someone who knows Mars.", "Only relative ages are measured.", "The reference list is short."]
+}
