@@ -28,7 +28,7 @@ from lightgbm import LGBMClassifier
 from reportkit import Report, stage
 from data import SMOKE, NJOBS, SEED, CLASSES, RAW_FEATS, FIT_ROWS, N_BOOT, N_SHAP, WILD_NAMES
 from features import GROUPS
-from models import zoo, score, proba_full
+from models import cells_ratio, zoo, score, proba_full
 from nbutil import OUT, CACHE, COLORS, say, load, confusion, heat, wilson
 pd.set_option("display.width", 170, "display.max_columns", 30)
 rep = Report(OUT)
@@ -124,8 +124,8 @@ assert cvA is not None, "run notebook 02 first"
 fig, ax = plt.subplots(figsize=(7, 4)); xx = np.arange(2)
 ax.bar(xx - .2, [cvA or 0, cvF or 0], .4, label="notebook 02: block folds on development cells", color="#4c78a8"); ax.bar(xx + .2, [ae, fe_], .4, yerr=[[ae - lo[0], fe_ - lo[1]], [hi[0] - ae, hi[1] - fe_]], capsize=4, label="exam on unseen blocks", color="#f58518")
 ax.set_xticks(xx); ax.set_xticklabels(["accuracy", "macro F1"]); ax.set_ylabel("%"); ax.set_ylim(0, 110); ax.legend(fontsize=8, loc="upper center", ncol=1)
-ratio = len(fit_idx) / max(int(rep.res.get("tuning sample size", len(fit_idx))), 1)
-rep.fig(fig, "cv_vs_exam", f"Block-fold estimate from notebook 02: accuracy {cvA}% and macro F1 {cvF}%. The exam gives {ae:.1f}% and {fe_:.1f}%. The final model trained on {ratio:.1f} times as many cells as the tuning folds, which tends to lift the score, while the exam areas can be harder or easier than average, which moves it either way.", "10. Final exam: how good is it")
+ratio = cells_ratio(len(fit_idx), int(rep.res.get("tuning sample size", len(fit_idx))))
+rep.fig(fig, "cv_vs_exam", f"Block-fold estimate from notebook 02: accuracy {cvA}% and macro F1 {cvF}%. The exam gives {ae:.1f}% and {fe_:.1f}%. The final model trained on about {ratio:.0f} times as many cells as each tuning fold, which tends to lift the score, while the exam areas can be harder or easier than average, which moves it either way.", "10. Final exam: how good is it")
 
 # %% [markdown]
 # ## 4. Where are the mistakes? The multiclass view
@@ -321,8 +321,9 @@ for i, g in enumerate(grid):
 fig, ax = plt.subplots(figsize=(9.5, 4.4))
 for k in range(7): ax.plot(grid, curves[:, k] * 100, color=COLORS[k], label=CLASSES[k], lw=2)
 ax.set_xlabel("elevation set to this value for every cell (m)"); ax.set_ylabel("average chance given (%)"); ax.legend(fontsize=7, ncol=1, loc="center left", bbox_to_anchor=(1.01, .5), frameon=False)
-dom = [CLASSES[int(curves[i].argmax())] for i in (0, len(grid) // 2, -1)]
-rep.fig(fig, "pdp_elevation", f"Moving elevation from {grid[0]:,.0f} to {grid[-1]:,.0f} m changes the top answer from {dom[0]} through {dom[1]} to {dom[2]}. At the middle value the strongest type gets {curves[len(grid)//2].max()*100:.0f}% of the average chance. Derived columns that include elevation are moved with it.", "16. Partial dependence")
+top = [CLASSES[int(k)] for k in curves.argmax(1)]
+dom = [c for i, c in enumerate(top) if i == 0 or c != top[i - 1]]
+rep.fig(fig, "pdp_elevation", f"Moving elevation from {grid[0]:,.0f} to {grid[-1]:,.0f} m gives this order of top answers: {', '.join(dom)}. At the middle value the strongest type gets {curves[len(grid)//2].max()*100:.0f}% of the average chance. Derived columns that include elevation are moved with it.", "16. Partial dependence")
 
 # %%
 g1d = np.linspace(Xe_all.Elevation.quantile(.05), Xe_all.Elevation.quantile(.95), 14); g2d = np.linspace(0, Xe_all.Horizontal_Distance_To_Hydrology.quantile(.95), 14)

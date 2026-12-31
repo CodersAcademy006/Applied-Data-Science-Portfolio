@@ -232,7 +232,7 @@ for step in range(4):
     groups[a] = groups[a] + groups.pop(b)
     steps[-1]["next merge"] = f"{' + '.join(CLASSES[i] for i in groups[a])}"
 mg = pd.DataFrame(steps)
-fig, ax = plt.subplots(1, 2, figsize=(12.5, 4.2))
+fig, ax = plt.subplots(1, 2, figsize=(12.5, 4.2), layout="constrained")
 ax[0].plot(mg.classes, mg["mapped from 7-type model"], marker="o", label="7-type model, answers merged afterwards"); ax[0].plot(mg.classes[1:], mg["refit on merged labels (fold 1)"][1:], marker="s", label="model refit on merged labels (fold 1)")
 ax[0].set_xlabel("number of types left"); ax[0].set_ylabel("accuracy (%)"); ax[0].invert_xaxis(); ax[0].legend(fontsize=8)
 top5 = pairs.head(6); ax[1].barh([f"{CLASSES[a]} / {CLASSES[b]}" for a, b in top5.index], top5.values / err * 100, color="#b279a2"); ax[1].invert_yaxis(); ax[1].set_xlabel("% of all mistakes")

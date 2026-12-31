@@ -46,6 +46,11 @@ def folds(groups, n=3):
     return list(GroupKFold(n).split(np.zeros(len(groups)), groups=groups))
 
 
+def cells_ratio(fit_cells, tuning_cells, n_folds=3):
+    """How many times more cells the final model trains on than one tuning fold, which only sees (n_folds-1)/n_folds of the sample."""
+    return fit_cells / (tuning_cells * (n_folds - 1) / n_folds)
+
+
 def cv_table(model, X, y, groups=None, n=3, cv=None):
     """One row per fold. cv=None uses block folds; pass a list of (train, test) index pairs to use other folds."""
     rows = []

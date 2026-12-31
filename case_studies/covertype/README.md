@@ -25,17 +25,19 @@ Code is in `src/` (data and split, features, models, notebook helpers). `tests/t
 ## Results
 Every number is computed by the notebooks and stored in `reports/results.json`. The figures in `reports/figures/` each carry a takeaway built from computed values.
 
-Numbers below come from the full Kaggle run (581,012 cells; exam = whole blocks, about 19% of cells).
+Numbers below come from the full local Mac run (581,012 cells; exam = whole blocks, about 19% of cells).
 
 | | Value |
 |---|---|
-| Always the biggest type, accuracy | 48.79% on the tuning folds, 47.5% on the exam |
+| Always the biggest type, accuracy | 48.8% on the tuning folds, 47.5% on the exam |
 | Elevation-only rule, exam accuracy | 70.0% |
-| Final model (tuned LightGBM), exam accuracy and 95% range | 77.67% (74.5 to 82.4). A plain random forest scored 82.5% on the same exam, so the tuned boosting model is not the accuracy winner |
-| Final model, exam macro F1 and 95% range | 67.78% (56.0 to 69.0). Macro F1 gives each tree type equal weight, and here the boosting model beats the forest (64.4%) on it |
-| Random split against block split, same model | 82.6% against 73.99%: neighbouring cells look alike, so a random split flatters the model by about 8.6 points |
-| Most confused pair of types | Spruce/Fir / Lodgepole Pine (50% of mistakes) |
-| Calibration error (ECE) | 3.44 points; the model is slightly under-confident |
+| Final model (tuned LightGBM), exam accuracy and 95% range | 85.13% (82.8 to 88.8). The best rival, a plain random forest, scored 82.5% on the same exam |
+| Final model, exam macro F1 and 95% range | 71.75% (61.9 to 73.0). Macro F1 gives each tree type equal weight |
+| Random split against block split, same model | 82.72% against 74.24%: neighbouring cells look alike, so a random split flatters the model by about 8.5 points |
+| Most confused pair of types | Spruce/Fir / Lodgepole Pine (52% of mistakes) |
+| Calibration error (ECE) | 6.25 points; the model is over-confident |
+
+An earlier Kaggle run of the same code picked other LightGBM settings and scored 77.67% on the exam, behind the random forest. Library versions were not recorded there, so I cannot say which difference caused the gap. Treat the exam score as sensitive to the tuning step.
 
 ## Limits
 Blocks are a stand-in for map areas, so the exam shows how well the model travels to nearby unseen areas of this forest. It says nothing about other forests. The soil and wilderness columns describe the place, so the model partly learns where it is.
@@ -50,4 +52,4 @@ python get_data.py                 # full file (11 MB download)
 Heavy sizes sit behind environment variables: `COVER_TUNE_ROWS` (default 25,000), `COVER_FIT_ROWS` (200,000), `COVER_BOOT` (200), `COVER_SHAP` (2,000).
 
 ## Where this was last run
-Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.
