@@ -22,6 +22,8 @@ LADDER = [
     ("+ lender", ["lender"]),
 ]
 
+BLOCKS = dict(LADDER)   # one definition of each block, shared by the leave-one-out comparison and its stability test
+
 
 def rung_cols(i):
     return [c for _, cols in LADDER[: i + 1] for c in cols]

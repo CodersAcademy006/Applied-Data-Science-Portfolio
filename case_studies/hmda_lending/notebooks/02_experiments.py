@@ -180,7 +180,7 @@ rep.fig(ax.figure, "selection_split", f"On the 80% development rows, Black: raw 
 
 # %%
 full = hmda.rung_cols(len(steps) - 1)
-parts = {s: c for s, c in hmda.LADDER if c}
+parts = {s: c for s, c in hmda.BLOCKS.items() if c}
 def gap_for(cols, g):
     return 100 * hmda.matched(hmda.cells(d, cols), y.astype(float), (d.group == g).to_numpy(), is_w)[2]
 alone = pd.DataFrame({g: {k: gap_for(c, g) - gap[g].iloc[0] for k, c in parts.items()} for g in GROUPS})
@@ -229,6 +229,8 @@ for g in ["Black", "Hispanic"]:
 
 # %% [markdown]
 # ## Two other ways to get the same number
+# All three describe the same people: the group members that have a White twin at the last rung. The others
+# cannot be matched, so they are left out of the other two methods as well.
 # Outcome model: train trees on White applicants only, then ask what they would predict for each group's
 # files. Weighting: reweight White applicants until their columns look like the group's (a logistic model
 # of group membership gives the weights).
@@ -249,7 +251,7 @@ ct = ColumnTransformer([("c", OneHotEncoder(handle_unknown="infrequent_if_exist"
 Zt = ct.fit_transform(Z)
 ess = {}
 for g in GROUPS:
-    ig = (d.group == g).to_numpy()
+    ig = hmda.has_match(last, (d.group == g).to_numpy(), is_w)
     use = np.flatnonzero(ig | is_w)
     p = LogisticRegression(max_iter=200).fit(Zt[use], ig[use]).predict_proba(Zt[white])[:, 1]
     w = p / (1 - p)
@@ -257,7 +259,7 @@ for g in GROUPS:
     est[g] = {"exact matching": gap[g].iloc[-1], "outcome model": 100 * (y[ig].mean() - pred_white_model[ig].mean()), "weighting": 100 * (y[ig].mean() - np.average(y[white], weights=w))}
 E = pd.DataFrame(est).T
 ax = E.plot.barh(figsize=(8, 4.4), color=[BLUE, ORANGE, GREEN]); ax.invert_yaxis(); ax.set_xlabel("adjusted gap (points)"); ax.set_title("Three estimators"); ax.legend(fontsize=8)
-rep.fig(ax.figure, "estimators", "Adjusted gap across three methods on the 80% development rows: " + ", ".join(f"{g} {E.loc[g].min():.1f} to {E.loc[g].max():.1f}" for g in GROUPS) + ".", "9. Testing my own choices")
+rep.fig(ax.figure, "estimators", "Adjusted gap for the matched applicants of the 80% development rows, lowest to highest of three methods: " + ", ".join(f"{g} {E.loc[g].min():.1f} to {E.loc[g].max():.1f}" for g in GROUPS) + ".", "9. Testing my own choices")
 rep.fig(barh(pd.Series(ess), "effective number of White applicants", "What the weights leave to work with"), "weight_ess",
         f"Weighting behaves like a sample of {min(ess.values()):,.0f} to {max(ess.values()):,.0f} White applicants, so the weights are not dominated by a handful of rows.", "9. Testing my own choices")
 

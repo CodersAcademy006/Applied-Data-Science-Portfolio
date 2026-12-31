@@ -43,7 +43,8 @@ The sealed 20% of rows gave 2.5 points (range -9.2 to 14.7). That sits inside th
 * **Model check.** Boosted trees that never see race score AUC 0.831 on the exam. Black applicants are denied 4.6 points more often than the model expects from their files, Hispanic applicants 2.4 more, White applicants 0.8 less.
 * **Lender matters a lot.** AUC falls from 0.826 on random folds to 0.702 on lenders the model has not seen.
 * **Stated reasons.** Of the 7.5 point Black gap, 4.4 points are denials with no reason recorded, 1.9 are credit history and 1.0 debt-to-income.
-* **Missing column.** To explain 7.5 points, a yes or no trait that raises denial by 20 points would need to be 37 points more common among Black applicants. The E-value is about 2 (2.04 on all rows, at or above 2 in only 60% of 80% slices; 1.72 for Hispanic). Recorded traits used as yardsticks reach only 1 to 2 points each, but credit record could easily be a much stronger thing than any of them, and this file cannot say.
+* **Missing column.** To explain 7.5 points, a yes or no trait that raises denial by 20 points would need to be 37 points more common among Black applicants. The E-value is about 2 (2.04 on all rows, at or above 2 in only 60% of 80% slices; 1.72 for Hispanic). For scale, recorded traits reach only 1 to 2 points each when compared with nothing else held fixed. Those are plain associations, so they are a rough yardstick at best. Credit record could easily be a much stronger thing than any of them, and this file cannot say.
+* **Other methods.** On the applicants who have a match on the 80% development rows, matching, an outcome model and weighting put the Black gap between 5.4 and 6.1 points and the Hispanic gap between 5.2 and 5.6.
 * **Sex.** Female minus male is +2.4 points raw and -0.9 after the full match.
 
 ## The questions
@@ -61,7 +62,7 @@ The sealed 20% of rows gave 2.5 points (range -9.2 to 14.7). That sits inside th
 * **What was done:** each block left out of the full match.
 * **What turned out true:** on the 80% development rows, leaving out lender moves the Black gap by +3.6 points and income by +0.9. On all rows the same kind of test gives smaller changes (+1.3 for lender).
 * **Consequence:** where people apply is part of the story.
-* **Verdict:** SPLIT. It held on the 80% development rows, but lender beats income in only 86% of 80% slices and 72% of 50% slices.
+* **Verdict:** SPLIT. It held on the 80% development rows, but lender beats income in only 82% of 80% slices and 68% of 50% slices.
 
 ### 3. Is credit history the main stated reason?
 * **What was thought:** it carries the largest part (H3).
@@ -77,7 +78,7 @@ The sealed 20% of rows gave 2.5 points (range -9.2 to 14.7). That sits inside th
 
 ### 5. How strong would a missing trait have to be?
 * **What was thought:** a risk ratio of 2 or more (H5).
-* **What turned out true:** E-value 2.04 on all rows, about 1.7 at the low end of the range (see the E-value figure), and under 2 in four of every ten 80% slices.
+* **What turned out true:** E-value 2.04 on all rows, 1.70 at the low end of the 95% lender range of the risk ratio (see the E-value figure), and under 2 in four of every ten 80% slices. For American Indian and Pacific Islander applicants the low end is 1.00, so for them nothing unrecorded is needed to reach it.
 * **Consequence:** a strong credit record difference could do it; a weak one could not.
 * **Verdict:** SPLIT. The guess of "2 or more" is a coin toss on this data. Whether such a trait exists is open.
 

@@ -296,13 +296,13 @@
  "estimators": {
   "n": 50,
   "file": "50_estimators.png",
-  "takeaway": "Adjusted gap across three methods on the 80% development rows: Black 5.8 to 7.3, Hispanic 5.5 to 5.9, Asian 2.4 to 3.7, Am. Indian 2.4 to 5.8, Pacific Isl. 1.0 to 4.2.",
+  "takeaway": "Adjusted gap for the matched applicants of the 80% development rows, lowest to highest of three methods: Black 5.4 to 6.1, Hispanic 5.2 to 5.6, Asian 2.1 to 3.7, Am. Indian 2.4 to 3.4, Pacific Isl. -1.0 to 1.0.",
   "section": "9. Testing my own choices"
  },
  "weight_ess": {
   "n": 51,
   "file": "51_weight_ess.png",
-  "takeaway": "Weighting behaves like a sample of 5,910 to 93,915 White applicants, so the weights are not dominated by a handful of rows.",
+  "takeaway": "Weighting behaves like a sample of 17,252 to 57,952 White applicants, so the weights are not dominated by a handful of rows.",
   "section": "9. Testing my own choices"
  },
  "exam_auc": {
@@ -440,13 +440,13 @@
  "sensitivity_Black": {
   "n": 74,
   "file": "74_sensitivity_Black.png",
-  "takeaway": "To explain 7.5 points, a trait that raises denial by 20 points must be 37 points more common among Black applicants. The strongest recorded yardstick, no co-applicant, amounts to 1.0 points.",
+  "takeaway": "To explain 7.5 points, a trait that raises denial by 20 points must be 37 points more common among Black applicants. For scale only, the largest recorded trait compared with nothing matched, no co-applicant, comes to 1.0 points.",
   "section": "16. The missing column"
  },
  "sensitivity_Hispanic": {
   "n": 75,
   "file": "75_sensitivity_Hispanic.png",
-  "takeaway": "To explain 4.7 points, a trait that raises denial by 20 points must be 24 points more common among Hispanic applicants. The strongest recorded yardstick, income in lowest 30%, amounts to 2.0 points.",
+  "takeaway": "To explain 4.7 points, a trait that raises denial by 20 points must be 24 points more common among Hispanic applicants. For scale only, the largest recorded trait compared with nothing matched, income in lowest 30%, comes to 2.0 points.",
   "section": "16. The missing column"
  },
  "e_values": {

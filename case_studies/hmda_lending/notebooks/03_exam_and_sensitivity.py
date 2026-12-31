@@ -158,8 +158,8 @@ for g in GROUPS:
 yf = full_d.denied.to_numpy(float)
 cell_full = hmda.cells(full_d, hmda.rung_cols(last))
 cell_county = hmda.cells(full_d, hmda.rung_cols(4))
-cell_no_lender = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c != "lender"])
-cell_no_income = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c != "income_band"])
+cell_no_lender = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c not in hmda.BLOCKS["+ lender"]])
+cell_no_income = hmda.cells(full_d, [c for c in hmda.rung_cols(last) if c not in hmda.BLOCKS["+ income"]])
 is_w = (full_d.group == "White").to_numpy()
 ig_ = {g: (full_d.group == g).to_numpy() for g in GROUPS}
 female, male = (full_d.sex == "Female").to_numpy(), (full_d.sex == "Male").to_numpy()
@@ -243,14 +243,16 @@ print(band.describe(), p_luck)
 # %%
 codes = pd.factorize(full_d.lender)[0]
 zero = np.zeros(len(full_d), dtype=np.int64)
-point, draws = {}, {g: [] for g in GROUPS}
+point, draws, ratios = {}, {g: [] for g in GROUPS}, {g: [] for g in GROUPS}
 for g in GROUPS:
     ig = (full_d.group == g).to_numpy()
     point[g] = {"raw": hmda.matched(zero, yf, ig, is_w), "matched": hmda.matched(cell_full, yf, ig, is_w)}
 for w in hmda.cluster_weights(codes, 200, seed=11):
     for g in GROUPS:
         ig = (full_d.group == g).to_numpy()
-        draws[g].append((100 * hmda.matched(zero, yf, ig, is_w, w)[2], 100 * hmda.matched(cell_full, yf, ig, is_w, w)[2]))
+        rg, rr_, gp, _ = hmda.matched(cell_full, yf, ig, is_w, w)
+        draws[g].append((100 * hmda.matched(zero, yf, ig, is_w, w)[2], 100 * gp))
+        ratios[g].append(rg / rr_)
 ci = {g: np.nanpercentile(np.array(draws[g]), [2.5, 97.5], axis=0) for g in GROUPS}
 fig, ax = plt.subplots(figsize=(8.5, 4.4))
 for i, g in enumerate(GROUPS):
@@ -337,8 +339,10 @@ rep.fig(heat(B, "Matched gap under three outcome definitions", "{:.1f}"), "outco
 # ## A missing column: how strong would it have to be?
 # Think of one unrecorded yes or no trait, say "weak credit record". It produces a gap of
 # (how much more common it is in the group) times (how much it raises the chance of denial).
-# Every pair on the curve below would account for the whole matched gap. The dots are recorded columns,
-# measured the same way, to give a feel for what sizes are ordinary.
+# Every pair on the curve below would account for the whole matched gap. The dots are recorded columns compared
+# across all applicants with nothing matched. They only give a feel for what sizes are ordinary: they are not shares
+# of the leftover gap (some, like co-applicant, are already held fixed by the match). Reading a dot against the curve
+# assumes the missing trait is as separate from the matched columns as the curve needs, and acts the same in both groups.
 
 # %%
 def trait(mask, g):
@@ -360,14 +364,14 @@ for g in ["Black", "Hispanic"]:
     for (k, (dx, dy)), c, mk in zip(pts.items(), [BLUE, ORANGE, GREEN, "black", GREY], "osD^v"):
         if dx > 0 and dy > 0:
             ax.scatter(dx, dy, color=c, marker=mk, label=k, zorder=3)
-    ax.set_xlim(0, 60); ax.set_ylim(0, 60); ax.set_xlabel(f"how much more common among {g} applicants (points)"); ax.set_ylabel("rise in denial chance it causes (points)"); ax.legend(); ax.set_title(f"What a missing trait must do, {g}")
+    ax.set_xlim(0, 60); ax.set_ylim(0, 60); ax.set_xlabel(f"how much more common among {g} applicants (points)"); ax.set_ylabel("higher denial chance that goes with it (points)"); ax.legend(title="dots: recorded traits, unadjusted", fontsize=8, title_fontsize=8); ax.set_title(f"What a missing trait must do, {g}")
     best = max(pts.items(), key=lambda kv: max(kv[1][0], 0) * max(kv[1][1], 0))
     strength = max(best[1][0], 0) * max(best[1][1], 0) / 100
     need_at = target / 0.20
-    rep.fig(fig, f"sensitivity_{g}", f"To explain {target:.1f} points, a trait that raises denial by 20 points must be {need_at:.0f} points more common among {g} applicants. The strongest recorded yardstick, {best[0]}, amounts to {strength:.1f} points.", "16. The missing column")
+    rep.fig(fig, f"sensitivity_{g}", f"To explain {target:.1f} points, a trait that raises denial by 20 points must be {need_at:.0f} points more common among {g} applicants. For scale only, the largest recorded trait compared with nothing matched, {best[0]}, comes to {strength:.1f} points.", "16. The missing column")
     rep.result(f"need extra share at effect 20 ({g}, points)", float(need_at))
-    rep.result(f"strongest recorded yardstick ({g})", f"{best[0]}: {strength:.1f} points")
-    rep.result(f"times the strongest yardstick ({g})", float(target / strength) if strength > 0 else float("nan"))
+    rep.result(f"strongest unadjusted yardstick ({g})", f"{best[0]}: {strength:.1f} points")
+    rep.result(f"times the strongest unadjusted yardstick ({g})", float(target / strength) if strength > 0 else float("nan"))
 
 # %% [markdown]
 # The E-value says the same thing with ratios, with no guess about the trait: the smallest risk ratio it
@@ -377,7 +381,9 @@ for g in ["Black", "Hispanic"]:
 ev = {}
 for g in GROUPS:
     rg, rr_, gp, _ = point[g]["matched"]
-    ev[g] = (rg / rr_, hmda.e_value(rg / rr_), hmda.e_value(max(1.0, (100 * rr_ + ci[g][0, 1]) / (100 * rr_))))
+    low = np.nanpercentile(ratios[g], 2.5)      # both rates move when lenders are resampled, so take the interval of the ratio
+    ev[g] = (rg / rr_, hmda.e_value(rg / rr_), hmda.e_value(max(1.0, low)))
+    rep.result(f"risk ratio low end {g}", float(low)); rep.result(f"E-value low end {g}", float(ev[g][2]))
 E = pd.DataFrame(ev, index=["risk ratio", "E-value", "E-value at low end"]).T
 ax = E[["E-value", "E-value at low end"]].plot.barh(figsize=(8, 4), color=[BLUE, GREY]); ax.invert_yaxis(); ax.axvline(1, color="black", lw=.8); ax.set_xlabel("E-value (1 means nothing needed)"); ax.set_title("Strength needed to remove each matched gap")
 rep.fig(ax.figure, "e_values", ", ".join(f"{g} {v:.2f}" for g, v in E["E-value"].items()) + " (E-values of the matched risk ratios).", "16. The missing column")

@@ -111,7 +111,7 @@
   "gap_by_reason": "The matched gap split by stated denial reason.",
   "sex_ladder": "The ladder for female against male applicants.",
   "outcome_bounds": "Matched gaps under three definitions of denial.",
-  "sensitivity_Black": "The strength an unrecorded trait needs to explain the Black gap, with recorded traits as yardsticks.",
+  "sensitivity_Black": "The strength an unrecorded trait needs to explain the Black gap, with recorded traits, compared with nothing matched, shown for scale only.",
   "sensitivity_Hispanic": "The same for the Hispanic gap.",
   "e_values": "E-value for each group's matched risk ratio.",
   "contour": "The Black gap left over for each size of an imagined trait.",
