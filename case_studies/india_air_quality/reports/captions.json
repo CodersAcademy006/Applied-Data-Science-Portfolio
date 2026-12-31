@@ -1,0 +1,458 @@
+{
+ "file_sizes": {
+  "n": 1,
+  "file": "01_file_sizes.png",
+  "takeaway": "The station file holds 108,035 station-days from 110 stations; the station list names 230, so 120 listed stations have no daily rows at all.",
+  "section": "0. What we have"
+ },
+ "station_starts": {
+  "n": 2,
+  "file": "02_station_starts.png",
+  "takeaway": "59% of the 107 stations with any PM2.5 gave their first reading in 2018 or later, so early years describe a much smaller network.",
+  "section": "0. What we have"
+ },
+ "stations_per_city_year": {
+  "n": 3,
+  "file": "03_stations_per_city_year.png",
+  "takeaway": "Stations reporting PM2.5 per city and year: Delhi goes from 10 to 36, Mumbai from 0 to 10, and 19 of 26 cities have nothing in 2015.",
+  "section": "0. What we have"
+ },
+ "missing_by_pollutant": {
+  "n": 4,
+  "file": "04_missing_by_pollutant.png",
+  "takeaway": "In the station file PM2.5 is empty on 20.0% of station-days and PM10 on 39.5%; the city file looks fuller because one working station is enough to fill a city day.",
+  "section": "0. What we have"
+ },
+ "row_completeness": {
+  "n": 5,
+  "file": "05_row_completeness.png",
+  "takeaway": "47.4% of station-days have all six main pollutants and 7.8% have none of them.",
+  "section": "0. What we have"
+ },
+ "pm25_distribution": {
+  "n": 6,
+  "file": "06_pm25_distribution.png",
+  "takeaway": "Half of station-days are below 56 ug/m3 but 1 in 100 exceeds 372; on the log scale the shape is close to a single hump, so models work on logs and errors are reported in ug/m3.",
+  "section": "0. What we have"
+ },
+ "city_vs_stations": {
+  "n": 7,
+  "file": "07_city_vs_stations.png",
+  "takeaway": "The city file equals the plain average of the station file on 73% of city-days; on 4% it differs by more than 5 ug/m3. The files do not say how the city value was built.",
+  "section": "0. What we have"
+ },
+ "city_mismatch_by_city": {
+  "n": 8,
+  "file": "08_city_mismatch_by_city.png",
+  "takeaway": "Disagreement is concentrated: Delhi differs on 74% of days and Visakhapatnam on 0%.",
+  "section": "0. What we have"
+ },
+ "station_status": {
+  "n": 9,
+  "file": "09_station_status.png",
+  "takeaway": "The station list marks 106 of the 110 stations as Active and leaves 2 blank, so the status column cannot tell us why a day is missing.",
+  "section": "0. What we have"
+ },
+ "availability_map": {
+  "n": 10,
+  "file": "10_availability_map.png",
+  "takeaway": "Each row is a station and each column a month: blank means the station had no rows yet, dark means rows with no PM2.5. 18% of open station-months have under half of their days.",
+  "section": "1. The holes"
+ },
+ "gap_lengths": {
+  "n": 11,
+  "file": "11_gap_lengths.png",
+  "takeaway": "There are 1,210 gaps; 44% last a single day and the longest runs 1699 days.",
+  "section": "1. The holes"
+ },
+ "gap_volume": {
+  "n": 12,
+  "file": "12_gap_volume.png",
+  "takeaway": "91% of all missing station-days sit inside gaps of a week or longer, although most gaps are short.",
+  "section": "1. The holes"
+ },
+ "missing_by_year": {
+  "n": 13,
+  "file": "13_missing_by_year.png",
+  "takeaway": "By year, the missing share runs from 6.9% (2019) to 50.1% (2017).",
+  "section": "1. The holes"
+ },
+ "missing_by_month": {
+  "n": 14,
+  "file": "14_missing_by_month.png",
+  "takeaway": "By month, the missing share runs from 14.5% (11) to 24.8% (8).",
+  "section": "1. The holes"
+ },
+ "missing_by_weekday": {
+  "n": 15,
+  "file": "15_missing_by_weekday.png",
+  "takeaway": "By day of week, the missing share runs from 19.4% (1) to 21.6% (6).",
+  "section": "1. The holes"
+ },
+ "missing_by_city": {
+  "n": 16,
+  "file": "16_missing_by_city.png",
+  "takeaway": "Jorapokhar is missing 68% of its station-days and Kochi only 0.0%, so cities are compared on very unequal records.",
+  "section": "1. The holes"
+ },
+ "informative_by_city": {
+  "n": 17,
+  "file": "17_informative_by_city.png",
+  "takeaway": "On a station's missing days its neighbours read +5.5% compared with its reporting days (95% range -1.6 to +11.7); cities run from -42% to +21%. Only cities with 2 or more stations can be checked.",
+  "section": "1. The holes"
+ },
+ "missing_vs_level": {
+  "n": 18,
+  "file": "18_missing_vs_level.png",
+  "takeaway": "A station is missing on 12.1% of its city's cleanest tenth of days and 9.6% of the dirtiest tenth.",
+  "section": "1. The holes"
+ },
+ "missing_together": {
+  "n": 19,
+  "file": "19_missing_together.png",
+  "takeaway": "When PM2.5 is missing, NO2 is also missing 70% of the time, against 2% otherwise, so whole-station outages are common and other sensors at the same site are a weak backup.",
+  "section": "1. The holes"
+ },
+ "station_correlation": {
+  "n": 20,
+  "file": "20_station_correlation.png",
+  "takeaway": "Two stations in one city move together with a median correlation of 0.91, from 0.46 to 0.94 across cities.",
+  "section": "1. The holes"
+ },
+ "station_spread": {
+  "n": 21,
+  "file": "21_station_spread.png",
+  "takeaway": "Inside one city, station averages for 2019 differ by up to 1.7 times (Chennai), so which stations report matters as much as how many.",
+  "section": "1. The holes"
+ },
+ "season": {
+  "n": 22,
+  "file": "22_season.png",
+  "takeaway": "The season is large: the dirtiest month is 6.7 times the cleanest in Kolkata, so a station missing its winter looks far cleaner than it is.",
+  "section": "1. The holes"
+ },
+ "naive_ranking": {
+  "n": 23,
+  "file": "23_naive_ranking.png",
+  "takeaway": "The usual chart puts Patna first at 123 and Aizawl last at 17, mixing cities with 5 months of data and cities with 5 years.",
+  "section": "2. City ranking under different rules"
+ },
+ "rank_under_rules": {
+  "n": 24,
+  "file": "24_rank_under_rules.png",
+  "takeaway": "Rank among the 14 cities that every rule can score (1 is dirtiest): 3 cities move by 3 or more places between rules; Hyderabad moves the most (9 to 12).",
+  "section": "2. City ranking under different rules"
+ },
+ "value_range_by_rule": {
+  "n": 25,
+  "file": "25_value_range_by_rule.png",
+  "takeaway": "Using 2019 data only, the same city can still read very differently: Shillong spans 13 to 35 ug/m3, and the median city spans 21% of its value.",
+  "section": "2. City ranking under different rules"
+ },
+ "which_rule_moves_ranks": {
+  "n": 26,
+  "file": "26_which_rule_moves_ranks.png",
+  "takeaway": "The choice that moves ranks most is 'city file, median day' (1.0 places on average); the smallest is 'stations with 75% of days' (0.0).",
+  "section": "2. City ranking under different rules"
+ },
+ "coverage_vs_spread": {
+  "n": 27,
+  "file": "27_coverage_vs_spread.png",
+  "takeaway": "Rank correlation between a city's 2019 coverage and its spread across rules is +0.10 over 23 cities.",
+  "section": "2. City ranking under different rules"
+ },
+ "network_growth": {
+  "n": 28,
+  "file": "28_network_growth.png",
+  "takeaway": "In 2019 the full network differs from the stations already open by 2016 by -2.6% in Delhi, -15.5% in Bengaluru, -8.8% in Hyderabad: part of any multi-year trend is the network changing.",
+  "section": "2. City ranking under different rules"
+ },
+ "delhi_two_years": {
+  "n": 29,
+  "file": "29_delhi_two_years.png",
+  "takeaway": "Delhi averaged 49 ug/m3 in the 2020 window against 85 in the same days of 2019, a change of -43%.",
+  "section": "3. The lockdown drop"
+ },
+ "before_after_vs_year": {
+  "n": 30,
+  "file": "30_before_after_vs_year.png",
+  "takeaway": "Comparing before and after 25 March mixes in the normal spring clean-up: the median city looks 12 points better that way than against the same days of 2019.",
+  "section": "3. The lockdown drop"
+ },
+ "lockdown_spec_range": {
+  "n": 31,
+  "file": "31_lockdown_spec_range.png",
+  "takeaway": "Across up to 72 specifications per city, the median span of the lockdown estimate is 30 points and 83% of the 18 cities span more than 10; 6 cities can be shown either improving or worsening.",
+  "section": "3. The lockdown drop"
+ },
+ "delhi_spec_curve": {
+  "n": 32,
+  "file": "32_delhi_spec_curve.png",
+  "takeaway": "Delhi's drop runs from 31% to 48% over 72 specifications, median 44%.",
+  "section": "3. The lockdown drop"
+ },
+ "which_choice_moves_lockdown": {
+  "n": 33,
+  "file": "33_which_choice_moves_lockdown.png",
+  "takeaway": "Changing only the baseline moves a city's estimate by a typical 16.0 points; changing only the coverage moves it 0.0.",
+  "section": "3. The lockdown drop"
+ },
+ "lockdown_by_baseline": {
+  "n": 34,
+  "file": "34_lockdown_by_baseline.png",
+  "takeaway": "The median city's change is -43% against 2018 and 2019, -39% against 2019, -26% against 2019, adjusted for Jan to Mar.",
+  "section": "3. The lockdown drop"
+ },
+ "lockdown_station_mix": {
+  "n": 35,
+  "file": "35_lockdown_station_mix.png",
+  "takeaway": "The two windows are not the same network: 7 cities changed their number of reporting stations and 7 had none in 2019.",
+  "section": "3. The lockdown drop"
+ },
+ "hidden_blocks_example": {
+  "n": 36,
+  "file": "36_hidden_blocks_example.png",
+  "takeaway": "Station DL001 in 2019: 83 readings are hidden in blocks and must be rebuilt from what is left.",
+  "section": "4. The hide-and-fill test"
+ },
+ "block_lengths": {
+  "n": 37,
+  "file": "37_block_lengths.png",
+  "takeaway": "The median real gap is 2 days and the median hidden block 2; 81% of hidden readings sit in blocks of 7 days or more. Blocks can end early where a real hole already was, and blocks placed side by side join into longer ones.",
+  "section": "4. The hide-and-fill test"
+ },
+ "rules": {
+  "n": 38,
+  "file": "38_rules.png",
+  "takeaway": "The best simple rule is 'city average plus station habit' with an average miss of 21.3 ug/m3; 'station month average' misses by 44.1.",
+  "section": "4. The hide-and-fill test"
+ },
+ "models_vs_rules": {
+  "n": 39,
+  "file": "39_models_vs_rules.png",
+  "takeaway": "'boosted trees, correction' misses by 20.9 ug/m3, 2% less than the best rule.",
+  "section": "4. The hide-and-fill test"
+ },
+ "fold_by_year": {
+  "n": 40,
+  "file": "40_fold_by_year.png",
+  "takeaway": "The model beats the best rule in 2 of 3 years; its miss moves from 29.9 to 13.7 across years.",
+  "section": "4. The hide-and-fill test"
+ },
+ "single_day_shortcut": {
+  "n": 41,
+  "file": "41_single_day_shortcut.png",
+  "takeaway": "With single hidden days the model's miss looks 16% smaller (11.4 against 13.7); straight-line filling looks 40% smaller.",
+  "section": "5. Experiments"
+ },
+ "error_by_gap": {
+  "n": 42,
+  "file": "42_error_by_gap.png",
+  "takeaway": "Straight-line filling goes from 16.6 ug/m3 on 1-day holes to 31.4 on month-plus ones; the model goes from 10.9 to 14.7.",
+  "section": "5. Experiments"
+ },
+ "neighbours_matter": {
+  "n": 43,
+  "file": "43_neighbours_matter.png",
+  "takeaway": "With another station of the city reporting, the model misses by 12.7 ug/m3; with none, by 19.9 (955 of 7,175 hidden readings have no neighbour).",
+  "section": "5. Experiments"
+ },
+ "ablation": {
+  "n": 44,
+  "file": "44_ablation.png",
+  "takeaway": "Removing city today and city habit costs +1.02 ug/m3, the largest of any group; removing other cities today costs +0.03.",
+  "section": "5. Experiments"
+ },
+ "tuning_grid": {
+  "n": 45,
+  "file": "45_tuning_grid.png",
+  "takeaway": "On 2019 the grid spans 13.49 to 13.86 ug/m3; the best cell is 15 leaves at learning rate 0.06. The spread is small, so tuning matters little here.",
+  "section": "5. Experiments"
+ },
+ "learning_curve": {
+  "n": 46,
+  "file": "46_learning_curve.png",
+  "takeaway": "Going from 5,155 to 17,185 training rows changes the miss by -0.42 ug/m3, so more rows of the same kind would add little.",
+  "section": "5. Experiments"
+ },
+ "filled_vs_true_dev": {
+  "n": 47,
+  "file": "47_filled_vs_true_dev.png",
+  "takeaway": "On 2019, readings above 150 ug/m3 are filled -29 ug/m3 off on average: the model pulls extreme days toward the middle.",
+  "section": "5. Experiments"
+ },
+ "exam_scores": {
+  "n": 48,
+  "file": "48_exam_scores.png",
+  "takeaway": "On 5,101 hidden 2020 readings the model misses by 10.5 ug/m3 (range 9.0 to 12.1) and the best rule from development by 10.7 (range 9.0 to 12.4).",
+  "section": "6. Sealed exam"
+ },
+ "exam_gain_bootstrap": {
+  "n": 49,
+  "file": "49_exam_gain_bootstrap.png",
+  "takeaway": "The model is ahead of the rule by +0.16 ug/m3 (95% range -0.15 to +0.49), so the gain is within noise.",
+  "section": "6. Sealed exam"
+ },
+ "exam_vs_practice": {
+  "n": 50,
+  "file": "50_exam_vs_practice.png",
+  "takeaway": "The exam miss is 0.78 times the 2019 miss in ug/m3, while as a share of the average level it goes from 18% to 21%. Cleaner 2020 air makes the raw number smaller.",
+  "section": "6. Sealed exam"
+ },
+ "coverage": {
+  "n": 51,
+  "file": "51_coverage.png",
+  "takeaway": "The range as trained holds 77% of hidden 2020 readings and 81% after widening, against a target of 80%.",
+  "section": "7. Ranges and calibration"
+ },
+ "range_by_gap": {
+  "n": 52,
+  "file": "52_range_by_gap.png",
+  "takeaway": "Range width goes from 22 ug/m3 for 1-day holes to 28 for month-plus ones, with coverage between 74% and 85%.",
+  "section": "7. Ranges and calibration"
+ },
+ "calibration_deciles": {
+  "n": 53,
+  "file": "53_calibration_deciles.png",
+  "takeaway": "Across tenths of the filled value the true median stays within 6.9 ug/m3 of the filled one; the overall median bias is +0.7.",
+  "section": "7. Ranges and calibration"
+ },
+ "residuals": {
+  "n": 54,
+  "file": "54_residuals.png",
+  "takeaway": "Half of hidden readings are within 17% of the filled value and 1 in 10 is off by more than 72%.",
+  "section": "7. Ranges and calibration"
+ },
+ "exam_by_city": {
+  "n": 55,
+  "file": "55_exam_by_city.png",
+  "takeaway": "By city, the model misses least at Aizawl (3.1) and most at Talcher (51.2 ug/m3); it beats the rule in 15 of 26 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "exam_by_month": {
+  "n": 56,
+  "file": "56_exam_by_month.png",
+  "takeaway": "By month, the model misses least at Apr (9.4) and most at Feb (13.3 ug/m3); it beats the rule in 4 of 7 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "exam_by_gap": {
+  "n": 57,
+  "file": "57_exam_by_gap.png",
+  "takeaway": "By block length, the model misses least at 1 (8.4) and most at 15-30 (11.4 ug/m3); it beats the rule in 4 of 6 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "exam_by_level": {
+  "n": 58,
+  "file": "58_exam_by_level.png",
+  "takeaway": "By true PM2.5 band, the model misses least at 30-60 (7.6) and most at 250+ (149.6 ug/m3); it beats the rule in 3 of 6 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "exam_by_period": {
+  "n": 59,
+  "file": "59_exam_by_period.png",
+  "takeaway": "By period, the model misses least at lockdown months (9.5) and most at pre-lockdown weeks (12.1 ug/m3); it beats the rule in 1 of 2 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "exam_by_neighbour": {
+  "n": 60,
+  "file": "60_exam_by_neighbour.png",
+  "takeaway": "By other station in the city today, the model misses least at neighbour reporting (10.1) and most at no neighbour (12.8 ug/m3); it beats the rule in 2 of 2 groups.",
+  "section": "8. Where the fill fails"
+ },
+ "bias_by_level": {
+  "n": 61,
+  "file": "61_bias_by_level.png",
+  "takeaway": "Clean days are filled +5.9 ug/m3 off and the dirtiest band -147: filled values flatten the peaks.",
+  "section": "8. Where the fill fails"
+ },
+ "permutation_importance": {
+  "n": 62,
+  "file": "62_permutation_importance.png",
+  "takeaway": "Shuffling 'city_plus_offset' raises the miss most (+1.03), then 'city_today' (+0.83). This measures the correction only; the city-plus-habit starting value is held fixed.",
+  "section": "9. Interpretation"
+ },
+ "partial_dependence_city_plus_offset": {
+  "n": 63,
+  "file": "63_partial_dependence_city_plus_offset.png",
+  "takeaway": "Moving 'city_plus_offset' from 2.36 to 5.02 moves the average correction from +19.9% to -16.5%.",
+  "section": "9. Interpretation"
+ },
+ "partial_dependence_city_today": {
+  "n": 64,
+  "file": "64_partial_dependence_city_today.png",
+  "takeaway": "Moving 'city_today' from 2.37 to 5.01 moves the average correction from +31.3% to -4.4%.",
+  "section": "9. Interpretation"
+ },
+ "partial_dependence_offset": {
+  "n": 65,
+  "file": "65_partial_dependence_offset.png",
+  "takeaway": "Moving 'offset' from -0.54 to 0.64 moves the average correction from +13.2% to -2.7%.",
+  "section": "9. Interpretation"
+ },
+ "filled_vs_observed_2019": {
+  "n": 66,
+  "file": "66_filled_vs_observed_2019.png",
+  "takeaway": "Filling the 2019 holes moves a city by at most 9.1 ug/m3 (Jorapokhar) and changes the rank of 9 of 23 cities.",
+  "section": "10. Ranking with uncertainty"
+ },
+ "city_value_draws": {
+  "n": 67,
+  "file": "67_city_value_draws.png",
+  "takeaway": "Fill error alone gives a 90% spread of up to 21.3 ug/m3 (Jorapokhar), median 1.10 across cities.",
+  "section": "10. Ranking with uncertainty"
+ },
+ "rank_probability": {
+  "n": 68,
+  "file": "68_rank_probability.png",
+  "takeaway": "6 of 23 cities keep one rank in at least 95% of draws; the least settled is Chandigarh (top rank share 28%).",
+  "section": "10. Ranking with uncertainty"
+ },
+ "tipping_points": {
+  "n": 69,
+  "file": "69_tipping_points.png",
+  "takeaway": "9 of 22 neighbouring pairs swap if the filled values are off by 25% or less; 4 need a factor above 5.",
+  "section": "10. Ranking with uncertainty"
+ },
+ "worst_case_bounds": {
+  "n": 70,
+  "file": "70_worst_case_bounds.png",
+  "takeaway": "Without trusting any model, the widest city is Bengaluru (31 to 80 ug/m3) and the narrowest Bhopal. The dot (observed days only) sits outside the bar for 3 cities, which means the empty days usually read very differently from the recorded ones.",
+  "section": "10. Ranking with uncertainty"
+ },
+ "orderable_pairs": {
+  "n": 71,
+  "file": "71_orderable_pairs.png",
+  "takeaway": "Red means the row city is dirtier whatever the missing days held, blue cleaner, grey cannot be ordered: 15% of 253 pairs cannot be ordered.",
+  "section": "10. Ranking with uncertainty"
+ },
+ "lockdown_filled_vs_gaps": {
+  "n": 72,
+  "file": "72_lockdown_filled_vs_gaps.png",
+  "takeaway": "With the same stations, filling the holes changes a city's lockdown estimate by a median 0.2 points and at most 6.3 (Brajrajnagar).",
+  "section": "11. Lockdown with uncertainty"
+ },
+ "lockdown_ranges": {
+  "n": 73,
+  "file": "73_lockdown_ranges.png",
+  "takeaway": "Using the same stations in both years, 13 of 17 cities have a drop whose range stays below zero; 1 rose for certain and the rest are unclear.",
+  "section": "11. Lockdown with uncertainty"
+ },
+ "sign_agreement": {
+  "n": 74,
+  "file": "74_sign_agreement.png",
+  "takeaway": "12 of 18 cities show a drop under every specification; Mumbai shows one in only 54%.",
+  "section": "11. Lockdown with uncertainty"
+ },
+ "no2_spec_range": {
+  "n": 75,
+  "file": "75_no2_spec_range.png",
+  "takeaway": "For NO2 the median city changes by -46% and the typical span across specifications is 43 points. The axis is cut at 150%; Patna reaches +1,325% under one specification with very few readings.",
+  "section": "11. Lockdown with uncertainty"
+ },
+ "pm_vs_no2": {
+  "n": 76,
+  "file": "76_pm_vs_no2.png",
+  "takeaway": "Across 19 cities the NO2 and PM2.5 changes have a rank correlation of +0.25.",
+  "section": "11. Lockdown with uncertainty"
+ }
+}

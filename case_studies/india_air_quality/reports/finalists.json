@@ -1,0 +1,7 @@
+{
+ "kind": "hgb",
+ "correction": true,
+ "max_leaf_nodes": 15,
+ "learning_rate": 0.06,
+ "best_rule": "city average plus station habit"
+}
