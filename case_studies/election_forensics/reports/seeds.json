@@ -1,0 +1,42 @@
+[
+ {
+  "seed": 1,
+  "exam detection": 0.41407624633431084,
+  "exam false alarm": 0.02536873156342183,
+  "false alarm in unseen world WX": 0.06927710843373494,
+  "false alarm on W3 when trained without it": 0.9085173501577287,
+  "real regions above alarm level": 26
+ },
+ {
+  "seed": 2,
+  "exam detection": 0.4550359712230216,
+  "exam false alarm": 0.04561200923787529,
+  "false alarm in unseen world WX": 0.1676300578034682,
+  "false alarm on W3 when trained without it": 0.9152542372881356,
+  "real regions above alarm level": 30
+ },
+ {
+  "seed": 3,
+  "exam detection": 0.4572112507480551,
+  "exam false alarm": 0.022556390977443608,
+  "false alarm in unseen world WX": 0.057692307692307696,
+  "false alarm on W3 when trained without it": 0.9127105666156202,
+  "real regions above alarm level": 28
+ },
+ {
+  "seed": 4,
+  "exam detection": 0.46990064289888955,
+  "exam false alarm": 0.046773238602723505,
+  "false alarm in unseen world WX": 0.1419939577039275,
+  "false alarm on W3 when trained without it": 0.913109756097561,
+  "real regions above alarm level": 36
+ },
+ {
+  "seed": 5,
+  "exam detection": 0.4417360285374554,
+  "exam false alarm": 0.027939464493597205,
+  "false alarm in unseen world WX": 0.0955223880597015,
+  "false alarm on W3 when trained without it": 0.8923327895595432,
+  "real regions above alarm level": 25
+ }
+]

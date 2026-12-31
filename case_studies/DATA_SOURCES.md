@@ -15,6 +15,7 @@ Original page of the dataset behind each case study. Check the licence on the li
 | [credit-fraud](credit-fraud/) | Kaggle, mlg-ulb/creditcardfraud | <https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud> |
 | [criteo_uplift](criteo_uplift/) | Criteo AI Lab, uplift prediction dataset | <https://ailab.criteo.com/criteo-uplift-prediction-dataset/> |
 | [diabetes_readmission](diabetes_readmission/) | UCI, Diabetes 130-US hospitals | <https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008> |
+| [election_forensics](election_forensics/) | OpenML, data id 43661; region totals checked against Central Election Commission figures tabled on Wikipedia | <https://www.openml.org/d/43661> |
 | [esc50](esc50/) | ESC-50 repository | <https://github.com/karoldvl/ESC-50> |
 | [ethereum_forecast](ethereum_forecast/) | CoinMarketCap daily export, shipped in this repository (original download page not recorded) | <https://coinmarketcap.com/currencies/ethereum/historical-data/> |
 | [fitbit_activity](fitbit_activity/) | Zenodo record 53894 | <https://zenodo.org/records/53894> |
