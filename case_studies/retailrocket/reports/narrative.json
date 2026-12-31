@@ -1,6 +1,6 @@
 {
  "title": "Retailrocket: recommending items from views, carts and buys",
- "abstract": "This study asks which simple recommender best predicts the items an online-shop visitor will look at in the next 21 days, using only a log of views, cart adds and purchases with no ratings. It uses 2,756,101 raw events from 4.5 months in 2015, 2,662,581 after cleaning. Six recommenders were built by hand and tested on the future with a time split: train, a 21-day validation window and a sealed 21-day exam. A hit means at least one of 10 recommended items is one the visitor really looked at and had not touched before. On the exam, Co-visit (people who viewed this also viewed) scores a hit rate at 10 of 0.052 on 1,566 warm visitors, level with item-item cosine, against 0.010 for the best simple rule, most popular items of the last day. The paired gap to that rule is +0.042 (range +0.030 to +0.053). The main limit is that 92% of exam visitors had no history, so every model gives them the same popular list, and the purchase results rest on only 171 warm buyers.",
+ "abstract": "This study asks which simple recommender best predicts the items an online-shop visitor will look at in the next 21 days, using only a log of views, cart adds and purchases with no ratings. It uses 2,756,101 raw events from 4.5 months in 2015, 2,662,581 after cleaning. Six recommenders were built by hand and tested on the future with a time split: train, a 21-day validation window and a sealed 21-day exam. A hit means at least one of 10 recommended items is one the visitor really looked at and had not touched before. On the exam, Co-visit (people who viewed this also viewed) scores a hit rate at 10 of 0.052 on 1,566 warm visitors, level with item-item cosine, against 0.010 for the best simple rule, most popular items of the last day. The paired gap to that rule is +0.042 (range +0.030 to +0.053). The main limit is that 92% of the sampled exam visitors had no history, so every model gives them the same popular list, and the purchase results rest on only 171 warm buyers.",
  "aim": "The aim is to find out whether personalised recommenders built from co-counting beat popularity rules on visitors who return, how much of the result survives a sealed time-ordered exam, and how the answer depends on what counts as a hit.",
  "questions": [
   "Do ten written-down guesses about the funnel, long tails, sessions and change over time hold in the data?",
@@ -111,7 +111,7 @@
   "evidence_strength": "A histogram of the number of sessions that contain both the newest history item and a top pick, capped at 50."
  },
  "discussion": [
-  "Most of the log cannot be personalised. In the exam window 92% of the visitors who viewed something had never been seen in training, so 18,178 cold visitors all get the same popular list and only 1,566 warm visitors are scored.",
+  "Most of the sampled visitors cannot receive personalised recommendations. The exam view check samples 20,000 visitors and keeps 19,744 with at least one unseen target item. Of these, 18,178 (92%) have no history and get the popular list; the headline model scores use the remaining 1,566 warm visitors.",
   "Co-visit and item-item cosine are level on the exam (hit rate at 10 of 0.052 each) and their ranges overlap, so no winner is called. Co-visit is also the model chosen on validation (0.051), and it won all three time-ordered folds (mean 0.055, spread 0.009).",
   "The fancier methods did worse: SVD factors scored 0.020 and the next-item-in-session model 0.036, below the two co-counting models.",
   "The definition of a hit changes the story. If already-seen items may be recommended, a list of the visitor's own recent items scores 0.193 on views, far above the models, so repeats must be excluded to measure discovery.",
@@ -127,7 +127,7 @@
   "9 of 10 written-down guesses held. The one that failed is that the top 1% of items take 25% of views, which turned out to be 23%."
  ],
  "limitations": [
-  "92% of exam visitors have no history, so the results describe only the 1,566 warm visitors.",
+  "92% of the sampled exam visitors have no history, so the results describe only the 1,566 warm visitors.",
   "There are only 171 warm buyers in the exam, so purchase results have wide ranges.",
   "The view results use a sample of 20,000 shoppers from the exam window, and ranges are bootstrap draws over shoppers.",
   "87% of visitors have a single session, so there is little per-visitor signal.",
