@@ -66,7 +66,7 @@
   "profit_by_roa": "Dot chart of the share followed by a profit with 95% bars, across tenths of return on assets.",
   "profit_by_margin": "Dot chart of the share followed by a profit with 95% bars, across tenths of net margin (net income over revenue).",
   "profit_by_loss_streak": "Dot chart of the share followed by a profit with 95% bars, by the number of consecutive loss filings so far.",
-  "profit_by_pos_last4": "Dot chart of the share followed by a profit with 95% bars, by the number of profits in the last four filings.",
+  "profit_by_pos_last4": "Dot chart of the share followed by a profit with 95% bars, grouped by the share of profitable filings among the latest four. Shorter histories use the filings available, down to one.",
   "profit_by_days_since_prev": "Dot chart of the share followed by a profit with 95% bars, by days since the company's previous filing.",
   "profit_by_missing": "Dot chart of the share followed by a profit with 95% bars, by the number of empty cells in the filing.",
   "profit_by_stale": "Dot chart of the share followed by a profit with 95% bars, by the stale share (repeated values) of the filing.",
