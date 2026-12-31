@@ -1,0 +1,131 @@
+{
+ "sites": {
+  "FeO: Moon average": [
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   2,
+   0
+  ],
+  "FeO: province average": [
+   2,
+   2,
+   0,
+   2,
+   2,
+   1,
+   2,
+   0,
+   0
+  ],
+  "FeO: gamma ray pixel": [
+   1,
+   0,
+   0,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0
+  ],
+  "FeO: sharp map at site": [
+   0,
+   2,
+   2,
+   2,
+   0,
+   2,
+   2,
+   2,
+   1
+  ],
+  "TiO2: Moon average": [
+   0,
+   1,
+   2,
+   2,
+   2,
+   0,
+   0,
+   2,
+   2
+  ],
+  "TiO2: province average": [
+   0,
+   2,
+   2,
+   1,
+   2,
+   1,
+   2,
+   0,
+   1
+  ],
+  "TiO2: gamma ray pixel": [
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2
+  ],
+  "Th: Moon average": [
+   2,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "Th: province average": [
+   0,
+   1,
+   2,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Th: gamma ray pixel": [
+   2,
+   1,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "terranes": [
+  [
+   "Procellarum KREEP terrane",
+   "7\u00b0, -20\u00b0E, 9.6 ppm, 1% of surface",
+   "partial"
+  ],
+  [
+   "Feldspathic highlands terrane",
+   "79% of surface, 62% of it far side",
+   "hit"
+  ],
+  [
+   "South Pole-Aitken terrane",
+   "-46\u00b0, 167\u00b0E, 27\u00b0 from the lowest point",
+   "hit"
+  ]
+ ]
+}

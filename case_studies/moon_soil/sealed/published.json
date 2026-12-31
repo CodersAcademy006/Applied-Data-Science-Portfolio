@@ -1,0 +1,22 @@
+{
+ "soils_source": "Heiken, Vaniman, French (1991) Lunar Sourcebook, chapter 7, Table 7.15, https://www.lpi.usra.edu/publications/books/lunar_sourcebook/pdf/Chapter07.pdf",
+ "sites_source": "NSSDCA https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html (Apollo) and lunar_artifact_impacts.html (Luna)",
+ "sites": [
+  {"site": "Apollo 11", "lat": 0.674, "lon": 23.473, "feo": 15.3, "tio2": 7.8, "th": 1.9},
+  {"site": "Apollo 12", "lat": -3.013, "lon": -23.422, "feo": 15.1, "tio2": 3.0, "th": 6.4},
+  {"site": "Apollo 14", "lat": -3.646, "lon": -17.472, "feo": 10.4, "tio2": 1.7, "th": 6.7},
+  {"site": "Apollo 15", "lat": 26.132, "lon": 3.633, "feo": 14.3, "tio2": 1.4, "th": 2.3},
+  {"site": "Apollo 16", "lat": -8.973, "lon": 15.501, "feo": 5.1, "tio2": 0.54, "th": 2.0},
+  {"site": "Apollo 17", "lat": 20.191, "lon": 30.772, "feo": 12.2, "tio2": 4.2, "th": 1.9},
+  {"site": "Luna 16", "lat": -0.514, "lon": 56.364, "feo": 16.7, "tio2": 3.4, "th": 0.8},
+  {"site": "Luna 20", "lat": 3.786, "lon": 56.624, "feo": 7.0, "tio2": 0.55, "th": 0.85},
+  {"site": "Luna 24", "lat": 12.714, "lon": 62.213, "feo": 19.8, "tio2": 1.3, "th": 1.1}
+ ],
+ "substations_feo": {"Apollo 15": [16.3, 11.7, 14.9], "Apollo 16": [5.2, 4.7, 5.4], "Apollo 17": [16.7, 8.8, 10.9, 12.2]},
+ "terranes_source": "Jolliff et al. (2000), abstract, https://doi.org/10.1029/1999JE001103",
+ "terranes": {
+  "PKT": "Th rich (average about 5 ppm) mafic province in the Procellarum and Imbrium region",
+  "FHT": "anorthositic (iron poor) central highlands",
+  "SPAT": "large mafic anomaly of the South Pole-Aitken basin"
+ }
+}
