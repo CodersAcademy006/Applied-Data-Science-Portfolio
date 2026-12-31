@@ -48,3 +48,10 @@ def test_real_sample_pipeline_and_sealed_fold():
     assert acc.mean() > 1.5 / m.target.nunique()                         # clearly above chance on real clips
     mu, lo, hi = cluster_bootstrap(np.r_[np.ones(5), np.zeros(5)], np.repeat(np.arange(5), 2), n=50); assert lo <= mu <= hi
     g, pd_ = partial_dependence(zoo(c["names"])["Logistic regression"].fit(X, y), X[:20], 0, y[0], n_grid=5); assert len(g) == 5
+
+
+def test_group_confusion_reads_the_group_from_the_predicted_class():
+    from data import group_confusion
+    g = group_confusion([0, 1, 10, 11], [1, 12, 13, 2])         # classes 0-9 are animals, 10-19 natural soundscapes
+    assert g.loc["animals", "animals"] == .5 and g.loc["animals", "natural soundscapes"] == .5
+    assert g.loc["natural soundscapes", "natural soundscapes"] == .5

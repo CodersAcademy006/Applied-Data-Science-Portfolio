@@ -260,7 +260,7 @@
  "dev_group_confusion": {
   "n": 44,
   "file": "44_dev_group_confusion.png",
-  "takeaway": "On average 21% of the clips of a group are predicted as a class of that group. The biggest leak between groups is animals read as interior / domestic (41%).",
+  "takeaway": "On average 75% of the clips of a group are predicted as a class of that group. The biggest leak between groups is exterior / urban read as natural soundscapes (11%).",
   "section": "Error preview"
  },
  "exam_scoreboard": {

@@ -14,6 +14,14 @@ EXAM_FOLD = 5
 SUPER = {0: "animals", 1: "natural soundscapes", 2: "human non-speech", 3: "interior / domestic", 4: "exterior / urban"}
 
 
+def group_confusion(true_target, pred_target):
+    """Share of the clips of each true group (rows) predicted as each group (columns). Inputs are class numbers 0-49."""
+    t, p = (pd.Series(np.asarray(v) // 10).map(SUPER) for v in (true_target, pred_target))
+    tab = pd.crosstab(t, p, normalize="index")
+    order = [g for g in SUPER.values() if g in tab.index]
+    return tab.reindex(index=order, columns=order).fillna(0)
+
+
 def load_meta():
     m = pd.read_csv(META)
     m = m[m.filename.map(lambda f: (AUDIO / f).exists())].reset_index(drop=True)   # sample mode keeps only the files it downloaded

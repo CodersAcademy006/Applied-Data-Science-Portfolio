@@ -80,7 +80,7 @@
   "augmentation_clean": "Left: dots of accuracy in each fold for each augmentation variant on clean clips. Right: box plots of the gain over no augmentation, with a line at zero.",
   "noise_robustness": "Line chart of accuracy on fold 4 against the noise added to the test clips (clean, then lower dB means louder noise), one line for each training variant.",
   "dev_per_class_accuracy": "Bars of development accuracy for each class, sorted and coloured by group.",
-  "dev_group_confusion": "Heatmap meant to show where the clips of each true group go on the development folds. The predicted group is looked up wrongly in notebook 02 (a class number is used as a clip number), so the values are not right and should not be used.",
+  "dev_group_confusion": "Heatmap of the share of development fold clips of each true group predicted as each group.",
   "exam_scoreboard": "Points with 95% ranges of the accuracy of each model on fold 5, with guessing and the best simple rule shown for reference.",
   "dev_vs_exam": "Bars comparing development accuracy over 4 folds with exam accuracy on fold 5, with a 95% range on the exam bar.",
   "paired_differences": "Points with ranges of the difference in accuracy between the final model and each other model on the same clips, with a line at zero.",
