@@ -94,12 +94,12 @@
  "discussion": [
   "The simulator gives the fraud away. In 97.6% of fraud rows the amount equals the sender's whole old balance, against 0.00% of normal rows. One plain rule, sender emptied, scores a PR score of 0.968 on the exam (0.958 to 0.975).",
   "Boosted trees on pre-event columns reach 0.9995 on the exam. On the development folds a 4-leaf tree matched or slightly beat boosted trees (1.000 against 0.999), so the extra machinery earns very little here. A 2-leaf rule list scored 0.965 on the exam.",
-  "Take the balance columns away and the score falls to 0.674 (0.624 to 0.712). Columns written after the transfer add almost nothing on top of the before-the-transfer ones (0.9998 against 0.9995).",
+  "Take the balance columns away and the score falls to 0.680 (0.629 to 0.718). Columns written after the transfer add almost nothing on top of the before-the-transfer ones (0.9998 against 0.9995).",
   "The period changed. Fraud is 0.243% of development rows and 3.64% of exam rows, about 15 times more, so PR scores in the two periods are not directly comparable. A review budget of 0.5% of traffic can never find more than about 14% of fraud when fraud is 3.64% of traffic, so every working model shows a recall of 0.138 there and the budget cannot separate the models.",
   "Fraud share is 7.11% in hours 0 to 5 and 0.18% in hours 8 to 19, and fraud counts do not follow traffic.",
   "Calibration is not claimed. Scores pile up at the two ends and only 2 score groups have enough rows, so the scores are for ranking only.",
   "Permutation importance and SHAP agree (rank correlation 0.83) and both put amount_eq_old first. Shuffling it costs 0.941 PR. Nine of the 13 columns cost nothing when shuffled.",
-  "Of ten guesses, three were rejected: sender books add up for only 9.5% of normal rows, 63.3% of fraud receivers are brand new, and a receiver with an earlier confirmed fraud is not riskier (0.2% against 0.30% without one, from 19,822 rows)."
+  "Of ten guesses, three were rejected: sender books add up for only 9.5% of normal rows, 63.3% of fraud receivers are brand new, and a receiver with an earlier confirmed fraud is not riskier (0.18% against 0.30% without one, from 19,822 rows)."
  ],
  "conclusions": [
   "The built-in flag marks 16 rows, all fraud, which is 0.195% of the 8,213 frauds. On the exam it scores a PR score of 0.041.",

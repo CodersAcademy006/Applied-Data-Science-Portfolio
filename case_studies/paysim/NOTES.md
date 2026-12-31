@@ -1,13 +1,13 @@
 # Notes: PaySim
 
-Plain notes from the full Kaggle run. Numbers come from `reports/results.json` and the figure captions. The data is simulated.
+Plain notes from the full runs (two on Kaggle, the latest on the Mac). Numbers come from `reports/results.json` and the figure captions. The data is simulated.
 
 ## Findings
-* 7 of my 10 written-down guesses were confirmed; 3 were rejected (H3 sender books add up for normal rows: only 9.5% do; H8 fraud goes to busy receivers: 63.3% of fraud receivers are brand new; H9 a receiver with earlier fraud is riskier: 0.30% against 0.2%, on 19,822 rows).
+* 7 of my 10 written-down guesses were confirmed; 3 were rejected (H3 sender books add up for normal rows: only 9.5% do; H8 fraud goes to busy receivers: 63.3% of fraud receivers are brand new; H9 a receiver with earlier fraud is riskier: 0.30% against 0.18%, on 19,822 rows).
 * The built-in flag marks 16 rows (all fraud) and so catches 0.195% of the 8,213 frauds.
 * "Sender emptied" (amount equals the old sender balance) holds in 97.6% of fraud rows and 0.00% of normal rows. That one rule scores PR 0.968 on the exam.
 * Headline boosted trees on before-the-transfer columns: exam PR 0.9995 (0.999 to 1.000). The lead over the best plain rule is +0.032 and the ranges do not overlap, but on development a 4-leaf tree matched boosted trees (1.000 against 0.999). The champion does not clearly beat a simple tree.
-* With no balance column the exam PR is 0.674 (0.624 to 0.712).
+* With no balance column the exam PR is 0.680 (0.629 to 0.718).
 * At the development threshold (0.285) the exam alerts on 3.62% of rows, 1,592 alerts, all fraud, 8 missed (recall 99.5%).
 * The 0.5% review budget caps recall at about 14% when fraud is 3.64% of traffic, so every working model shows recall 0.138 there. Recall at that budget cannot separate the models.
 * Exam fraud rate (3.64%) is about 15 times the development rate (0.243%). PR score depends on how common fraud is, so dev and exam PR are not a clean like-for-like pair.
