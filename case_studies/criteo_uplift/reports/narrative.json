@@ -67,7 +67,7 @@
   "learning_curve": "Line chart of AUUC against the number of training users, with error bars for the spread over repeats.",
   "ablation_class_weights": "Bars of AUUC for class transformation with and without its weights, with error bars.",
   "stability_auuc": "Box plots of AUUC for each learner over 10 random re-splits, with means marked.",
-  "stability_ranks": "Heatmap with re-splits as rows and learners as columns. Each cell shows the rank of that learner in that re-split.",
+  "stability_ranks": "Heatmap with learners as rows and re-splits as columns. Each cell shows the rank of that learner in that re-split.",
   "stability_ranking_agreement": "Two panels comparing the same T-learner trained on ten different training halves, showing how well their rankings of the same reference users agree.",
   "placebo_models": "Box plots of T-learner AUUC with the real treatment label and with a shuffled label.",
   "segment_tree": "A depth-3 decision tree on the transformed outcome. Each box is a user group, coloured by estimated uplift, with its rule written on it.",

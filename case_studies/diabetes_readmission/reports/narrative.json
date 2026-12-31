@@ -117,7 +117,7 @@
   "The data stops at 2008 and covers only 130 hospitals. The model has not been tested on other years or other systems.",
   "Race and age are used as recorded, with age in ten-year bands. The subgroup checks describe the model's behaviour and say nothing about causes.",
   "Small groups have wide ranges, so differences between race groups are uncertain.",
-  "Patients with died or hospice stays were removed, and the effect of keeping them was tested only on the practice set.",
+  "Stays that ended in death or hospice were removed, and the effect of keeping them was tested only on the practice set.",
   "Medication change goes with who is sick, since doctors change drugs for sicker patients, so it is not evidence about treatment.",
   "Some numbers differ slightly from the earlier Kaggle run because of a newer scikit-learn."
  ]

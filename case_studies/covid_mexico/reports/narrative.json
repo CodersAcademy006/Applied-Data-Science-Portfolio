@@ -12,7 +12,7 @@
   "Does a model frozen in the past drift, and does retraining help?",
   "How well does the final model rank, calibrate and help decisions on the sealed later period?"
  ],
- "data": "OpenML 43428 \"Mexico COVID-19 clinical data\" (CC0): 263,007 people tested between January and early June 2020. Each row has age, sex, ten illness flags, pneumonia, whether the person was kept in hospital, the clinic, the test result and a death date if the person had died. There are 4,542 deaths (1.7%) and 39.0% of people are positive. All death dates fall on or before the day the row was written. The sealed exam is everyone with symptoms from 11 May 2020 (101,477 people, 38.6%). Development is everything earlier (161,530 people, 3,244 deaths seen), with three time windows for testing: 1 to 15 April, 16 to 30 April and 1 to 10 May. Because the file ends on 3 June, only people whose symptoms began 11 to 16 May can be followed for 14 days: 35,831 people, of whom 4,532 could be labelled, with 532 deaths inside 14 days.",
+ "data": "OpenML 43428 \"Mexico COVID-19 clinical data\" (CC0): 263,007 people tested between January and early June 2020. Each row has age, sex, ten illness flags, pneumonia, whether the person was kept in hospital, the clinic, the test result and a death date if the person had died. There are 4,542 deaths (1.7%) and 39.0% of people are positive. All death dates fall on or before the day the row was written. The sealed exam is everyone with symptoms from 11 May 2020 (101,477 people, 38.6%). Development is everything earlier (161,530 people, 3,244 deaths seen), with three time windows for testing: 1 to 15 April, 16 to 30 April and 1 to 10 May. The 14-day score uses the people whose symptoms began 11 to 16 May, a scoring period chosen in the notebook: 35,831 people, of whom 4,532 could be labelled, with 532 deaths inside 14 days.",
  "method": [
   "The exam period was cut off before any chart was drawn. Ten hypotheses were written before testing, and each verdict was computed in code.",
   "The file was treated as survival data. The outcome is died within 14 days of first symptoms, and each labelled person is weighted to stand for similar people whose rows were written too early to know.",
@@ -116,7 +116,7 @@
   "The file holds only tested people, so nothing here says anything about people who were never tested.",
   "The file covers one rise of one wave (symptoms from January to early June 2020). A wave-to-wave check was not possible, and time shift here means week to week inside that rise.",
   "The clock fix assumes that among people with the same stay type and week of first symptoms, the day a row was written does not depend on how ill the person was. This cannot be checked from the file. The weights reach 9.9 and the weighting behaves like 33,977 independent people.",
-  "The exam speaks for one week of onsets (11 to 16 May), the only period that can be followed for 14 days.",
+  "The exam speaks for one week of onsets (11 to 16 May), the scoring period chosen in the notebook.",
   "The development weights use censoring curves fitted on all development rows, so early-window backtests carry a little hindsight.",
   "Tuning picked the smallest tree size in the grid (4 leaves), at the edge of the grid.",
   "Ranking by kept in hospital is partly a care decision, and the Queue columns describe the health system as well as the patient.",

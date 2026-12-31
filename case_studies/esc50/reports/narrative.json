@@ -105,7 +105,7 @@
   "partial_dependence_brightness": "Line chart of the average predicted score of a class as brightness is set to each value for every exam clip, with one line for the lowest-pitched class and one for the brightest class."
  },
  "discussion": [
-  "The final model scores 62.0% on 400 unseen clips (range 56.9% to 67.4%), and development scored 62.6%, which is inside the exam range. The best simple rule, nearest class average, gets 39.2%. SVM and plain logistic regression cannot be told apart from the final model on the exam. Top-3 and top-5 accuracy are 83.8% and 89.5%, and 27.0% of wrong answers land in the right group of five.",
+  "The final model scores 62.0% on 400 unseen clips (range 56.9% to 67.4%), and development scored 62.6%, which is inside the exam range. The best simple rule, nearest class average, gets 39.2%. SVM and plain logistic regression cannot be told apart from the final model on the exam. Top-3 and top-5 accuracy are 83.8% and 89.5%, and 27.0% of wrong answers land in the right one of the five groups.",
   "Recording leaks are real in a random split. A plain random split scores 12.2 points above the official folds with the SVM, and grouping by recording scores 4.5 points above. For 20.1% of test clips under a random split the closest training clip is from the same recording, against 0.0% with the official folds.",
   "Averages over non-silent frames gain 2.5 points and are better in 4 of 4 folds. Shift-and-gain copies gain 1.0 point on clean clips. Noise copies lift accuracy at 0 dB noise from 4.5% to 17.0% on fold 4, with clean accuracy 67.2% against 65.0%. The final model falls to 2.2% at 0 dB white noise.",
   "Of the 10 hypotheses in notebook 01, 6 were confirmed and 4 rejected. For example, 9.75% of clips are clipped, far more than the guessed 1%.",
@@ -117,7 +117,7 @@
   "A logistic regression on 207 hand-made numbers names the sound class of unseen clips 62.0% of the time (95% range 56.9% to 67.4%), against 2.0% for guessing and 39.2% for the best simple rule.",
   "A plain random split overstates the score by 12.2 points with the SVM, so the official folds or a recording-grouped split are the fair test.",
   "Silence-aware averages and shift-and-gain copies help a little (+2.5 and +1.0 points), and noise copies help a lot when the test clips are noisy.",
-  "27.0% of wrong answers land in the right group of five. The sound-alike map predicts the mistakes only weakly (rank correlation -0.29), and plain logistic regression is overconfident by 9.7 points.",
+  "27.0% of wrong answers land in the right one of the five groups. The sound-alike map predicts the mistakes only weakly (rank correlation -0.29), and plain logistic regression is overconfident by 9.7 points.",
   "No CNN result exists in this version, so nothing is concluded about a CNN against classic models."
  ],
  "limitations": [
