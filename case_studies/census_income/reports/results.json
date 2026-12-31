@@ -49,8 +49,8 @@
  "depth-3 tree root question": "edu_rank <= 11.5",
  "threshold (dev, best F1, boosted)": 0.2803954067724462,
  "best encoding": "onehot",
- "encoding spread (AUC)": 0.0005338004136350438,
- "target-encoding leak inflation (AUC)": 0.006091980175993772,
+ "encoding spread (AUC)": 0.0007998612788830961,
+ "target-encoding leak inflation (AUC)": 0.00514826741327723,
  "fit-with-weights effect on weighted AUC": -0.0011456922881579734,
  "dedupe-training effect on AUC": -0.0003348323656598984,
  "tuned boosted params": {

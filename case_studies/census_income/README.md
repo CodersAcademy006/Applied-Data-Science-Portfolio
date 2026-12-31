@@ -26,7 +26,7 @@ All numbers come from `reports/results.json` (full data, run on the Mac) and eac
 | Exam AUC of the final model (95% range) | 0.9530 (0.9509 to 0.9553) |
 | Simple rules and their exam AUC | "worked all 52 weeks" alone: 0.7605. Adding five hand-made yes/no questions (the points rule) lifts it to 0.8973, above the depth-3 tree (0.8719) and well short of logistic regression (0.9485) |
 | Gain of boosted trees over logistic regression | +0.0045 AUC on the exam (95% range +0.0035 to +0.0054). Small but real; logistic regression is already at 0.9485, so the champion wins by a thin margin |
-| Best encoding for high-cardinality columns | One-hot scored highest (0.9498) but the whole spread between encodings is 0.0005, smaller than the fold-to-fold noise of about 0.0009. No encoding clearly wins, so the final model kept the native one |
+| Best encoding for high-cardinality columns | One-hot scored highest (0.9498) but the whole spread between encodings is 0.0008, smaller than the fold-to-fold noise of about 0.0009. No encoding clearly wins, so the final model kept the native one |
 | Cost in AUC of dropping sex, race and Hispanic origin | 0.0030 on the development folds, 0.0023 on the exam (0.9553 with, 0.9530 without) |
 | Can sex and race be rebuilt from the other columns (AUC) | Sex 0.833, Black 0.785, Asian or Pacific Islander 0.955 |
 | Man-woman gap in true-positive rate on the exam | 17.1 points for the final model (30.2 points when the model sees sex). Men are flagged 10.3% of the time and women 2.7% |

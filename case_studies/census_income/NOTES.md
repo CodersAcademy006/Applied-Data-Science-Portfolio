@@ -22,7 +22,7 @@ Written decisions and guards. Each result sentence was checked against its figur
 * Final model: boosted trees, native encoding, sex, race and Hispanic origin dropped. Exam AUC 0.9530 (95% range 0.9509 to 0.9553), average precision 0.673, Brier score 0.0326.
 * The champion beats logistic regression by +0.0045 AUC (range +0.0035 to +0.0054). Logistic regression already reaches 0.9485, so most of the skill comes from simple signals.
 * Simple rules on the exam: "worked all 52 weeks" alone 0.7605, the hand-made points rule (five more yes/no questions) 0.8973, the depth-3 tree 0.8719. The points rule beats both the single rule and the small tree. On the development folds the points rule scores 0.893.
-* The encodings differ by 0.0005 AUC in total, smaller than the fold noise (about 0.0009). Target encoding computed on all rows before the folds are split inflates AUC by 0.0053.
+* The encodings differ by 0.0008 AUC in total, smaller than the fold noise (about 0.0009). Target encoding computed on all rows before the folds are split inflates AUC by 0.0056.
 * Fitting with instance weights (-0.0011 weighted AUC) and training on one row per twin group (-0.0003) change almost nothing.
 * Dropping sex, race and Hispanic origin costs 0.0030 AUC on the development folds and 0.0023 on the exam. Other columns still rebuild sex with AUC 0.833 (household detail, occupation code, marital status).
 * Exam, men vs women: true-positive gap 17.1 points and flagged-rate gap 7.6 points for the final model. The model that sees sex has gaps of 30.2 and 9.9 points. Dropping the columns narrows the gaps and keeps a big part of them.

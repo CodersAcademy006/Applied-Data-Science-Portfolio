@@ -126,7 +126,7 @@
  "discussion": [
   "Weights matter less than feared for the headline. The largest weight is 11.5 times the median, not more than 20 times as guessed (G1 was wrong), and the effective sample size is 75% of rows. Weighting moves group shares by up to 2.6 points and sex-group rates by 0.15 points.",
   "Simple signals carry most of the skill. 'Worked all 52 weeks' alone scores 0.7605 on the exam, a points rule of five yes/no questions 0.8973 and logistic regression 0.9485, so boosted trees add only +0.0045 AUC (range +0.0035 to +0.0054).",
-  "No encoding clearly wins. The whole spread between encodings is 0.0005 AUC, smaller than the fold-to-fold noise of about 0.0009, so the final model kept the native encoding. A target encoding computed on all rows before the folds inflates AUC.",
+  "No encoding clearly wins. The whole spread between encodings is 0.0008 AUC, smaller than the fold-to-fold noise of about 0.0009, so the final model kept the native encoding. A target encoding computed on all rows before the folds inflates AUC.",
   "Dropping sex, race and Hispanic origin costs 0.0030 AUC on development folds and 0.0023 on the exam. It narrows the gaps but keeps a big part of them, because other columns still rebuild sex (AUC 0.833, mostly household detail, occupation code and marital status).",
   "The man-woman gap in rates grows as the comparison gets narrower: 7.7 points for everyone and 27.5 points for ages 25 to 64 with 52 weeks worked and a bachelors degree or higher. The ratio of rates shrinks from 3.86 to 2.41 (G5 held), and the odds ratio is 4.66 with no controls and 3.82 after controls.",
   "Lookalike rows flatter the headline. 26.9% of exam rows have a twin in training, and the exam AUC is 0.9804 on them against 0.9377 on the rest.",
