@@ -5,7 +5,7 @@
  "share where revenue = price x nights (within 0.1%)": 0.9993271698771462,
  "listings in file": 91954,
  "columns that are 100% empty": 9,
- "figures so far": 7,
+ "figures so far": 81,
  "listings after cleaning": 91863,
  "dev listings": 76177,
  "dev listings with a price": 48823,

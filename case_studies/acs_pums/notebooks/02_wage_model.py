@@ -78,7 +78,7 @@ for k, mk in zoo.items():
     with stage(f"cv {k}", 300): mres[k], oof[k] = cv(mk, dev, y, wt, folds)
 mt = pd.DataFrame([(k, t.explained.mean(), t.explained.std(), t.mae.mean(), t.mae.std(), t.rmse.mean()) for k, t in mres.items()], columns=["model", "explained", "explained_sd", "mae", "mae_sd", "rmse"]); print(mt.round(4))
 allm = pd.concat([pd.DataFrame({"model": [f"baseline: {bb}"], "explained": [bt.loc[bb, "mean"]], "explained_sd": [fcols.loc[bb].std()], "mae": [bres[bb].mae.mean()], "mae_sd": [bres[bb].mae.std()]}), mt], ignore_index=True)
-fig, ax = plt.subplots(1, 2, figsize=(10, 3.4))
+fig, ax = plt.subplots(1, 2, figsize=(12, 3.4), layout="constrained")
 ax[0].barh(allm.model[::-1], allm.explained[::-1], xerr=allm.explained_sd[::-1], color="#4c78a8", capsize=3); ax[0].set_xlabel("share of spread explained")
 ax[1].barh(allm.model[::-1], allm.mae[::-1], xerr=allm.mae_sd[::-1], color="#e45756", capsize=3); ax[1].set_xlabel("typical miss (MAE, log points)")
 bm = mt.loc[mt.explained.idxmax()]; two = abs(mt.explained.iloc[0] - mt.explained.iloc[1])

@@ -2,7 +2,7 @@
  "raw_rows_table": {
   "n": 1,
   "file": "01_raw_rows_table.png",
-  "takeaway": "Raw rows as they sit in the file. In the 10 rows sampled, 1 show html-like tags and 0 are mostly capitals (cut to 80 characters, so tags past that point are not counted), which is why the text gets cleaned before any word counting.",
+  "takeaway": "Raw rows as they sit in the file. In the 8 rows shown, 1 contain html-like tags and 0 are mostly capitals (cut to 80 characters, so tags past that point are not counted), which is why the text gets cleaned before any word counting.",
   "section": "0. What we have"
  },
  "star_counts": {
@@ -104,7 +104,7 @@
  "top_words_logodds": {
   "n": 18,
   "file": "18_top_words_logodds.png",
-  "takeaway": "Strongest negative words: returnable, issued, undrinkable, false; strongest positive words: relaxing, divine, stews, influenster. The gap runs from -4.5 to +3.0.",
+  "takeaway": "Strongest negative words: returnable, issued, undrinkable, false; strongest positive words: relaxing, divine, stews, fortune. The gap runs from -4.5 to +3.0.",
   "section": "3. Stars, length and style"
  },
  "stars_by_year": {
@@ -122,7 +122,7 @@
  "vocab_overlap_by_year": {
   "n": 21,
   "file": "21_vocab_overlap_by_year.png",
-  "takeaway": "Overlap between any two years' top-300 word lists runs from 0.70 to 0.91; the pair furthest apart (2006 vs 2012) shares 0.70.",
+  "takeaway": "Overlap between any two years' top-300 word lists runs from 0.70 to 0.92; the pair furthest apart (2006 vs 2012) shares 0.71.",
   "section": "4. Time"
  },
  "votes_by_year": {
@@ -170,67 +170,67 @@
  "ladder_cv": {
   "n": 29,
   "file": "29_ladder_cv.png",
-  "takeaway": "Best rung by accuracy: 'Logistic regression (tf-idf)' at 93.0% (+7.5 points over the 85.5% baseline); the next best, 'Logistic regression (characters)', is 1.8 points behind, a gap larger than the fold-to-fold wobble of 0.2 points.",
+  "takeaway": "Best rung by accuracy: 'Logistic regression (tf-idf)' at 93.0% (+7.4 points over the 85.5% baseline); the next best, 'Logistic regression (characters)', is 1.7 points behind, a gap larger than the fold-to-fold wobble of 0.1 points.",
   "section": "2. The model ladder"
  },
  "word_rule_curve": {
   "n": 30,
   "file": "30_word_rule_curve.png",
-  "takeaway": "The word rule reaches 87.1% accuracy at k = 20 per side; the hand list scores 87.1%, the baseline is 85.1% and the full tf-idf model 92.9%, so a short rule closes 25% of the way from baseline to full model.",
+  "takeaway": "The word rule reaches 87.0% accuracy at k = 20 per side; the hand list scores 87.1%, the baseline is 85.3% and the full tf-idf model 93.0%, so a short rule closes 21% of the way from baseline to full model.",
   "section": "2. The model ladder"
  },
  "tfidf_C_grid": {
   "n": 31,
   "file": "31_tfidf_C_grid.png",
-  "takeaway": "Accuracy peaks at C = 8 (93.57%); the full range across the grid is 4.63 points against a fold wobble of about 0.18, so C matters.",
+  "takeaway": "Accuracy peaks at C = 8 (93.51%); the full range across the grid is 4.58 points against a fold wobble of about 0.10, so C matters.",
   "section": "3. Tuning and ablations"
  },
  "nb_alpha_grid": {
   "n": 32,
   "file": "32_nb_alpha_grid.png",
-  "takeaway": "Naive Bayes is best at alpha = 0.1 (91.27% accuracy) and worst at alpha = 3 (85.84%); logistic regression at its best C is 93.57%.",
+  "takeaway": "Naive Bayes is best at alpha = 0.1 (91.22% accuracy) and worst at alpha = 3 (85.85%); logistic regression at its best C is 93.51%.",
   "section": "3. Tuning and ablations"
  },
  "tfidf_features_grid": {
   "n": 33,
   "file": "33_tfidf_features_grid.png",
-  "takeaway": "Going from 1,000 to 50,000 words changes accuracy from 91.06% to 93.58%; the best size is 50,000; the step from 10,000 to 50,000 words is +0.26 points, so a small cap keeps memory low at little cost.",
+  "takeaway": "Going from 1,000 to 50,000 words changes accuracy from 91.01% to 93.52%; the best size is 50,000; the step from 10,000 to 50,000 words is +0.21 points, so a small cap keeps memory low at little cost.",
   "section": "3. Tuning and ablations"
  },
  "text_choices": {
   "n": 34,
   "file": "34_text_choices.png",
-  "takeaway": "Against the default (93.57%), the best change is 'only words in 10+ reviews' (+0.00 points) and the worst is 'drop filler words' (-1.16); a fold wobble is about 0.08 points, so changes under that are noise.",
+  "takeaway": "Against the default (93.51%), the best change is 'presence only (no counts)' (+0.03 points) and the worst is 'drop filler words' (-1.19); a fold wobble is about 0.06 points, so changes under that are noise.",
   "section": "3. Tuning and ablations"
  },
  "threshold_and_class_weight": {
   "n": 35,
   "file": "35_threshold_and_class_weight.png",
-  "takeaway": "Moving the cutoff from 0.50 to 0.83 changes accuracy by -2.8 points and F1 on negatives by +1.6; balanced class weights give F1 on negatives 76.6% against 71.1% by default.",
+  "takeaway": "Moving the cutoff from 0.50 to 0.83 changes accuracy by -2.7 points and F1 on negatives by +2.0; balanced class weights give F1 on negatives 76.8% against 70.9% by default.",
   "section": "3. Tuning and ablations"
  },
  "learning_curve": {
   "n": 36,
   "file": "36_learning_curve.png",
-  "takeaway": "Logistic regression goes from 85.6% with 500 training reviews to 93.5% with 35,582; the last step (16,000 to 35,582) changes it by +0.99 points, so more data still helps.",
+  "takeaway": "Logistic regression goes from 85.8% with 500 training reviews to 93.5% with 35,582; the last step (16,000 to 35,582) changes it by +0.88 points, so more data still helps.",
   "section": "3. Tuning and ablations"
  },
  "gbm_group_ablation": {
   "n": 37,
   "file": "37_gbm_group_ablation.png",
-  "takeaway": "Removing 'lexicon' lowers AUC the most (11.49 points); removing 'caps' moves it by -0.36; style-only features reach 64.7% AUC and lexicon + negation only reach 84.4%.",
+  "takeaway": "Removing 'lexicon' lowers AUC the most (11.36 points); removing 'caps' moves it by -0.26; style-only features reach 64.7% AUC and lexicon + negation only reach 84.4%.",
   "section": "3. Tuning and ablations"
  },
  "drift_by_year": {
   "n": 38,
   "file": "38_drift_by_year.png",
-  "takeaway": "AUC is 92.7% one year after the training period and 92.8% in 2011, so the ranking quality barely moves over these 4 test years (a rank correlation on 4 points, +0.80, says little). Accuracy goes from 91.3% to 87.9%, but the always-positive line goes from 88.8% to 83.5%, so the lead over it is +2.5 then +4.3 points: the guess of a growing loss is not supported on AUC.",
+  "takeaway": "AUC is 92.6% one year after the training period and 92.8% in 2011, so the ranking quality barely moves over these 4 test years (a rank correlation on 4 points, +0.80, says little). Accuracy goes from 91.4% to 87.9%, but the always-positive line goes from 88.8% to 83.5%, so the lead over it is +2.6 then +4.3 points: the guess of a growing loss is not supported on AUC.",
   "section": "4. Time drift"
  },
  "train_window": {
   "n": 39,
   "file": "39_train_window.png",
-  "takeaway": "For test year 2011, with 5,072 training reviews in each window, the oldest years give AUC 92.8% and the latest years give 93.6% (draw-to-draw wobble up to 0.29); so recent data helps at equal training size.",
+  "takeaway": "For test year 2011, with 5,072 training reviews in each window, the oldest years give AUC 92.8% and the latest years give 93.6% (draw-to-draw wobble up to 0.28); so recent data helps at equal training size.",
   "section": "4. Time drift"
  },
  "helpfulness_confound": {
@@ -242,13 +242,13 @@
  "helpfulness_models": {
   "n": 41,
   "file": "41_helpfulness_models.png",
-  "takeaway": "'age + length' explains 6.6% of the spread; the best model, 'all hand features + age + stars', explains 34.7% (+28.2 points over age + length, fold wobble 1.0); text alone explains 26.4%.",
+  "takeaway": "'age + length' explains 6.4% of the spread; the best model, 'all hand features + age + stars', explains 34.6% (+28.2 points over age + length, fold wobble 0.6); text alone explains 26.8%.",
   "section": "5. Task B: helpfulness"
  },
  "oof_calibration": {
   "n": 42,
   "file": "42_oof_calibration.png",
-  "takeaway": "Expected calibration error is 4.03 points (average gap between predicted and actual); in 2 of 10 bins the model is more than 3 points too confident, and 70% of reviews get a probability above 0.9.",
+  "takeaway": "Expected calibration error is 3.98 points (average gap between predicted and actual); in 2 of 10 bins the model is more than 3 points too confident, and 70% of reviews get a probability above 0.9.",
   "section": "6. Calibration"
  },
  "exam_table": {
@@ -266,7 +266,7 @@
  "cv_vs_exam": {
   "n": 45,
   "file": "45_cv_vs_exam.png",
-  "takeaway": "Exam AUC compared with dev cross-validation. Dev score minus exam score (positive means the exam scored lower): the three word models average -0.6 points and boosted trees on hand features -1.5, so the exam sits 0.6 points higher for the word models and 1.5 points higher for the boosted trees. The largest drop from dev to exam is 'Word rule (picked from train)' (+1.4 points).",
+  "takeaway": "Exam AUC compared with dev cross-validation. Dev score minus exam score (positive means the exam scored lower): the three word models average -0.5 points and boosted trees on hand features -1.6, so the exam sits 0.5 points higher for the word models and 1.6 points higher for the boosted trees. The largest drop from dev to exam is 'Word rule (picked from train)' (+1.1 points).",
   "section": "1. The exam"
  },
  "roc_pr_curves": {
@@ -278,19 +278,19 @@
  "confusion_matrix": {
   "n": 47,
   "file": "47_confusion_matrix.png",
-  "takeaway": "At cutoff 0.50 the model finds 73% of truly negative reviews; at the dev-picked cutoff 0.82 it finds 90% but then calls 8.0% of truly positive reviews negative (against 2.2% at 0.50).",
+  "takeaway": "At cutoff 0.50 the model finds 73% of truly negative reviews; at the dev-picked cutoff 0.82 it finds 90% but then calls 8.0% of truly positive reviews negative (against 2.1% at 0.50).",
   "section": "1. The exam"
  },
  "calibration_exam": {
   "n": 48,
   "file": "48_calibration_exam.png",
-  "takeaway": "Calibration error is 1.61 points on the exam (dev out-of-fold: 4.03); isotonic recalibration does not help: 2.14. The biggest gap is in the bin where the model says 47% positive and 37% are (too confident by 10 points, 2,914 reviews); the top bins are off by 0.1 points on average.",
+  "takeaway": "Calibration error is 1.61 points on the exam (dev out-of-fold: 3.98); isotonic recalibration does not help: 2.14. The biggest gap is in the bin where the model says 47% positive and 37% are (too confident by 10 points, 2,914 reviews); the top bins are off by 0.1 points on average.",
   "section": "2. Calibration"
  },
  "accuracy_by_length": {
   "n": 49,
   "file": "49_accuracy_by_length.png",
-  "takeaway": "Accuracy is 94.6% for the shortest reviews and 90.5% for the longest (overall 93.2%); the best group is 0-29 words at 94.6%.",
+  "takeaway": "Accuracy is 94.6% for the shortest reviews and 90.6% for the longest (overall 93.2%); the best group is 0-29 words at 94.6%.",
   "section": "3. Where it works and where it fails"
  },
  "accuracy_by_user_and_quarter": {
@@ -302,25 +302,25 @@
  "error_by_star": {
   "n": 51,
   "file": "51_error_by_star.png",
-  "takeaway": "Error rate is 22.6% at 1 star, 37.2% at 2, 5.8% at 4 and 1.4% at 5: the near-neutral ratings (2 and 4) are harder than the extremes.",
+  "takeaway": "Error rate is 22.6% at 1 star, 37.1% at 2, 5.8% at 4 and 1.4% at 5: the near-neutral ratings (2 and 4) are harder than the extremes.",
   "section": "3. Where it works and where it fails"
  },
  "error_snippets_false_negative": {
   "n": 52,
   "file": "52_error_snippets_false_negative.png",
-  "takeaway": "510 positive exam reviews were called negative; of the 30 most confident, 83% carry a 'mixed' (but, however) or 'flip phrase' tag. Real snippets are shown with stars and probability.",
+  "takeaway": "505 positive exam reviews were called negative; of the 30 most confident, 83% carry a 'mixed' (but, however) or 'flip phrase' tag. Real snippets are shown with stars and probability.",
   "section": "4. Reading the mistakes"
  },
  "error_snippets_false_positive": {
   "n": 53,
   "file": "53_error_snippets_false_positive.png",
-  "takeaway": "1,478 negative exam reviews were called positive; of the 30 most confident, 53% carry a 'mixed' or 'flip phrase' tag, and 60% are 2-star reviews.",
+  "takeaway": "1,478 negative exam reviews were called positive; of the 30 most confident, 53% carry a 'mixed' or 'flip phrase' tag, and 57% are 2-star reviews.",
   "section": "4. Reading the mistakes"
  },
  "error_rate_by_flag": {
   "n": 54,
   "file": "54_error_rate_by_flag.png",
-  "takeaway": "Error rate is 6.8% overall and highest for 'praise word in a 1-2 star review' (39.9%, 1,563 reviews); lowest for '3+ exclamation marks' (4.3%).",
+  "takeaway": "Error rate is 6.8% overall and highest for 'praise word in a 1-2 star review' (39.7%, 1,563 reviews); lowest for '3+ exclamation marks' (4.3%).",
   "section": "4. Reading the mistakes"
  },
  "three_star_scores": {
@@ -332,7 +332,7 @@
  "lr_top_weights": {
   "n": 56,
   "file": "56_lr_top_weights.png",
-  "takeaway": "Strongest negative terms: not worth, terrible, not, unfortunately; strongest positive: great, delicious, good, the best; word pairs such as 'not worth', 'two stars', 'not very' appear among the negatives.",
+  "takeaway": "Strongest negative terms: not worth, terrible, not, unfortunately; strongest positive: great, delicious, good, love this; word pairs such as 'not worth', 'two stars', 'not very' appear among the negatives.",
   "section": "5. What the models learned"
  },
  "shap_summary": {

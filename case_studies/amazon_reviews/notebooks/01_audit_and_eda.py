@@ -127,7 +127,7 @@ bucket = pd.cut(cl.groupby("user").score.transform("size"), [0, 1, 4, 9, 10**9],
 sb = cl.assign(b=bucket).groupby("b", observed=True).score.agg(["mean", "size"]); pb = cl[cl.score != 3].assign(b=bucket).groupby("b", observed=True).score.apply(lambda x: (x >= 4).mean())
 fig, ax = plt.subplots(figsize=(6.5, 3.6)); ax.bar(sb.index.astype(str), sb["mean"], color=GREEN)
 for i, (m, n) in enumerate(zip(sb["mean"], sb["size"])): ax.text(i, m, f"{m:.2f}\nn={n:,}", ha="center", va="bottom", fontsize=8)
-ax.set_ylim(1, 5.4); ax.set_ylabel("average stars"); ax.set_xlabel("how many reviews the user wrote"); ax.set_title("Heavy users give different stars")
+ax.set_ylim(1, 5.4); ax.set_ylabel("average stars"); ax.set_xlabel("how many reviews the user wrote"); ax.set_title("Average stars by how many reviews the user wrote")
 one, ten = sb["mean"].get("1 review", np.nan), sb["mean"].get("10+", np.nan)
 rep.fig(fig, "stars_by_user_activity", f"One-review users average {one:.2f} stars and users with 10 or more average {ten:.2f}: a gap of {ten-one:+.2f}.", SEC["b"])
 verdict("H7", ten > one, f"10+ review users average {ten:.2f} stars against {one:.2f} for one-review users.")

@@ -111,10 +111,10 @@
  },
  "discussion": [
   "Because most reviews are positive, accuracy alone is misleading: always saying positive is right 81.4% of the time on the exam. Balanced accuracy and F1 on negatives are shown next to accuracy for that reason.",
-  "Moving the cutoff from 0.50 to the 0.825 chosen on development data finds 90% of negative reviews against 73%, but flags 8.0% of positive reviews as negative (2.2% at 0.50). F1 on negatives is the same either way (79.89% and 79.88%). Which cutoff is better depends on the cost of each kind of mistake.",
+  "Moving the cutoff from 0.50 to the 0.825 chosen on development data finds 90% of negative reviews against 73%, but flags 8.0% of positive reviews as negative (2.1% at 0.50). F1 on negatives is the same either way (79.89% and 79.92%). Which cutoff is better depends on the cost of each kind of mistake.",
   "My guess that the strict split would score lowest was wrong on AUC: the lowest was the by-user cut at 96.5%. A random split that keeps copies scores 97.9%, so copies and shared users add about 1.4 points. Only 27 texts are shared by different users. The copies that matter are one user posting one review under several products.",
-  "With time, AUC stays between 92.7% and 93.2% for 2008 to 2011 and accuracy falls from 91.3% to 87.9%, but the always-positive line falls faster (88.8% to 83.5%), so the lead over it grows from 2.5 to 4.3 points. At equal size, recent training data helps a little (93.6% AUC for 2010 against 92.8% for 1999 to 2007).",
-  "The most confident mistakes are mostly mixed reviews (with words such as but and however) or praise words inside a low rating. Error is 22.6% at 1 star and 37.2% at 2 stars, against 5.8% at 4 and 1.4% at 5.",
+  "With time, AUC stays between 92.6% and 93.2% for 2008 to 2011 and accuracy falls from 91.4% to 87.9%, but the always-positive line falls faster (88.8% to 83.5%), so the lead over it grows from 2.6 to 4.3 points. At equal size, recent training data helps a little (93.6% AUC for 2010 against 92.8% for 1999 to 2007).",
+  "The most confident mistakes are mostly mixed reviews (with words such as but and however) or praise words inside a low rating. Error is 22.6% at 1 star and 37.1% at 2 stars, against 5.8% at 4 and 1.4% at 5.",
   "Permutation importance and SHAP on the boosted trees agree at a rank correlation of 0.61 and both put pos_minus_neg first.",
   "For helpfulness, length and helpful share move together (rank correlation +0.17, +0.18 once the age trend is removed). Age does not explain that link, but other causes were not tested."
  ],
@@ -123,7 +123,7 @@
   "The hand word list gets 85.2% and boosted trees on hand features 86.6% on the exam.",
   "Calibration error is 1.61 points on the exam. Isotonic recalibration makes it a little worse (2.14). The one visible gap is in the middle of the curve, where scores around 0.47 are right about 37% of the time.",
   "Repeat copies and shared users add about 1.4 points of AUC to a random split (97.9% against 96.5% for the by-user cut).",
-  "For helpfulness on the exam, age and length explain 5.5% of the spread and all hand features plus age and stars explain 34.0% (range 32.0 to 35.4). The star rating is part of that jump. On development data text alone explained 26.4%.",
+  "For helpfulness on the exam, age and length explain 5.5% of the spread and all hand features plus age and stars explain 34.0% (range 32.0 to 35.4). The star rating is part of that jump. On development data text alone explained 26.8%.",
   "8 of 9 hypotheses were confirmed. H2 (all copies of one review carry the same star rating) was not."
  ],
  "limitations": [

@@ -27,7 +27,7 @@ All numbers are from the sealed exam (6,000 readers) unless said otherwise; rang
 - **Cold books** (500 books with every rating hidden): random picks hit 0.024, item-item cosine 0.028 (it has no information), the same-author rule 0.398, tags 0.503, the hybrid 0.499.
 - **Why it works.** Giving readers somebody else's history drops the hybrid from 0.508 to 0.004. Hiding half of a reader's own history costs 0.060. Switching off the neighbour part costs 0.152; switching off tags costs 0.004.
 - **Rating prediction is a separate question.** RMSE is 0.985 for the overall mean, 0.831 with reader and book offsets and 0.804 with neighbour residuals; predictions are off by 0.040 stars on average across prediction deciles.
-- **Audit.** 9 of my 10 written-down guesses held. Not confirmed: H5, I guessed readers lean neither towards nor away from popular books, but the books a reader rated sit on average at popularity percentile 0.44.
+- **Audit.** 9 of my 10 written-down guesses held. Not confirmed: H5, I guessed readers lean neither towards nor away from popular books, but the books a reader rated sit on average at popularity percentile 0.32 over all readers (0.44 counting only readers with 10 or more ratings).
 
 Limits: the 100-ratings-per-book sampling, no time order, popularity taken from `books.csv` (all Goodreads ratings ever, so slightly more than the file knows), and tuned values at the edge of the grids I tried (10 neighbours, no damping, 128 SVD factors, author penalty 6). See `NOTES.md`.
 

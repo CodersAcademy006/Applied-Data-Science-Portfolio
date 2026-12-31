@@ -13,6 +13,7 @@ warnings.filterwarnings("ignore")
 HERE = pathlib.Path.cwd()
 PROJ = HERE.parent if HERE.name == "notebooks" else HERE
 sys.path[:0] = [str(PROJ / "src"), str(PROJ.parents[1])]
+import textwrap
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from scipy import stats
 from reportkit import Report, stage
@@ -47,10 +48,10 @@ rep.result("sealed exam boroughs", ", ".join(sorted(sealed)))
 # %%
 L = pd.DataFrame(log, columns=["rule", "rows"]); L = L[L["rows"] > 0] if (L["rows"] > 0).any() else L
 fig, ax = plt.subplots(figsize=(9, 3.6))
-ax.barh([r[:70] for r in L["rule"]][::-1], L["rows"][::-1], color="#e45756"); ax.set_xlabel("listings removed")
+ax.barh([textwrap.fill(r, 45) for r in L["rule"]][::-1], L["rows"][::-1], color="#e45756"); ax.set_xlabel("listings removed")
 ax.set_title("Cleaning rules and what each removes")
 tot = int(sum(r for _, r in log))
-rep.fig(fig, "cleaning_log", f"The rules removed {tot:,} of {len(typed):,} listings ({tot / len(typed):.2%}). The biggest rule is '{max(log, key=lambda x: x[1])[0][:60]}' with {max(r for _, r in log):,} rows." if tot else "No listing needed to be removed by the row rules in this run.", SEC["A"])
+rep.fig(fig, "cleaning_log", f"The rules removed {tot:,} of {len(typed):,} listings ({tot / len(typed):.2%}). The biggest rule is '{max(log, key=lambda x: x[1])[0]}' with {max(r for _, r in log):,} rows." if tot else "No listing needed to be removed by the row rules in this run.", SEC["A"])
 for k, v in audit_counts.items(): print(f"{v:>8,}  {k}")
 
 # %%
@@ -372,7 +373,7 @@ fig, ax = plt.subplots(figsize=(7, 4.8)); ax.barh(mi.index, mi.values, color="#5
 rep.fig(fig, "mutual_information", f"Mutual information picks {mi.index[-1]} first ({mi.iloc[-1]:.2f}), then {mi.index[-2]} ({mi.iloc[-2]:.2f}). It sees non-straight links that rank correlation can miss; {mi.index[0]} carries the least ({mi.iloc[0]:.2f}).", SEC["F"])
 
 fig, ax = plt.subplots(figsize=(8, 4.5)); Hp = Hdf.dropna(subset=["supported"])
-ax.barh(Hp["h"][::-1], [1 if s else 0.35 for s in Hp["supported"]][::-1], color=["#59a14f" if s else "#e45756" for s in Hp["supported"]][::-1])
+ax.barh(Hp["h"][::-1], [1] * len(Hp), color=["#59a14f" if s else "#e45756" for s in Hp["supported"]][::-1])
 for i, (h, d_) in enumerate(zip(Hp["h"][::-1], Hp["detail"][::-1])): ax.text(.02, i, d_[:80], va="center", fontsize=7, color="white" if True else "k")
 ax.set_xticks([]); ax.set_title("Hypothesis verdicts (green = supported, red = rejected)")
 rep.fig(fig, "hypothesis_verdicts", f"{int(Hp['supported'].sum())} of {len(Hp)} hypotheses with data were supported. Rejected: {', '.join(Hp.loc[~Hp['supported'].astype(bool), 'h']) or 'none'}.", SEC["F"])

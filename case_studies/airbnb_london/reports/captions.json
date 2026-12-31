@@ -44,7 +44,7 @@
  "cleaning_log": {
   "n": 8,
   "file": "08_cleaning_log.png",
-  "takeaway": "The rules removed 91 of 91,954 listings (0.10%). The biggest rule is 'price at or below 10, or above 5,000 a night (typing slips, ' with 91 rows.",
+  "takeaway": "The rules removed 91 of 91,954 listings (0.10%). The biggest rule is 'price at or below 10, or above 5,000 a night (typing slips, test prices)' with 91 rows.",
   "section": "01 Cleaning and missing data"
  },
  "empty_by_price_status": {
