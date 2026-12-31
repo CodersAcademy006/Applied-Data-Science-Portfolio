@@ -62,6 +62,13 @@ def poisson_ci(k, exposure, alpha=0.05):
     return lo / exposure, hi / exposure
 
 
+def funnel_limits(rate, exposure, alpha=0.05):
+    """Lowest and highest failure rate chance alone would give a fleet with this exposure, if its true rate were `rate`.
+    Uses Poisson count limits, so the lower edge is 0 whenever seeing no failure at all is still likely."""
+    mu = rate * np.asarray(exposure, dtype=float)
+    return stats.poisson.ppf(alpha / 2, mu) / exposure, stats.poisson.ppf(1 - alpha / 2, mu) / exposure
+
+
 def afr_table(df, by):
     """Annualised failure rate = failures per drive-year, as a percent, with exact 95% range. df needs event, exposure_days."""
     g = df.groupby(by, observed=True).agg(drives=("event", "size"), failures=("event", "sum"), drive_days=("exposure_days", "sum")).reset_index()

@@ -148,7 +148,7 @@ rep.result("logrank by maker p", float(p_mk))
 # %%
 mc = U.groupby("model").agg(n=("event", "size"), f=("event", "sum"), maker=("maker", "first")).sort_values("n", ascending=False)
 big = mc[(mc.n >= MIN_DRIVES) & (mc.f >= 3)].head(8)
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.1, 1]}); rows = []
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.1, 1]}, layout="constrained"); rows = []
 for i, (m, r) in enumerate(big.iterrows()):
     c = trim(km_of(U[U.model == m]))
     if len(c) == 0: continue
@@ -237,12 +237,13 @@ rep.result("fleet AFR %", float(overall))
 Af = A[A.drive_days > 0]
 xs = np.logspace(np.log10(max(Af.drive_days.min(), 100)), np.log10(Af.drive_days.max()), 60)
 yrs = xs / YR; fig, ax = plt.subplots(figsize=(8.5, 4.6))
-upper = 100 * np.array([sv.poisson_ci(overall / 100 * y, y)[1] if overall > 0 else 0 for y in yrs]); lower = 100 * np.array([sv.poisson_ci(overall / 100 * y, y)[0] for y in yrs])
+lower, upper = (100 * v for v in sv.funnel_limits(overall / 100, yrs))
 ax.fill_between(xs, lower, upper, color="#1b9e77", alpha=.2, label="95% range if every model had the fleet rate"); ax.axhline(overall, color="#1b9e77", lw=1)
 ax.scatter(Af.drive_days, Af.afr, c=[MAKER_COLOR[m] for m in Af.maker], s=30, edgecolor="k", lw=.3, zorder=3)
 ax.set_xscale("log"); ax.set_xlabel("drive-days watched (log scale)"); ax.set_ylabel("AFR %"); ax.set_title("Funnel plot: small fleets scatter wide"); ax.legend(fontsize=8)
 ax.set_ylim(0, max(Af.afr.max() * 1.3, overall * 3, 5))      # the funnel is huge at 100 drive-days; cap the axis so the dots stay readable
-out = int(((Af.afr > np.interp(Af.drive_days, xs, upper)) | (Af.afr < np.interp(Af.drive_days, xs, lower))).sum())
+lim_lo, lim_hi = sv.funnel_limits(overall / 100, Af.drive_days.values / YR)     # exact limits at each model's own exposure
+out = int(((Af.afr > 100 * lim_hi + 1e-9) | (Af.afr < 100 * lim_lo - 1e-9)).sum())
 rho, pv = stats.spearmanr(np.log(Af.drive_days), np.abs(np.log((Af.afr + .01) / (overall + .01)))) if len(Af) > 4 else (np.nan, np.nan)
 rep.fig(fig, "afr_funnel", f"Models outside the funnel: {out} of {len(Af)} ({100*out/len(Af):.0f}%); chance alone would put about 5% outside. The distance of a model's AFR from the fleet rate shrinks as the fleet grows (Spearman {rho:.2f}, p = {pv:.2g}), which is why a tiny fleet at the top or bottom of a league table is weak evidence.", "3. Hazard and failure rate")
 H6 = (rho, pv)
