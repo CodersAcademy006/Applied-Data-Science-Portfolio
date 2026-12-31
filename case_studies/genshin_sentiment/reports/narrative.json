@@ -1,6 +1,6 @@
 {
  "title": "Genshin Impact reviews: how fast does a review model go stale, and what does the label really measure?",
- "abstract": "This study asks how well cheap text models can copy a sentiment label on 944 English Google Play reviews of Genshin Impact (2 January to 27 March 2024), how quickly such a model goes stale, and what the label really measures. The first finding is that the file has no star rating: the label is the answer of a pretrained sentiment model, so every score measures agreement with a machine. Models were tuned on the earliest 755 reviews with grouped 5-fold validation, and the latest 189 reviews (13 March onward) were kept as a sealed exam. On the exam the chosen model (TF-IDF words plus 2-word phrases with logistic regression) is right on 77.2% of reviews (95% range 71.4% to 83.1%), AUC 0.872. A model trained earlier and tested later scores lower than one on a random split (75.5% against 79.9%). The label matches the star count typed in the text for 68% of the 116 reviews that state one. The main limit is size: the exam has 189 reviews, so its range is about 12 points wide.",
+ "abstract": "This study asks how well cheap text models can copy a sentiment label on 944 English Google Play reviews of Genshin Impact (2 January to 27 March 2024), how quickly such a model goes stale, and what the label really measures. The first finding is that the file has no star rating: the label is the answer of a pretrained sentiment model, so every score measures agreement with a machine. Models were tuned on the earliest 755 reviews with grouped 5-fold validation, and the latest 189 reviews (13 March onward) were kept as a sealed exam. On the exam the chosen model (TF-IDF words plus 2-word phrases with logistic regression) is right on 77.2% of reviews (95% range 71.4% to 83.1%), AUC 0.872. A model trained earlier and tested later scores lower than one on a random split (75.5% against 79.9%). The label matches the star count typed in the text for 68% of the 103 reviews that state 1, 2, 4 or 5 stars. The main limit is size: the exam has 189 reviews, so its range is about 12 points wide.",
  "aim": "The aim is to measure how well text models reproduce the file's sentiment label, how fast accuracy decays as the training data gets older, and what the label measures, using reviews where players type their own star count as the only window onto real ratings.",
  "questions": [
   "Is the `score` column a star rating? (It is the confidence of a pretrained model.)",
@@ -139,7 +139,7 @@
   "On practice data (grouped 5-fold), always positive scores 53.9%, the hand word rule 66.8%, style counts alone 68.1% and TF-IDF with logistic regression 80.5%. The chosen model scores 82.6%.",
   "Training early and testing late scores 75.5% against 79.9% for a random 60/40 split.",
   "When the model answers only its most confident half of reviews it is right 91.5% of the time.",
-  "The label matches the stated side for 68% of the 116 reviews that type a star count.",
+  "The label matches the stated side for 68% of the 103 reviews that type 1, 2, 4 or 5 stars.",
   "Reviews with a 'but' are harder (79.4% against 85.6% without). Short reviews are not the hard ones: the shortest quarter scores 82.8% and the longest 80.8%."
  ],
  "limitations": [

@@ -42,7 +42,7 @@ All values come from `reports/results.json`. Accuracy means the share of reviews
 | Reviews that mix praise and complaint words / with "but" / without "but" | 79.6% / 79.4% / 85.6% |
 | Teacher under 90% sure / teacher 99.9%+ sure | model right 44% / 78% |
 | Model answering only its most confident half | 91.5% |
-| Reviews that type a star count (116) where the label matches the stated side | 68% |
+| Reviews that type 1, 2, 4 or 5 stars (103) where the label matches the stated side | 68% |
 | Praise-heavy reviews labelled negative / complaint-heavy reviews labelled positive | 59 (17%) / 40 (20%) |
 
 ## What the errors look like
