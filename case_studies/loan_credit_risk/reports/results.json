@@ -32,7 +32,7 @@
  "single-fold AUC sd": 0.006,
  "model zoo best": "boosted trees (LightGBM)",
  "model zoo best AUC (5-fold)": 0.9443,
- "depth of the shallowest tree within 0.01 AUC of boosted": 10,
+ "depth of the shallowest tree within 0.01 AUC of boosted": "none up to 10",
  "AUC of a depth-4 tree": 0.8757,
  "AUC drop when lender columns removed (boosted)": 0.0464,
  "AUC without lender columns (boosted)": 0.8979,
@@ -42,7 +42,7 @@
  "AUC of boosted model without cliff rows": 0.9165,
  "cliff rows share of practice rows %": 7.26,
  "class weights: ECE plain vs balanced": "0.0103 vs 0.1026",
- "learning curve: boosted AUC gain from 60% to 100% of rows": 0.0017,
+ "learning curve: boosted AUC gain from 60% to 100% of rows": 0.0043,
  "train on look-alike only, AUC on real practice rows": 0.9338,
  "real + look-alike training, AUC change": 0.0017,
  "tuned boosted settings": "{\"num_leaves\": 31, \"learning_rate\": 0.02, \"n_estimators\": 500, \"min_child_samples\": 40, \"reg_lambda\": 1.0, \"colsample_bytree\": 0.8}",
@@ -158,5 +158,6 @@
  "top column by permutation importance": "log_income",
  "top column by SHAP": "pct",
  "SHAP jump for renters crossing loan percent income 0.30 (log-odds)": 4.5,
- "smallest desk size where referral beats cut-off alone (assumed costs)": "20%"
+ "smallest desk size where referral beats cut-off alone (assumed costs)": "20%",
+ "best single tree AUC gap to boosted": 0.0266
 }

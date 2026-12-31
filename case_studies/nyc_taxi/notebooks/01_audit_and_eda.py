@@ -324,10 +324,10 @@ rep.fig(fig, "same_distance_spread", f"Trips of {q.index[3]} miles: the slowest 
 # %%
 reg = d.groupby("regime").agg(n=("regime", "size"), fare=("fare_amount", "median"), mins=("dur_min", "median"), mile=("trip_distance", "median"))
 order = reg.sort_values("n", ascending=False).index
-fig, axs = plt.subplots(1, 3, figsize=(14, 4))
+fig, axs = plt.subplots(1, 3, figsize=(14, 4), sharey=True)
 for a, col, lab in zip(axs, ["fare_amount", "dur_min", "trip_distance"], ["fare dollars", "trip minutes", "meter miles"]):
     vals = [d.loc[d.regime == r, col].clip(upper=d[col].quantile(.995)).values for r in order]
-    a.boxplot(vals, showfliers=False, vert=False); a.set_yticklabels([f"{r[:18]} (n={reg.loc[r, 'n']})" for r in order]); a.set_xlabel(lab); a.tick_params(axis="y", labelsize=7)
+    a.boxplot(vals, showfliers=False, vert=False); a.set_yticks(range(1, len(order) + 1), [f"{r} (n={reg.loc[r, 'n']:,})" for r in order]); a.set_xlabel(lab); a.tick_params(axis="y", labelsize=7)
 rep.fig(fig, "regimes_box", f"JFK flat-fare trips have a median fare of ${reg.loc['JFK flat fare','fare'] if 'JFK flat fare' in reg.index else float('nan'):.0f}, standard metered city trips ${reg.loc['metered city trip','fare']:.1f}. Median fare per mile is ${(d[d.regime=='metered city trip'].fare_amount/d[d.regime=='metered city trip'].trip_distance.clip(lower=.1)).median():.1f} for city trips and the flat fares follow their own rule, so the regimes are scored separately.", SEC4)
 
 # %%

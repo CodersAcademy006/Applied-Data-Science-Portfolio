@@ -20,7 +20,7 @@
  "zero_balances_by_type": {
   "n": 4,
   "file": "04_zero_balances_by_type.png",
-  "takeaway": "For merchant receivers (PAYMENT, DEBIT rows) the receiver balance is 0 in 100% of rows, so the simulator keeps no merchant balances. For the rest it is a real number, with old_dest at zero in 13% of those rows.",
+  "takeaway": "For merchant receivers (PAYMENT rows) the receiver balance is 0 in 100% of rows, so the simulator keeps no merchant balances. For the rest it is a real number, with old_dest at zero in 13% of those rows.",
   "section": "0. What we have"
  },
  "account_repeat_counts": {
@@ -128,7 +128,7 @@
  "past_fraud_lift": {
   "n": 22,
   "file": "22_past_fraud_lift.png",
-  "takeaway": "Rows whose receiver had no confirmed fraud 24+ hours earlier have fraud rate 0.30%; rows whose receiver did have one reach 0.2% (1x). Only 19,822 rows are in those groups, so the lift can only matter for a small set of rows.",
+  "takeaway": "Rows whose receiver had no confirmed fraud 24+ hours earlier have fraud rate 0.30%; rows whose receiver did have one have 0.18%, which is lower, so an earlier fraud on the receiver does not raise risk here. Only 19,822 rows are in those groups.",
   "section": "1. Audit and guesses"
  },
  "leak_hunt_single_column_auc": {
@@ -170,19 +170,19 @@
  "feature_ladder": {
   "n": 29,
   "file": "29_feature_ladder.png",
-  "takeaway": "PR score goes 0.38 -> 0.96 -> 1.00 -> 1.00 as groups are added. The largest step is at '+ balances' (+0.58). The network group moves it by -0.000, which is within fold noise (0.001).",
+  "takeaway": "PR score goes 0.38 -> 0.96 -> 1.00 -> 1.00 as groups are added. The largest step is at '+ balances' (+0.58). The network group moves it by -0.000, which is within fold noise (0.000).",
   "section": "2. Models on the development period"
  },
  "leak_ablation": {
   "n": 30,
   "file": "30_leak_ablation.png",
-  "takeaway": "Everything scores PR 0.999. With only pre-event columns it is 0.999 (-0.000), and with no balance column at all it is 0.468. Dropping post-event columns costs little, so the pre-event model is nearly as good as the full one.",
+  "takeaway": "Everything scores PR 1.000. With only pre-event columns it is 0.999 (-0.000), and with no balance column at all it is 0.461. Dropping post-event columns costs little, so the pre-event model is nearly as good as the full one.",
   "section": "2. Models on the development period"
  },
  "drop_one_group": {
   "n": 31,
   "file": "31_drop_one_group.png",
-  "takeaway": "PR score lost by removing a group (positive means lost): 'consistency' +0.070 is the largest; the others are balances +0.001, network -0.000, hour -0.000. Groups that overlap (balances and consistency hold the same facts) hide each other's value, so a small loss does not mean a useless group.",
+  "takeaway": "PR score lost by removing a group (positive means lost): 'consistency' +0.046 is the largest; the others are balances +0.001, network -0.000, hour -0.000. Groups that overlap (balances and consistency hold the same facts) hide each other's value, so a small loss does not mean a useless group.",
   "section": "2. Models on the development period"
  },
  "model_comparison": {
@@ -248,7 +248,7 @@
  "exam_pr_curves": {
   "n": 42,
   "file": "42_exam_pr_curves.png",
-  "takeaway": "Exam PR score: Boosted trees, pre-event columns 1.000; Boosted trees, everything 1.000; Boosted trees, no balance column 0.674; Logistic regression, pre-event 0.995; 2-leaf rule list 0.965; file's own flag 0.041; bigger amount = riskier 0.245; sender emptied 0.968. The dotted line is the real fraud rate (3.640%), the score of a coin flip.",
+  "takeaway": "Exam PR score: Boosted trees, pre-event columns 1.000; Boosted trees, everything 1.000; Boosted trees, no balance column 0.680; Logistic regression, pre-event 0.995; 2-leaf rule list 0.965; file's own flag 0.041; bigger amount = riskier 0.245; sender emptied 0.968. The dotted line is the real fraud rate (3.640%), the score of a coin flip.",
   "section": "3. Final exam and interpretation"
  },
  "exam_intervals": {
@@ -260,13 +260,13 @@
  "dev_vs_exam": {
   "n": 44,
   "file": "44_dev_vs_exam.png",
-  "takeaway": "Exam minus development PR: Boosted trees, pre-event columns +0.000; Boosted trees, everything +0.000; Boosted trees, no balance column +0.206; 2-leaf rule list -0.015. The headline model lands close to its development estimate. PR score depends on how common fraud is, and fraud is far more common in the exam, so gaps between the two periods are partly a change of fraud rate.",
+  "takeaway": "Exam minus development PR: Boosted trees, pre-event columns +0.000; Boosted trees, everything +0.000; Boosted trees, no balance column +0.219; 2-leaf rule list -0.015. The headline model lands close to its development estimate. PR score depends on how common fraud is, and fraud is far more common in the exam, so gaps between the two periods are partly a change of fraud rate.",
   "section": "3. Final exam and interpretation"
  },
  "exam_budget_curves": {
   "n": 45,
   "file": "45_exam_budget_curves.png",
-  "takeaway": "At 0.5% review, recall is 0.14 for the pre-event model, 0.14 with post-event columns added, and 0.14 with no balance column. PR scores: 1.000, 1.000, 0.674. Post-event columns add little on top of the pre-event ones. Fraud is 3.64% of real exam traffic and the budget is 0.5%, so no model can find more than 14% of fraud at this budget; equal recall means every reviewed row was fraud.",
+  "takeaway": "At 0.5% review, recall is 0.14 for the pre-event model, 0.14 with post-event columns added, and 0.14 with no balance column. PR scores: 1.000, 1.000, 0.680. Post-event columns add little on top of the pre-event ones. Fraud is 3.64% of real exam traffic and the budget is 0.5%, so no model can find more than 14% of fraud at this budget; equal recall means every reviewed row was fraud.",
   "section": "3. Final exam and interpretation"
  },
  "confusion_real_scale": {
@@ -284,7 +284,7 @@
  "score_separation": {
   "n": 48,
   "file": "48_score_separation.png",
-  "takeaway": "100% of exam frauds score above the alert line and 0% sit in the middle (0.2 to 0.8). Fraud scores pile up on the high side.",
+  "takeaway": "99.5% of exam frauds score at or above the alert line (8 of 1600 fall below it) and 0.1% sit in the middle (0.2 to 0.8). Fraud scores pile up on the high side.",
   "section": "3. Final exam and interpretation"
  },
  "calibration": {
@@ -350,7 +350,7 @@
  "partial_dependence": {
   "n": 59,
   "file": "59_partial_dependence.png",
-  "takeaway": "Average model score as one column varies, all else as observed: amount_eq_old: -2.94 at 0 to 6.11 at 1; old_orig: -2.54 at 0 to 3.91 at 5.18e+06; amount: -2.54 at 1.77e+04 to -2.53 at 5.57e+06. Flat stretches mean the model ignores that range.",
+  "takeaway": "Average model score as one column varies, all else as observed: amount_eq_old: -2.94 at 0 to 6.11 at 1; old_orig: -2.54 at 0 to 3.90 at 5.18e+06; amount: -2.54 at 1.77e+04 to -2.53 at 5.57e+06. Flat stretches mean the model ignores that range.",
   "section": "3. Final exam and interpretation"
  },
  "rule_list_exam": {

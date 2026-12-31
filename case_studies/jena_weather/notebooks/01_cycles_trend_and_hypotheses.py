@@ -79,10 +79,10 @@ rep.fig(fig, "yearly_temperature", f"Yearly mean temperature goes from {ym['T'].
 rep.result("temperature trend (C per decade, 2004-2019)", round(sl["T"], 3))
 
 # %%
-fig, axs = plt.subplots(2, 3, figsize=(12, 5.4))
+fig, axs = plt.subplots(2, 3, figsize=(12, 5.8), layout="constrained")
 for ax, v in zip(axs.ravel(), jw.VARS):
     ax.plot(ym.index, ym[v], marker="o", ms=4); ax.set_title(f"{LAB[v]}: {sl[v]:+.2f} per decade", fontsize=9); ax.tick_params(labelsize=8)
-fig.suptitle("Yearly mean of each variable", y=1.0)
+fig.suptitle("Yearly mean of each variable")
 rep.fig(fig, "yearly_means_all", "Change per decade in the yearly mean, fitted over 2004 to 2019: " + "; ".join(f"{v} {sl[v]:+.2f}" for v in jw.VARS) + f". In units of the year-to-year spread, temperature moves {sl['T']*1.6/ym['T'].std():+.1f} spreads over the 16 years and pressure {sl['p']*1.6/ym['p'].std():+.1f}.", "2. Drift")
 
 # %%

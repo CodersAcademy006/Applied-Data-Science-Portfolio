@@ -312,7 +312,7 @@ fig, ax = plt.subplots(figsize=(8, 4)); resid = (exam.g5 - exam.pr).groupby(exam
 ccm = pd.DataFrame({"resid": resid, "rel": cty.rel}).dropna(); rr_ = spearmanr(ccm.rel, ccm.resid)[0]
 ax.scatter(ccm.rel, ccm.resid, s=14, color=BLUE); ax.axhline(0, color="k", lw=0.8); ax.set_xlabel("average log income gap to the USA at the origin years"); ax.set_ylabel("average miss: actual minus ridge forecast (points a year)")
 rep.result("rank corr of income gap and ridge miss by country", float(rr_))
-rep.fig(fig, "miss_by_income", f"Rank correlation between a country's income gap and its average forecast miss is {rr_:+.2f}: " + ("poorer countries were forecast too low" if rr_ > 0 else "richer countries were forecast too low") + f" (mean miss across countries {ccm.resid.mean():+.2f} points).", "7. Who converges")
+rep.fig(fig, "miss_by_income", f"Rank correlation between a country's income gap and its average forecast miss is {rr_:+.2f}: " + ("actual growth beat the forecast by more in richer countries than in poorer ones" if rr_ > 0 else "actual growth beat the forecast by more in poorer countries than in richer ones") + f" (mean miss across countries {ccm.resid.mean():+.2f} points).", "7. Who converges")
 
 # %% [markdown]
 # ## 9. The one-slide summary and verdicts

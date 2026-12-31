@@ -72,7 +72,7 @@ assert C.index.is_monotonic_increasing and (C.index.to_series().diff().dropna() 
 def runs(z):
     z = np.asarray(z).astype(int); e = np.flatnonzero(np.diff(np.r_[0, z, 0])); return e[1::2] - e[::2]
 holes = runs(C["T"].isna().values) / 6          # in hours
-fig, ax = plt.subplots(figsize=(7.5, 3.8)); ax.hist(holes, bins=np.unique(np.round(np.logspace(np.log10(1 / 6), np.log10(holes.max()), 30), 3)), color="#4c78a8"); ax.set_xscale("log"); ax.set_yscale("log")
+fig, ax = plt.subplots(figsize=(7.5, 3.8)); ax.hist(holes, bins=np.geomspace(holes.min() * 0.9, holes.max() * 1.1, 30), color="#4c78a8"); ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("length of a hole in the temperature record (hours, log scale)"); ax.set_ylabel("number of holes (log)"); ax.set_title("How long are the holes?")
 rep.fig(fig, "hole_lengths", f"{len(holes)} separate holes in the record; {100*np.mean(holes<=1):.0f}% last an hour or less, and the longest runs {holes.max():.0f} hours ({holes.max()/24:.1f} days). Holes of more than a day number {int((holes>24).sum())} and they are why I never fill gaps with made-up values.", "0. The file")
 rep.result("longest hole (hours)", float(holes.max()))

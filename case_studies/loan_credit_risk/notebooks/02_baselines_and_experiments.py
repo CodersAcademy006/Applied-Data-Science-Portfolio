@@ -143,9 +143,10 @@ depths = list(range(1, 11)); td = {k: fold_auc(DecisionTreeClassifier(max_depth=
 tm = np.array([td[k].mean() for k in depths]); bm = zres["boosted trees (LightGBM)"].mean()
 fig, ax = plt.subplots(figsize=(8, 4)); ax.errorbar(depths, tm, yerr=[td[k].std() for k in depths], fmt="o-", color="#5c7c8a", capsize=3, label="single decision tree"); ax.axhline(bm, color="#c0504d", ls="--", label=f"boosted trees {bm:.3f}"); ax.axhline(zres["logistic regression"].mean(), color="#9aa5ad", ls=":", label="logistic regression")
 ax.set_xlabel("tree depth (number of yes/no questions in a row)"); ax.set_ylabel("5-fold AUC"); ax.legend(); ax.set_title("How many yes/no questions does it take?")
-k90 = next((k for k in depths if tm[k - 1] >= bm - .01), depths[-1])
-rep.fig(fig, "tree_depth_rules", f"A tree with at most 4 yes/no questions in a row gets AUC {tm[3]:.3f}; with {k90} it gets {tm[k90 - 1]:.3f}, against {bm:.3f} for the boosted model. Logistic regression gets {zres['logistic regression'].mean():.3f}, so a short chain of questions already matches it, and it takes {k90} questions in a row to come within 0.01 of the boosted model.", SEC)
-rep.result("depth of the shallowest tree within 0.01 AUC of boosted", k90); rep.result("AUC of a depth-4 tree", round(float(tm[3]), 4))
+k90 = next((k for k in depths if tm[k - 1] >= bm - .01), None)
+best = int(np.argmax(tm)) + 1; lr = zres["logistic regression"].mean()
+rep.fig(fig, "tree_depth_rules", f"A tree with at most 4 yes/no questions in a row gets AUC {tm[3]:.3f}, against {lr:.3f} for logistic regression and {bm:.3f} for the boosted model. " + (f"It takes {k90} questions in a row to come within 0.01 of the boosted model." if k90 else f"No depth up to {depths[-1]} comes within 0.01 of the boosted model: the best tree (depth {best}) gets {tm[best - 1]:.3f}, {bm - tm[best - 1]:.3f} short."), SEC)
+rep.result("depth of the shallowest tree within 0.01 AUC of boosted", k90 or f"none up to {depths[-1]}"); rep.result("best single tree AUC gap to boosted", round(float(bm - tm[best - 1]), 4)); rep.result("AUC of a depth-4 tree", round(float(tm[3]), 4))
 
 # %%
 sc = Scorecard(bins=6).fit(Xf[["pct", "log_income", "rate", "grade_num", "emp", "prior_default", "home_RENT", "age"]], y)
@@ -248,8 +249,8 @@ fig, ax = plt.subplots(figsize=(8, 4))
 for n, c in [("logistic", COL["logit"]), ("boosted", COL["boost"])]:
     m = np.array([np.mean(v) for v in lc[n]]); s = np.array([np.std(v) for v in lc[n]]); ax.plot([int(len(FL[0][0]) * f) for f in sizes], m, "o-", color=c, label=n); ax.fill_between([int(len(FL[0][0]) * f) for f in sizes], m - s, m + s, color=c, alpha=.15)
 ax.set_xlabel("training rows"); ax.set_ylabel("AUC on the held-out fold"); ax.legend(); ax.set_title("Does more data help?")
-gain = np.mean(lc["boosted"][-1]) - np.mean(lc["boosted"][-2])
-rep.fig(fig, "learning_curve", f"Going from 60% to 100% of the training rows adds {gain:.4f} AUC for the boosted model. The curve is flat by the end, so collecting more of the same rows would give little.", SEC)
+gain = np.mean(lc["boosted"][-1]) - np.mean(lc["boosted"][sizes.index(.6)])
+rep.fig(fig, "learning_curve", f"Going from 60% to 100% of the training rows adds {gain:.4f} AUC for the boosted model. " + ("The curve is nearly flat by then, so collecting more of the same rows would give little." if gain < .005 else "The curve is still climbing, so more rows of the same kind would likely help."), SEC)
 rep.result("learning curve: boosted AUC gain from 60% to 100% of rows", round(float(gain), 4))
 
 # %% [markdown]

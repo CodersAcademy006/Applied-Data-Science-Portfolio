@@ -32,3 +32,4 @@
 - No check that PWT 11.0 output-side GDP for Venezuela is a data error; I only report that it dominates.
 - No longer-horizon (10-year) or monthly variant.
 - Not every figure was opened.
+- The exam notebook was run a second time to fix the direction of the miss-by-income caption. No model or setting changed. EXAM_OPENED.txt keeps the first date.

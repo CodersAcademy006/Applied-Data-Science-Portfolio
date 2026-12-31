@@ -185,8 +185,8 @@ fig, ax = plt.subplots(figsize=(7, 3.9)); ax.bar(lag.index.astype(str), lag.rate
 for i, (r_, n) in enumerate(zip(lag.rate, lag.rows)): ax.text(i, r_ * 100, f"n={n:,}", ha="center", va="bottom", fontsize=8)
 ax.set_title("Lift from the receiver's earlier confirmed frauds")
 base, lift = lag.rate.iloc[0], lag.rate.iloc[1:].max()
-log("H9", "a past fraud on the receiver lifts risk", f"fraud rate {pct(base, 2)} with no earlier fraud vs {pct(lift, 1)} with some ({ratio(lift, base):.0f}x), based on {n_(lag.rows.iloc[1:].sum())} rows", lift > 3 * base and lag.rows.iloc[1:].sum() >= 20)
-rep.fig(fig, "past_fraud_lift", f"Rows whose receiver had no confirmed fraud {D.LABEL_LAG}+ hours earlier have fraud rate {pct(base, 2)}; rows whose receiver did have one reach {pct(lift, 1)} ({ratio(lift, base):.0f}x). Only {n_(lag.rows.iloc[1:].sum())} rows are in those groups, so the lift can only matter for a small set of rows.", SEC)
+log("H9", "a past fraud on the receiver lifts risk", f"fraud rate {pct(base, 2)} with no earlier fraud vs {pct(lift, 2)} with some ({ratio(lift, base):.1f}x), based on {n_(lag.rows.iloc[1:].sum())} rows", lift > 3 * base and lag.rows.iloc[1:].sum() >= 20)
+rep.fig(fig, "past_fraud_lift", f"Rows whose receiver had no confirmed fraud {D.LABEL_LAG}+ hours earlier have fraud rate {pct(base, 2)}; rows whose receiver did have one have {pct(lift, 2)}" + (f" ({ratio(lift, base):.1f}x). " if lift > base else ", which is lower, so an earlier fraud on the receiver does not raise risk here. ") + f"Only {n_(lag.rows.iloc[1:].sum())} rows are in those groups.", SEC)
 
 # %% [markdown]
 # ## H10. The leak hunt

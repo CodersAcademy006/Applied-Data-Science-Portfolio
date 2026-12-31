@@ -233,7 +233,7 @@ rel_r = pw.cv(rel_d, pw.ridge, lambda df: pw.group_folds(df, seed=0))[0].mean() 
 fig, ax = plt.subplots(figsize=(6.5, 3.8)); ax.bar(np.arange(2) - 0.2, [raw_sk, rel_sk], 0.4, color=BLUE, label="boosted"); ax.bar(np.arange(2) + 0.2, [raw_r, rel_r], 0.4, color=ORANGE, label="ridge")
 ax.set_xticks(range(2)); ax.set_xticklabels(["growth (raw)", "growth minus same-year average"]); ax.set_ylabel("skill, held-out countries (%)"); ax.legend(fontsize=8)
 rep.result("skill raw target boosted", float(raw_sk)); rep.result("skill year-demeaned target boosted", float(rel_sk))
-rep.fig(fig, "relative_target", f"Predicting growth minus that year's average across countries lifts boosted skill from {raw_sk:+.1f}% to {rel_sk:+.1f}% and ridge from {raw_r:+.1f}% to {rel_r:+.1f}%. The year average itself is a forecast of the world, which a country-level model cannot make. (The year average uses future data, so this is a diagnostic only.)", "5. Experiments")
+rep.fig(fig, "relative_target", f"Predicting growth minus that year's average across countries {'lifts' if rel_sk > raw_sk else 'lowers'} boosted skill from {raw_sk:+.1f}% to {rel_sk:+.1f}%, and ridge goes from {raw_r:+.1f}% to {rel_r:+.1f}%. The year average itself is a forecast of the world, which a country-level model cannot make. (The year average uses future data, so this is a diagnostic only.)", "5. Experiments")
 
 # %%
 inc = pd.qcut(dev.rel, 4, labels=["poorest quarter", "second", "third", "richest quarter"])

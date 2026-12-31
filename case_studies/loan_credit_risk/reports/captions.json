@@ -206,7 +206,7 @@
  "tree_depth_rules": {
   "n": 35,
   "file": "35_tree_depth_rules.png",
-  "takeaway": "A tree with at most 4 yes/no questions in a row gets AUC 0.876; with 10 it gets 0.918, against 0.944 for the boosted model. Logistic regression gets 0.869, so a short chain of questions already matches it, and it takes 10 questions in a row to come within 0.01 of the boosted model.",
+  "takeaway": "A tree with at most 4 yes/no questions in a row gets AUC 0.876, against 0.869 for logistic regression and 0.944 for the boosted model. No depth up to 10 comes within 0.01 of the boosted model: the best tree (depth 10) gets 0.918, 0.027 short.",
   "section": "3. Models"
  },
  "scorecard_weights": {
@@ -248,7 +248,7 @@
  "learning_curve": {
   "n": 42,
   "file": "42_learning_curve.png",
-  "takeaway": "Going from 60% to 100% of the training rows adds 0.0017 AUC for the boosted model. The curve is flat by the end, so collecting more of the same rows would give little.",
+  "takeaway": "Going from 60% to 100% of the training rows adds 0.0043 AUC for the boosted model. The curve is nearly flat by then, so collecting more of the same rows would give little.",
   "section": "4. Experiments"
  },
  "exp_synthetic": {
