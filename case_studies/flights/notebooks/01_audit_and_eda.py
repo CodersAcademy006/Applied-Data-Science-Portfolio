@@ -110,14 +110,14 @@ rep.result("train rows", len(tr)); rep.result("train landed flights", len(tv)); 
 
 # %%
 x = tv.ARRIVAL_DELAY
-fig, ax = plt.subplots(1, 2, figsize=(12, 3.9))
+fig, ax = plt.subplots(1, 2, figsize=(13, 3.9), layout="constrained")
 b = np.r_[-60, np.arange(-30, 181, 5), 400]
 ax[0].hist(x.clip(-60, 400), bins=b, weights=tv.w / 1e3, color=BLUE); ax[0].axvline(15, color=RED, ls="--"); ax[0].set_yscale("log")
-ax[0].set_xlabel("arrival delay (minutes, clipped at -60 and 400)"); ax[0].set_ylabel("thousand flights (log scale)"); ax[0].set_title("Arrival delay: most flights are close to on time, a long tail runs late")
+ax[0].set_xlabel("arrival delay (minutes, clipped at -60 and 400)"); ax[0].set_ylabel("thousand flights (log scale)"); ax[0].set_title("Arrival delay: most flights are close to on time,\na long tail runs late", fontsize=10)
 srt = tv.sort_values("ARRIVAL_DELAY", ascending=False); late_min = srt.ARRIVAL_DELAY.clip(lower=0) * srt.w
 cum_fl = srt.w.cumsum() / srt.w.sum(); cum_min = late_min.cumsum() / late_min.sum()
 ax[1].plot(100 * cum_fl, 100 * cum_min, color=RED); ax[1].plot([0, 100], [0, 100], "k:", lw=.8); ax[1].set_xlabel("% of flights, worst first"); ax[1].set_ylabel("% of all late minutes")
-ax[1].set_title("A small group of flights holds most of the lateness")
+ax[1].set_title("A small group of flights\nholds most of the lateness", fontsize=10)
 p95 = float(cum_min[cum_fl <= 0.05].iloc[-1]); med = float(np.average(x.clip(-60, 400), weights=tv.w)); p50 = float(x.median())
 q = lambda a: float(np.quantile(x, a))
 rep.fig(fig, "target_shape", f"The median flight lands {q(.5):.0f} minutes relative to schedule (negative means early); {100*overall:.1f}% land 15+ minutes late. The worst 5% of flights hold {100*p95:.0f}% of all late minutes. The 10th, 50th and 90th percentiles are {q(.1):.0f}, {q(.5):.0f} and {q(.9):.0f} minutes, a spread wide enough that a single number for 'minutes late' would hide most of the story, which is why I predict a range.", "2. Shape of the target")
@@ -173,7 +173,7 @@ kb = tv[tv.prev_arr_delay.notna()].assign(pb=lambda d: pd.cut(d.prev_arr_delay, 
 g = grp(kb, "pb")
 fig, ax = plt.subplots(figsize=(9.5, 3.9))
 ax.errorbar(range(len(g)), 100 * g.rate, yerr=[100 * (g.rate - g.lo), 100 * (g.hi - g.rate)], fmt="o-", color=BLUE, capsize=3)
-ax.set_xticks(range(len(g))); ax.set_xticklabels([str(i) for i in g.index], rotation=20); ax.axhline(100 * overall, color=GREY, ls="--"); ax.set_xlabel("arrival delay of the aircraft's previous leg (landed before T-2h), minutes")
+ax.set_xticks(range(len(g))); ax.set_xticklabels([f"under {i.right:.0f}" if i.left < -1000 else f"{i.left:.0f}+" if i.right > 1000 else f"{i.left:.0f} to {i.right:.0f}" for i in g.index], rotation=20); ax.axhline(100 * overall, color=GREY, ls="--"); ax.set_xlabel("arrival delay of the aircraft's previous leg (landed before T-2h), minutes")
 ax.set_ylabel("% of this flight landing 15+ late"); ax.set_title("Delay carried from the previous leg")
 late_prev = kb[kb.prev_arr_delay >= 15]; ok_prev = kb[kb.prev_arr_delay < 15]
 r_late, r_ok = wmean(late_prev, "y15") if len(late_prev) else np.nan, wmean(ok_prev, "y15")
@@ -187,7 +187,7 @@ kd = tv[tv.prev_dep_delay.notna()].assign(db=lambda d: pd.cut(d.prev_dep_delay, 
 air = grp(kd[kd.prev_airborne == 1], "db"); gnd = grp(kd[kd.prev_airborne == 0], "db")
 fig, ax = plt.subplots(figsize=(9.5, 3.9))
 ax.plot(range(len(air)), 100 * air.rate, "o-", color=ORANGE, label="previous leg still airborne at T-2h"); ax.plot(range(len(gnd)), 100 * gnd.rate, "s-", color=BLUE, label="previous leg already landed")
-ax.set_xticks(range(len(air))); ax.set_xticklabels([str(i) for i in air.index], rotation=20); ax.set_xlabel("departure delay of the previous leg (minutes), known because it had left"); ax.set_ylabel("% of this flight landing 15+ late"); ax.legend(); ax.set_title("Even an unfinished previous leg gives a warning")
+ax.set_xticks(range(len(air))); ax.set_xticklabels([f"under {i.right:.0f}" if i.left < -1000 else f"{i.left:.0f}+" if i.right > 1000 else f"{i.left:.0f} to {i.right:.0f}" for i in air.index], rotation=20); ax.set_xlabel("departure delay of the previous leg (minutes), known because it had left"); ax.set_ylabel("% of this flight landing 15+ late"); ax.legend(); ax.set_title("Even an unfinished previous leg gives a warning")
 rep.fig(fig, "cascade_prev_dep", f"A previous leg that left 60 to 120 minutes late while still airborne at T-2h is followed by a late arrival {100*air.rate.iloc[4]:.0f}% of the time, against {100*air.rate.iloc[0]:.0f}% when it left on time. This is the signal available earliest: it only needs the previous leg to have taken off.", "4. Aircraft cascades")
 
 # %%
@@ -270,7 +270,7 @@ ds = ds.sort_values(("rate", True))
 fig, ax = plt.subplots(figsize=(8, 4.4))
 for i, (a, r) in enumerate(ds.iterrows()):
     ax.plot([100 * r[("rate", False)], 100 * r[("rate", True)]], [i, i], color=GREY, lw=2); ax.plot(100 * r[("rate", False)], i, "o", color=BLUE); ax.plot(100 * r[("rate", True)], i, "o", color=RED)
-ax.set_yticks(range(len(ds))); ax.set_yticklabels([AL.get(a, a)[:20] for a in ds.index]); ax.set_xlabel("% late 15+"); ax.plot([], [], "o", color=BLUE, label="departing elsewhere"); ax.plot([], [], "o", color=RED, label="departing from ATL, ORD or DFW"); ax.legend(fontsize=8)
+ax.set_yticks(range(len(ds))); ax.set_yticklabels([AL.get(a, a) for a in ds.index]); ax.set_xlabel("% late 15+"); ax.plot([], [], "o", color=BLUE, label="departing elsewhere"); ax.plot([], [], "o", color=RED, label="departing from ATL, ORD or DFW"); ax.legend(fontsize=8)
 ax.set_title("Same airline, hub against rest")
 dif = 100 * (ds[("rate", True)] - ds[("rate", False)])
 rep.fig(fig, "airline_hub_dumbbell", f"For the same airline, a departure from one of the three hubs is late {dif.mean():+.1f} points more than a departure elsewhere on average (range {dif.min():+.1f} to {dif.max():+.1f} across the {len(ds)} airlines with enough flights in both groups). Comparing within an airline removes the difference between airlines.", "5. Airports and airlines")
@@ -328,7 +328,8 @@ daily["date"] = pd.Timestamp("2015-01-01") + pd.to_timedelta(daily.index, unit="
 top5 = daily.canc.nlargest(5); top5_share = float(top5.sum() / daily.canc.sum())
 fig, ax = plt.subplots(figsize=(12, 3.8)); ax.bar(daily.date, daily.canc / 1e3, color=GREY, width=1)
 ax.bar(daily.date[top5.index], top5.values / 1e3, color=RED, width=1.6); ax.set_ylabel("cancelled flights per day (thousand, weighted)"); ax.set_title("Cancellations per day, January to September")
-for i in top5.index[:3]: ax.annotate(f"{daily.date[i]:%d %b}", (daily.date[i], daily.canc[i] / 1e3), xytext=(4, 2), textcoords="offset points", fontsize=8)
+for j, i in enumerate(sorted(top5.index[:3])): ax.annotate(f"{daily.date[i]:%d %b}", (daily.date[i], daily.canc[i] / 1e3), xytext=((-4, 4, 4)[j], (2, 12, 2)[j]), ha=("right", "left", "left")[j], textcoords="offset points", fontsize=8)
+ax.margins(y=.12)
 rep.fig(fig, "cancel_daily", f"The five worst days hold {100*top5_share:.0f}% of all cancellations in January to September ({', '.join(f'{d:%d %b}' for d in daily.date[top5.index])}), while there are {len(daily)} days. Cancellations arrive in a handful of storm events.", "7. Cancellations")
 verdict("H7", top5_share >= .2, f"the five worst days hold {100*top5_share:.1f}% of cancellations (needed 20%).")
 rep.result("H7 share of cancellations on the 5 worst days %", round(100 * float(top5_share), 1))
@@ -395,8 +396,7 @@ grp_of = {f: g for g, fs in GROUPS.items() for f in fs}
 colr = {"schedule": BLUE, "airport state": ORANGE, "aircraft chain": RED}
 fig, ax = plt.subplots(figsize=(9, 6.5)); ax.barh(uni.feature, uni.auc, color=[colr[grp_of[f]] for f in uni.feature]); ax.axvline(.5, color="k", lw=.8); ax.set_xlim(.45, max(.75, uni.auc.max() + .03))
 for i, (v, k) in enumerate(zip(uni.auc, uni.pct_known)): ax.text(v, i, f" {v:.2f}  (known for {k:.0f}%)", va="center", fontsize=8)
-for g, c in colr.items(): ax.barh([], [], color=c, label=g)
-ax.legend(loc="lower right"); ax.set_xlabel("AUC alone for 'lands 15+ late' (flipped above 0.5, computed where the feature is known)"); ax.set_title("Each allowed feature on its own")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=g) for g, c in colr.items()], loc="lower right"); ax.set_xlabel("AUC alone for 'lands 15+ late' (flipped above 0.5, computed where the feature is known)"); ax.set_title("Each allowed feature on its own")
 best_f = uni.iloc[-1]; state_best = uni[uni.feature.isin(AIRPORT)].iloc[-1]
 rep.fig(fig, "feature_auc", f"The strongest single feature is {best_f.feature} (AUC {best_f.auc:.2f}, known for {best_f.pct_known:.0f}% of flights). The best airport-state feature is {state_best.feature} ({state_best.auc:.2f}); the best aircraft-chain feature is {uni[uni.feature.isin(CASCADE)].iloc[-1].feature} ({uni[uni.feature.isin(CASCADE)].iloc[-1].auc:.2f}). Schedule columns alone reach at most {uni[uni.feature.isin(SCHEDULE)].auc.max():.2f}.", "9. Feature screening")
 verdict("H11", best_f.feature in AIRPORT, f"the best single feature is {best_f.feature} (AUC {best_f.auc:.3f}); best airport-state feature {state_best.feature} ({state_best.auc:.3f}).")

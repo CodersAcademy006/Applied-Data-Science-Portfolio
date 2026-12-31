@@ -129,7 +129,7 @@ acc_all = pool.ok.mean(); R["pooled accuracy"] = float(acc_all); R["pooled revie
 def gbar(name, col, caption_fn, order=None, section="10. Error slices", fs=(7, 3.6), rot=0):
     g = pool.groupby(col, observed=True).ok.agg(["mean", "sum", "size"]); g = g.loc[order] if order is not None else g
     lo, hi = wilson(g["sum"], g["size"]); fig, ax = plt.subplots(figsize=fs)
-    ax.bar([str(i) for i in g.index], g["mean"], color=BLUE, yerr=[g["mean"] - lo, hi - g["mean"]], capsize=3); ax.axhline(acc_all, color=NEG, ls=":", label=f"all reviews {acc_all:.3f}"); ax.set_ylim(max(0, (lo.min() - .08)), 1); ax.set_ylabel("accuracy"); ax.legend(loc="upper center", bbox_to_anchor=(.5, -.12), fontsize=8)
+    ax.bar([str(i) for i in g.index], g["mean"], color=BLUE, yerr=[g["mean"] - lo, hi - g["mean"]], capsize=3); ax.axhline(acc_all, color=NEG, ls=":", label=f"all reviews {acc_all:.3f}"); ax.set_ylim(max(0, (lo.min() - .08)), 1); ax.set_ylabel("accuracy"); ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.01), fontsize=8, frameon=False)
     plt.setp(ax.get_xticklabels(), rotation=rot)
     for i, (m_, n_) in enumerate(zip(g["mean"], g["size"])): ax.text(i, ax.get_ylim()[0] + .01, f"n={int(n_)}", ha="center", fontsize=7)
     rep.fig(fig, name, caption_fn(g), section); return g
@@ -225,7 +225,8 @@ def top_words(df, n=6):
 wa, wb = top_words(mm_a), top_words(mm_b)
 R["praise-heavy but negative: reviews"] = len(mm_a); R["praise-heavy but negative: share of praise-heavy"] = float(share_a); R["complaint-heavy but positive: reviews"] = len(mm_b); R["complaint-heavy but positive: share of complaint-heavy"] = float(share_b)
 R["model accuracy on praise-heavy but negative"] = float(mm_a.ok.mean()); R["model accuracy on complaint-heavy but positive"] = float(mm_b.ok.mean())
-fig, axs = plt.subplots(1, 2, figsize=(10, 3.7))
+fig, axs = plt.subplots(1, 2, figsize=(12, 3.7), layout="constrained")
+axs[0].tick_params(axis="x", labelsize=8)
 axs[0].bar(["praise-heavy\n(2+ more praise words)", "complaint-heavy\n(1+ more complaint words)"], [share_a, share_b], color=[NEG, POS]); axs[0].set_ylabel("share whose label goes the other way")
 axs[1].bar(["praise-heavy,\nlabelled negative", "complaint-heavy,\nlabelled positive"], [mm_a.ok.mean(), mm_b.ok.mean()], color=[NEG, POS]); axs[1].axhline(acc_all, color=GREY, ls=":"); axs[1].set_ylabel("model accuracy on the mismatch set"); axs[1].set_ylim(0, 1)
 rep.fig(fig, "mismatch_mining", f"{len(mm_a)} reviews ({share_a:.0%} of the praise-heavy ones) are labelled negative; {len(mm_b)} ({share_b:.0%} of the complaint-heavy ones) are labelled positive. The model gets {mm_a.ok.mean():.0%} and {mm_b.ok.mean():.0%} of them right against {acc_all:.0%} overall. {(mm_a.has_but.mean()):.0%} of the first set and {(mm_b.has_but.mean()):.0%} of the second contain 'but'. Words that stand out in the first set: {', '.join(wa[:5])}; in the second: {', '.join(wb[:5])}.", "11. Anatomy of errors")
@@ -247,8 +248,7 @@ sg = sm.groupby("stars").y.agg(["mean", "sum", "size"]); lo, hi = wilson(sg["sum
 clear = sm[sm.stars != 3]; star_pos = (clear.stars >= 4).astype(int); agree_t = (star_pos == clear.y).mean(); agree_m = (star_pos == clear.pred).mean()
 R["reviews that state a star rating"] = len(sm); R["stated stars agree with teacher label"] = float(agree_t); R["stated stars agree with model"] = float(agree_m)
 verdict("stated 4-5 stars means positive label, 1-2 means negative, nearly always", agree_t >= .9, f"{len(sm)} reviews ({len(sm)/len(pool):.1%}) state a star count; for the {len(clear)} that state something other than 3, the teacher label matches the stated side in {agree_t:.0%} and the text model in {agree_m:.0%}.")
-fig, ax = plt.subplots(figsize=(6.5, 3.7)); ax.bar(sg.index.astype(str), sg["mean"], color=BLUE, yerr=[sg["mean"] - lo, hi - sg["mean"]], capsize=3); ax.set_xlabel("stars the player writes in the review"); ax.set_ylabel("share labelled positive"); ax.set_ylim(0, 1.05)
-for i, n_ in enumerate(sg["size"]): ax.text(i, .03, f"n={int(n_)}", ha="center", fontsize=8, color="white")
+fig, ax = plt.subplots(figsize=(6.5, 3.7)); ax.bar(sg.index.astype(str), sg["mean"], color=BLUE, yerr=[sg["mean"] - lo, hi - sg["mean"]], capsize=3); ax.set_xlabel("stars the player writes in the review"); ax.set_ylabel("share labelled positive"); ax.set_ylim(0, 1.05); ax.set_xticks(range(len(sg)), [f"{k}\n(n={int(n_)})" for k, n_ in zip(sg.index, sg["size"])])
 rep.fig(fig, "stated_stars", f"Only {len(sm)} of {len(pool)} reviews name a star count, but they are the one window onto real ratings: the share labelled positive runs {', '.join(f'{k} star{chr(115) if k > 1 else chr(32)[:0]} {v:.0%}' for k, v in zip(sg.index, sg['mean']))}. The label matches the stated side {agree_t:.0%} of the time, so it tracks stars {'well' if agree_t >= .9 else 'only roughly'} where we can check; this is a small, self-selected group, and some mentions are conditional ('would be 5 stars if...').", "11. Anatomy of errors")
 
 # %%
@@ -299,7 +299,11 @@ agg = oc.groupby("w").delta.agg(["mean", "count", lambda s: s.abs().mean()]); ag
 uni = co[~co.w.str.contains(" ")].set_index("w").coef
 both = agg.join(uni, how="inner"); rho = stats.spearmanr(both["mean"], both.coef)[0]
 fig, ax = plt.subplots(figsize=(6.2, 5)); ax.scatter(both.coef, both["mean"], s=10, color=BLUE, alpha=.6); ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8); ax.set_xlabel("method 1: weight"); ax.set_ylabel("method 2: average change in p(positive) when the word is removed")
-for w in both.absmean.nlargest(8).index: ax.annotate(w, (both.coef[w], both["mean"][w]), fontsize=8)
+placed = []
+for w in sorted(both.absmean.nlargest(8).index, key=lambda w: -both["mean"][w]):
+    x_, y_ = both.coef[w], both["mean"][w]; near = sum(abs(x_ - a) < .3 and abs(y_ - b) < .006 for a, b in placed); placed.append((x_, y_))   # stack close names downwards
+    ax.annotate(w, (x_, y_), fontsize=8, xytext=(4, -10 * near), textcoords="offset points")
+ax.margins(x=.12)
 R["weights vs occlusion Spearman"] = float(rho); R["words compared"] = int(len(both))
 verdict("occlusion agrees with the weights", rho > .7, f"Spearman rank correlation {rho:.2f} over {len(both)} single words used 5+ times in the exam reviews.")
 rep.fig(fig, "weights_vs_occlusion", f"Two ways to ask which words matter, on {len(both)} words used 5+ times in exam reviews: rank correlation {rho:.2f}. {'The two methods tell the same story.' if rho > .8 else 'The two methods only partly agree; words with a large weight but a small removal effect have other words in the review saying the same thing.'}", "12. Interpretation")

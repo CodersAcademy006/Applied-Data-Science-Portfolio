@@ -172,7 +172,7 @@ rep.result("tuned LightGBM: leaves", best[0]); rep.result("tuned LightGBM: learn
 # %%
 fig, ax = plt.subplots(figsize=(9, 3.8)); w_ = .38; xs = np.arange(5)
 ax.bar(xs - w_ / 2, base_t.auc, w_, label="default settings (31 leaves, 0.05)"); ax.bar(xs + w_ / 2, bt_.auc, w_, label=f"tuned ({best[0]} leaves, {best[1]})", color="C2")
-ax.set_xticks(xs, base_t.fold, rotation=15, fontsize=8); ax.set_ylim(min(base_t.auc.min(), bt_.auc.min()) - .02, None); ax.legend(loc="lower right"); ax.set_ylabel("AUC")
+ax.set_xticks(xs, base_t.fold, rotation=15, fontsize=8); ax.set_ylim(min(base_t.auc.min(), bt_.auc.min()) - .02, None); ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(.5, 1.01), frameon=False); ax.set_ylabel("AUC")
 d_ = bt_.auc - base_t.auc
 rep.fig(fig, "tuned_vs_default", f"Tuned settings beat the defaults in {int((d_ > 0).sum())} of 5 folds, by {d_.mean():+.4f} on average (the spread of the difference is {d_.std():.4f}). That is a {'real but tiny' if d_.mean() > d_.std() else 'tiny, within-noise'} gain, which fits the flat grid above.", SEC)
 

@@ -35,7 +35,7 @@ print(F)
 # %%
 raw = pd.DataFrame(F["minute_example"], columns=["Id (a person's anonymous number)", "ActivityMinute", "Steps"])
 fig, ax = plt.subplots(figsize=(8, 1.6)); ax.axis("off")
-t = ax.table(cellText=raw.values, colLabels=raw.columns, loc="center"); t.scale(1, 1.6); t.auto_set_font_size(False); t.set_fontsize(9)
+t = ax.table(cellText=raw.values, colLabels=raw.columns, loc="center"); t.scale(1, 1.6); t.auto_set_font_size(False); t.set_fontsize(9); t.auto_set_column_width([0, 1, 2])
 rep.fig(fig, "raw_minute_rows", f"The minute file has one row per person per minute: an anonymous number, a time stamp and a step count. The three rows shown are the first rows of the file. The file holds {F['minute_rows_raw']:,} rows in total.", "What the files hold")
 
 # %% [markdown]

@@ -137,7 +137,7 @@ with stage("bootstrap q", 1800): bq = day_bootstrap(ev.reset_index(drop=True), f
 cl, ch = np.percentile(bq, [2.5, 97.5], axis=0)
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.9)); pin.plot.bar(ax=ax[0], rot=0, color=[GREY, BLUE]); ax[0].set_ylabel("pinball loss, exam (lower is better)"); ax[0].set_title("Percentile errors")
 names = list(cv_); ax[1].bar(names, [100 * cv_[n]["coverage"] for n in names], color=[GREY, ORANGE, BLUE]); ax[1].axhline(80, color=RED, ls="--"); ax[1].set_ylim(0, 105); ax[1].set_ylabel("% inside the 10th-90th range"); ax[1].set_title("Coverage on the exam (target 80%)")
-for i, n in enumerate(names): ax[1].text(i, 100 * cv_[n]["coverage"], f"{100*cv_[n]['coverage']:.1f}%\nwidth {cv_[n]['width']:.0f} min", ha="center", va="bottom", fontsize=8)
+for i, n in enumerate(names): ax[1].text(i, 100 * cv_[n]["coverage"] - 4, f"{100*cv_[n]['coverage']:.1f}%\nwidth {cv_[n]['width']:.0f} min", ha="center", va="top", fontsize=8, color="white", fontweight="bold")
 ax[1].tick_params(axis="x", labelsize=8)
 rep.fig(fig, "exam_quantiles", f"Exam pinball loss at the median: {pin.loc['q50','boosting']:.2f} for boosting and {pin.loc['q50','rule table']:.2f} for the rule table. The calibrated 10th-90th range covers {100*cv_['boosting, calibrated']['coverage']:.1f}% of exam flights (95% range from day bootstrap {100*cl[0]:.1f}% to {100*ch[0]:.1f}%) at an average width of {cv_['boosting, calibrated']['width']:.0f} minutes; the uncalibrated range covers {100*cv_['boosting, raw']['coverage']:.1f}%, the rule table {100*cv_['rule table']['coverage']:.1f}%. The target is 80%.", "20. Exam: minutes late")
 rep.result("EXAM coverage of 10-90 range, calibrated %", round(100 * cv_["boosting, calibrated"]["coverage"], 2)); rep.result("EXAM coverage of 10-90 range, uncalibrated %", round(100 * cv_["boosting, raw"]["coverage"], 2))
@@ -147,8 +147,8 @@ rep.result("EXAM width of calibrated range (min)", round(cv_["boosting, calibrat
 ev = ev.assign(lo=lo_c, hi=hi_c, med=qp[:, 1], inside=((yq >= lo_c) & (yq <= hi_c)).astype(float), wid=hi_c - lo_c, q10=(yq < qp[:, 0]).astype(float), q50=(yq < qp[:, 1]).astype(float), q90=(yq < qp[:, 2]).astype(float))
 cb = ev.groupby("hour").apply(lambda g: pd.Series({"cov": np.average(g.inside, weights=g.w), "n": len(g)})); cb = cb[(cb.n >= (10 if not SMOKE else 3)) & (cb.index >= 5)]
 ca = ev.groupby("AIRLINE", observed=True).apply(lambda g: pd.Series({"cov": np.average(g.inside, weights=g.w), "n": len(g)})); ca = ca[ca.n >= (10 if not SMOKE else 3)].sort_values("cov")
-fig, ax = plt.subplots(1, 3, figsize=(15, 3.9)); ax[0].plot(cb.index, 100 * cb["cov"], "o-", color=BLUE); ax[0].axhline(80, color=RED, ls="--"); ax[0].set_xlabel("scheduled hour"); ax[0].set_ylabel("exam coverage %"); ax[0].set_title("Coverage by hour")
-ax[1].barh([AL.get(a, a)[:18] for a in ca.index], 100 * ca["cov"], color=BLUE); ax[1].axvline(80, color=RED, ls="--"); ax[1].set_xlabel("exam coverage %"); ax[1].set_title("Coverage by airline")
+fig, ax = plt.subplots(1, 3, figsize=(16, 4.2), layout="constrained"); ax[0].plot(cb.index, 100 * cb["cov"], "o-", color=BLUE); ax[0].axhline(80, color=RED, ls="--"); ax[0].set_xlabel("scheduled hour"); ax[0].set_ylabel("exam coverage %"); ax[0].set_title("Coverage by hour")
+ax[1].barh([AL.get(a, a) for a in ca.index], 100 * ca["cov"], color=BLUE); ax[1].axvline(80, color=RED, ls="--"); ax[1].set_xlabel("exam coverage %"); ax[1].set_title("Coverage by airline")
 tails = [100 * ev.q10.mul(ev.w).sum() / ev.w.sum(), 100 * ev.q50.mul(ev.w).sum() / ev.w.sum(), 100 * ev.q90.mul(ev.w).sum() / ev.w.sum()]
 ax[2].plot([10, 50, 90], tails, "o-", color=BLUE); ax[2].plot([0, 100], [0, 100], "k:", lw=.8); ax[2].set_xlabel("promised % of flights below the predicted percentile"); ax[2].set_ylabel("actual %"); ax[2].set_title("Are the percentiles honest?")
 rep.fig(fig, "exam_coverage_groups", f"By hour, exam coverage runs from {100*cb['cov'].min():.0f}% to {100*cb['cov'].max():.0f}%; by airline from {100*ca['cov'].min():.0f}% ({AL.get(ca.index[0], ca.index[0])}) to {100*ca['cov'].max():.0f}% ({AL.get(ca.index[-1], ca.index[-1])}). The predicted 10th, 50th and 90th percentiles have {tails[0]:.1f}%, {tails[1]:.1f}% and {tails[2]:.1f}% of exam flights below them (promised: 10, 50, 90).", "20. Exam: minutes late")
@@ -174,8 +174,11 @@ fig, ax = plt.subplots(1, 2, figsize=(13, 5.4)); a_ = at.sort_values("bias model
 ax[0].barh(a_.index, a_["bias model (pts)"], color=[RED if h else BLUE for h in a_.hub]); ax[0].axvline(0, color="k", lw=.8); ax[0].set_xlabel("predicted minus actual late rate (points); red = hub"); ax[0].set_title("Model bias by airport")
 ax[1].scatter(at["AUC rule"], at["AUC model"], s=np.sqrt(at.flights) / 3, c=[RED if h else BLUE for h in at.hub], alpha=.8); lim = [np.nanmin(at[["AUC rule", "AUC model"]].values) - .02, np.nanmax(at[["AUC rule", "AUC model"]].values) + .02]
 ax[1].plot(lim, lim, "k:", lw=.8)
-for i, r in at.iterrows():
-    if i in HUBS or abs(r["AUC model"] - r["AUC rule"]) > at.eval("`AUC model` - `AUC rule`").abs().quantile(.85): ax[1].annotate(i, (r["AUC rule"], r["AUC model"]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+placed = []; span = lim[1] - lim[0]
+for i, r in at.sort_values("AUC model", ascending=False).iterrows():
+    if i in HUBS or abs(r["AUC model"] - r["AUC rule"]) > at.eval("`AUC model` - `AUC rule`").abs().quantile(.85):
+        near = sum(abs(r["AUC rule"] - a) < .08 * span and abs(r["AUC model"] - b) < .03 * span for a, b in placed); placed.append((r["AUC rule"], r["AUC model"]))
+        ax[1].annotate(i, (r["AUC rule"], r["AUC model"]), fontsize=7, xytext=(3, 3 - 10 * near), textcoords="offset points")
 ax[1].set_xlabel("AUC of the best rule inside the airport"); ax[1].set_ylabel("AUC of the model inside the airport"); ax[1].set_title("Ranking quality inside each airport")
 wins = int((at["AUC model"] > at["AUC rule"]).sum()); worst_b = at["bias model (pts)"].abs().idxmax()
 rep.fig(fig, "airport_error", f"The model's average bias across the 25 busiest airports is {at['bias model (pts)'].mean():+.1f} points; the largest miss is {worst_b} at {at.loc[worst_b,'bias model (pts)']:+.1f} points. Inside the airport the model ranks flights better than the rule at {wins} of {len(at)} airports. Hubs average an AUC of {at[at.hub]['AUC model'].mean():.3f} against {at[~at.hub]['AUC model'].mean():.3f} for the others.", "21. Airport error table")
@@ -197,7 +200,7 @@ ar = ev.groupby("AIRLINE", observed=True).apply(lambda g: pd.Series({"n": len(g)
 ar = ar[ar.n > (30 if not SMOKE else 5)].sort_values("actual")
 rt_tab, g0 = rule_fit(dv.assign(hour=dv.hour), ["airline", "hour"]); rule_matrix = pd.Series(rt_tab.values, index=pd.MultiIndex.from_tuples(rt_tab.index, names=['airline', 'hour'])).unstack()
 rule_matrix.round(3).to_csv(rep.dir / "rule_table_airline_hour.csv")
-fig, ax = plt.subplots(figsize=(10, 4)); x = np.arange(len(ar)); ax.bar(x - .2, ar.rule, .4, color=GREY, label="rule table"); ax.bar(x + .2, ar.model, .4, color=BLUE, label="model"); ax.set_xticks(x); ax.set_xticklabels([AL.get(a, a)[:14] for a in ar.index], rotation=20, fontsize=8)
+fig, ax = plt.subplots(figsize=(11, 4.8)); x = np.arange(len(ar)); ax.bar(x - .2, ar.rule, .4, color=GREY, label="rule table"); ax.bar(x + .2, ar.model, .4, color=BLUE, label="model"); ax.set_xticks(x); ax.set_xticklabels([AL.get(a, a) for a in ar.index], rotation=35, ha="right", fontsize=8)
 ax.set_ylim(.5, max(ar.model.max(), ar.rule.max()) + .04); ax.set_ylabel("exam AUC inside the airline"); ax.legend(); ax.set_title("Model against rule table, airline by airline (left = least late)")
 rep.fig(fig, "airline_exam", f"The model beats the rule table inside {int((ar.model > ar.rule).sum())} of {len(ar)} airlines; the largest gain is {(ar.model-ar.rule).max():+.3f} ({AL.get((ar.model-ar.rule).idxmax(), (ar.model-ar.rule).idxmax())}) and the smallest {(ar.model-ar.rule).min():+.3f} ({AL.get((ar.model-ar.rule).idxmin(), (ar.model-ar.rule).idxmin())}). The full airline-by-hour table is saved as reports/rule_table_airline_hour.csv.", "22. Rule table")
 
@@ -270,7 +273,7 @@ rep.fig(fig, "shap_summary", f"Mean absolute SHAP push (in log-odds): {', '.join
 # %%
 mp_ = msh.sort_values()
 common = perm.index.intersection(msh.index); rho_ps = stats.spearmanr(perm[common], msh[common])[0]
-fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.2)); ax[0].barh(mp_.index, mp_.values, color=[gcol[f] for f in mp_.index]); ax[0].set_xlabel("mean |SHAP| (log-odds)"); ax[0].set_title("SHAP importance")
+fig, ax = plt.subplots(1, 2, figsize=(15, 7.5), layout="constrained", width_ratios=[1, 1.4]); ax[0].barh(mp_.index, mp_.values, color=[gcol[f] for f in mp_.index]); ax[0].set_xlabel("mean |SHAP| (log-odds)"); ax[0].set_title("SHAP importance")
 rk = pd.DataFrame({"permutation": perm.rank(ascending=False), "SHAP": msh.rank(ascending=False)}).loc[common]; ax[1].scatter(rk.permutation, rk.SHAP, c=[gcol[f] for f in rk.index], s=35); ax[1].plot([1, len(rk)], [1, len(rk)], "k:", lw=.8)
 for (px, sy), grp in rk.groupby(["permutation", "SHAP"]):      # features that tie on both ranks share one label so the names do not print over each other
     ax[1].annotate(", ".join(grp.index), (px, sy), fontsize=6.5, xytext=(3, 3), textcoords="offset points")      # every dot carries its name

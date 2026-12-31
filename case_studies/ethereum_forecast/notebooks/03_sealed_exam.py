@@ -120,8 +120,8 @@ reg = pd.cut(X["std20"].loc[ex_idx], [-np.inf, q3[0], q3[1], np.inf], labels=["c
 share_reg = reg.value_counts(normalize=True).reindex(["calm", "middle", "wild"])
 mr = pd.DataFrame({k: err[k].groupby(reg).mean() * 100 for k in ["naive"] + names[1:]})
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
-mr.plot.bar(ax=ax[0], rot=0); ax[0].set_ylabel("average miss (%)"); ax[0].set_xlabel("volatility regime (20-day std, cut points from development data)"); ax[0].legend(fontsize=7)
-skr = (1 - mr.drop(columns="naive").div(mr["naive"], axis=0)) * 100; skr.plot.bar(ax=ax[1], rot=0); ax[1].axhline(0, color="k", lw=.7); ax[1].set_ylabel("skill vs naive (%)"); ax[1].set_xlabel("volatility regime"); ax[1].legend(fontsize=7)
+mr.plot.bar(ax=ax[0], rot=0); ax[0].set_ylabel("average miss (%)"); ax[0].set_xlabel("volatility regime (20-day std, cut points from development data)"); ax[0].legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.24), frameon=False)
+skr = (1 - mr.drop(columns="naive").div(mr["naive"], axis=0)) * 100; skr.plot.bar(ax=ax[1], rot=0); ax[1].axhline(0, color="k", lw=.7); ax[1].set_ylabel("skill vs naive (%)"); ax[1].set_xlabel("volatility regime"); ax[1].legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.24), frameon=False)
 rep.fig(fig, "exam_by_regime", f"Exam days by volatility regime: {share_reg['calm']*100:.0f}% calm, {share_reg['middle']*100:.0f}% middle, {share_reg['wild']*100:.0f}% wild. Naive misses {mr.loc['calm','naive']:.2f}% on calm days and {mr.loc['wild','naive']:.2f}% on wild days. Best skill in any regime is {skr.max().max():+.1f}% and worst {skr.min().min():+.1f}%. The cut points come from the development part, where markets were wilder, so most exam days count as calm.", "2. Where the gap comes from")
 
 # %%

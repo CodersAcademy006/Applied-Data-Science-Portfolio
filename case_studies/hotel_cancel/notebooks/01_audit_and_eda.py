@@ -125,7 +125,7 @@ bins = [-1, 7, 30, 60, 90, 180, 365, 800]; lab = ["0-7", "8-30", "31-60", "61-90
 lb = pd.cut(dev.lead_time, bins, labels=lab); g = dev.groupby(lb, observed=True).is_canceled.agg(["mean", "size"])
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 ax[0].bar(g.index.astype(str), 100 * g["mean"], color="C0"); ax[0].axhline(rate(y), color="k", ls="--", lw=1, label="overall"); ax[0].set_xlabel("lead time (days between booking and arrival)"); ax[0].set_ylabel("% cancelled"); ax[0].legend(); ax[0].set_title("cancellation rate by lead time")
-for i, (m, n) in enumerate(zip(g["mean"], g["size"])): ax[0].text(i, 100 * m, f"n={n:,}", ha="center", va="bottom", fontsize=7)
+for i, (m, n) in enumerate(zip(g["mean"], g["size"])): ax[0].text(i, 100 * m, f"n={n:,}", ha="center", va="bottom", fontsize=7, bbox=dict(fc="white", ec="none", pad=.5))
 for v, c, n in [(0, "C2", "kept"), (1, "C3", "cancelled")]: ax[1].hist(np.log1p(dev.lead_time[y == v]), bins=60, alpha=.55, color=c, label=n, density=True)
 ax[1].set_xlabel("log(1 + lead time)"); ax[1].set_ylabel("density"); ax[1].legend(); ax[1].set_title("shape of lead time by outcome")
 rep.fig(fig, "lead_time", f"Cancellation climbs with lead time: {100*g['mean'].iloc[0]:.0f}% for bookings made within a week of arrival, {100*g['mean'].iloc[3]:.0f}% at 61-90 days and {100*g['mean'].iloc[-1]:.0f}% beyond a year. The median lead time is {dev.lead_time[y==1].median():.0f} days for cancelled and {dev.lead_time[y==0].median():.0f} for kept bookings.", SEC)
@@ -148,8 +148,9 @@ V("Guess D2", gd.loc["Non Refund", "mean"] < gd.loc["No Deposit", "mean"], f"My 
 # %%
 fig, ax = plt.subplots(figsize=(10, 4)); t = dev.groupby(["market_segment", "deposit_type"], observed=True).is_canceled.agg(["mean", "size"]).reset_index(); t = t[t["size"] >= 50]
 pv = t.pivot(index="market_segment", columns="deposit_type", values="mean") * 100
+nr_seg = pv["Non Refund"].dropna().index; nd_ = pv.loc[nr_seg, "No Deposit"]
 sns.heatmap(pv, annot=True, fmt=".0f", cmap="RdYlGn_r", ax=ax, cbar_kws={"label": "% cancelled"}); ax.set_xlabel(""); ax.set_ylabel(""); ax.set_title("cancel rate by segment and deposit (cells with 50+ bookings)")
-rep.fig(fig, "segment_deposit", f"Inside the same segment, Non Refund cancels {pv['Non Refund'].min():.0f}% to {pv['Non Refund'].max():.0f}% of the time, and No Deposit ranges {pv['No Deposit'].min():.0f}% to {pv['No Deposit'].max():.0f}%. Non Refund only has {int(pv['Non Refund'].notna().sum())} segments with 50 or more bookings ({', '.join(pv['Non Refund'].dropna().index)}), and it cancels about the same share in each. So the pattern shows up in two segments and cannot be checked in the rest.", SEC)
+rep.fig(fig, "segment_deposit", f"Inside the same segment, Non Refund cancels {pv['Non Refund'].min():.0f}% to {pv['Non Refund'].max():.0f}% of the time, and No Deposit ranges {pv['No Deposit'].min():.0f}% to {pv['No Deposit'].max():.0f}%. Non Refund has 50 or more bookings in {len(nr_seg)} segments ({', '.join(nr_seg)}), where it cancels {pv.loc[nr_seg, 'Non Refund'].min():.0f}% to {pv.loc[nr_seg, 'Non Refund'].max():.0f}% against {nd_.min():.0f}% to {nd_.max():.0f}% for No Deposit. So the gap shows up in each of those {len(nr_seg)} segments and cannot be checked in the other {len(pv) - len(nr_seg)}.", SEC)
 
 # %% [markdown]
 # **Guess D3:** the City Hotel cancels more than the Resort (business and short trips are easier to drop than a holiday).
@@ -198,8 +199,9 @@ nb = pd.cut(dev.nights, [-1, 0, 1, 2, 3, 5, 7, 100], labels=["0", "1", "2", "3",
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
 ax[0].bar(range(len(ga)), ga.values, color="C0"); ax[0].set_xticks(range(len(ga)), [f"${int(i.left)}-{int(i.right)}" for i in ga.index], rotation=35); ax[0].set_ylabel("% cancelled"); ax[0].set_title("price per night (eight equal-sized groups)")
 ax[1].bar(gn.index.astype(str), 100 * gn["mean"], color="C1"); ax[1].set_xlabel("nights booked"); ax[1].set_title("length of stay")
-rep.fig(fig, "price_and_nights", f"Cancellation rate moves from {ga.iloc[0]:.0f}% in the cheapest price group to {ga.iloc[-1]:.0f}% in the dearest. By nights booked it goes from {100*gn['mean'].iloc[1]:.0f}% for 1 night to {100*gn['mean'].iloc[-1]:.0f}% for 8 or more.", SEC)
-V("Guess D6", ga.iloc[-1] > ga.iloc[0] and gn["mean"].iloc[-1] > gn["mean"].iloc[1], f"Price group {ga.iloc[0]:.0f}% to {ga.iloc[-1]:.0f}%, nights {100*gn['mean'].iloc[1]:.0f}% to {100*gn['mean'].iloc[-1]:.0f}%. " + ("Both rise." if ga.iloc[-1] > ga.iloc[0] and gn['mean'].iloc[-1] > gn['mean'].iloc[1] else "At least one of the two does not rise, so my 'bigger commitment' idea is only partly right."))
+pl_ = [f"${int(i.left)}-{int(i.right)}" for i in ga.index]; pk_ = gn["mean"].idxmax()
+rep.fig(fig, "price_and_nights", f"Neither curve climbs steadily. Across the eight price groups the rate is {ga.iloc[0]:.0f}% in the cheapest, {ga.iloc[-1]:.0f}% in the dearest and highest at {ga.max():.0f}% for {pl_[int(np.argmax(ga.values))]}. By nights booked it goes from {100*gn['mean'].iloc[1]:.0f}% for 1 night up to {100*gn['mean'].max():.0f}% for {pk_} and back to {100*gn['mean'].iloc[-1]:.0f}% for 8 or more.", SEC)
+V("Guess D6", ga.iloc[-1] > ga.iloc[0] and gn["mean"].iloc[-1] > gn["mean"].iloc[1], f"Price group {ga.iloc[0]:.0f}% to {ga.iloc[-1]:.0f}%, nights {100*gn['mean'].iloc[1]:.0f}% to {100*gn['mean'].iloc[-1]:.0f}%. " + ("Both end higher than they start, though neither climbs steadily." if ga.iloc[-1] > ga.iloc[0] and gn['mean'].iloc[-1] > gn['mean'].iloc[1] else "At least one of the two does not rise, so my 'bigger commitment' idea is only partly right."))
 
 # %% [markdown]
 # **Guess D7:** country matters: Portuguese guests (the home market, easy to rebook) cancel more than foreign guests.

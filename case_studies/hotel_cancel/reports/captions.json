@@ -74,7 +74,7 @@
  "segment_deposit": {
   "n": 13,
   "file": "13_segment_deposit.png",
-  "takeaway": "Inside the same segment, Non Refund cancels 85% to 100% of the time, and No Deposit ranges 11% to 34%. Non Refund only has 4 segments with 50 or more bookings (Corporate, Groups, Offline TA/TO, Online TA), and it cancels about the same share in each. So the pattern shows up in two segments and cannot be checked in the rest.",
+  "takeaway": "Inside the same segment, Non Refund cancels 85% to 100% of the time, and No Deposit ranges 11% to 34%. Non Refund has 50 or more bookings in 4 segments (Corporate, Groups, Offline TA/TO, Online TA), where it cancels 85% to 100% against 13% to 34% for No Deposit. So the gap shows up in each of those 4 segments and cannot be checked in the other 3.",
   "section": "1. Cleaning and exploring"
  },
  "hotel_rate": {
@@ -98,7 +98,7 @@
  "price_and_nights": {
   "n": 17,
   "file": "17_price_and_nights.png",
-  "takeaway": "Cancellation rate moves from 24% in the cheapest price group to 33% in the dearest. By nights booked it goes from 25% for 1 night to 33% for 8 or more.",
+  "takeaway": "Neither curve climbs steadily. Across the eight price groups the rate is 24% in the cheapest, 33% in the dearest and highest at 54% for $57-65. By nights booked it goes from 25% for 1 night up to 45% for 2 and back to 33% for 8 or more.",
   "section": "1. Cleaning and exploring"
  },
  "country_rate": {

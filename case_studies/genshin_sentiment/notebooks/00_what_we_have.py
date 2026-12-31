@@ -38,7 +38,7 @@ R["raw rows"] = n_rows; R["raw columns"] = n_cols
 fig, ax = plt.subplots(figsize=(12, 3.2)); ax.axis("off")
 cell = show.assign(reviewId=show.reviewId.str.slice(0, 8), content=show.content.str.slice(0, 55) + "...", appVersion=show.appVersion.str.slice(0, 5), score=show.score.round(4))
 t = ax.table(cellText=cell.values, colLabels=list(cell.columns), loc="center", cellLoc="left")
-t.auto_set_font_size(False); t.set_fontsize(7.5); t.scale(1, 1.4)
+t.auto_set_font_size(False); t.set_fontsize(7.5); t.scale(1, 1.4); t.auto_set_column_width(list(range(cell.shape[1])))
 rep.fig(fig, "raw_rows", f"Six raw rows out of {n_rows} (the file has {n_cols} columns). The review text is in `content`, the label in `sentiment`, and a number called `score` sits next to them.", "0. What we have")
 
 # %% [markdown]

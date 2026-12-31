@@ -236,7 +236,10 @@ R["EXAM importance methods rank correlation"] = round(float(rho_m), 3); R["EXAM 
 
 # %%
 fig, ax = plt.subplots(figsize=(6, 5)); ax.scatter(pds.reindex(pi.index), pi.values, color=C["blue"])
-for f in pi.index: ax.annotate(f, (pds[f], pi[f]), fontsize=8, xytext=(3, 3), textcoords="offset points")
+placed = []
+for f in pi[pi.index].sort_values().index:
+    near = sum(abs(pds[f] - x) < .12 * pds.max() and abs(pi[f] - y) < .05 * (pi.max() - pi.min()) for x, y in placed); placed.append((pds[f], pi[f]))   # stack the names of points that sit on top of each other
+    ax.annotate(f, (pds[f], pi[f]), fontsize=8, xytext=(3, 3 + 9 * near), textcoords="offset points")
 ax.set_xlabel("partial-dependence range (steps)"); ax.set_ylabel("permutation importance (steps)")
 rep.fig(fig, "importance_agreement", f"Each point is one input. Rank correlation between the two methods is {rho_m:.2f}; the two methods {'agree' if rho_m > .6 else 'only partly agree'} on which inputs matter.", "What the model uses")
 json.dump(rep.res, open(rep.res_f, "w"), indent=1, default=float)
