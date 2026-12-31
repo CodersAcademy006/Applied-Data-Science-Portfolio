@@ -120,7 +120,7 @@
  },
  "discussion": [
   "Weights change some numbers and leave others alone. Mean age and the Hispanic share move by more than sampling noise when weights are ignored, while pay and commute minutes barely move. For this survey a weighted number is the safe default.",
-  "The replicate-weight error bar for mean log wage (0.469) came out a bit smaller than the textbook one (0.506), so the guess that it would be larger (H2) was not supported. The household bootstrap gave 0.525.",
+  "The replicate-weight error bar for mean log wage (0.469, in log points x100) came out a bit smaller than the textbook one (0.506), so the guess that it would be larger (H2) was not supported. The household bootstrap gave 0.525.",
   "Occupation carries more of the spread in pay than sex and race together (21.2% against 4.2%), and it is the block whose shuffling raises the model's miss the most. The pay gap by sex is therefore tied to which occupations men and women hold: about 39% of women (or of men) would have to switch occupation to even out the sexes.",
   "The shipped model leaves out sex and race because adding them lifted the score by only 0.010, below the bar set in advance. It still reproduces 49% of the actual sex gap through the other columns, and compared with men it predicts women's pay about 10.6 log points too high (women 3.9 too high, men 6.7 too low).",
   "H8 guessed that at least 80% of commuters drive and that transit use differs between areas. It was not supported because 76.4% drive (range 75.9% to 76.8%), although the between-area spread in transit use is 19.1 times what sampling noise alone would give.",
@@ -132,7 +132,7 @@
   "Black workers have a raw gap of -27.0 log points against White workers and -11.1 after controls. Hispanic workers have -25.7 raw and -4.4 after controls.",
   "76.4% of commuters drive. The best-paid fifth of workers travels 32.8 minutes against 25.3 for the lowest-paid fifth. Working from home is 22.7% for bachelor degrees against 7.7% for high school.",
   "7 of 10 headline numbers move by more than 1.645 standard errors if weights are ignored. 10 of 12 written guesses were supported.",
-  "No race group has a bias that differs from White workers on the exam."
+  "On the exam no race group's bias was clearly different from that of White workers: every 90% range for the difference includes zero."
  ],
  "limitations": [
   "One state (Pennsylvania) and one year (2024). Nothing here says the same holds elsewhere.",

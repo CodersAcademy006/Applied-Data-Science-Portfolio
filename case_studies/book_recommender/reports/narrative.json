@@ -145,7 +145,7 @@
  "limitations": [
   "The file keeps about 100 ratings per book, so popularity inside the file is not real popularity, and the gap to the popular list is an upper bound.",
   "There are no timestamps, so a time split was not possible. A random per-reader holdout lets a model use a book rated later to predict one rated earlier, which inflates personalised scores a little.",
-  "Popularity from Goodreads ratings_count includes ratings that were held out here. It is used only for the popularity list, the popularity penalty and the top-200 flag, never as a feature of the personalised models.",
+  "Popularity from Goodreads ratings_count includes ratings that were held out here. It is used for the popularity list, the popularity penalty, the top-200 flag and, with a small weight, inside the hybrid score.",
   "Several tuned values sit at the edge of the grid tried: 10 neighbours, no damping, 128 SVD factors and author penalty 6.",
   "The sweet spot comes from a 16-point grid on 2,000 validation readers, so the choice is a little optimistic. The exam gap confirms the direction.",
   "The cold-book test uses 4,000 readers, the exam cold-reader curve 3,000 and the ablation 2,000, so ranges are over those readers.",

@@ -1,6 +1,6 @@
 {
  "title": "Backblaze Drive Stats: how long do hard drives live, and can SMART warn 30 days ahead?",
- "abstract": "This study asks how long hard drives live and whether a drive's own health counters (SMART) can warn of a failure 30 days ahead. It uses Backblaze Drive Stats for the first two quarters of 2025: 327,906 drives and 2,128 failures over 181 days. Drive lives are analysed as time-to-event data, so drives still running are kept as censored, using Kaplan-Meier curves with delayed entry, a log-rank test, failure rate by age and a Cox model. The chance that a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years, and the whole-fleet yearly failure rate is 1.37%. In the Cox model, drives that show SMART 197 above zero on their first day fail at 10.1 times the rate of the others, with the other factors held fixed. For the 30-day warning, a logistic regression was frozen on development data and scored once on an exam of 179,555 rows and 381 failing drives. It reaches average precision 0.075 (95% range 0.053 to 0.160) and AUC 0.846 against 0.0010 for no skill, catching 37% of failing drives with a median warning of 19.5 days. The exam is small and the range is wide, and the cost figures rest on assumed prices.",
+ "abstract": "This study asks how long hard drives live and whether a drive's own health counters (SMART) can warn of a failure 30 days ahead. It uses Backblaze Drive Stats for the first two quarters of 2025: 327,906 drives and 2,128 failures over 181 days. Drive lives are analysed as time-to-event data, so drives still running are kept as censored, using Kaplan-Meier curves with delayed entry, a log-rank test, failure rate by age and a Cox model. The chance that a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years, and the whole-fleet yearly failure rate is 1.37%. In the Cox model, drives that show SMART 197 above zero on their first day fail at 10.1 times the rate of the others, with the other factors held fixed. For the 30-day warning, a logistic regression was frozen on development data and scored once on an exam of 179,555 rows and 381 failing drives. It reaches average precision 0.075 (95% range 0.053 to 0.160) against 0.0010 for no skill, with AUC 0.846, catching 37% of failing drives with a median warning of 19.5 days. The exam is small and the range is wide, and the cost figures rest on assumed prices.",
  "aim": "The aim is to describe how drive failure depends on maker, model, size and age with methods that handle drives still running, and to test whether SMART readings can raise an alert 30 days before a failure at a fixed alert budget. A further aim is to check that the prediction score is not inflated by leaks, and to put an assumed price on the alerts.",
  "questions": [
   "Do young drives (under 1 year) fail more often than drives aged 1 to 3 years (H1)?",
@@ -112,7 +112,7 @@
   "The chance a drive is still alive is 97.7% at age 3 years and 95.2% at age 5 years. The whole-fleet AFR is 1.37%.",
   "In the Cox model, with the other factors held fixed, drives with SMART 5 above zero on their first day have a failure rate 6.5 times higher, SMART 197 above zero 10.1 times and SMART 187 above zero 2.5 times.",
   "Small fleets scatter more (H6 confirmed), counters 187 and 188 exist for only some makers (H7 confirmed) and reading the failure-day row is a leak risk (H8 confirmed).",
-  "On the exam the champion logistic regression reaches average precision 0.075 (95% range 0.053 to 0.160) and AUC 0.846, against 0.029 for the best rule and 0.0010 for no skill. Boosted trees scored 0.039.",
+  "On the exam the champion logistic regression reaches average precision 0.075 (95% range 0.053 to 0.160) against 0.029 average precision for the best rule and 0.0010 for no skill. Its AUC is 0.846. Boosted trees scored 0.039.",
   "The frozen threshold rang 3.3 alerts per 1,000 drive-days on the exam against a budget of 5.",
   "At assumed prices of $1,500 for a surprise failure and $150 for an early swap, doing nothing costs about $31,360 per 1,000 drive-years on the exam and the champion saves about $7,392 (range $4,578 to $9,806). It breaks even when a surprise failure costs 3.8 times an early swap. The counter rule loses money at these prices."
  ],
@@ -120,8 +120,8 @@
   "Two quarters show only a slice of each drive's life. Age comes from SMART 9 and the survival curve joins different drives at different ages, so cohort effects mix into the age curve.",
   "The exam holds 381 failing drives, so the ranges are wide and lopsided, and the champion and the counter rule cannot be ranked on average precision.",
   "Cost figures use assumed prices, not measured ones.",
-  "SMART 187 and 188 are filled only for some makers, so the logistic regression reads a missing value as zero.",
-  "SHAP pushes for SMART 198 reach tens of log-odds because the straight-line model extrapolates on raw counter values, so the order of the columns is informative and the size of the pushes is not.",
+  "SMART 187 and 188 are filled only for some makers, so the logistic regression fills a missing value with zero and adds a flag saying it was missing.",
+  "The SHAP values explain the boosted trees, not the champion logistic regression, so they do not show what the champion uses.",
   "Drives that leave the files without a failure flag are treated as censored or healthy.",
   "The lifelines cross-check of the Cox model ran on a 40,000-drive subset, not on all drives."
  ]
