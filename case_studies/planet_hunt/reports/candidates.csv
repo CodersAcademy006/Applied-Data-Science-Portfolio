@@ -1,0 +1,8 @@
+KIC,period (d),depth (ppm),radius (Re),SNR,SDE,transits,named checks failed,KOI list,confirmed planets,TOI list,eclipsing binaries,Kepler pipeline detections,listed anywhere
+2165356,57.7162,346,3.0,31.1,12.2,23,none,0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False
+10789401,1.6234,18,0.5,7.1,9.6,785,none,0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False
+9408440,58.2316,1767,3.8,260.2,48.4,21,one event carries it,0 on this star,0 within 10 arcsec,0 within 10 arcsec,listed,1 at other periods,True
+4552791,4.4042,181,2.1,25.2,14.2,294,same period comes back after cutting it out,0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False
+8495819,59.3365,174,1.9,16.7,9.2,20,one event carries it,0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False
+10118610,6.2826,2222,7.1,64.7,46.6,197,"matches the star's own ripple, same period comes back after cutting it out",0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False
+7432092,7.3634,188,2.0,29.1,17.8,174,"matches the star's own ripple, same period comes back after cutting it out",0 on this star,0 within 10 arcsec,0 within 10 arcsec,not listed,none,False

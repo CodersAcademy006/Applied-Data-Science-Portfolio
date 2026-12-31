@@ -1,0 +1,164 @@
+{
+ "sky": {
+  "n": 1,
+  "file": "01_sky.png",
+  "takeaway": "300 stars spread over 20 by 15 degrees of the Kepler field, in Cygnus and Lyra.",
+  "section": "What we have"
+ },
+ "gallery_curves": {
+  "n": 2,
+  "file": "02_gallery_curves.png",
+  "takeaway": "Twelve stars picked at random. Across all stars the middle 90% of points spans 831 ppm on the typical star and over 16,289 ppm on the liveliest tenth.",
+  "section": "What we have"
+ },
+ "detrend_example": {
+  "n": 3,
+  "file": "03_detrend_example.png",
+  "takeaway": "On this star the slow part swings by 19,218 ppm and what remains scatters by 522 ppm.",
+  "section": "Cleaning and noise"
+ },
+ "red_noise": {
+  "n": 4,
+  "file": "04_red_noise.png",
+  "takeaway": "Averaging 12 points (6 hours) leaves 1.4 times more noise than independent points would, so a simple signal to noise number overstates how sure a detection is.",
+  "section": "Cleaning and noise"
+ },
+ "verdicts": {
+  "n": 5,
+  "file": "05_verdicts.png",
+  "takeaway": "1 of 5 guesses held.",
+  "section": "Written guesses"
+ },
+ "periodogram_demo": {
+  "n": 6,
+  "file": "06_periodogram_demo.png",
+  "takeaway": "The tallest peak sits at 11.7003 days against the planted 11.7 (dashed), with smaller echoes at half and double the period.",
+  "section": "What a transit looks like"
+ },
+ "snr_flipped": {
+  "n": 7,
+  "file": "07_snr_flipped.png",
+  "takeaway": "60% of flipped stars pass the SNR 7.1 line (dashed). On this data that line alone invents planets.",
+  "section": "Flipped curves"
+ },
+ "snr_sde": {
+  "n": 8,
+  "file": "08_snr_sde.png",
+  "takeaway": "Every strong signal with a known truth. Flipped curve signals crowd the lower left, and listed false positives sit high up, so strength alone cannot reject them.",
+  "section": "Flipped curves"
+ },
+ "completeness_development": {
+  "n": 9,
+  "file": "09_completeness_development.png",
+  "takeaway": "Detection completeness: planets of 3 Earth radii or more are found 95% of the time, those under 1.5 only 62% (percent and number planted in each cell).",
+  "section": "Planted planets"
+ },
+ "detrenders": {
+  "n": 10,
+  "file": "10_detrenders.png",
+  "takeaway": "On the same 40 planted planets the best cleaning is median 1.0 (82%) and the worst none 0.0 (60%).",
+  "section": "Planted planets"
+ },
+ "test_ablation": {
+  "n": 11,
+  "file": "11_test_ablation.png",
+  "takeaway": "9 of 10 tests are kept. The most useful kept test is 'same period comes back after cutting it out', which removes 24% of bad signals.",
+  "section": "Vetting tests"
+ },
+ "tradeoff": {
+  "n": 12,
+  "file": "12_tradeoff.png",
+  "takeaway": "Rules made of two lines and the named tests. The best one (star, SNR 25 and SDE 12) keeps 49% of planets and invents 3 per 100, over the budget of 2 (dashed).",
+  "section": "Choosing the rule"
+ },
+ "model_roc": {
+  "n": 13,
+  "file": "13_model_roc.png",
+  "takeaway": "Telling good signals from bad ones: SNR alone scores 0.823, the random forest 0.993 on stars it did not train on (1 is perfect, 0.5 a coin flip).",
+  "section": "Choosing the rule"
+ },
+ "exam_summary": {
+  "n": 14,
+  "file": "14_exam_summary.png",
+  "takeaway": "On unseen stars the frozen rule recovers 92% of listed planets (95% range 83% to 100%, 51 planets) and claims 53% of listed false positives.",
+  "section": "The exam"
+ },
+ "exam_invented": {
+  "n": 15,
+  "file": "15_exam_invented.png",
+  "takeaway": "Price on unseen flipped stars: 4.0 invented per 100 (range 1.0 to 8.0) against a budget of 2 (dashed); the plain line gives 118.",
+  "section": "The exam"
+ },
+ "agree_period": {
+  "n": 16,
+  "file": "16_agree_period.png",
+  "takeaway": "For the 93 listed planets found, the blind period differs from the catalogue by 0.001% in the middle case.",
+  "section": "What the search found"
+ },
+ "recovered_faintest": {
+  "n": 17,
+  "file": "17_recovered_faintest.png",
+  "takeaway": "9 of the faintest recovered planets, folded on the period the search found; depths run 45 to 131 ppm.",
+  "section": "What the search found"
+ },
+ "missed_why": {
+  "n": 18,
+  "file": "18_missed_why.png",
+  "takeaway": "Of 12 listed planets missed, the most common cause is 'not among the dips found' (11).",
+  "section": "What the search found"
+ },
+ "reject_same_period_comes_back_after_c": {
+  "n": 19,
+  "file": "19_reject_same_period_comes_back_after_c.png",
+  "takeaway": "6 of the 91 strong dips rejected as 'same period comes back after cutting it out'.",
+  "section": "Rejects, with reasons"
+ },
+ "reject_second_dip__eclipsing_pair": {
+  "n": 20,
+  "file": "20_reject_second_dip__eclipsing_pair.png",
+  "takeaway": "6 of the 62 strong dips rejected as 'second dip (eclipsing pair)'.",
+  "section": "Rejects, with reasons"
+ },
+ "completeness_check": {
+  "n": 21,
+  "file": "21_completeness_check.png",
+  "takeaway": "The completeness curve is off by 4% on average on unseen stars (predicted total 75%, actual 76%), so the maps below can be trusted to about that.",
+  "section": "What an empty result rules out"
+ },
+ "completeness_map": {
+  "n": 22,
+  "file": "22_completeness_map.png",
+  "takeaway": "Averaged over 200 stars, a 2 Earth radii planet on a 10 day orbit would be found 89% of the time and an Earth sized one 58%.",
+  "section": "What an empty result rules out"
+ },
+ "ruled_out_10d": {
+  "n": 23,
+  "file": "23_ruled_out_10d.png",
+  "takeaway": "At 10 days, the middle star rules out planets above 1.3 Earth radii at 90% confidence; 2% of stars rule out nothing under 8.",
+  "section": "What an empty result rules out"
+ },
+ "hunt_funnel": {
+  "n": 24,
+  "file": "24_hunt_funnel.png",
+  "takeaway": "The frozen rule claims 7 signals on 200 stars with nothing listed and 4 on the same stars flipped. 2 of the 7 also pass every named check.",
+  "section": "The hunt"
+ },
+ "candidate_checks": {
+  "n": 25,
+  "file": "25_candidate_checks.png",
+  "takeaway": "6 of 7 survivors are on none of the planet, TOI, KOI or eclipsing binary lists checked. They are candidate signals nobody has confirmed.",
+  "section": "The hunt"
+ },
+ "candidate_1": {
+  "n": 26,
+  "file": "26_candidate_1.png",
+  "takeaway": "KIC 2165356: 23 dips of 346 ppm every 57.7162 days, SNR 31.1, odd and even differ by 2.2 sigma, light centre ratio 4.8 (the line is 6). Named checks failed: none. The mission pipeline reports none. Nobody has confirmed it.",
+  "section": "The hunt"
+ },
+ "candidate_2": {
+  "n": 27,
+  "file": "27_candidate_2.png",
+  "takeaway": "KIC 10789401: 785 dips of 18 ppm every 1.6234 days, SNR 7.1, odd and even differ by 0.4 sigma, light centre ratio 1.1 (the line is 6). Named checks failed: none. The mission pipeline reports none. Nobody has confirmed it.",
+  "section": "The hunt"
+ }
+}
