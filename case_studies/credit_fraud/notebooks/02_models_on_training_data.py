@@ -62,7 +62,7 @@ base[f"One column ({best_col})"] = fold_scores(lambda va: sign * tr[best_col].il
 t_lr, oof_lr = cv(lambda: zoo()["Logistic regression"], X, y)
 base["Logistic regression"] = t_lr
 bt = pd.DataFrame({k: summarise(v) for k, v in base.items()}).T; print(bt.round(4).to_string())
-fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
 ax[0].barh(bt.index[::-1], bt.pr_mean[::-1], xerr=bt.pr_sd[::-1], color=[BLUE, BLUE, GREY][::-1], capsize=4); ax[0].set_xlabel("PR-AUC (mean over 5 folds, bar = fold sd)"); ax[0].set_title("The floor: random, one column, logistic")
 ax[1].barh(bt.index[::-1], bt.p90_mean[::-1], xerr=bt.p90_sd[::-1], color=[BLUE, BLUE, GREY][::-1], capsize=4); ax[1].set_xlabel("recall at precision 0.9"); ax[1].set_title("Frauds found while keeping alerts 90% right")
 rep.fig(fig, "baseline_floor", f"Random guessing scores PR-AUC {bt.pr_mean.iloc[0]:.4f} (about the fraud rate {rate:.4f}); the best single column ({best_col}) reaches {bt.pr_mean.iloc[1]:.3f}; logistic regression reaches {bt.pr_mean.iloc[2]:.3f} with fold sd {bt.pr_sd.iloc[2]:.3f}.", "2. Models on training data")
@@ -93,7 +93,8 @@ ax[0].set_ylabel("score"); ax[0].legend(fontsize=8)
 rank_first = {k: 0 for k in res}
 for i in range(5):
     rank_first[max(res, key=lambda k: res[k].pr_auc.iloc[i])] += 1
-rep.fig(fig, "model_scores_by_fold", f"Best model by fold: {', '.join(f'{k} {n}x' for k, n in rank_first.items() if n)}; the per-fold PR-AUC of the strongest model runs from {max(res.values(), key=lambda v: v.pr_auc.mean()).pr_auc.min():.2f} to {max(res.values(), key=lambda v: v.pr_auc.mean()).pr_auc.max():.2f} (checking blocks hold {min(v.n_fraud.min() for v in res.values())} to {max(v.n_fraud.max() for v in res.values())} frauds).", "2. Models on training data")
+top_ = max(res, key=lambda k: res[k].pr_auc.mean())
+rep.fig(fig, "model_scores_by_fold", f"Best model by fold: {', '.join(f'{k} {n}x' for k, n in rank_first.items() if n)}; per-fold PR-AUC runs from {min(v.pr_auc.min() for v in res.values()):.2f} to {max(v.pr_auc.max() for v in res.values()):.2f} across the three models, and from {res[top_].pr_auc.min():.2f} to {res[top_].pr_auc.max():.2f} for {top_}, which has the best mean (checking blocks hold {min(v.n_fraud.min() for v in res.values())} to {max(v.n_fraud.max() for v in res.values())} frauds).", "2. Models on training data")
 
 # %%
 fig, ax = plt.subplots(figsize=(8.5, 3.8)); names = list(zt.index)
@@ -116,7 +117,7 @@ with stage("isolation forest", 600):
     t_iso, oof_iso = cv(lambda: iso(), X, y)
 res["Isolation forest (no labels)"] = t_iso; oof["Isolation forest (no labels)"] = oof_iso
 si = summarise(t_iso); print(si.round(4).to_string())
-fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
 m = ~np.isnan(oof_iso); yy = y[m]; ss = pd.Series(oof_iso[m]); q = ss.rank(pct=True)
 ax[0].hist(q[yy.values == 0], bins=40, density=True, alpha=.6, color=BLUE, label="normal"); ax[0].hist(q[yy.values == 1], bins=40, density=True, alpha=.6, color=RED, label="fraud")
 ax[0].set_xlabel("how odd the row looks (0 = most normal, 1 = most odd)"); ax[0].set_title("Isolation forest score by class"); ax[0].legend()
@@ -195,7 +196,8 @@ rep.fig(fig, "oversampling_paired", f"Fold by fold for gradient boosting, versus
 best_fix = max(OS, key=lambda k: osr[(gb, k)].pr_auc.mean())
 md(f"**Verdict H5: {'right' if best_fix in ('class weights','no fix') or abs(gb_gap) < osr[(gb,'class weights')].pr_auc.std() else 'wrong'}.** For gradient boosting the best method by mean is **{best_fix}** ({osr[(gb, best_fix)].pr_auc.mean():.3f}); class weights score {osr[(gb,'class weights')].pr_auc.mean():.3f} and SMOTE {osr[(gb,'SMOTE')].pr_auc.mean():.3f}. Fold sd is about {osr[(gb,'class weights')].pr_auc.std():.3f}, so {'oversampling is no better than weights within the noise' if abs(gb_gap) < osr[(gb,'class weights')].pr_auc.std() else 'the difference is larger than the noise'}. For logistic regression, SMOTE minus weights is {lr_gap:+.3f}. **Decision:** keep {'class weights' if best_fix in ('class weights','no fix') else best_fix} for the final models, and let part 3 compare the winner with SMOTE once on the sealed test.")
 rep.result("oversampling_gb_pr_auc", {k: float(osr[(gb, k)].pr_auc.mean()) for k in OS}); rep.result("oversampling_lr_pr_auc", {k: float(osr[("Logistic regression", k)].pr_auc.mean()) for k in OS})
-rep.result("final_imbalance_fix", "class weights" if best_fix in ("class weights", "no fix") else best_fix)
+FINAL_FIX = "class weights" if best_fix in ("class weights", "no fix") else best_fix
+rep.result("final_imbalance_fix", FINAL_FIX); rep.result("cv_pr_auc_champion", float(osr[(gb, FINAL_FIX)].pr_auc.mean()))
 
 # %% [markdown]
 # ## F. Tuning gradient boosting
@@ -239,7 +241,7 @@ for frac in [.1, .2, .4, .6, .8, 1.0]:
     n = int(len(a_last) * frac); m = (mk(best) if USE_TUNED else zoo()[gb]).fit(Xl.iloc[:n], yl.iloc[:n]); s = score(m, Xl.iloc[b_last])
     pts.append({"frac": frac, "rows": n, "frauds": int(yl.iloc[:n].sum()), **metrics(yl.iloc[b_last], s)})
 lc = pd.DataFrame(pts); print(lc.round(4).to_string(index=False))
-fig, ax = plt.subplots(figsize=(8.5, 3.8)); ax.plot(lc.frauds, lc.pr_auc, "o-", color=BLUE); ax.set_xlabel("frauds in the learning part"); ax.set_ylabel("PR-AUC on the last check block"); ax.set_title("Learning curve, gradient boosting")
+fig, ax = plt.subplots(figsize=(8.5, 3.8)); ax.plot(lc.frauds, lc.pr_auc, "o-", color=BLUE); ax.set_xlabel("frauds in the learning part"); ax.set_ylabel("PR-AUC on the last check block"); ax.set_title("Learning curve, gradient boosting"); ax.margins(x=.08, y=.15)
 for r in lc.itertuples(): ax.text(r.frauds, r.pr_auc + .01, f"{r.rows//1000}k rows", ha="center", fontsize=8)
 rep.fig(fig, "learning_curve", f"With {int(lc.frauds.iloc[0])} frauds to learn from PR-AUC is {lc.pr_auc.iloc[0]:.2f}; with {int(lc.frauds.iloc[-1])} it is {lc.pr_auc.iloc[-1]:.2f}; the last step (from {int(lc.frauds.iloc[-2])} frauds) changes it by {lc.pr_auc.iloc[-1]-lc.pr_auc.iloc[-2]:+.3f} on a block with only {int(yl.iloc[b_last].sum())} frauds.", "2. Models on training data")
 md(f"**Verdict H7: {'right' if lc.pr_auc.iloc[-1] > lc.pr_auc.iloc[0] and abs(lc.pr_auc.iloc[-1]-lc.pr_auc.iloc[-2]) < .5 * (lc.pr_auc.iloc[-1]-lc.pr_auc.iloc[0]) else 'unclear'}.** The score goes from {lc.pr_auc.iloc[0]:.2f} to {lc.pr_auc.iloc[-1]:.2f}. This is one check block with {int(yl.iloc[b_last].sum())} frauds, so a wiggle of a few hundredths is noise. The honest reading is the overall direction only.")
@@ -283,7 +285,7 @@ rep.fig(fig, "pooled_pr_curves", f"On {int(yy.sum())} pooled frauds the best cur
 fig, ax = plt.subplots(figsize=(7, 5)); names_ = list(oof); M = np.array([[pd.Series(oof[a][m]).corr(pd.Series(oof[b][m]), method="spearman") for b in names_] for a in names_])
 sns.heatmap(M, annot=True, fmt=".2f", cmap="Blues", xticklabels=[n.split(" (")[0] for n in names_], yticklabels=[n.split(" (")[0] for n in names_], ax=ax, vmin=0, vmax=1, cbar_kws={"label": "rank correlation of scores"})
 ax.set_title("Do the models rank rows alike?"); plt.xticks(rotation=25, ha="right")
-rep.fig(fig, "model_agreement", f"The models' row rankings agree at rank correlation {M[0,1]:.2f} (logistic vs forest), {M[1,2]:.2f} (forest vs boosting) and {M[0,2]:.2f} (logistic vs boosting); isolation forest agrees least with boosting at {M[2,3]:.2f}.", "2. Models on training data")
+rep.fig(fig, "model_agreement", f"The models' row rankings agree at rank correlation {M[0,1]:.2f} (logistic vs forest), {M[1,2]:.2f} (forest vs boosting) and {M[0,2]:.2f} (logistic vs boosting); the isolation forest agrees least with {names_[int(np.argmin(M[3, :3]))].split(' (')[0].lower()} ({M[3, :3].min():.2f}).", "2. Models on training data")
 
 # %%
 rep.result("train_frauds_used", int(y.sum())); print("figures so far:", rep.count()); print(rep.res.get("features_used"), rep.res.get("final_imbalance_fix"), rep.res.get("lgbm_params"))

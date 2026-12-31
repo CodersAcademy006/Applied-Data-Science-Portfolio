@@ -254,7 +254,7 @@ ax.set_xlabel("accuracy lost when shuffled (final model)"); ax.set_ylabel("avera
 rep.fig(fig, "permutation_vs_shap", f"The two methods agree on the group order with rank correlation {rho_g:.2f} (6 groups, so anything under about 0.8 is weak evidence). {'They broadly agree.' if rho_g>.6 else 'They disagree: a group can push predictions without the final model needing it, or the final model uses it in a way the linear model does not.'}", "Interpretation")
 rep.result("permutation vs SHAP group rank correlation", float(rho_g))
 cls_show = [labs[int(i)] for i in [np.argmax(pc.values), np.argmin(pc.values)]] + [labs[len(labs) // 2]]
-fig, axs = plt.subplots(1, len(cls_show), figsize=(5 * len(cls_show), 4.4)); axs = np.atleast_1d(axs); cl_lr = list(classes_of(lrm))
+fig, axs = plt.subplots(1, len(cls_show), figsize=(5 * len(cls_show), 4.4), layout="constrained"); axs = np.atleast_1d(axs); cl_lr = list(classes_of(lrm))
 for ax, c in zip(axs, cls_show):
     k = cl_lr.index(c); v = np.abs(sv[:, :, k]).mean(0); tt = np.argsort(v)[::-1][:8]; ax.barh([names[i] for i in tt][::-1], v[tt][::-1], color="#54a24b"); ax.set_title(f"{ct.category[labs.index(c)].replace('_',' ')}", fontsize=9); ax.set_xlabel("average |SHAP|", fontsize=8)
 rep.fig(fig, "shap_by_class", f"What pushes toward single classes (best, worst and a middle class). Each class leans on different numbers; for the best class the top number is {names[np.argsort(np.abs(sv[:,:,cl_lr.index(cls_show[0])]).mean(0))[::-1][0]]}, for the worst class {names[np.argsort(np.abs(sv[:,:,cl_lr.index(cls_show[1])]).mean(0))[::-1][0]]}.", "Interpretation")

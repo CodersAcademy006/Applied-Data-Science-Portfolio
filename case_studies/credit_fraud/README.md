@@ -10,8 +10,8 @@ Data: the ULB credit card file (284,807 transactions over two days, 492 frauds, 
 - On the sealed test, random forest scores PR-AUC 0.816 (95% range 0.73 to 0.90), boosting with random oversampling 0.812 (0.72 to 0.89), boosting with SMOTE 0.803, logistic regression 0.757 (0.64 to 0.85). These ranges overlap a lot, so with 74 frauds I cannot say which of the first three is best. Random forest ranks first in 65% of redrawn test sets and no model ranks first more often.
 - The model that finds fraud without labels (isolation forest) scores 0.074, close to useless. Labels matter.
 - The champion was picked on the training folds before the test was opened: boosting with random oversampling. It beats the SMOTE version by +0.010 PR-AUC on the test, and the range of that gap (-0.005 to +0.024) includes zero.
-- Fixing the imbalance with oversampling lifted boosting from 0.557 (class weights) to 0.766 in cross-validation. For logistic regression the lift was small (+0.033).
-- A shuffled split reads 0.098 PR-AUC higher than the time split (0.655 against 0.557), so a careless split flatters the model.
+- Fixing the imbalance with oversampling lifted boosting from 0.550 (class weights) to 0.766 in cross-validation. For logistic regression the lift was small (+0.033).
+- A shuffled split reads 0.155 PR-AUC higher than the time split (0.705 against 0.550), so a careless split flatters the model.
 
 ## Money view (example costs, not real ones)
 I assumed a missed fraud costs its Amount and each alert costs 5 to review. Flagging nothing costs 7,728 on the test. A rule that raises an alert when probability times Amount is at least 5 costs 2,712 and raises 54 alerts, 24 of them real. A plain "probability at least 0.5" costs 3,945. The threshold picked on training data (0.285) costs 3,960, and the best threshold in hindsight would have cost 2,433. Raising the review cost to 100 per alert cuts the alerts to 11 and the cost stays below doing nothing.
@@ -28,4 +28,4 @@ I assumed a missed fraud costs its Amount and each alert costs 5 to review. Flag
 - The raw file is not stored in the repo. `get_data.py` fetches it.
 
 ## Where this was last run
-Last full run: Kaggle CPU. Library versions were not recorded for that run (Kaggle images carry an older scikit-learn than the Mac's 1.9.1). `reports/environment.json` says so.
+Last full run: local Mac (Python 3.11.9, scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.6); full list in `reports/environment.json`.

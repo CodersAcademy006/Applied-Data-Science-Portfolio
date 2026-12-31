@@ -135,7 +135,7 @@ rep.result("exam top decile visit uplift", top["diff"]); rep.result("exam bottom
 namesc = ["Random", "T-learner", "S-logistic", "Class transform", RANK_NAME]
 with stage("bootstrap conversion", 2400): BC = boot_auuc(yce, te, {k: ORDc[k] for k in namesc}, B=B, seed=3)
 pc = {k: auuc(*qini(yce, te, ORDc[k])) * K for k in namesc}; rc = {k: np.percentile(np.array(BC[k]) * K, [2.5, 97.5]) for k in namesc}
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.4)); qini_plot(ax[0], {k: qini(yce, te, ORDc[k]) for k in namesc[1:]}, "Exam: conversion Qini curves", ylabel="extra conversions per user")
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.4), layout="constrained"); qini_plot(ax[0], {k: qini(yce, te, ORDc[k]) for k in namesc[1:]}, "Exam: conversion Qini curves", ylabel="extra conversions per user")
 forest(ax[1], namesc, [pc[k] for k in namesc], [rc[k][0] for k in namesc], [rc[k][1] for k in namesc], ref=0, xlabel="exam AUUC (extra conversions per 1,000 users)")
 okc = [k for k in namesc[1:] if rc[k][0] > max(rc["Random"][1], 0)]
 rep.fig(fig, "exam_conversion_models", f"{len(okc)} of {len(namesc) - 1} conversion rankings have a bootstrap range wholly above random's ({', '.join(okc) if okc else 'none'}). The ranking chosen on development data for money, {RANK_NAME}, scores {pc[RANK_NAME]:.3f} (range {rc[RANK_NAME][0]:.3f} to {rc[RANK_NAME][1]:.3f}) per 1,000 users.", SEC)

@@ -16,6 +16,9 @@ Plain notes in the order I found things. The notebooks have the evidence.
 - oversampler mapped an unknown kind to SMOTE silently. Guard: explicit KIND map in nb03.
 - Kaggle push: "Maximum batch CPU session count of 5 reached" means retry later.
 
+## Local Mac rerun
+- With the pinned libraries the tie check prints 0.027 from probabilities and 0.581 from the margin, the shuffled split gap is +0.155, keeping duplicates gives -0.041 and adding hour gives +0.009 (the Kaggle run below had +0.179).
+
 ## Full run, second pass (notebooks 01 to 03)
 - Both bugs from the first run are fixed. The tie check printed PR-AUC 0.349 from probabilities and 0.635 from the raw margin, with 56 of 27,238 rows at probability exactly 1.0, so ties explained the low number.
 - Random oversampling and SMOTE now run as different methods. Their gap on the sealed test is +0.010 PR-AUC with a range of -0.005 to +0.024.

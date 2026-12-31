@@ -98,31 +98,31 @@
  "model_scores_by_fold": {
   "n": 17,
   "file": "17_model_scores_by_fold.png",
-  "takeaway": "Best model by fold: Logistic regression 2x, Random forest 3x; the per-fold PR-AUC of the strongest model runs from 0.61 to 0.83 (checking blocks hold 24 to 70 frauds).",
+  "takeaway": "Best model by fold: Logistic regression 2x, Random forest 3x; per-fold PR-AUC runs from 0.44 to 0.87 across the three models, and from 0.62 to 0.83 for Random forest, which has the best mean (checking blocks hold 24 to 70 frauds).",
   "section": "2. Models on training data"
  },
  "model_comparison": {
   "n": 18,
   "file": "18_model_comparison.png",
-  "takeaway": "Random forest leads with PR-AUC 0.742 (sd 0.103); next is Logistic regression at 0.696 (sd 0.164); the lead is 0.046, which is 0.4 fold sd.",
+  "takeaway": "Random forest leads with PR-AUC 0.744 (sd 0.099); next is Logistic regression at 0.696 (sd 0.164); the lead is 0.047, which is 0.5 fold sd.",
   "section": "2. Models on training data"
  },
  "isolation_forest": {
   "n": 19,
   "file": "19_isolation_forest.png",
-  "takeaway": "Isolation forest gets PR-AUC 0.160 (random 0.0029, best supervised 0.742); 85% of frauds land in the oddest 5% of rows and its recall at precision 0.9 is 0.034.",
+  "takeaway": "Isolation forest gets PR-AUC 0.160 (random 0.0029, best supervised 0.744); 85% of frauds land in the oddest 5% of rows and its recall at precision 0.9 is 0.034.",
   "section": "2. Models on training data"
  },
  "feature_sets": {
   "n": 20,
   "file": "20_feature_sets.png",
-  "takeaway": "Adding hour changes PR-AUC by +0.179 on average (better in 4 of 5 folds); adding the two flags on top changes it by -0.069 (better in 2 of 5 folds); fold sd is 0.114.",
+  "takeaway": "Adding hour changes PR-AUC by +0.009 on average (better in 4 of 5 folds); adding the two flags on top changes it by -0.064 (better in 2 of 5 folds); fold sd is 0.084.",
   "section": "2. Models on training data"
  },
  "oversampling_vs_weights": {
   "n": 21,
   "file": "21_oversampling_vs_weights.png",
-  "takeaway": "For gradient boosting, SMOTE minus class weights is +0.205 PR-AUC and random oversampling minus class weights is +0.210; for logistic regression SMOTE minus class weights is +0.024.",
+  "takeaway": "For gradient boosting, SMOTE minus class weights is +0.212 PR-AUC and random oversampling minus class weights is +0.217; for logistic regression SMOTE minus class weights is +0.024.",
   "section": "2. Models on training data"
  },
  "oversampling_paired": {
@@ -134,7 +134,7 @@
  "tuning": {
   "n": 23,
   "file": "23_tuning.png",
-  "takeaway": "Best of 8 settings reaches 0.690 against 0.557 for the defaults (+0.133); the spread across all 8 settings is 0.415, with fold sd about 0.173.",
+  "takeaway": "Best of 8 settings reaches 0.690 against 0.550 for the defaults (+0.140); the spread across all 8 settings is 0.392, with fold sd about 0.166.",
   "section": "2. Models on training data"
  },
  "learning_curve": {
@@ -146,19 +146,19 @@
  "careless_split": {
   "n": 25,
   "file": "25_careless_split.png",
-  "takeaway": "Random shuffle reads 0.655 against 0.557 for the time split (+0.098); keeping the 865 duplicate training rows reads 0.579 (-0.076 more).",
+  "takeaway": "Random shuffle reads 0.705 against 0.550 for the time split (+0.155); keeping the 865 duplicate training rows reads 0.663 (-0.041 more).",
   "section": "2. Models on training data"
  },
  "pooled_pr_curves": {
   "n": 26,
   "file": "26_pooled_pr_curves.png",
-  "takeaway": "On 188 pooled frauds the best curve is Random forest (AP 0.765); at recall 0.8 its precision is 0.63.",
+  "takeaway": "On 188 pooled frauds the best curve is Random forest (AP 0.765); at recall 0.8 its precision is 0.58.",
   "section": "2. Models on training data"
  },
  "model_agreement": {
   "n": 27,
   "file": "27_model_agreement.png",
-  "takeaway": "The models' row rankings agree at rank correlation 0.24 (logistic vs forest), 0.10 (forest vs boosting) and 0.18 (logistic vs boosting); isolation forest agrees least with boosting at 0.02.",
+  "takeaway": "The models' row rankings agree at rank correlation 0.24 (logistic vs forest), 0.09 (forest vs boosting) and 0.22 (logistic vs boosting); the isolation forest agrees least with logistic regression (-0.07).",
   "section": "2. Models on training data"
  },
  "test_pr_auc_intervals": {
@@ -200,7 +200,7 @@
  "cv_vs_test": {
   "n": 34,
   "file": "34_cv_vs_test.png",
-  "takeaway": "Test minus training-fold PR-AUC is Logistic regression +0.061, Random forest +0.074, Boosting +0.256; 2 of 3 training-fold estimates sit inside the test interval.",
+  "takeaway": "Test minus training-fold PR-AUC is Logistic regression +0.061, Random forest +0.073, Boosting +0.046; 3 of 3 training-fold estimates sit inside the test interval. The boosting training-fold score was measured with default tree settings and the test model uses the tuned ones.",
   "section": "3. Sealed test, uncertainty and cost"
  },
  "calibration_reliability": {

@@ -46,7 +46,7 @@ Decoding 2,000 clips took about 4 minutes and the whole run under 8 minutes on o
 All numbers come from `reports/results.json` (66 figures, every caption computed from the numbers). Run locally on a Mac, one thread.
 - **Final exam (fold 5, 400 clips, opened once):** 62.0% accuracy, 95% range 56.9% to 67.4% (ranges redraw whole source recordings). Guessing gives 2.0%, the best dumb rule (nearest class average) 39.2%.
 - **Development (folds 1-4):** 62.6%, inside the exam range. The final model is logistic regression on 207 hand-made numbers plus shift-and-gain copies of the training clips. SVM and plain logistic regression cannot be told apart from it on the exam.
-- **Top-3 and top-5:** 83.8% and 89.5%. 27.0% of wrong answers land in the right group of five (animals, soundscapes, ...).
+- **Top-3 and top-5:** 83.8% and 89.5%. 27.0% of wrong answers land in the right one of the five groups (animals, soundscapes, ...).
 - **Size of the random-split leak:** a plain random split scores 12.2 points above the official folds with the SVM. For 20.1% of test clips under a random split the closest training clip is from the same recording; with the official folds it is 0.0%.
 - **Silence-aware averages:** +2.5 points, better in 4 of 4 folds.
 - **Augmentation:** shift and gain gains 1.0 point on clean clips. Noise copies lift accuracy at 0 dB noise from 4.5% to 17.0% on fold 4 (clean: 65.0% against 67.2%).

@@ -19,3 +19,8 @@ def test_pipeline_smoke():
     dev = np.where(~ex)[0][:3000]
     r = cv_table(zoo()["Random forest"], X.iloc[dev].reset_index(drop=True), df.y.values[dev], df.block.values[dev])
     assert len(r) == 3 and r.accuracy.mean() > 0.4
+
+
+def test_cells_ratio_counts_one_tuning_fold():
+    from models import cells_ratio
+    assert cells_ratio(200_000, 25_000) == 12

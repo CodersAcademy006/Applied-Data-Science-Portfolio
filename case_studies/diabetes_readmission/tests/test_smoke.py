@@ -31,3 +31,9 @@ def test_pipeline_smoke():
     X = make_X(f); Xt, yt = X.iloc[tr].reset_index(drop=True), f.y.iloc[tr].reset_index(drop=True)
     folds, oof = cv_oof(lgbm(n_estimators=60, n_jobs=1), Xt, yt, f.patient_nbr.iloc[tr].reset_index(drop=True), k=3)
     assert folds.pr_auc.mean() > yt.mean(), "model should beat the base rate"
+
+
+def test_same_order_checks_the_whole_ranking():
+    from models import same_order
+    t = pd.DataFrame({"PR-AUC": [.1, .2, .3], "a": [1, 2, 3], "b": [2, 1, 3]}, index=list("xyz"))     # b has the same winner only
+    assert same_order(t, ["a", "b"]) == ["a"]

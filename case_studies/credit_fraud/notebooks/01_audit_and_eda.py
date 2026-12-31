@@ -110,7 +110,7 @@ rep.fig(fig, "v_correlation", f"The V columns are almost independent of each oth
 one = {c: max(average_precision_score(f.Class, f[c]), average_precision_score(f.Class, -f[c])) for c in V + ["log_amount"]}
 one = pd.Series(one).sort_values(ascending=False)
 fig, ax = plt.subplots(figsize=(11, 3.8))
-ax.bar(one.index, one.values, color=[RED if v > .2 else BLUE for v in one.values]); ax.axhline(f.Class.mean(), color="k", ls="--", lw=1); ax.text(len(one) - 1, f.Class.mean() * 1.5 + .01, "random guessing", ha="right")
+ax.bar(one.index, one.values, color=[RED if v > .2 else BLUE for v in one.values]); ax.axhline(f.Class.mean(), color="k", ls="--", lw=1); ax.text(len(one) - 1, .1, f"dashed line = random guessing ({f.Class.mean():.4f})", ha="right")
 ax.set_ylabel("PR-AUC using this one column alone"); ax.tick_params(axis="x", rotation=60); ax.set_title("How much fraud signal does each single column hold?")
 n_good = int((one > .2).sum())
 rep.fig(fig, "single_column_signal", f"{', '.join(one.index[:3])} each reach PR-AUC {one.iloc[0]:.2f} to {one.iloc[2]:.2f} alone, {n_good} columns beat 0.2 and {int((one<.02).sum())} are within 0.02 of random guessing.", "1. Audit and cleaning")
@@ -120,12 +120,12 @@ w6 = ", ".join(one.index[:6]); n_weak = int((one < .02).sum())
 display(Markdown(f"**Verdict H3: {'right' if off.max() < .05 else 'wrong'}.** The largest correlation between two V columns is {off.max():.3f} (typical {np.median(off):.4f}). **Verdict H4: {'right' if n_weak >= 5 and n_good >= 3 else 'partly right'}.** The strongest columns alone are {w6}; {n_good} columns beat PR-AUC 0.2 and {n_weak} of {len(one)} score within 0.02 of random guessing. I do not drop any column: tree models ignore useless ones for free, and the logistic regression will get a penalty term that shrinks them."))
 
 # %%
-top = list(one.index[:6]); fig, axs = plt.subplots(2, 3, figsize=(12, 6))
+top = list(one.index[:6]); fig, axs = plt.subplots(2, 3, figsize=(12, 6), layout="constrained")
 for a_, c in zip(axs.ravel(), top):
     lo, hi = f[c].quantile([.005, .995]); b = np.linspace(lo, hi, 50)
     a_.hist(f.loc[f.Class == 0, c].clip(lo, hi), bins=b, alpha=.6, density=True, color=BLUE, label="normal"); a_.hist(f.loc[f.Class == 1, c].clip(lo, hi), bins=b, alpha=.6, density=True, color=RED, label="fraud")
     a_.set_title(c); a_.set_yticks([]); 
-axs[0, 0].legend(); fig.suptitle("The six strongest columns: where fraud sits compared with normal", y=1.0, fontweight="bold")
+axs[0, 0].legend(); fig.suptitle("The six strongest columns: where fraud sits compared with normal", fontweight="bold")
 rep.fig(fig, "top_v_distributions", f"For {top[0]}, the middle fraud value is {f.loc[f.Class==1,top[0]].median():.1f} against {f.loc[f.Class==0,top[0]].median():.1f} for normal rows, so the two groups barely overlap in the strongest columns.", "1. Audit and cleaning")
 
 # %% [markdown]

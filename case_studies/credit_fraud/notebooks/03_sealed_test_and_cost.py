@@ -27,7 +27,7 @@ from sklearn.inspection import permutation_importance, PartialDependenceDisplay
 from reportkit import Report, stage
 from data import load_raw, clean, time_split, V
 from features import add_features, BASE, ENG
-from models import zoo, iso, score, oversampler, recall_at_precision, cost, paired_bootstrap, REVIEW_COST, SEED
+from models import zoo, iso, score, oversampler, recall_at_precision, cost, paired_bootstrap, cv_for_test_models, REVIEW_COST, SEED
 pd.set_option("display.width", 200, "display.max_columns", 40, "display.float_format", "{:.4f}".format)
 rep = Report(PROJ); RED, BLUE, GREY, GREEN = "#e45756", "#4c78a8", "#999999", "#54a24b"
 def md(s): display(Markdown(s))
@@ -126,19 +126,19 @@ md(f"**Verdict H1.** Order of point PR-AUC on the sealed test: {ordtxt}. Among t
 # %%
 d = B["pr"][CHAMP] - B["pr"][CHALL]; dlo, dhi = d.quantile([.025, .975]); dpt = point[CHAMP]["pr"] - point[CHALL]["pr"]
 fig, ax = plt.subplots(figsize=(8, 3.8)); ax.hist(d, bins=40, color=BLUE); ax.axvline(0, color="k", lw=1); ax.axvline(dpt, color=RED, label=f"observed {dpt:+.3f}"); ax.axvspan(dlo, dhi, alpha=.15, color=BLUE, label=f"95% interval {dlo:+.3f} to {dhi:+.3f}")
-ax.set_xlabel(f"PR-AUC of ({CHAMP}) minus PR-AUC of ({CHALL})"); ax.set_ylabel("redrawn test sets"); ax.legend(); ax.set_title("Oversampling versus class weights on the sealed test")
+ax.set_xlabel(f"PR-AUC of ({CHAMP}) minus PR-AUC of ({CHALL})"); ax.set_ylabel("redrawn test sets"); ax.legend(); ax.set_title(f"{CHAMP} versus {CHALL} on the sealed test")
 rep.fig(fig, "oversampling_test_difference", f"{CHAMP} minus {CHALL} is {dpt:+.3f} PR-AUC on the test; across redraws the 95% interval is {dlo:+.3f} to {dhi:+.3f}, and the champion is ahead in {(d>0).mean():.0%} of them.", "3. Sealed test, uncertainty and cost")
 md(f"**Oversampling verdict.** On the sealed test {CHAMP} is {'ahead of' if dpt > 0 else 'behind'} {CHALL} by {abs(dpt):.3f}, with the interval {dlo:+.3f} to {dhi:+.3f}. {'The interval includes zero, so the test cannot say which is better.' if dlo < 0 < dhi else 'The interval excludes zero.'} Together with part 2 this answers the question: oversampling inside the training folds {'did not beat' if (dpt > 0 or (dlo < 0 < dhi)) else 'beat'} class weights here.")
 rep.result("test_pr_auc", {k: [float(x) for x in CI["pr"].loc[k]] for k in names}); rep.result("test_recall_at_p90", {k: [float(x) for x in CI["p90"].loc[k]] for k in names}); rep.result("test_roc_auc", {k: [float(x) for x in CI["roc"].loc[k]] for k in names})
 rep.result("champion", CHAMP); rep.result("champion_vs_challenger_pr_diff", [float(dpt), float(dlo), float(dhi)])
 
 # %%
-cvm = rep.res.get("cv_pr_auc", {}); cmap_ = {"Logistic regression": "Logistic regression", "Random forest": "Random forest", CHAMP: "Gradient boosting (LightGBM)"}
-fig, ax = plt.subplots(figsize=(8.5, 3.8)); ks = [k for k in cmap_ if cmap_[k] in cvm]; xx = np.arange(len(ks))
-ax.bar(xx - .2, [cvm[cmap_[k]] for k in ks], .38, color=GREY, label="training folds (part 2)"); ax.bar(xx + .2, [CI["pr"].point[k] for k in ks], .38, yerr=[[CI["pr"].point[k] - CI["pr"].low[k] for k in ks], [CI["pr"].high[k] - CI["pr"].point[k] for k in ks]], color=BLUE, capsize=4, label="sealed test (95% interval)")
+cvm = cv_for_test_models(rep.res["cv_pr_auc"], CHAMP, rep.res["cv_pr_auc_champion"])
+fig, ax = plt.subplots(figsize=(8.5, 3.8)); ks = list(cvm); xx = np.arange(len(ks))
+ax.bar(xx - .2, [cvm[k] for k in ks], .38, color=GREY, label="training folds (part 2)"); ax.bar(xx + .2, [CI["pr"].point[k] for k in ks], .38, yerr=[[CI["pr"].point[k] - CI["pr"].low[k] for k in ks], [CI["pr"].high[k] - CI["pr"].point[k] for k in ks]], color=BLUE, capsize=4, label="sealed test (95% interval)")
 ax.set_xticks(xx); ax.set_xticklabels([k.replace(" + ", "\n+ ") for k in ks]); ax.set_ylabel("PR-AUC"); ax.legend(); ax.set_title("Did the training-fold estimate hold up on the test?")
-gaps = [CI["pr"].point[k] - cvm[cmap_[k]] for k in ks]; gap_txt = ", ".join(k.split(" + ")[0] + " " + format(g, "+.3f") for k, g in zip(ks, gaps))
-rep.fig(fig, "cv_vs_test", f"Test minus training-fold PR-AUC is {gap_txt}; {sum(CI['pr'].low[k] <= cvm[cmap_[k]] <= CI['pr'].high[k] for k in ks)} of {len(ks)} training-fold estimates sit inside the test interval.", "3. Sealed test, uncertainty and cost")
+gaps = [CI["pr"].point[k] - cvm[k] for k in ks]; gap_txt = ", ".join(k.split(" + ")[0] + " " + format(g, "+.3f") for k, g in zip(ks, gaps))
+rep.fig(fig, "cv_vs_test", f"Test minus training-fold PR-AUC is {gap_txt}; {sum(CI['pr'].low[k] <= cvm[k] <= CI['pr'].high[k] for k in ks)} of {len(ks)} training-fold estimates sit inside the test interval. The boosting training-fold score was measured with default tree settings{' and the test model uses the tuned ones' if PARAMS else ''}.", "3. Sealed test, uncertainty and cost")
 
 # %% [markdown]
 # ## D. Calibration and a cost-chosen threshold

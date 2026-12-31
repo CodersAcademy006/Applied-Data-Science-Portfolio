@@ -73,6 +73,12 @@ def bootstrap(y, s, fn, n=500, seed=SEED):
     return float(fn(y, s)), float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
 
 
+def cv_for_test_models(cv_pr_auc, champion, champion_cv):
+    """Training-fold PR-AUC matching each model scored on the test. The champion needs the score of its own imbalance fix;
+    cv_pr_auc["Gradient boosting (LightGBM)"] is the class-weighted run and belongs to a different model."""
+    return {"Logistic regression": cv_pr_auc["Logistic regression"], "Random forest": cv_pr_auc["Random forest"], champion: champion_cv}
+
+
 def fchain(n, k=5, first=.4):
     """Forward-chaining folds: train on everything before a block, validate on the block. Yields index arrays."""
     start = int(n * first); edges = np.linspace(start, n, k + 1).astype(int)

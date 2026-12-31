@@ -65,6 +65,12 @@ def scores(y, p):
             "recall_at_prec20": recall_at_precision(y, p), "recall_top10": recall_at_topk(y, p), "brier": float(brier_score_loss(y, p))}
 
 
+def same_order(table, cols, ref="PR-AUC"):
+    """Which of `cols` rank the rows of `table` in exactly the same order as column `ref`."""
+    want = list(table[ref].sort_values().index)
+    return [c for c in cols if list(table[c].sort_values().index) == want]
+
+
 def split(df, seed=SEED):
     """Row positions (train, test) for a hold-out set of about 20% of PATIENTS (all of a patient's rows stay together), keeping the readmission rate level."""
     return next(StratifiedGroupKFold(5, shuffle=True, random_state=seed).split(df, df.y, df.patient_nbr))

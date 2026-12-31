@@ -37,7 +37,7 @@ import numpy as np, pandas as pd, matplotlib.pyplot as plt
 from sklearn.base import clone
 from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
 from reportkit import Report, stage
-from data import SMOKE, OUT, CACHE, load_meta, build_cache, folds_dev, dev_idx, assert_dev_only, aug_features
+from data import group_confusion, SMOKE, OUT, CACHE, load_meta, build_cache, folds_dev, dev_idx, assert_dev_only, aug_features
 from models import zoo, cv_oof, fit_eval, SEED
 from plots import super_legend, class_table, SUPER_COLORS, pct, pts
 from audio import FEATURE_GROUPS
@@ -278,7 +278,7 @@ ct = class_table(meta); pc = pd.Series(pred[dev] == y[dev]).groupby(y[dev]).mean
 fig, ax = plt.subplots(figsize=(12, 3.8)); o = np.argsort(pc.values)
 ax.bar(range(len(o)), pc.values[o], color=[SUPER_COLORS[ct.super[i]] for i in o]); ax.set_xticks(range(len(o))); ax.set_xticklabels([ct.category[i].replace("_", " ") for i in o], rotation=90, fontsize=7); ax.set_ylabel("accuracy on development folds"); super_legend(ax, "upper left")
 rep.fig(fig, "dev_per_class_accuracy", f"Per-class accuracy runs from {pct(pc.min())} ({ct.category[o[0]].replace('_',' ')}) to {pct(pc.max())} ({ct.category[o[-1]].replace('_',' ')}); {int((pc==0).sum())} classes are never right and {int((pc>=.8).sum())} are right at least 80% of the time.", "Error preview")
-sg = pd.crosstab(meta.super.values[dev], meta.super.values[pred[dev]], normalize="index"); sg = sg.reindex(index=list(sg.index), columns=list(sg.index)).fillna(0)
+sg = group_confusion(y[dev], pred[dev])
 fig, ax = plt.subplots(figsize=(5.6, 4.6)); im = ax.imshow(sg.values, cmap="Blues", vmin=0, vmax=1); ax.set_xticks(range(len(sg))); ax.set_xticklabels(sg.columns, rotation=30, ha="right", fontsize=7); ax.set_yticks(range(len(sg))); ax.set_yticklabels(sg.index, fontsize=7); ax.grid(False)
 for i in range(len(sg)):
     for j in range(len(sg)): ax.text(j, i, f"{sg.values[i,j]*100:.0f}", ha="center", va="center", fontsize=8, color="w" if sg.values[i, j] > .5 else "k")

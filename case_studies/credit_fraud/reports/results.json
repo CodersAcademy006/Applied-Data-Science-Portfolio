@@ -7,20 +7,20 @@
  "never_fraud_accuracy_pct": 99.83328986416473,
  "train_frauds": 399,
  "test_frauds": 74,
- "train_vs_test_detector_auc": 0.8529265844444445,
+ "train_vs_test_detector_auc": 0.85289472,
  "cv_pr_auc": {
   "Logistic regression": 0.6961306657409494,
-  "Random forest": 0.742463147382084,
-  "Gradient boosting (LightGBM)": 0.5566899774553608
+  "Random forest": 0.7435317022528329,
+  "Gradient boosting (LightGBM)": 0.5497066668446446
  },
  "features_used": "V1..V28, log_amount, hour",
  "gb_weights_prob_vs_margin_pr_auc": [
-  0.34902931533414455,
-  0.6350491325141867
+  0.026950791106107208,
+  0.5814482861298754
  ],
  "oversampling_gb_pr_auc": {
-  "no fix": 0.5324903836766073,
-  "class weights": 0.5566899774553608,
+  "no fix": 0.49590377288850035,
+  "class weights": 0.5497066668446446,
   "random oversample": 0.7663590642047001,
   "SMOTE": 0.7618088977865598
  },
@@ -39,34 +39,34 @@
   "min_child_samples": 10,
   "colsample_bytree": 0.5
  },
- "shuffle_vs_time_gap": 0.09829115511009523,
- "duplicates_kept_gap": -0.0762927726979542,
+ "shuffle_vs_time_gap": 0.15500693636806295,
+ "duplicates_kept_gap": -0.041419898960729395,
  "train_frauds_used": 399,
  "test_pr_auc": {
   "Logistic regression": [
    0.7570088865383813,
    0.6383546921332074,
-   0.8476785347866573
+   0.8476785347866574
   ],
   "Random forest": [
-   0.816331368470323,
-   0.7253294116575473,
-   0.8984183810848818
+   0.8163301399060328,
+   0.7253271602965702,
+   0.898418067008186
   ],
   "Boosting + random oversample": [
-   0.8124536931375935,
+   0.8124536931375934,
    0.7186834712040049,
    0.8905211699984711
   ],
   "Boosting + SMOTE": [
-   0.8027929803270214,
+   0.8027929803270215,
    0.7062725181294951,
    0.8764382080788026
   ],
   "Isolation forest (no labels)": [
-   0.07392666928052428,
-   0.0501032267615862,
-   0.11106148280480961
+   0.0739266692805243,
+   0.05010322676158621,
+   0.1110614828048096
   ]
  },
  "test_recall_at_p90": {
@@ -103,9 +103,9 @@
    0.996781985135706
   ],
   "Random forest": [
-   0.9676598005402354,
-   0.9383822732310388,
-   0.9913996787046785
+   0.9676576544783067,
+   0.9383833368036577,
+   0.9913963748364669
   ],
   "Boosting + random oversample": [
    0.98796774611992,
@@ -120,13 +120,13 @@
   "Isolation forest (no labels)": [
    0.9504574450226624,
    0.9214654405566661,
-   0.9747528750644232
+   0.974752875064423
   ]
  },
  "champion": "Boosting + random oversample",
  "champion_vs_challenger_pr_diff": [
-  0.009660712810572125,
-  -0.005219727609529345,
+  0.009660712810571903,
+  -0.005219727609529342,
   0.02366238583532454
  ],
  "cost_assumptions": "missed fraud costs its Amount; each alert costs 5 to review; both are examples, not facts",
@@ -138,5 +138,6 @@
   "cost rule: p x Amount >= 5": 2711.7000000000003
  },
  "test_rows": 56746,
- "figures": 45
+ "figures": 45,
+ "cv_pr_auc_champion": 0.7663590642047001
 }
