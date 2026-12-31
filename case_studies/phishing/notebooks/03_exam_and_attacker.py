@@ -77,10 +77,10 @@ def boot(fn, n=B, seed=0):
 res_b = {}
 for k, (p_, t_) in M.items():
     res_b[k] = {"auc": boot(lambda ii: roc_auc_score(ye.values[ii], p_[ii])), "cost": boot(lambda ii: cost_per_1000(ye.values[ii], p_[ii], t_))}
-fig, axs = plt.subplots(1, 2, figsize=(11, 3.6)); names = list(M)
+fig, axs = plt.subplots(1, 2, figsize=(11, 3.6), sharey=True, layout="constrained"); names = list(M); axs[0].invert_yaxis()
 for ax, key, lab in ((axs[0], "auc", "AUC on the exam"), (axs[1], "cost", "cost per 1,000 on the exam")):
     v = ev[key].values; lo = [res_b[k][key][0][0] for k in names]; hi = [res_b[k][key][0][1] for k in names]
-    ax.barh(names, v, xerr=[np.maximum(v - lo, 0), np.maximum(np.array(hi) - v, 0)], color=[PHI, "#c9a45c", LEG], capsize=3); ax.invert_yaxis(); ax.set_xlabel(lab)
+    ax.barh(names, v, xerr=[np.maximum(v - lo, 0), np.maximum(np.array(hi) - v, 0)], color=[PHI, "#c9a45c", LEG], capsize=3); ax.set_xlabel(lab)
     if key == "cost": ax.axvline(min(dumb_ex.values()), ls="--", c="k", lw=1); ax.text(min(dumb_ex.values()), 2.4, " flag everything", fontsize=8)
     else: ax.set_xlim(max(.5, min(lo) - .02), 1)
 cvc = R["CV cost, tuned LightGBM"]; lo_c, hi_c = res_b["LightGBM, all 87 columns"]["cost"][0]
@@ -294,8 +294,7 @@ pim = pd.Series(pi.importances_mean, index=FEATS).sort_values(ascending=False); 
 t_ = pim.head(20).iloc[::-1]
 fig, ax = plt.subplots(figsize=(7.2, 5.6))
 ax.barh(t_.index, t_.values, xerr=pis[t_.index].values, color=[FAMC[FAMILY_OF[c]] for c in t_.index], capsize=2); ax.set_xlabel("drop in exam AUC when the column is shuffled")
-for k, v in FAMC.items(): ax.barh([], [], color=v, label=k)
-ax.legend(fontsize=8, loc="lower right")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=v, label=k) for k, v in FAMC.items()], fontsize=8, loc="lower right")
 rep.fig(fig, "permutation_importance", f"Shuffling {pim.index[0]} costs {pim.iloc[0]:.4f} AUC, the most of any column; the next are {pim.index[1]} and {pim.index[2]}. {int((pim > 0.001).sum())} columns cost more than 0.001 AUC when shuffled, so most columns carry little on their own (many copy each other, see part 1).", "9. Looking inside")
 R["top permutation column"] = pim.index[0]
 

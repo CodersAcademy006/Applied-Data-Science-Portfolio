@@ -326,7 +326,7 @@
  "odd_days_exam": {
   "n": 55,
   "file": "55_odd_days_exam.png",
-  "takeaway": "No day inside the exam was flagged odd in part 1, so there is nothing to compare.",
+  "takeaway": "None of the 28 days flagged odd in part 1 falls inside the exam window (30 May 2010 to 25 Nov 2010), so the exam cannot show how the forecast copes with them.",
   "section": "6. Mistakes"
  },
  "permutation_importance": {

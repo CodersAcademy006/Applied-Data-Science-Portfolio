@@ -149,8 +149,7 @@ top = sep.head(25).iloc[::-1]
 fig, ax = plt.subplots(figsize=(7.5, 6))
 ax.barh(top.index, top.values + .5, color=[FAMC[FAMILY_OF[c]] for c in top.index]); ax.set_xlim(.5, 1); ax.axvline(.5, c="k", lw=1)
 ax.set_xlabel("single-column separation (AUC, folded so 1.0 is perfect either way)")
-for k, v in FAMC.items(): ax.barh([], [], color=v, label=k)
-ax.legend(loc="lower right", fontsize=8)
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=v, label=k) for k, v in FAMC.items()], loc="lower right", fontsize=8)
 top5 = list(sep.index[:5]); nlook = sum(FAMILY_OF[c] == "Outside lookups" for c in sep.index[:10])
 verdict("the strongest single columns are outside lookups", nlook >= 4, f"{nlook} of the top 10 single columns are lookups. Top five: {', '.join(f'{c} ({sep[c]+.5:.3f})' for c in top5)}.")
 rep.fig(fig, "single_column_auc", f"The best single column is {top5[0]} with a folded AUC of {sep.iloc[0]+.5:.3f}; {nlook} of the top 10 come from outside lookups. One column alone already separates the labels this well.", "1. Clones and leaks")
@@ -212,7 +211,7 @@ rep.result("decision: exact duplicate URL rows", f"{dup_exact} dropped from trai
 
 # %%
 cols = ["length_url", "nb_dots", "nb_hyphens", "ratio_digits_url", "nb_slash", "nb_www"]
-fig, axs = plt.subplots(2, 3, figsize=(11, 5.5))
+fig, axs = plt.subplots(2, 3, figsize=(11, 6), layout="constrained")
 for ax, c in zip(axs.ravel(), cols):
     s = d[[c, "status"]].copy(); s[c] = s[c].clip(upper=s[c].quantile(.99))
     sns.violinplot(data=s, x="status", y=c, ax=ax, palette={"legitimate": LEG, "phishing": PHI}, cut=0, inner="quartile")

@@ -30,7 +30,7 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 - Rank correlation with actual spend 0.59 (formula) against 0.62 (naive "last 12 months"). The formula does **not** beat the naive rule, and it overshoots the total by 28% (8.67 million predicted, 6.76 million actual). Top 10% by formula captured 60% of next-year revenue.
 
 ## The repeat-purchase model (notebook 02)
-- 16 monthly cutoffs (2010-03-09 to 2011-06-09), 90-day label, 11 time-ordered test cutoffs.
+- 15 monthly cutoffs (2010-04-09 to 2011-06-09), 90-day label, 10 time-ordered test cutoffs.
 - Best simple rule: "most orders so far", mean AUC 0.755. "Bought recently" gets 0.713 (my expected baseline is not the strongest one).
 - Logistic regression 0.776, wins at all 10 scored cutoffs, average gain +0.021. Random forest and gradient boosting land between 0.769 and 0.776. A 16-setting tuning grid on gradient boosting gains only +0.003. I use logistic regression as the final model, the simplest of the near-equal options.
 - **My leakage guess was mostly wrong here.** Random 5-fold gave 0.779 against 0.772 time-ordered, a gap of only 0.007. The time-ordered number is still the one I report.
@@ -63,7 +63,7 @@ Plain notes in the order I found things. The notebooks hold the evidence; this i
 - The headline gain over a "most orders" rule is statistically real and small in business terms.
 
 ## Run times (full data, Mac)
-Seconds per notebook, read from the write times of the executed notebooks: 00 not separable (it includes the one-off data load), 01 = 23, 02 = 225, 03 = 15. Notebook 02 is the speed-up candidate against the 60 second target (16 monthly cutoffs, several model families, a 16-setting tuning grid and the learning curve).
+Seconds per notebook, read from the write times of the executed notebooks: 00 not separable (it includes the one-off data load), 01 = 23, 02 = 225, 03 = 15. Notebook 02 is the speed-up candidate against the 60 second target (15 monthly cutoffs, several model families, a 16-setting tuning grid and the learning curve).
 
 ## Figure problems
 - The six figures that had layout problems (17, 32, 33, 40, 51, 52) now read cleanly. Figure 17 keeps its long tail on purpose (it shows why part 1 takes logs).

@@ -217,7 +217,7 @@ rep.fig(fig, "daily_profile", f"On weekdays the peak is at {peak_wd}:00 ({prof.w
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 mean_s = dk.kwh.rolling(30).mean(); ax[0].plot(d.kwh.rolling(30, min_periods=15).mean(), label="30-day average"); ax[0].plot(d.kwh.rolling(30, min_periods=15).std(), label="30-day spread (std)"); ax[0].legend(); ax[0].set_ylabel("kWh per day")
-ax[0].set_title("Level and spread over time")
+ax[0].set_title("Level and spread over time"); ax[0].xaxis.set_major_locator(plt.matplotlib.dates.YearLocator()); ax[0].xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%Y"))
 ax[1].hexbin(hv := rv.kw, rv.v, gridsize=40, cmap="Blues", mincnt=1, bins="log"); ax[1].set_xlabel("hourly power (kW)"); ax[1].set_ylabel("hourly voltage (V)")
 rs = d.kwh.rolling(30, min_periods=15)
 rep.fig(fig, "rolling_and_voltage", f"The 30-day average runs between {rs.mean().min():.1f} and {rs.mean().max():.1f} kWh and the 30-day spread between {rs.std().min():.1f} and {rs.std().max():.1f} kWh, so the spread also changes with the season. Voltage drifts down as power goes up (rank correlation {rho:.2f}).", "3. Calendar rhythms")
@@ -266,7 +266,7 @@ odd.sort_values("z", key=abs, ascending=False)[["kwh", "remainder", "z", "dow", 
 
 # %%
 top = odd.reindex(odd.z.abs().sort_values(ascending=False).index).head(6)
-fig, axs = plt.subplots(2, 3, figsize=(12, 5.4), sharey=True)
+fig, axs = plt.subplots(2, 3, figsize=(12, 5.8), sharey=True, layout="constrained")
 for a, (day, row) in zip(axs.ravel(), top.iterrows()):
     prof_d = hs[day: day + pd.Timedelta(hours=23)]
     same = [hs[day - pd.Timedelta(days=7 * k): day - pd.Timedelta(days=7 * k) + pd.Timedelta(hours=23)].values for k in (-2, -1, 1, 2)]

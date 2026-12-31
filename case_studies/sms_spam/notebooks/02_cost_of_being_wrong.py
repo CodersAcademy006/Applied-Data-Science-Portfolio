@@ -286,7 +286,7 @@ for k, m in zoo.items():
     mm, f_, pr_ = M.timing(m, X.iloc[:cut], y[:cut], X.iloc[cut:]); rows.append((k, f_, pr_, len(pickle.dumps(mm)) / 1e3))
 sp = pd.DataFrame(rows, columns=["model", "fit s", "predict ms per message", "size KB"]).set_index("model")
 fig, axs = plt.subplots(1, 3, figsize=(12, 3.6))
-for ax, c in zip(axs, sp.columns): ax.barh(sp.index, sp[c], color=[COL[k] for k in sp.index]); ax.set_xlabel(c); ax.invert_yaxis(); ax.set_xscale("log")
+for ax, c in zip(axs, sp.columns): ax.barh(sp.index, sp[c], color=[COL[k] for k in sp.index]); ax.set_xlabel(c); ax.invert_yaxis(); ax.set_xscale("log"); ax.xaxis.set_major_locator(plt.matplotlib.ticker.LogLocator(subs=(1, 2, 3, 5))); ax.xaxis.set_major_formatter("{x:g}"); ax.xaxis.set_minor_formatter(plt.NullFormatter())
 for ax in axs[1:]: ax.set_yticklabels([])
 R["speed and size"] = {k: [float(v) for v in sp.loc[k]] for k in sp.index}
 rep.fig(fig, "speed_size", f"Fit time, scoring time and size (log axes). Fastest to score: {sp['predict ms per message'].idxmin()} ({sp['predict ms per message'].min():.3f} ms per message); smallest: {sp['size KB'].idxmin()} ({sp['size KB'].min():.0f} KB). Timings come from one run on one machine.", "10. Speed and size")

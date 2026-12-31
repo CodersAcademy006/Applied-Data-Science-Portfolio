@@ -176,7 +176,7 @@ R["red team: most used edit at round 0 and last round"] = [big0, bigL]
 rep.fig(fig, "edit_mix_by_round", f"Which edits the attacker picks (all attacked messages, edits used). For {main} the most used edit is '{big0}' ({pct(f_(big0,0))}) at round 0 and '{bigL}' ({pct(f_(bigL,ROUNDS))}) at round {ROUNDS}" + ("; the attacker's favourite edit changed between the first and last round." if big0 != bigL else "; the attacker's favourite edit stayed the same."), "9. Red team vs blue team")
 
 # %%
-fig, axs = plt.subplots(1, 4, figsize=(14, 3.6)); w = .38; k_ = [("success", "attack success (lower is better)"), ("clean_catch", "clean spam caught"), ("hand_catch", "hand-written spam caught"), ("fresh_block", "real messages blocked")]
+fig, axs = plt.subplots(1, 4, figsize=(15, 3.6), layout="constrained"); w = .38; k_ = [("success", "attack success (lower is better)"), ("clean_catch", "clean spam caught"), ("hand_catch", "hand-written spam caught"), ("fresh_block", "real messages blocked")]
 for ax, (k, t) in zip(axs, k_):
     for j, (arm, c) in enumerate(ARMC.items()): ax.bar([0 + (j - .5) * w, 1 + (j - .5) * w], [LOG[(main, arm)][0][k], LOG[(main, arm)][-1][k]], w, color=c, label=arm)
     ax.set_xticks([0, 1]); ax.set_xticklabels(["round 0", f"round {ROUNDS}"]); ax.set_title(t, fontsize=8)

@@ -65,7 +65,7 @@ R["exam cost per 1,000, block nothing"] = nospam_x; R["exam messages"] = len(ex)
 pcost = R["practice cost at chosen threshold"]
 fig, axs = plt.subplots(1, 3, figsize=(12.5, 3.8))
 for ax, c, t in zip(axs, ["catch", "block", "cost"], ["spam caught", "real messages blocked", "cost per 1,000 messages"]):
-    ax.barh(names, E_[c], color=[COL[k] for k in names]); ax.invert_yaxis(); ax.set_xlabel(t)
+    ax.barh(names, E_[c], color=[COL[k] for k in names]); ax.invert_yaxis(); ax.set_xlabel(t); ax.xaxis.set_major_locator(plt.MaxNLocator(4))
     for i, v in enumerate(E_[c]): ax.text(v, i, f" {v:.3f}" if c != "cost" else f" {v:.1f}", va="center", fontsize=8)
 for ax in axs[1:]: ax.set_yticklabels([])
 rep.fig(fig, "exam_scoreboard", f"At the frozen thresholds the exam catch rates are " + ", ".join(f"{k} {pct(v)}" for k, v in E_.catch.items()) + f"; cost per 1,000 ranges from {E_.cost.min():.1f} to {E_.cost.max():.1f}, against {nospam_x:.1f} for blocking nothing. Practice cost for the main model was {pcost[main]:.1f}.", "1. The exam")
@@ -194,7 +194,7 @@ hw = pd.DataFrame(A.handwritten(), columns=["habit", "y", "text"]); hs = {k: M.s
 R["attack set size (spam, real)"] = [int((hw.y == 1).sum()), int((hw.y == 0).sum())]
 sp_ = hw[hw.y == 1]; styles = list(dict.fromkeys(sp_.habit)); hstyles = list(dict.fromkeys(hw[hw.y == 0].habit))
 cat = pd.DataFrame({k: [((hs[k] >= TH[k]) & (hw.y == 1) & (hw.habit == s)).sum() / ((hw.y == 1) & (hw.habit == s)).sum() for s in styles] for k in names}, index=styles)
-fig, ax = plt.subplots(figsize=(8, 4.4)); im = ax.imshow(cat.values, cmap="RdYlGn", vmin=0, vmax=1); ax.set_xticks(range(len(names))); ax.set_xticklabels([k.replace(" ", "\n") for k in names], fontsize=8); ax.set_yticks(range(len(styles))); ax.set_yticklabels(styles)
+fig, ax = plt.subplots(figsize=(8, 4.4)); im = ax.imshow(cat.values, cmap="RdYlGn", vmin=0, vmax=1); ax.set_xticks(range(len(names))); ax.set_xticklabels(names, fontsize=8, rotation=30, ha="right"); ax.set_yticks(range(len(styles))); ax.set_yticklabels(styles)
 for i in range(len(styles)):
     for j in range(len(names)): ax.text(j, i, f"{cat.values[i,j]:.0%}", ha="center", va="center", fontsize=9)
 fig.colorbar(im, ax=ax, label="share of the 8 spam messages caught")
@@ -226,7 +226,7 @@ rw["all combined"] = chain
 exs = ex[ex.y == 1].text
 mech = pd.DataFrame({k: [(M.score(fit[k], exs.map(f)) >= TH[k]).mean() for f in rw.values()] for k in names}, index=list(rw))
 mech.loc["no change"] = [(S[k][yx == 1] >= TH[k]).mean() for k in names]; mech = mech.loc[["no change"] + list(rw)]
-fig, ax = plt.subplots(figsize=(8.5, 5)); im = ax.imshow(mech.values, cmap="RdYlGn", vmin=0, vmax=1); ax.set_xticks(range(len(names))); ax.set_xticklabels([k.replace(" ", "\n") for k in names], fontsize=8); ax.set_yticks(range(len(mech))); ax.set_yticklabels(mech.index)
+fig, ax = plt.subplots(figsize=(8.5, 5)); im = ax.imshow(mech.values, cmap="RdYlGn", vmin=0, vmax=1); ax.set_xticks(range(len(names))); ax.set_xticklabels(names, fontsize=8, rotation=30, ha="right"); ax.set_yticks(range(len(mech))); ax.set_yticklabels(mech.index)
 for i in range(len(mech)):
     for j in range(len(names)): ax.text(j, i, f"{mech.values[i,j]:.0%}", ha="center", va="center", fontsize=8)
 fig.colorbar(im, ax=ax, label="share of exam spam still caught")
@@ -280,7 +280,7 @@ gain = {k: h_catch[k] - allc[k] for k in names}
 rep.fig(fig, "hardening_effect", f"Hardening changes the hand-written attack catch rate by " + ", ".join(f"{k} {100*v:+.0f} points" for k, v in gain.items()) + f", and the hard-real false-block rate of the main model from {pct(fb_all[main])} to {pct(h_fb[main])}.", "6. Hardening")
 
 # %%
-fig, axs = plt.subplots(1, 3, figsize=(12.5, 3.8))
+fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), layout="constrained")
 for ax, o, hv, t in [(axs[0], dict(E_.catch), e_catch, "exam spam caught"), (axs[1], dict(E_.block), e_block, "exam real messages blocked"), (axs[2], dict(E_.cost), e_cost, "exam cost per 1,000")]:
     ax.bar(xx - w/2, [o[k] for k in names], w, color="#9aa5ab", label="original"); ax.bar(xx + w/2, [hv[k] for k in names], w, color="#2f4858", label="hardened"); ax.set_xticks(xx); ax.set_xticklabels([k.replace(" ", "\n") for k in names], fontsize=7); ax.set_ylabel(t)
 axs[0].legend(fontsize=8)
@@ -340,7 +340,7 @@ for w_, rx in pats.items():
         for k in names: drop_tab.loc[w_, k] = (base[k][has] - M.score(fit[k], mod)).mean()
 drop_tab = drop_tab.dropna(how="all"); R["word deletion: mean score drop"] = {k: {w_: float(drop_tab.loc[w_, k]) for w_ in drop_tab.index} for k in names}
 o = drop_tab.mean(axis=1).sort_values(ascending=False).index; drop_tab = drop_tab.loc[o]
-fig, ax = plt.subplots(figsize=(8, 0.34 * len(drop_tab) + 1.6)); im = ax.imshow(drop_tab.values, cmap="Reds", vmin=0, vmax=max(.05, np.nanmax(drop_tab.values))); ax.set_xticks(range(len(names))); ax.set_xticklabels([k.replace(" ", "\n") for k in names], fontsize=8)
+fig, ax = plt.subplots(figsize=(8, 0.34 * len(drop_tab) + 1.6)); im = ax.imshow(drop_tab.values, cmap="Reds", vmin=0, vmax=max(.05, np.nanmax(drop_tab.values))); ax.set_xticks(range(len(names))); ax.set_xticklabels(names, fontsize=8, rotation=30, ha="right")
 ax.set_yticks(range(len(drop_tab))); ax.set_yticklabels([f"{w_} (n={cnt_[w_]})" for w_ in drop_tab.index], fontsize=8); fig.colorbar(im, ax=ax, label="mean fall in spam score when the word is deleted")
 for i in range(len(drop_tab)):
     for j in range(len(names)):
