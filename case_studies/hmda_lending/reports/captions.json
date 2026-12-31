@@ -1,0 +1,482 @@
+{
+ "actions": {
+  "n": 1,
+  "file": "01_actions.png",
+  "takeaway": "466,566 rows; 73% carry a lender decision (approved or denied) and the rest were withdrawn, left incomplete or bought from another lender.",
+  "section": "0. What we have"
+ },
+ "funnel": {
+  "n": 2,
+  "file": "02_funnel.png",
+  "takeaway": "The study keeps 339,676 applications with a decision; 126,890 rows have none.",
+  "section": "0. What we have"
+ },
+ "missing": {
+  "n": 3,
+  "file": "03_missing.png",
+  "takeaway": "Applicant income is empty on 13.3% of rows; denial reasons are empty mostly because there was no denial.",
+  "section": "0. What we have"
+ },
+ "recorded_or_not": {
+  "n": 4,
+  "file": "04_recorded_or_not.png",
+  "takeaway": "5 of 10 common underwriting inputs are missing, credit score among them.",
+  "section": "0. What we have"
+ },
+ "purpose": {
+  "n": 5,
+  "file": "05_purpose.png",
+  "takeaway": "Refinancing is the largest with 54% of rows.",
+  "section": "0. What we have"
+ },
+ "loan_type": {
+  "n": 6,
+  "file": "06_loan_type.png",
+  "takeaway": "Conventional is the largest with 71% of rows.",
+  "section": "0. What we have"
+ },
+ "income_hist": {
+  "n": 7,
+  "file": "07_income_hist.png",
+  "takeaway": "Median 89 thousand dollars, 99th percentile 487, largest 9,999.",
+  "section": "0. What we have"
+ },
+ "amount_hist": {
+  "n": 8,
+  "file": "08_amount_hist.png",
+  "takeaway": "Median 248 thousand dollars, 99th percentile 1,024, largest 99,999.",
+  "section": "0. What we have"
+ },
+ "counties": {
+  "n": 9,
+  "file": "09_counties.png",
+  "takeaway": "King County alone holds 30% of rows; there are 39 counties.",
+  "section": "0. What we have"
+ },
+ "lender_concentration": {
+  "n": 10,
+  "file": "10_lender_concentration.png",
+  "takeaway": "821 lenders filed; the largest 20 cover 53% of rows.",
+  "section": "0. What we have"
+ },
+ "audit": {
+  "n": 11,
+  "file": "11_audit.png",
+  "takeaway": "0 repeated filing keys. Income is missing on 8.1% of rows, kept as its own matching band so nobody is dropped for it.",
+  "section": "1. Audit"
+ },
+ "income_missing_purpose": {
+  "n": 12,
+  "file": "12_income_missing_purpose.png",
+  "takeaway": "Missing income runs from 2.4% to 13.3% across purposes, so it depends on the kind of loan.",
+  "section": "1. Audit"
+ },
+ "group_sizes": {
+  "n": 13,
+  "file": "13_group_sizes.png",
+  "takeaway": "White applicants are 68%; the smallest group, Pacific Isl., still has 2,573. Race was not given for 14%.",
+  "section": "1. Audit"
+ },
+ "not_provided_by_lender": {
+  "n": 14,
+  "file": "14_not_provided_by_lender.png",
+  "takeaway": "Among 190 lenders with 200 or more decisions, the blank share ranges from 0% to 85%, so blank race partly depends on the lender.",
+  "section": "1. Audit"
+ },
+ "raw_rates": {
+  "n": 15,
+  "file": "15_raw_rates.png",
+  "takeaway": "Raw denial rates: Am. Indian 28.7%, Black 26.6%, Hispanic 25.1%, Pacific Isl. 24.5%, Not provided 20.4%, Asian 18.4%, White 17.7%.",
+  "section": "2. Raw gaps"
+ },
+ "raw_sex": {
+  "n": 16,
+  "file": "16_raw_sex.png",
+  "takeaway": "Female 20.5% against male 18.1%, a raw difference of +2.4 points.",
+  "section": "2. Raw gaps"
+ },
+ "mix_type": {
+  "n": 17,
+  "file": "17_mix_type.png",
+  "takeaway": "Largest difference from White applicants: Black applicants, 'Conventional', 53% against 73%.",
+  "section": "3. Different applications"
+ },
+ "mix_purpose": {
+  "n": 18,
+  "file": "18_mix_purpose.png",
+  "takeaway": "Largest difference from White applicants: Asian applicants, 'Home purchase', 50% against 41%.",
+  "section": "3. Different applications"
+ },
+ "mix_property": {
+  "n": 19,
+  "file": "19_mix_property.png",
+  "takeaway": "Largest difference from White applicants: Asian applicants, 'Manufactured housing', 0% against 4%.",
+  "section": "3. Different applications"
+ },
+ "income_by_group": {
+  "n": 20,
+  "file": "20_income_by_group.png",
+  "takeaway": "Group medians run from 65.0 (Hispanic) to 111.0 (Asian); White applicants are at 88.0.",
+  "section": "3. Different applications"
+ },
+ "lti_by_group": {
+  "n": 21,
+  "file": "21_lti_by_group.png",
+  "takeaway": "Group medians run from 2.8 (White) to 3.2 (Black); White applicants are at 2.8.",
+  "section": "3. Different applications"
+ },
+ "rate_by_income": {
+  "n": 22,
+  "file": "22_rate_by_income.png",
+  "takeaway": "White applicants go from 35.8% denied in the lowest income tenth to 13.3% in the highest. Black applicants in the highest tenth: 22.4%.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_lti": {
+  "n": 23,
+  "file": "23_rate_by_lti.png",
+  "takeaway": "White applicants: 20.5% denied in the first band and 31.2% in the last; the Black line sits above the White line in 8 of 8 bands.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_amount": {
+  "n": 24,
+  "file": "24_rate_by_amount.png",
+  "takeaway": "White applicants: 26.8% denied in the first band and 14.1% in the last; the Black line sits above the White line in 8 of 8 bands.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_purpose": {
+  "n": 25,
+  "file": "25_rate_by_purpose.png",
+  "takeaway": "Highest: Home improvement at 25.8%. Lowest: Home purchase at 10.0%.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_type": {
+  "n": 26,
+  "file": "26_rate_by_type.png",
+  "takeaway": "Highest: FHA-insured at 22.0%. Lowest: VA-guaranteed at 15.6%.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_property": {
+  "n": 27,
+  "file": "27_rate_by_property.png",
+  "takeaway": "Highest: Manufactured housing at 26.1%. Lowest: Multifamily dwelling at 12.6%.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_lien": {
+  "n": 28,
+  "file": "28_rate_by_lien.png",
+  "takeaway": "Highest: Not secured by a lien at 40.6%. Lowest: Secured by a first lien at 18.5%.",
+  "section": "4. One column at a time"
+ },
+ "rate_by_county": {
+  "n": 29,
+  "file": "29_rate_by_county.png",
+  "takeaway": "County denial rates run from 16.6% (King County) to 30.1% (Yakima County).",
+  "section": "4. One column at a time"
+ },
+ "lender_rates": {
+  "n": 30,
+  "file": "30_lender_rates.png",
+  "takeaway": "Across 190 lenders the denial rate runs from 0% to 77%, with a median of 11%.",
+  "section": "5. Lenders"
+ },
+ "lender_choice": {
+  "n": 31,
+  "file": "31_lender_choice.png",
+  "takeaway": "33% of Black and 31% of Hispanic applications go to the lenders with the highest denial rates, against 28% for White.",
+  "section": "5. Lenders"
+ },
+ "reasons": {
+  "n": 32,
+  "file": "32_reasons.png",
+  "takeaway": "No reason is recorded on 46% of denials. Credit history is given for 16% of Black denials and 11% of White ones.",
+  "section": "6. Reasons and drop-out"
+ },
+ "drop_out": {
+  "n": 33,
+  "file": "33_drop_out.png",
+  "takeaway": "Closed as incomplete: 4.0% for White, 5.8% for Black, 4.8% for Hispanic applicants. These files are outside the main outcome.",
+  "section": "6. Reasons and drop-out"
+ },
+ "baseline_auc": {
+  "n": 34,
+  "file": "34_baseline_auc.png",
+  "takeaway": "AUC goes from 0.645 for the two-column rule to 0.806 for logistic regression and 0.826 for trees.",
+  "section": "7. Models"
+ },
+ "baseline_logloss": {
+  "n": 35,
+  "file": "35_baseline_logloss.png",
+  "takeaway": "Log loss falls from 0.484 with no information to 0.358 with trees.",
+  "section": "7. Models"
+ },
+ "cv_scheme": {
+  "n": 36,
+  "file": "36_cv_scheme.png",
+  "takeaway": "AUC drops from 0.826 to 0.702 on lenders the model never saw. Who the lender is carries part of the outcome.",
+  "section": "7. Models"
+ },
+ "block_alone": {
+  "n": 37,
+  "file": "37_block_alone.png",
+  "takeaway": "On its own the strongest block is lender (AUC 0.781); the weakest is place (0.564).",
+  "section": "7. Models"
+ },
+ "block_removed": {
+  "n": 38,
+  "file": "38_block_removed.png",
+  "takeaway": "Removing lender costs the most (0.089 AUC).",
+  "section": "7. Models"
+ },
+ "tuning": {
+  "n": 39,
+  "file": "39_tuning.png",
+  "takeaway": "Best: 63 leaves at rate 0.03 (log loss 0.3577); the whole grid spans 0.0111, so tuning matters little.",
+  "section": "7. Models"
+ },
+ "learning_curve": {
+  "n": 40,
+  "file": "40_learning_curve.png",
+  "takeaway": "AUC rises from 0.780 at 5,000 rows to 0.831 at 231,691; going from 80,000 to all adds +0.004.",
+  "section": "7. Models"
+ },
+ "ladder": {
+  "n": 41,
+  "file": "41_ladder.png",
+  "takeaway": "Gap in points from nothing matched to everything matched, on the 80% development rows: Black 9.2 to 5.8, Hispanic 7.8 to 5.6, Asian 0.7 to 3.7, Am. Indian 11.1 to 2.4, Pacific Isl. 5.9 to 1.0.",
+  "section": "8. The matching ladder"
+ },
+ "ladder_share": {
+  "n": 42,
+  "file": "42_ladder_share.png",
+  "takeaway": "On the 80% development rows, at the last rung 12% to 19% of each group still has a White twin.",
+  "section": "8. The matching ladder"
+ },
+ "ladder_table": {
+  "n": 43,
+  "file": "43_ladder_table.png",
+  "takeaway": "On the 80% development rows, Black: 9.2 points raw, 5.8 after the last rung; Hispanic: 7.8 and 5.6.",
+  "section": "8. The matching ladder"
+ },
+ "selection_split": {
+  "n": 44,
+  "file": "44_selection_split.png",
+  "takeaway": "On the 80% development rows, Black: raw 9.2, raw among the matchable 5.2, matched 5.8. Part of the fall comes only from who can be matched.",
+  "section": "8. The matching ladder"
+ },
+ "block_alone_gap": {
+  "n": 45,
+  "file": "45_block_alone_gap.png",
+  "takeaway": "On the 80% development rows, alone, the block that lowers the Black gap most is '+ lender' (-1.8 points); for Hispanic applicants it is '+ income' (-2.8).",
+  "section": "8. The matching ladder"
+ },
+ "block_drop_gap": {
+  "n": 46,
+  "file": "46_block_drop_gap.png",
+  "takeaway": "On the 80% development rows, leaving out '+ lender' moves the Black gap most (+3.6 points). Leaving a column out is also a rehearsal for a column the file never had.",
+  "section": "8. The matching ladder"
+ },
+ "bandwidth": {
+  "n": 47,
+  "file": "47_bandwidth.png",
+  "takeaway": "On the 80% development rows, the Black matched gap is 5.7 to 6.4 points across band choices, Hispanic 5.7 to 6.6.",
+  "section": "9. Testing my own choices"
+ },
+ "balance_Black": {
+  "n": 48,
+  "file": "48_balance_Black.png",
+  "takeaway": "Black: largest difference goes from 0.89 to 0.16 standard deviations (under 0.1 is the usual mark for balanced).",
+  "section": "9. Testing my own choices"
+ },
+ "balance_Hispanic": {
+  "n": 49,
+  "file": "49_balance_Hispanic.png",
+  "takeaway": "Hispanic: largest difference goes from 0.69 to 0.05 standard deviations (under 0.1 is the usual mark for balanced).",
+  "section": "9. Testing my own choices"
+ },
+ "estimators": {
+  "n": 50,
+  "file": "50_estimators.png",
+  "takeaway": "Adjusted gap for the matched applicants of the 80% development rows, lowest to highest of three methods: Black 5.4 to 6.1, Hispanic 5.2 to 5.6, Asian 2.1 to 3.7, Am. Indian 2.4 to 3.4, Pacific Isl. -1.0 to 1.0.",
+  "section": "9. Testing my own choices"
+ },
+ "weight_ess": {
+  "n": 51,
+  "file": "51_weight_ess.png",
+  "takeaway": "Weighting behaves like a sample of 17,252 to 57,952 White applicants, so the weights are not dominated by a handful of rows.",
+  "section": "9. Testing my own choices"
+ },
+ "exam_auc": {
+  "n": 52,
+  "file": "52_exam_auc.png",
+  "takeaway": "Exam AUC 0.831 (95% range 0.827 to 0.835); practice folds gave 0.826 on a smaller training set.",
+  "section": "10. Final exam"
+ },
+ "calibration": {
+  "n": 53,
+  "file": "53_calibration.png",
+  "takeaway": "Average prediction 18.8% against an actual 18.9% on the exam.",
+  "section": "10. Final exam"
+ },
+ "calibration_group": {
+  "n": 54,
+  "file": "54_calibration_group.png",
+  "takeaway": "The model never sees race, yet actual denial minus predicted is +4.6 points for Black, +2.4 for Hispanic and -0.8 for White applicants.",
+  "section": "10. Final exam"
+ },
+ "model_residual": {
+  "n": 55,
+  "file": "55_model_residual.png",
+  "takeaway": "Positive means denied more often than the file suggests; the largest is Am. Indian at +4.9 points.",
+  "section": "10. Final exam"
+ },
+ "auc_group": {
+  "n": 56,
+  "file": "56_auc_group.png",
+  "takeaway": "AUC ranges from 0.816 (Asian) to 0.862 (Am. Indian).",
+  "section": "11. Where the model is weak"
+ },
+ "auc_purpose": {
+  "n": 57,
+  "file": "57_auc_purpose.png",
+  "takeaway": "AUC ranges from 0.764 (Home purchase) to 0.837 (Refinancing).",
+  "section": "11. Where the model is weak"
+ },
+ "auc_type": {
+  "n": 58,
+  "file": "58_auc_type.png",
+  "takeaway": "AUC ranges from 0.786 (FSA/RHS-guaranteed) to 0.842 (VA-guaranteed).",
+  "section": "11. Where the model is weak"
+ },
+ "auc_county": {
+  "n": 59,
+  "file": "59_auc_county.png",
+  "takeaway": "AUC ranges from 0.750 (Kittitas County) to 0.865 (Franklin County).",
+  "section": "11. Where the model is weak"
+ },
+ "permutation": {
+  "n": 60,
+  "file": "60_permutation.png",
+  "takeaway": "Top three: lender, purpose, lti.",
+  "section": "12. What the model uses"
+ },
+ "shap": {
+  "n": 61,
+  "file": "61_shap.png",
+  "takeaway": "Top three by SHAP: lender, purpose, income. They share 2 of 3 with the shuffle test.",
+  "section": "12. What the model uses"
+ },
+ "shap_lti": {
+  "n": 62,
+  "file": "62_shap_lti.png",
+  "takeaway": "lti: average push -0.07 below the median of 2.9 and +0.11 above it.",
+  "section": "12. What the model uses"
+ },
+ "shap_income": {
+  "n": 63,
+  "file": "63_shap_income.png",
+  "takeaway": "income: average push +0.13 below the median of 88.0 and -0.11 above it.",
+  "section": "12. What the model uses"
+ },
+ "exam_ladder": {
+  "n": 64,
+  "file": "64_exam_ladder.png",
+  "takeaway": "Exam matched gaps: Black 2.5 (range -9.2 to 14.7; development 5.8), Hispanic 1.7 (range -7.5 to 10.7; development 5.6).",
+  "section": "13. The gap, checked and bounded"
+ },
+ "gap_vs_coverage": {
+  "n": 65,
+  "file": "65_gap_vs_coverage.png",
+  "takeaway": "Black: 8.7 points at county level with 95% matched, 7.5 at the last rung with 20%. Lower rungs cover more people and control less.",
+  "section": "13. The gap, checked and bounded"
+ },
+ "gap_vs_size": {
+  "n": 66,
+  "file": "66_gap_vs_size.png",
+  "takeaway": "200 random slices of each size, middle 95% of the last rung gap: Black 5.8 to 8.7 on 80% of rows and -1.4 to 17.9 on 20%; Hispanic 3.6 to 6.2 on 80% of rows and -0.7 to 11.0 on 20%. The exact size of this number is soft.",
+  "section": "13. The gap, checked and bounded"
+ },
+ "gap_ranges": {
+  "n": 67,
+  "file": "67_gap_ranges.png",
+  "takeaway": "Matched gap with 95% range: Black 7.5 (4.2 to 10.1); Hispanic 4.7 (2.2 to 6.7); Asian 3.2 (2.0 to 4.6); Am. Indian 3.2 (-0.1 to 7.5); Pacific Isl. 2.3 (-1.0 to 4.6).",
+  "section": "13. The gap, checked and bounded"
+ },
+ "survives": {
+  "n": 68,
+  "file": "68_survives.png",
+  "takeaway": "Share of the raw gap left after matching: Black 84%, Hispanic 64%, Am. Indian 29%, Pacific Isl. 35%. Asian applicants go the other way, from 0.7 to 3.2 points.",
+  "section": "13. The gap, checked and bounded"
+ },
+ "gap_purpose": {
+  "n": 69,
+  "file": "69_gap_purpose.png",
+  "takeaway": "Black matched gap by purpose: Refinancing 7.9, Home purchase 3.7, Home improvement 22.0.",
+  "section": "14. Where the leftover sits"
+ },
+ "gap_type": {
+  "n": 70,
+  "file": "70_gap_type.png",
+  "takeaway": "Black matched gap by loan type: Conventional 9.9, FHA-insured 5.1, VA-guaranteed 1.8.",
+  "section": "14. Where the leftover sits"
+ },
+ "gap_by_reason": {
+  "n": 71,
+  "file": "71_gap_by_reason.png",
+  "takeaway": "Largest stated reason in the Black gap: 'Credit history' (+1.9). Largest part overall: 'No reason given' (+4.4 of 7.5 points). For Hispanic applicants: 'No reason given' (+2.7 of 4.7).",
+  "section": "14. Where the leftover sits"
+ },
+ "sex_ladder": {
+  "n": 72,
+  "file": "72_sex_ladder.png",
+  "takeaway": "Female minus male: +2.4 points raw, -0.9 after the full match.",
+  "section": "14. Where the leftover sits"
+ },
+ "outcome_bounds": {
+  "n": 73,
+  "file": "73_outcome_bounds.png",
+  "takeaway": "Black matched gap across definitions: 7.5 to 11.4 points; Hispanic 4.7 to 5.3.",
+  "section": "15. Testing my own choices"
+ },
+ "sensitivity_Black": {
+  "n": 74,
+  "file": "74_sensitivity_Black.png",
+  "takeaway": "To explain 7.5 points, a trait that raises denial by 20 points must be 37 points more common among Black applicants. For scale only, the largest recorded trait compared with nothing matched, no co-applicant, comes to 1.0 points.",
+  "section": "16. The missing column"
+ },
+ "sensitivity_Hispanic": {
+  "n": 75,
+  "file": "75_sensitivity_Hispanic.png",
+  "takeaway": "To explain 4.7 points, a trait that raises denial by 20 points must be 24 points more common among Hispanic applicants. For scale only, the largest recorded trait compared with nothing matched, income in lowest 30%, comes to 2.0 points.",
+  "section": "16. The missing column"
+ },
+ "e_values": {
+  "n": 76,
+  "file": "76_e_values.png",
+  "takeaway": "Black 2.04, Hispanic 1.72, Asian 1.71, Am. Indian 1.43, Pacific Isl. 1.43 (E-values of the matched risk ratios).",
+  "section": "16. The missing column"
+ },
+ "contour": {
+  "n": 77,
+  "file": "77_contour.png",
+  "takeaway": "The black line is where the Black gap reaches zero. With 10 points extra share and a 10 point effect, 6.5 of 7.5 points remain.",
+  "section": "16. The missing column"
+ },
+ "hide_a_column": {
+  "n": 78,
+  "file": "78_hide_a_column.png",
+  "takeaway": "Hiding one recorded block changes the Black gap by at most 1.4 points and the Hispanic gap by at most 1.3.",
+  "section": "16. The missing column"
+ },
+ "verdicts": {
+  "n": 79,
+  "file": "79_verdicts.png",
+  "takeaway": "On all rows 3 of 6 guesses held. Unstable across random 80% slices (same answer in under 95%): H2, H5.",
+  "section": "17. Summary"
+ },
+ "summary": {
+  "n": 80,
+  "file": "80_summary.png",
+  "takeaway": "From raw to matched: Black 8.9 to 7.5, Hispanic 7.4 to 4.7, Asian 0.7 to 3.2, Am. Indian 11.0 to 3.2, Pacific Isl. 6.8 to 2.3.",
+  "section": "17. Summary"
+ }
+}
