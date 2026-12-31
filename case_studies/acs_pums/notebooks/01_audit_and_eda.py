@@ -63,7 +63,7 @@ checks = {"duplicate person rows (household + person number)": int(raw.duplicate
 for k, v in checks.items(): print(f"{k}: {v}")
 lo_share = (w.hourly < 7.25).mean() * 100
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8)); xs = np.geomspace(2, 600, 70)
-ax[0].hist(dev_all.loc[m, "hourly"].clip(1, 600), bins=xs, color="#bab0ac"); ax[0].axvline(4, color="#e45756"); ax[0].axvline(400, color="#e45756"); ax[0].set_xscale("log"); ax[0].set_xlabel("hourly wage, $ (log axis)"); ax[0].set_title("Before the rule: red lines mark $4 and $400")
+ax[0].hist(dev_all.loc[m, "hourly"].clip(1, 600), bins=xs, color="#bab0ac"); ax[0].axvline(4, color="#e45756"); ax[0].axvline(400, color="#e45756"); ax[0].set_xscale("log"); ax[0].set_xlabel("hourly wage, $ (log axis)"); ax[0].set_title("Before the rule: red lines mark \\$4 and \\$400")
 ax[1].hist(w.hourly, bins=xs, weights=w.PWGTP, color="#4c78a8"); ax[1].set_xscale("log"); ax[1].set_xlabel("hourly wage, $ (log axis)"); ax[1].set_title("Wage workers, weighted")
 rep.fig(fig, "hourly_trim", f"After the rule, hourly pay runs from ${w.hourly.min():.2f} to ${w.hourly.max():.0f} with a weighted median of ${S.wquantile_v(w.hourly.to_numpy(), Ww, .5)[0]:.2f}. {lo_share:.1f}% of kept workers earn below $7.25 an hour; possible reasons are tips left out of wages and part-year work, so I keep them and mention the limit.", "Audit")
 

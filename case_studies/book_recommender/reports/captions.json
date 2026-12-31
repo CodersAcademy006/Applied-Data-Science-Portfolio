@@ -92,7 +92,7 @@
  "reader_popularity_lean": {
   "n": 16,
   "file": "16_reader_popularity_lean.png",
-  "takeaway": "On average a reader's rated books sit at popularity percentile 0.44 (1.0 = most popular book); 90% of readers fall between 0.19 and 0.74. Readers in the file lean away from the most popular books (the middle would be 0.50); this comes from how the file was sampled and may not hold on the real site.",
+  "takeaway": "On average a reader's rated books sit at popularity percentile 0.32 (1.0 = most popular book), or 0.44 counting only readers with 10 or more ratings; 90% of readers fall between 0.07 and 0.66. Readers in the file lean away from the most popular books (the middle would be 0.50); this comes from how the file was sampled and may not hold on the real site.",
   "section": "4. How books differ"
  },
  "liked_by_popularity": {

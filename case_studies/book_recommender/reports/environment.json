@@ -8,11 +8,8 @@
   "scipy": "1.17.1",
   "scikit-learn": "1.9.1",
   "lightgbm": "4.7.0",
-  "xgboost": "3.2.0",
-  "statsmodels": "0.15.0",
-  "lifelines": "0.30.3",
+  "xgboost": "1.7.6",
   "shap": "0.51.0",
   "matplotlib": "3.11.2"
- },
- "recorded": "2026-12-25"
+ }
 }

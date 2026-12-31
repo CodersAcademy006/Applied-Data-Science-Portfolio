@@ -9,7 +9,7 @@ All numbers below come from `reports/results.json` or the figure captions in `re
 4. **Re-ranking.** The validation sweet spot (popularity penalty 1, author penalty 6) raised exam hard-to-find hit@10 from 0.134 to 0.176 and lowered any-like hit@10 from 0.508 to 0.473. Easy slots went from 52% to 30%. Coverage did not move (77% to 76%). The popularity penalty alone changed little; the author penalty did the work.
 5. **Cold start.** A reader's first rating gives the biggest jump (0.002 to 0.207 on the exam). For books with no ratings, tags and the same-author rule are the only things that work (0.503 and 0.398 against 0.024 for random).
 6. **Rating prediction and ranking are different questions.** The "highest average rating" list is near random as a ranker, while book averages have an RMSE close to the neighbour model's.
-7. **Audit.** 9 of 10 guesses held. H5 failed: readers' rated books sit at popularity percentile 0.44 on average (0.32 over all readers), so readers lean away from the most popular books in this file.
+7. **Audit.** 9 of 10 guesses held. H5 failed: readers' rated books sit at popularity percentile 0.32 on average over all readers (0.44 for readers with 10 or more ratings), so readers lean away from the most popular books in this file.
 
 ## What went wrong, and what I did about it
 * The first run on a 1-in-12 sample of readers gave misleading audit results (for example the top 10% of books held 16% of the ratings in the sample and 10% on the full file, which flipped H4). I used the sample only to catch code errors and judged the audit on the full run.

@@ -84,3 +84,9 @@ def test_prediction_end_to_end(tables):
     assert len(bs) > 5
     c = pred.cost(g, 1000, 100)
     assert c["cost"] <= c["do_nothing"] + c["healthy_swapped"] * 100 + 1
+
+
+def test_funnel_lower_edge_is_zero_when_no_failure_is_likely():
+    lo, hi = sv.funnel_limits(0.0137, np.array([10.0, 1000.0]))     # 0.14 and 13.7 failures expected
+    assert lo[0] == 0 and hi[0] > 0
+    assert 0 < lo[1] < 0.0137 < hi[1]

@@ -45,7 +45,7 @@ for k, p in P.items():
     e = y - p; ex_res[k] = {"explained": vec_explained(e, Wx), "mae": vec_mae(e, Wx)}
 tab = pd.DataFrame({k: {"explained": S.summ(v["explained"])[0], "lo": S.summ(v["explained"])[2], "hi": S.summ(v["explained"])[3], "mae": S.summ(v["mae"])[0], "mae_lo": S.summ(v["mae"])[2], "mae_hi": S.summ(v["mae"])[3]} for k, v in ex_res.items()}).T
 print(tab.round(4))
-fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.4)); cl = ["#bab0ac", "#72b7b2", "#4c78a8"]
+fig, ax = plt.subplots(1, 2, figsize=(10.5, 3.4), layout="constrained"); cl = ["#bab0ac", "#72b7b2", "#4c78a8"]
 ax[0].barh(tab.index, tab.explained, xerr=[np.clip(tab.explained - tab.lo, 0, None), np.clip(tab.hi - tab.explained, 0, None)], color=cl, capsize=3); ax[0].set_xlabel("share of pay spread explained (90% range)")
 ax[1].barh(tab.index, tab.mae, xerr=[np.clip(tab.mae - tab.mae_lo, 0, None), np.clip(tab.mae_hi - tab.mae, 0, None)], color=cl, capsize=3); ax[1].set_xlabel("typical miss, log points (90% range)")
 fm = tab.loc["Boosting (final)"]; bl = tab.loc["best one-line rule"]
@@ -90,8 +90,8 @@ def slice_fig(label_col, name, title, order=None, min_n=40, figsize=(10.5, 3.6))
     lab = ex[label_col].astype(str).to_numpy()
     a = S.group_stat(ae, lab, Wx, "mean", min_n=min_n); b = S.group_stat(e, lab, Wx, "mean", min_n=min_n)
     if order: a = sorted(a, key=lambda r: order.index(r["group"]) if r["group"] in order else 99); b = sorted(b, key=lambda r: order.index(r["group"]) if r["group"] in order else 99)
-    fig, ax = plt.subplots(1, 2, figsize=figsize); errbar(ax[0], [f"{r['group']} (n={r['n']:,})" for r in a], a, color="#f58518"); ax[0].set_xlabel("typical miss (MAE)"); ax[0].set_title("How big are the misses?")
-    errbar(ax[1], [r["group"] for r in b], b, color="#4c78a8"); ax[1].axvline(0, color="black", lw=.8); ax[1].set_xlabel("bias: actual minus predicted"); ax[1].set_title("Which way do they lean?"); fig.suptitle(title, y=1.02, fontweight="bold")
+    fig, ax = plt.subplots(1, 2, figsize=figsize, layout="constrained"); errbar(ax[0], [f"{r['group']} (n={r['n']:,})" for r in a], a, color="#f58518"); ax[0].set_xlabel("typical miss (MAE)"); ax[0].set_title("How big are the misses?")
+    errbar(ax[1], [r["group"] for r in b], b, color="#4c78a8"); ax[1].axvline(0, color="black", lw=.8); ax[1].set_xlabel("bias: actual minus predicted"); ax[1].set_title("Which way do they lean?"); fig.suptitle(title, fontweight="bold")
     return fig, a, b
 fig, a, b = slice_fig("sex", "sex", "Exam errors by sex", figsize=(10.5, 2.8))
 bm_ = {r["group"]: r for r in b}; am_ = {r["group"]: r for r in a}

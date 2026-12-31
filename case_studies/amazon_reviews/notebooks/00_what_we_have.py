@@ -30,21 +30,21 @@ print(RAW.name, raw.shape)
 if SMOKE: print("SMOKE MODE: this is a made-up table that mimics the columns. Numbers below only check the code path.")
 
 # %% [markdown]
-# ## 1. Eyeball ten raw rows
+# ## 1. Eyeball eight raw rows
 # **Why:** numbers hide oddities that rows show at once: html tags, shouting, a review that says one thing and scores another.
 
 # %%
-look = raw.sample(10, random_state=1)[["score", "date", "h_num", "h_den", "user", "item", "text"]].copy()
+look = raw.sample(8, random_state=1)[["score", "date", "h_num", "h_den", "user", "item", "text"]].copy()
 look["date"] = look.date.dt.date; look["text"] = look.text.str.slice(0, 80)
 display(look)
 fig, ax = plt.subplots(figsize=(11, 4.2)); ax.axis("off")
 y = 1.0
-for _, r in look.head(8).iterrows():
+for _, r in look.iterrows():
     ax.text(0, y, f"{int(r.score)} stars | votes {r.h_num:.0f}/{r.h_den:.0f}", fontsize=9, fontweight="bold", va="top")
     ax.text(.17, y, textwrap.shorten(str(r.text), 105), fontsize=9, va="top"); y -= .12
 ax.set_title("Eight random raw rows (cut to 80 characters)")
 tags = int(look.text.str.contains("<").sum()); shout = int(((look.text.str.count(r"[A-Z]") / look.text.str.count(r"[A-Za-z]").clip(lower=1)) > .5).sum())
-rep.fig(fig, "raw_rows_table", f"Raw rows as they sit in the file. In the 10 rows sampled, {tags} show html-like tags and {shout} are mostly capitals (cut to 80 characters, so tags past that point are not counted), which is why the text gets cleaned before any word counting.", "0. What we have")
+rep.fig(fig, "raw_rows_table", f"Raw rows as they sit in the file. In the {len(look)} rows shown, {tags} contain html-like tags and {shout} are mostly capitals (cut to 80 characters, so tags past that point are not counted), which is why the text gets cleaned before any word counting.", "0. What we have")
 
 # %% [markdown]
 # ## 2. Stars: how skewed are they?

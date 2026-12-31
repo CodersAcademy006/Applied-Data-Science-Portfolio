@@ -254,8 +254,8 @@ def auc_by(col, order=None):
         if len(d) >= MIN_N and d.y.nunique() == 2: r.append((v, roc_auc_score(d.y, pe[d._i.values]), len(d), int(d.y.sum())))
     t = pd.DataFrame(r, columns=["g", "auc", "n", "pos"]).set_index("g")
     return t.reindex([o for o in order if o in t.index]) if order else t.sort_values("auc")
-fig, ax = plt.subplots(1, 4, figsize=(16, 4.4)); at_ = {}
-for a, (col, order) in zip(ax, [("sex", None), ("race", None), ("age_band", AGE_LABELS), ("edu_group", None)]):
+fig, ax = plt.subplots(2, 2, figsize=(13, 7.5), layout="constrained"); at_ = {}
+for a, (col, order) in zip(ax.ravel(), [("sex", None), ("race", None), ("age_band", AGE_LABELS), ("edu_group", None)]):
     at_[col] = auc_by(col, order); a.barh([f"{str(i)[:18]} (n={n:,})" for i, n in zip(at_[col].index, at_[col].n)], at_[col].auc, color="#5c7c8a"); a.set_xlim(.6, 1); a.invert_yaxis(); a.set_title(f"AUC by {col.replace('_', ' ')}"); a.set_xlabel("exam AUC")
 allg = pd.concat([at_[c].auc for c in at_])
 rep.fig(fig, "exam_auc_by_group", f"Ranking quality is best for {allg.idxmax()} (AUC {allg.max():.3f}) and weakest for {allg.idxmin()} ({allg.min():.3f}). Within age band the AUC runs from {at_['age_band'].auc.min():.3f} to {at_['age_band'].auc.max():.3f}; by sex it is {at_['sex'].auc['Male']:.3f} for men and {at_['sex'].auc['Female']:.3f} for women.", SEC3)

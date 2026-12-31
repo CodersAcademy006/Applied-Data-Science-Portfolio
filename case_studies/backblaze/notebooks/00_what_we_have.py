@@ -77,7 +77,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 3.5))
 ax[0].plot(per_day.index, per_day.fleet / 1000, color="#4c78a8"); ax[0].set_ylabel("estimated drives reporting (thousands)"); ax[0].set_title("Fleet size per day (weighted)")
 ax[1].bar(per_day.index, per_day.failures, width=1, color="#c0392b"); ax[1].set_ylabel("drives that failed that day"); ax[1].set_title("Failures per day (exact count)")
 for a_ in ax: a_.tick_params(axis="x", rotation=30)
-rep.fig(fig, "fleet_and_failures_per_day", f"The estimated fleet runs from {per_day.fleet.iloc[0]:,.0f} to {per_day.fleet.iloc[-1]:,.0f} drives over {len(per_day)} days ({'no missing days' if gaps.max() <= 1 else f'largest gap {int(gaps.max())} days'}). {int(per_day.failures.sum()):,} failures were counted, on average {per_day.failures.mean():.1f} a day and at most {int(per_day.failures.max())} on {per_day.failures.idxmax().date()}.", "0. First look at the raw files")
+rep.fig(fig, "fleet_and_failures_per_day", f"The estimated fleet stays between {per_day.fleet.min():,.0f} and {per_day.fleet.max():,.0f} drives over {len(per_day)} days ({'no missing days' if gaps.max() <= 1 else f'largest gap {int(gaps.max())} days'}). {int(per_day.failures.sum()):,} failures were counted, on average {per_day.failures.mean():.1f} a day and at most {int(per_day.failures.max())} on {per_day.failures.idxmax().date()}.", "0. First look at the raw files")
 
 # %% [markdown]
 # **Note 4.** Exposure (drive-days) is later computed from the days each drive is actually seen. A gap in the files would show as a dip in the left chart above, which is why I look at it first.
@@ -90,9 +90,7 @@ top = mod.head(15).iloc[::-1]
 fig, ax = plt.subplots(figsize=(8, 5))
 ax.barh(top.model, top.drives, color=[MAKER_COLOR[m] for m in top.maker]); ax.set_xlabel("drives in the fleet (all drives, pass 1)")
 ax.set_title("The 15 biggest drive models")
-for m, c in MAKER_COLOR.items():
-    if m in set(top.maker): ax.barh([], [], color=c, label=m)
-ax.legend(loc="lower right")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=m) for m, c in MAKER_COLOR.items() if m in set(top.maker)], loc="lower right")
 big = mod.drives.head(15).sum() / mod.drives.sum()
 rep.fig(fig, "models_biggest", f"The fleet holds {len(mod)} models from {mod.maker.nunique()} makers. The 15 largest models are {100*big:.0f}% of all {len(T):,} drives; the largest, {mod.model.iloc[0]}, has {mod.drives.iloc[0]:,}. {int((mod.drives < .01 * mod.drives.sum()).sum())} of the {len(mod)} models hold under 1% of the fleet each; small fleets give shaky failure rates, which matters later.", "0. First look at the raw files")
 

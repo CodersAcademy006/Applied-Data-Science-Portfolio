@@ -8,7 +8,7 @@
  "fleet_and_failures_per_day": {
   "n": 2,
   "file": "02_fleet_and_failures_per_day.png",
-  "takeaway": "The estimated fleet runs from 297,114 to 311,772 drives over 181 days (no missing days). 2,128 failures were counted, on average 11.8 a day and at most 53 on 2025-04-04.",
+  "takeaway": "The estimated fleet stays between 240,137 and 311,880 drives over 181 days (no missing days). 2,128 failures were counted, on average 11.8 a day and at most 53 on 2025-04-04.",
   "section": "0. First look at the raw files"
  },
  "models_biggest": {
@@ -110,7 +110,7 @@
  "afr_funnel": {
   "n": 19,
   "file": "19_afr_funnel.png",
-  "takeaway": "Models outside the funnel: 64 of 77 (83%); chance alone would put about 5% outside. The distance of a model's AFR from the fleet rate shrinks as the fleet grows (Spearman -0.76, p = 2e-15), which is why a tiny fleet at the top or bottom of a league table is weak evidence.",
+  "takeaway": "Models outside the funnel: 22 of 77 (29%); chance alone would put about 5% outside. The distance of a model's AFR from the fleet rate shrinks as the fleet grows (Spearman -0.76, p = 2e-15), which is why a tiny fleet at the top or bottom of a league table is weak evidence.",
   "section": "3. Hazard and failure rate"
  },
  "afr_capacity_and_maker_age": {
@@ -206,7 +206,7 @@
  "healthy_subsample_effect": {
   "n": 35,
   "file": "35_healthy_subsample_effect.png",
-  "takeaway": "Using 3% of the healthy training rows gives AP 0.039, 10% gives 0.065 and all of them gives 0.038 (spread about 0.009). Fit time grows from 0.1s to 0.3s. So thinning the healthy rows with weights does not cost accuracy: the thinned set scores higher than all rows, so the extra healthy rows add noise at this size at the 15% I tune with.",
+  "takeaway": "Using 3% of the healthy training rows gives AP 0.039, 10% gives 0.065 and all of them gives 0.038 (spread about 0.009). Fit time grows from 0.1s to 0.2s. So thinning the healthy rows with weights does not cost accuracy: the thinned set scores higher than all rows, so the extra healthy rows add noise at this size at the 15% I tune with.",
   "section": "4. Experiments and ablations"
  },
  "pr_curves_oof": {
