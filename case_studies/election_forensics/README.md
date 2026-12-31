@@ -31,17 +31,17 @@ All keep the real voter roll of every station. Parameters are read from the real
 | False alarms of the Shpilkin excess rule, W3 | 59% |
 | False alarms of the second digit rule, worst world | 64% |
 | False alarms of the integer rule with a flat 10% chance, worst world | 24% |
-| False alarms of the integer rule with a Monte Carlo baseline, worst world | 7.3% |
-| Real integer peak score against the largest of 200 honest elections | 14.6 against 2.1 |
+| False alarms of the integer rule with a Monte Carlo baseline, worst world | 5.7% |
+| Real integer peak score against the largest of 200 honest elections | 14.4 against 1.9 |
 | Best single check, detection at 5% false alarms (practice folds) | 44% |
 | Random forest on all checks, same setting | 54% |
-| Sealed exam: detection | 46% (95% range 43% to 49%; 41% to 47% over five seeds) |
-| Sealed exam: false alarms | 4.5% (range 2.9% to 6.3%; 2.1% to 4.6% over five seeds) |
+| Sealed exam: detection | 45% (95% range 42% to 47%; 41% to 47% over five seeds) |
+| Sealed exam: false alarms | 3.5% (range 2.3% to 4.7%; 2.3% to 4.7% over five seeds) |
 | Sealed exam: AUC | 0.785 |
-| Sealed exam: false alarms in the unseen world WX | 15% (6% to 15% over five seeds) |
-| Sealed exam: detection of unseen "careful" tampering | 16% |
+| Sealed exam: false alarms in the unseen world WX | 11% (6% to 17% over five seeds) |
+| Sealed exam: detection of unseen "careful" tampering | 14% |
 | Worst false alarm rate when one world is left out of training | 93% (89% to 92% over five seeds) |
-| Real regions that look unusual, depending on the assumed world | 20 to 71 of 87 |
+| Real regions that look unusual, depending on the assumed world | 22 to 72 of 87 |
 
 ## Question by question
 ### 1. Do the textbook rules stay quiet on honest elections?
@@ -54,7 +54,7 @@ All keep the real voter roll of every station. Parameters are read from the real
 ### 2. Is the real excess of whole percentages explained by counting chance?
 * **Thought:** no.
 * **Done:** Monte Carlo baseline from each station's own rates, compared with 200 honest elections.
-* **Turned out:** real score 14.6, largest honest score 2.1.
+* **Turned out:** real score 14.4, largest honest score 1.9.
 * **Consequence:** this pattern is far outside what counting and arithmetic produce under these assumptions. It does not say where it came from or why.
 * **Verdict: CLOSED.**
 
@@ -68,25 +68,25 @@ All keep the real voter roll of every station. Parameters are read from the real
 ### 4. Does combining the checks help?
 * **Thought:** yes, a little.
 * **Done:** logistic regression, random forest and boosted trees on the check values, folds split by region, then a sealed exam.
-* **Turned out:** detection 54% against 44% for the best single check on practice folds; 46% against 34% on the exam.
+* **Turned out:** detection 54% against 44% for the best single check on practice folds; 45% against 35% on the exam.
 * **Consequence:** better, and still misses more than half of tampered regions.
 * **Verdict: CLOSED.**
 
 ### 5. Can the model be trusted outside the worlds it saw?
 * **Thought:** not fully.
 * **Done:** left one world out; held back WX and "careful" tampering for the exam.
-* **Turned out:** leaving W3 out gives 93% false alarms on it. In WX the alarm rate is 15% (as low as 6% with other seeds), and careful tampering is caught 16% of the time.
+* **Turned out:** leaving W3 out gives 93% false alarms on it. In WX the alarm rate is 11% (6% to 17% with other seeds), and careful tampering is caught 14% of the time.
 * **Consequence:** the promised 5% holds only for worlds like the training ones.
 * **Verdict: CLOSED**, and the answer is no.
 
 ## How much the numbers move with the random seed
-`seed_check.py` repeats the simulation, training, alarm level and exam with five new seeds (`reports/seeds.json`). Detection and the failure on a left out world are steady. The false alarm rate in the unseen world swings from 6% to 15%, and the count of real regions above the model's alarm level runs from 25 to 37 of 87 (26 in the notebooks). Read that count as "somewhere around a third", under these simulated worlds.
+`seed_check.py` repeats the simulation, training, alarm level and exam with five new seeds (`reports/seeds.json`). Detection and the failure on a left out world are steady. The false alarm rate in the unseen world swings from 6% to 17%, and the count of real regions above the model's alarm level runs from 25 to 36 of 87 (24 in the notebooks, just under that range). Read that count as "somewhere between a quarter and two fifths", under these simulated worlds.
 
 ## What this study cannot state
 * Whether fraud happened at any station, commission or region. A score says a region looks unlike the simulations.
 * Who did anything, or how.
 * Anything about tampering that moves a whole region or commission evenly: W2 and W3 absorb it.
-* Vote moving between candidates. It was caught no better than chance (5% on the exam).
+* Vote moving between candidates. It was caught no better than chance (3% on the exam).
 * Anything by region name. Every Cyrillic letter is missing from the source file, so regions are rebuilt from commission numbering and stay unnamed here.
 
 ## How the rebuilt regions were checked
@@ -97,7 +97,7 @@ All keep the real voter roll of every station. Parameters are read from the real
 * The tampering sizes and the 6% closed places are my own choices.
 * Turnout here means ballots found in the boxes over the roll.
 * Turnout and share change with station size, and the honest worlds do not model that link directly.
-* The sealed exam was run a second time after the region fix. No model setting was changed in response to exam results.
+* The sealed exam has been run again twice, after the region fix and after two bug fixes from review (the spread of the Monte Carlo integer score, and the label of regions where planted tampering changed nothing). No model setting was changed in response to exam results.
 
 ## How it is built
 `notebooks/00` the protocols, the file problem and the region check, `01` cleaning, guesses and honest worlds, `02` power of each check and the models, `03` sealed exam and the real table. 56 figures, each with a takeaway computed from the run (`reports/captions.json`, `reports/results.json`).

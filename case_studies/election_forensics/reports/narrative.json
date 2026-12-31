@@ -1,6 +1,6 @@
 {
  "title": "Election anomaly tests on honest simulated data",
- "abstract": "Eight common anomaly checks are run on 97,704 polling station protocols from the 2018 Russian presidential election and on simulated elections that are honest by construction. In the most realistic world at least one textbook rule fires on 98% of honest regions. The integer peak excess in the real table is far above every honest run, while other shape results depend on the assumed world. A random forest on all checks catches 46% of planted tampering on sealed regions at 4.5% false alarms. No claim is made about any named place.",
+ "abstract": "Eight common anomaly checks are run on 97,704 polling station protocols from the 2018 Russian presidential election and on simulated elections that are honest by construction. In the most realistic world at least one textbook rule fires on 98% of honest regions. The integer peak excess in the real table is far above every honest run, while other shape results depend on the assumed world. A random forest on all checks catches 45% of planted tampering on sealed regions at 3.5% false alarms. No claim is made about any named place.",
  "aim": "To measure how often common election anomaly checks fire on honest simulated data, what they catch, and which statements about the real table survive a change of assumptions.",
  "questions": [
   "Do the textbook rules stay quiet on honest elections?",
@@ -76,7 +76,7 @@
   "by_tamper_kind": "Exam detection by kind of tampering.",
   "by_region_size": "Exam results by number of stations in the region.",
   "by_station_size": "Exam results by station size.",
-  "by_fraction": "Exam detection by share of stations tampered.",
+  "by_fraction": "Exam detection by share of stations changed.",
   "shuffle_importance": "AUC lost when each input is shuffled.",
   "contributions": "Average push of each input on the score.",
   "contribution_shapes": "How the four strongest inputs push the score.",
@@ -93,9 +93,9 @@
  ],
  "conclusions": [
   "At least one textbook rule fires on 98% of honest regions in the most realistic world.",
-  "The real integer peak score is 14.6 against a largest honest score of 2.1.",
-  "On the exam the combined model catches 46% at 4.5% false alarms. In an unseen world its false alarms run from 6% to 15% depending on the random seed.",
-  "The count of unusual real regions runs from 20 to 71 of 87 depending on the assumption, and the model's own count moves from 25 to 37 with the random seed."
+  "The real integer peak score is 14.4 against a largest honest score of 1.9.",
+  "On the exam the combined model catches 45% at 3.5% false alarms. In an unseen world its false alarms run from 6% to 17% depending on the random seed.",
+  "The count of unusual real regions runs from 22 to 72 of 87 depending on the assumption. The model's own count is 24, and 25 to 36 over five other seeds."
  ],
  "limitations": [
   "One election, one source file, no names.",

@@ -102,15 +102,19 @@ def hit(k, n, width=.05):
 
 
 def mc_expect(rng, reg, ballots, lead, K=10):
-    """Per station chance of an integer turnout / share if the station's own rates are true and only counting is random."""
+    """Per station: how many of its two ratios (turnout, share) should land on a whole percentage if the station's own
+    rates are true and only counting is random. Returns the mean and the variance over K simulated draws. The variance
+    is the unbiased one (divide by K - 1) and is taken on the sum, so it includes how the two hits move together."""
     t, s = rates(ballots, lead, reg)
-    pt, ps = np.zeros(len(reg)), np.zeros(len(reg))
+    s1, s2 = np.zeros(len(reg)), np.zeros(len(reg))
     for _ in range(K):
         b = rng.binomial(reg, t)
         v = rng.binomial(b, s)
-        pt += hit(b, reg)
-        ps += hit(v, b)
-    return pt / K, ps / K
+        h = hit(b, reg).astype(float) + hit(v, b)
+        s1 += h
+        s2 += h * h
+    mean = s1 / K
+    return mean, (s2 - K * mean ** 2) / (K - 1)
 
 
 def _tab(g, G, x, m):
@@ -163,9 +167,9 @@ def detect(rng, reg, ballots, lead, g=None, G=1, K=10):
     out = {}
     obs = hit(ballots, reg).astype(float) + hit(lead, ballots)
     out["int_naive"] = (bc(obs) - .2 * n) / np.sqrt(.18 * n)          # two ratios per station, 10% chance each
-    pt, ps = mc_expect(rng, reg, ballots, lead, K)
-    var = bc(pt * (1 - pt) + ps * (1 - ps)) * (1 + 1 / K) + 1e-9
-    out["int_mc"] = (bc(obs) - bc(pt + ps)) / np.sqrt(var)
+    mean, station_var = mc_expect(rng, reg, ballots, lead, K)
+    var = bc(station_var) * (1 + 1 / K) + 1e-9          # (1 + 1/K): the baseline is itself estimated from K draws
+    out["int_mc"] = (bc(obs) - bc(mean)) / np.sqrt(var)
     near, side = np.zeros(G), np.zeros(G)
     for x in (100 * t, 100 * s):
         dist = np.abs(x - 5 * np.round(x / 5))
@@ -303,8 +307,14 @@ def region_examples(worlds, rng, world_names, kinds, n_elections, regions, K=5):
         kind = np.where(rng.random(G) < .5, rng.choice(kinds, G), "none")
         f = np.where(kind == "none", 0.0, rng.uniform(.05, .5, G))
         chosen = rng.random(len(b)) < f[worlds.g]
+        b0, v0 = b.copy(), v.copy()
         for k in kinds:
             b, v = tamper(rng, k, worlds.reg, b, v, chosen & (kind[worlds.g] == k))
+        # the label and the share come from what really changed: a small region can have no station picked,
+        # and a picked station can already sit at the ceiling
+        changed = np.bincount(worlds.g, weights=((b != b0) | (v != v0)).astype(float), minlength=G)
+        kind = np.where(changed > 0, kind, "none")
+        f = changed / np.maximum(np.bincount(worlds.g, minlength=G), 1)
         tab = detect(rng, worlds.reg, b, v, worlds.g, G, K)
         tab = tab.assign(region=np.arange(G), election=e, world=w, kind=kind, frac=f,
                          stations=np.bincount(worlds.g, minlength=G),

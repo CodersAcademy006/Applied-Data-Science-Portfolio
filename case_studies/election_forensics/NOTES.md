@@ -2,9 +2,9 @@
 
 ## Findings
 * Running eight textbook rules and reporting any hit flags 98% of honest regions in W3.
-* The Monte Carlo integer rule is the one that keeps near its promised rate (worst 7.3%). The last digit and multiples-of-five rules are quiet on honest data too, but catch little besides round targets.
+* The Monte Carlo integer rule is the one that keeps near its promised rate (worst 5.7%). The last digit and multiples-of-five rules are quiet on honest data too, but catch little besides round targets.
 * Integer checks catch round targets almost always and are nearly blind to stuffing and switching once the flat-rule artefact is set aside.
-* The sealed exam gives detection 46% at 4.5% false alarms (AUC 0.785).
+* The sealed exam gives detection 45% at 3.5% false alarms (AUC 0.785).
 * All 6 written guesses held. They were loose thresholds, so this is weak praise.
 
 ## What went wrong or surprised me
@@ -16,7 +16,10 @@
 * The Monte Carlo integer score sits a bit below zero on several honest worlds, so that rule leans cautious there.
 * Worlds W2 and W3 read their typical levels from the real table, which may already hold whatever one is looking for.
 
-* A five seed repeat shows the unseen world false alarm rate (6% to 15%) and the count of flagged real regions (25 to 37) depend a good deal on the seed, so the text gives them as ranges.
+* A five seed repeat shows the unseen world false alarm rate (6% to 17%) and the count of flagged real regions (25 to 36) depend a good deal on the seed, so the text gives them as ranges.
+
+* The spread of the Monte Carlo integer score divided by the number of draws where it needed one less, which made honest scores too wide with 5 draws. Fixed, and the honest false alarms of that rule moved down.
+* A region could keep its tampered label when the planted change altered no station. Such regions are now labelled honest, and the share of stations used in the power figures counts stations that really changed.
 
 ## Choices
 * Alarm level fixed on practice folds at 5% false alarms and left alone for the exam.

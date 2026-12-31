@@ -116,8 +116,8 @@ q = pd.qcut(ex.stations, 4, labels=False, duplicates="drop")
 bars("region", [(f"{int(ex.stations[q == i].min())}-{int(ex.stations[q == i].max())}", (q == i).values) for i in range(4)], "by_region_size", "stations in region", lambda t: f"Detection is {', '.join(f'{v:.0%}' for v in t.detection)} from the smallest quarter of regions to the largest ({'a steady rise' if t.detection.is_monotonic_increasing else 'no steady trend'}), with false alarms {t['false alarm'].iloc[0]:.1%} and {t['false alarm'].iloc[-1]:.1%}.")
 q = pd.qcut(ex["size"], 4, labels=False, duplicates="drop")
 bars("region", [(f"{int(ex['size'][q == i].min())}-{int(ex['size'][q == i].max())}", (q == i).values) for i in range(4)], "by_station_size", "median voters per station", lambda t: f"Where stations are small (first group) detection is {t.detection.iloc[0]:.0%} and false alarms {t['false alarm'].iloc[0]:.1%}; where they are large, {t.detection.iloc[-1]:.0%} and {t['false alarm'].iloc[-1]:.1%}.")
-edges = [.05, .1, .2, .3, .4, .5]
-bars("frac", [(f"{int(a*100)}-{int(b_*100)}%", ((ex.frac > a) & (ex.frac <= b_)).values) for a, b_ in zip(edges[:-1], edges[1:])], "by_fraction", "stations tampered", lambda t: f"The model catches {t.detection.iloc[0]:.0%} of regions with 5 to 10% of stations tampered and {t.detection.iloc[-1]:.0%} with 40 to 50%. Light tampering mostly passes.")
+edges = [0, .1, .2, .3, .4, .5]
+bars("frac", [(f"{int(a*100)}-{int(b_*100)}%", ((ex.frac > a) & (ex.frac <= b_)).values) for a, b_ in zip(edges[:-1], edges[1:])], "by_fraction", "stations tampered", lambda t: f"The model catches {t.detection.iloc[0]:.0%} of regions with up to 10% of stations changed and {t.detection.iloc[-1]:.0%} with 40 to 50%. Light tampering mostly passes.")
 
 # %% [markdown]
 # ## What the model leans on: two methods

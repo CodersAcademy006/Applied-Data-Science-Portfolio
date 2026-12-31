@@ -2,7 +2,7 @@
 # # Part 2: what each check catches, and whether combining them helps
 #
 # The unit here is **one region in one simulated election**. In about half of the regions a random 5% to 50% of stations are tampered with
-# in one of three ways: extra ballots for the leader (**stuff**), votes moved from others to the leader (**switch**), or results written up to
+# in one of three ways (the label and the share come from the stations that really changed): extra ballots for the leader (**stuff**), votes moved from others to the leader (**switch**), or results written up to
 # round targets (**round**). The fourth way, small mixed tampering with no targets (**careful**), is kept for the final exam.
 # Only the non-exam regions are used here. Honest training worlds are W0 to W3.
 #
@@ -83,7 +83,7 @@ for kind in KINDS:
     for k in NAMES: ax.plot(mids, np.array(P[k]) * 100, marker="o", label=DETECTORS[k][0].split(" (")[0])
     ax.axhline(5, color="black", ls="--", lw=.8); ax.set_xlabel("share of the region's stations tampered, %"); ax.set_ylabel("% of tampered regions flagged"); ax.set_ylim(0, 102); ax.legend(fontsize=7, ncol=2)
     best = max(NAMES, key=lambda k: P[k][-1]); low = max(P[k][0] for k in NAMES)
-    rep.fig(fig, f"power_{kind}", f"Tampering by {TAMPERS[kind]}, every check set to 5% false alarms. At 40 to 50% of stations the best is {DETECTORS[best][0]} with {P[best][-1]:.0%}; at 5 to 10% the best of any check catches {low:.0%}.", S)
+    rep.fig(fig, f"power_{kind}", f"Tampering by {TAMPERS[kind]}, every check set to 5% false alarms. At 40 to 50% of stations the best is {DETECTORS[best][0]} with {P[best][-1]:.0%}; with up to 10% changed the best of any check catches {low:.0%}.", S)
 
 # %%
 tab = pd.DataFrame({kind: {k: (ex[k][ex.kind == kind] > thr[k]).mean() for k in NAMES} for kind in KINDS})
