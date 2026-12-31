@@ -319,7 +319,7 @@ print(r2.round(3)); print(ratio.round(2)); print(wf_ratio.round(3))
 # %%
 fig, ax = plt.subplots(figsize=(11, 3.8)); r2.plot.bar(ax=ax, rot=0, color=["#4c78a8", "#e6550d", "#31a354"])
 for i, v in enumerate(r2n.values): ax.hlines(v, i - .45, i + .45, color="k", ls="--", lw=1.2, label="tomorrow equals today" if i == 0 else None)
-ax.set_ylim(.85, 1.005); ax.set_ylabel("R-squared on scaled test prices"); ax.legend(fontsize=8, ncol=4, loc="lower center")
+ax.set_ylim(.85, 1.005); ax.set_ylabel("R-squared on scaled test prices"); ax.legend(fontsize=8, ncol=4, loc="lower center", bbox_to_anchor=(.5, 1.01), frameon=False)
 rep.fig(fig, "audit_r2", f"The score a public notebook would print: R-squared {r2.loc[list(variants)[0]].min():.3f} to {r2.loc[list(variants)[0]].max():.3f} for the usual set-up, and {r2.loc[list(variants)[3]].min():.3f} to {r2.loc[list(variants)[3]].max():.3f} with time order and a train-only scaler. The dashed line is what 'tomorrow equals today' scores on the same rows: {r2n.iloc[0]:.3f} (random) and {r2n.iloc[3]:.3f} (time order). A high R-squared on a price level mostly measures that prices are smooth.", "12. Leak audit")
 
 # %%

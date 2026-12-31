@@ -47,7 +47,7 @@ raw.sample(15, random_state=5)
 # %%
 ct = pd.crosstab(raw.reservation_status, raw.is_canceled); display(ct)
 rate = raw.is_canceled.mean(); print(f"overall cancellation rate: {100*rate:.1f}%")
-fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
+fig, ax = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
 ax[0].bar(["kept (0)", "cancelled (1)"], raw.is_canceled.value_counts().sort_index().values, color=["C2", "C3"]); ax[0].set_ylabel("bookings"); ax[0].set_title("how many bookings were cancelled?")
 ct.plot.barh(stacked=True, ax=ax[1], color=["C2", "C3"], legend=False); ax[1].set_xlabel("bookings"); ax[1].set_title("reservation_status against the target")
 mix = int(((ct[0] > 0) & (ct[1] > 0)).sum())

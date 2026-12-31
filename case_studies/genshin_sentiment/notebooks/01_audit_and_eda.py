@@ -79,9 +79,10 @@ mp, mn = P.thumbs.median(), N.thumbs.median()
 verdict("negative reviews get more thumbs-up", N.thumbs.mean() > P.thumbs.mean() and p2 < .05, f"median thumbs: negative {mn:.0f}, positive {mp:.0f}; mean: negative {N.thumbs.mean():.1f}, positive {P.thumbs.mean():.1f} ({pfmt(p2)}).")
 fig, ax = plt.subplots(figsize=(5.5, 3.6))
 bins = [0, 1, 2, 4, 8, 16, 32, 100, 10000]
-for grp, c, nm in [(P, POS, "positive"), (N, NEG, "negative")]:
-    ax.hist(grp.thumbs.clip(upper=9999), bins=bins, alpha=.55, color=c, label=nm, density=True)
-ax.set_xscale("symlog"); ax.legend(); ax.set_xlabel("thumbs up (log-ish axis)"); ax.set_ylabel("density")
+labs_ = ["0", "1", "2-3", "4-7", "8-15", "16-31", "32-99", "100+"]; bins[-1] = np.inf   # equal-width bars, so the long tail stays visible
+for k_, (grp, c, nm) in enumerate([(P, POS, "positive"), (N, NEG, "negative")]):
+    ax.bar(np.arange(8) + (k_ - .5) * .4, np.histogram(grp.thumbs, bins=bins)[0] / len(grp), .4, color=c, label=nm)
+ax.set_xticks(range(8), labs_); ax.legend(); ax.set_xlabel("thumbs up"); ax.set_ylabel("share of that group's reviews")
 rep.fig(fig, "h2_thumbs", f"Thumbs-up medians are {mn:.0f} (negative) and {mp:.0f} (positive), means {N.thumbs.mean():.1f} and {P.thumbs.mean():.1f} ({pfmt(p2)}). The mean is pulled up by a few very popular reviews.", "2. Hypotheses")
 
 # %% [markdown]
@@ -207,7 +208,9 @@ xp = np.array([cpos[w] / len(P) for w in common]); xn = np.array([cneg[w] / len(
 fig, ax = plt.subplots(figsize=(6, 5.2))
 ax.scatter(xn, xp, s=12, color=BLUE, alpha=.6); ax.plot([0, 1], [0, 1], color=GREY, ls=":"); ax.set_xlabel("share of negative reviews using the word"); ax.set_ylabel("share of positive reviews using the word")
 off = np.abs(np.log((xp + .01) / (xn + .01))); stopish = [i for i in np.argsort(-off) if common[i] not in ENGLISH_STOP_WORDS][:9]
-for i in stopish: ax.annotate(common[i], (xn[i], xp[i]), fontsize=8)
+for above, tx, ty in ((True, .02, .55), (False, .5, .04)):   # names go to empty corners with a thin line back to the dot
+    for j, i in enumerate(sorted((i for i in stopish if (xp[i] > xn[i]) == above), key=lambda i: xp[i])):
+        ax.annotate(common[i], (xn[i], xp[i]), xytext=(tx, ty + .048 * j), fontsize=8, arrowprops=dict(arrowstyle="-", color=GREY, lw=.5))
 corr = np.corrcoef(xp, xn)[0, 1]
 R["word use correlation between classes"] = float(corr)
 rep.fig(fig, "word_use_scatter", f"Among {len(common)} common words, use in positive and negative reviews is correlated at {corr:.2f}: most vocabulary is shared. The labelled words sit far from the diagonal and are the ones that separate the classes.", "3. Words and phrases")

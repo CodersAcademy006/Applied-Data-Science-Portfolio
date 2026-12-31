@@ -54,7 +54,8 @@ rep.result("CV AUC sd", cvt.auc.std())
 fig, ax = plt.subplots(1, 4, figsize=(14, 3.5))
 for a_, (c, t) in zip(ax, [("auc", "AUC (higher better)"), ("pr_auc", "PR-AUC (higher)"), ("brier", "Brier (lower)"), ("logloss", "log loss (lower)")]):
     a_.bar(["practice CV", "exam"], [cvt[c].mean(), ex[c]], yerr=[cvt[c].std(), 0], color=["C0", "C2"], capsize=4); a_.set_title(t)
-    for i, v in enumerate([cvt[c].mean(), ex[c]]): a_.text(i, v, f"{v:.3f}", ha="center", va="bottom", fontsize=9)
+    for i, (v, err) in enumerate(zip([cvt[c].mean(), ex[c]], [cvt[c].std(), 0])): a_.text(i, v + err, f"{v:.3f}", ha="center", va="bottom", fontsize=9)
+    a_.margins(y=.12)
 rep.fig(fig, "exam_vs_cv", f"On the 2017 exam the model scores AUC {ex['auc']:.3f} against {cvt.auc.mean():.3f} (sd {cvt.auc.std():.3f}) in time-ordered practice CV, a gap of {ex['auc']-cvt.auc.mean():+.3f}. PR-AUC is {ex['pr_auc']:.3f} (CV {cvt.pr_auc.mean():.3f}), Brier {ex['brier']:.3f} (CV {cvt.brier.mean():.3f}). The gap is {'inside' if abs(ex['auc']-cvt.auc.mean()) <= 2*cvt.auc.std() else 'outside'} two fold-spreads, so the practice estimate was {'about right' if abs(ex['auc']-cvt.auc.mean()) <= 2*cvt.auc.std() else 'off'}.", SEC)
 
 # %% [markdown]
@@ -127,16 +128,16 @@ def grp(col):
     r = t.groupby(col, observed=True).apply(lambda g: pd.Series({"n": len(g), "auc": roc_auc_score(g.is_canceled, g.p) if g.is_canceled.nunique() > 1 and len(g) >= 100 else np.nan, "gap": 100 * (g.p.mean() - g.is_canceled.mean())}))
     return r[r.n >= 100]
 G = {c: grp(c) for c in ["hotel", "market_segment", "country_grp", "lb", "deposit_type", "customer_type"]}
-fig, ax = plt.subplots(2, 3, figsize=(15, 7))
+fig, ax = plt.subplots(2, 3, figsize=(15, 8), layout="constrained")
 for a_, (c, r) in zip(ax.ravel(), G.items()):
     a_.bar(r.index.astype(str), r.auc, color="C0"); a_.set_ylim(.5, 1); a_.set_title(f"AUC by {c}"); a_.tick_params(axis="x", rotation=40, labelsize=8)
-    for i, (v, n) in enumerate(zip(r.auc, r.n)): a_.text(i, v if v == v else .5, f"n={int(n):,}", ha="center", va="bottom", fontsize=7)
+    for i, (v, n) in enumerate(zip(r.auc, r.n)): a_.text(i, v if v == v else .5, f"n={int(n):,}", ha="center", va="bottom", fontsize=7, rotation=90 if len(r) > 8 else 0)
 rep.fig(fig, "subgroup_auc", f"Exam AUC by hotel is {G['hotel'].auc.iloc[0]:.3f} ({G['hotel'].index[0]}) and {G['hotel'].auc.iloc[1]:.3f} ({G['hotel'].index[1]}). By market segment it runs from {G['market_segment'].auc.min():.3f} ({G['market_segment'].auc.idxmin()}) to {G['market_segment'].auc.max():.3f} ({G['market_segment'].auc.idxmax()}), and by lead-time group from {G['lb'].auc.min():.3f} ({G['lb'].auc.idxmin()} days) to {G['lb'].auc.max():.3f} ({G['lb'].auc.idxmax()} days). Groups with fewer than 100 bookings are left out.", SEC)
 
 # %%
-fig, ax = plt.subplots(2, 3, figsize=(15, 7))
+fig, ax = plt.subplots(2, 3, figsize=(15, 8), layout="constrained")
 for a_, (c, r) in zip(ax.ravel(), G.items()):
-    a_.bar(r.index.astype(str), r.gap, color=["C3" if v > 0 else "C0" for v in r.gap]); a_.axhline(0, color="k", lw=.8); a_.set_title(f"predicted minus real rate (points), by {c}"); a_.tick_params(axis="x", rotation=40, labelsize=8)
+    a_.bar(r.index.astype(str), r.gap, color=["C3" if v > 0 else "C0" for v in r.gap]); a_.axhline(0, color="k", lw=.8); a_.set_title(f"predicted minus real rate (points),\nby {c}", fontsize=10); a_.tick_params(axis="x", rotation=40, labelsize=8)
 worst_g = max(((c, i, r.loc[i, "gap"], r.loc[i, "n"]) for c, r in G.items() for i in r.index), key=lambda z: abs(z[2]))
 rep.fig(fig, "subgroup_gap", f"Average predicted rate minus real rate is {G['hotel'].gap.get('City Hotel', np.nan):+.1f} points for the City Hotel and {G['hotel'].gap.get('Resort Hotel', np.nan):+.1f} for the Resort. The largest gap among all groups shown is {worst_g[2]:+.1f} points for {worst_g[0]} = {worst_g[1]} (n={int(worst_g[3]):,}). Positive (red) means predictions run higher than what happened, negative (blue) lower.", SEC)
 
@@ -183,7 +184,7 @@ rep.fig(fig, "score_deciles", f"The lowest tenth of scores cancelled {dr.iloc[0]
 G0, C0 = 80, 150
 def net(y, p, thr, G=G0, C=C0): fl = p >= thr; return (G * (fl & (y == 1)).sum() - C * (fl & (y == 0)).sum()) / len(y) * 1000   # per 1000 bookings
 ths = np.linspace(.05, .95, 91); po, yo = oof[has].values, ytr[has]
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.2)); res = {}
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.2), layout="constrained"); res = {}
 for C, c in [(75, "C2"), (150, "C0"), (300, "C3")]:
     nn = [net(yo, po, th, C=C) for th in ths]; bi = int(np.argmax(nn)); ex_n = [net(yex, pex, th, C=C) for th in ths]
     ax[0].plot(ths, nn, color=c, label=f"C = {C} (best {ths[bi]:.2f})"); ax[0].plot(ths[bi], nn[bi], "o", color=c); ax[1].plot(ths, ex_n, color=c, label=f"C = {C}"); ax[1].plot(ths[bi], net(yex, pex, ths[bi], C=C), "o", color=c)
@@ -257,7 +258,7 @@ rep.result("rank correlation permutation vs SHAP", sp)
 # %%
 d3 = pd.concat([dev, exam]); d3["yr"] = d3.arrival_date.dt.year
 dd = d3.groupby(["yr", "deposit_type"], observed=True).is_canceled.agg(["mean", "size"]).reset_index(); dd = dd[dd["size"] >= 50]
-fig, ax = plt.subplots(1, 2, figsize=(12, 3.8)); pv = dd.pivot(index="yr", columns="deposit_type", values="mean") * 100; pv.plot.bar(ax=ax[0], rot=0); ax[0].set_ylabel("% cancelled"); ax[0].set_title("cancel rate by deposit type and arrival year")
+fig, ax = plt.subplots(1, 2, figsize=(12, 3.8)); pv = dd.pivot(index="yr", columns="deposit_type", values="mean") * 100; pv.plot.bar(ax=ax[0], rot=0); ax[0].set_ylabel("% cancelled"); ax[0].set_title("cancel rate by deposit type and arrival year"); ax[0].legend(ncol=3, fontsize=8, loc="upper center", bbox_to_anchor=(.5, -.14), frameon=False)
 sh_ = d3.groupby("yr").deposit_type.apply(lambda s: 100 * (s == "Non Refund").mean()); ax[1].bar(sh_.index.astype(str), sh_.values, color="C4"); ax[1].set_ylabel("% of bookings"); ax[1].set_title("share of Non Refund bookings by arrival year")
 nr = pv["Non Refund"] if "Non Refund" in pv else pd.Series(dtype=float)
 rep.fig(fig, "deposit_by_year", f"Non Refund bookings cancel {nr.min():.0f}% to {nr.max():.0f}% across arrival years while No Deposit runs {pv['No Deposit'].min():.0f}% to {pv['No Deposit'].max():.0f}%; Non Refund is {sh_.min():.1f}% to {sh_.max():.1f}% of bookings. A cancelled non-refundable guest loses their money, so a rate this high points to how these bookings are recorded. I do not read it as a deposit making people cancel.", SEC)

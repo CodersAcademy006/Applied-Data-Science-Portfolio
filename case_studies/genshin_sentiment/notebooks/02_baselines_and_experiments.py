@@ -40,8 +40,8 @@ def bars(ax, names, horizontal=True, colors=None, ref=None):
     ms = [line(n) for n in names]; m = np.array([a[0] for a in ms]); lo = np.array([a[1] for a in ms]); hi = np.array([a[2] for a in ms])
     pos = np.arange(len(names)); colors = colors or [BLUE] * len(names)
     if horizontal:
-        ax.barh(pos, m, xerr=[m - lo, hi - m], color=colors, capsize=2); ax.set_yticks(pos); ax.set_yticklabels(names); ax.invert_yaxis(); ax.set_xlim(max(0, lo.min() - .05), min(1, hi.max() + .03)); ax.set_xlabel("accuracy, 95% range")
-        for p_, v in zip(pos, m): ax.text(v, p_, f" {v:.3f}", va="center", fontsize=8)
+        ax.barh(pos, m, xerr=[m - lo, hi - m], color=colors, capsize=2); ax.set_yticks(pos); ax.set_yticklabels(names); ax.invert_yaxis(); ax.set_xlim(max(0, lo.min() - .05), min(1, hi.max() + .06)); ax.set_xlabel("accuracy, 95% range")
+        for p_, v, h_ in zip(pos, m, hi): ax.text(h_, p_, f" {v:.3f}", va="center", fontsize=8)   # past the error bar, so the two do not cross
         if ref is not None: ax.axvline(ref, color=GREY, ls=":")
     return m
 print("dev", len(dv), "| near-copy groups", len(set(groups)))
@@ -242,7 +242,7 @@ fig, ax = plt.subplots(figsize=(6, 3.4))
 speed = pd.DataFrame({"sec": [ALL[k][1] for k in fn], "acc": [line(k)[0] for k in fn]}, index=fn)
 ax.scatter(speed.sec * 1000, speed.acc, color=BLUE)
 for k, r in speed.iterrows(): ax.annotate(k, (r.sec * 1000, r.acc), fontsize=7, xytext=(3, 3), textcoords="offset points")
-ax.set_xscale("log"); ax.set_xlabel("milliseconds to train one fold (log scale)"); ax.set_ylabel("accuracy")
+ax.set_xlabel("milliseconds to train one fold"); ax.margins(x=.2); ax.set_ylabel("accuracy")
 R["slowest family fit (ms)"] = float(speed.sec.max() * 1000)
 rep.fig(fig, "speed_vs_accuracy", f"Training one fold takes {speed.sec.min()*1000:.0f} to {speed.sec.max()*1000:.0f} ms across the seven models. Even the slowest is quick on {len(dv)} reviews, so cost never decides here; the accuracy range is {speed.acc.min():.3f} to {speed.acc.max():.3f}.", "4. Model family and strength")
 
@@ -296,7 +296,7 @@ run("natural: none", lambda: lr(bestC)); run("natural: class weights", lambda: l
 run("15% negatives: none", lambda: lr(bestC), transform_train=squeeze); run("15% negatives: class weights", lambda: lr(bestC, cw="balanced"), transform_train=squeeze); run("15% negatives: oversample", lambda: lr(bestC), transform_train=sq_over)
 f1 = lambda n: mean_metrics(ALL[n][0], y)["f1"]
 labs = ["none", "class weights", "oversample"]; nat = [f1(f"natural: {k}") for k in labs]; sq = [f1(f"15% negatives: {k}") for k in labs]
-fig, ax = plt.subplots(figsize=(6.5, 3.6)); xx = np.arange(3); ax.bar(xx - .2, nat, .38, color=BLUE, label="natural 46% negatives"); ax.bar(xx + .2, sq, .38, color=NEG, label="only 15% of negatives kept"); ax.set_xticks(xx); ax.set_xticklabels(labs); ax.set_ylim(.4, 1); ax.set_ylabel("macro F1"); ax.legend()
+fig, ax = plt.subplots(figsize=(6.5, 3.6)); xx = np.arange(3); ax.bar(xx - .2, nat, .38, color=BLUE, label="natural 46% negatives"); ax.bar(xx + .2, sq, .38, color=NEG, label="only 15% of negatives kept"); ax.set_xticks(xx); ax.set_xticklabels(labs); ax.set_ylim(0, 1.15); ax.set_ylabel("macro F1"); ax.legend()
 for i, (a, b) in enumerate(zip(nat, sq)): ax.text(i - .2, a + .01, f"{a:.2f}", ha="center", fontsize=8); ax.text(i + .2, b + .01, f"{b:.2f}", ha="center", fontsize=8)
 R["macro F1 natural, none"] = nat[0]; R["macro F1 squeezed, none"] = sq[0]; R["macro F1 squeezed, class weights"] = sq[1]
 verdict("oversampling does nothing on the natural mix", abs(nat[2] - nat[0]) < .01, f"macro F1 on the natural mix: none {nat[0]:.3f}, class weights {nat[1]:.3f}, oversample {nat[2]:.3f}. With negatives cut to 15%: none {sq[0]:.3f}, class weights {sq[1]:.3f}, oversample {sq[2]:.3f}.")
@@ -349,7 +349,7 @@ cfg = {"pick": pick, "C": bestC, "lsa_k": kbest}; (PROJ / "reports" / "final_con
 tab = pd.DataFrame({k: line(k) for k in cands}, index=["acc", "lo", "hi"]).T; tab["fit ms"] = [ALL[k][1] * 1000 for k in cands]
 fig, ax = plt.subplots(figsize=(7.5, 3.2)); ax.axis("off")
 cell = [[k, f"{r.acc:.3f}", f"{r.lo:.3f} to {r.hi:.3f}", f"{r['fit ms']:.0f}", "PICKED" if k == pick else ""] for k, r in tab.iterrows()]
-t = ax.table(cellText=cell, colLabels=["candidate (simplest first)", "accuracy", "95% range", "ms per fit", ""], loc="center", cellLoc="left"); t.auto_set_font_size(False); t.set_fontsize(8.5); t.scale(1, 1.5)
+t = ax.table(cellText=cell, colLabels=["candidate (simplest first)", "accuracy", "95% range", "ms per fit", ""], loc="center", cellLoc="left"); t.auto_set_font_size(False); t.set_fontsize(8.5); t.scale(1, 1.5); t.auto_set_column_width(list(range(5)))
 rep.fig(fig, "the_pick", f"Rule: take the simplest candidate whose accuracy is within one standard error of the best ({best:.3f}). That picks '{pick}' at {line(pick)[0]:.3f}. The rule is fixed before the exam is opened, so the exam cannot influence the choice.", "8. Calibration and the pick")
 
 # %%

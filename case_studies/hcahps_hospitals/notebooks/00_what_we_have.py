@@ -37,7 +37,7 @@ print("smoke run" if SMOKE else "full run", len(d), "rows")
 g = d.groupby("year").agg(h=("fid", "nunique"), t=("has_target", "sum"))
 fig, ax = plt.subplots(figsize=(7, 3.6))
 ax.bar(g.index - .2, g.h, .4, color=GREY, label="hospitals in the file"); ax.bar(g.index + .2, g.t, .4, color=BLUE, label="with a usable top score")
-ax.set_xlabel("file year"); ax.set_ylabel("hospitals"); ax.legend(frameon=False)
+ax.set_xlabel("file year"); ax.set_ylabel("hospitals"); ax.legend(frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(.5, 1.01))
 share = g.t.sum() / g.h.sum(); R["share of hospital-years with a top score"] = share
 rep.fig(fig, "hospitals_per_year", f"Each year lists about {int(g.h.mean()):,} hospitals but only {share*100:.0f}% of hospital-years have a top score, the rest are mostly small, critical access or children's hospitals.", S)
 
@@ -100,6 +100,7 @@ rep.fig(fig, "who_has_target", f"Children's hospitals have a top score in {a.get
 # %%
 t = dev.dropna(subset=["top"])
 fig, ax = plt.subplots(figsize=(7, 3.6)); ax.hist(np.log10(t.n), bins=45, color=BLUE)
+ax.set_ylim(0, ax.get_ylim()[1] * 1.15)   # head room for the three numbers
 for q, c in [(0.1, RED), (.5, GOLD), (.9, GREEN)]:
     v = t.n.quantile(q); ax.axvline(np.log10(v), color=c, ls="--"); ax.text(np.log10(v), ax.get_ylim()[1] * .92, f" {int(v)}", color=c)
 ax.set_xticks([1.5, 2, 2.5, 3, 3.5, 4]); ax.set_xticklabels(["32", "100", "316", "1,000", "3,162", "10,000"]); ax.set_xlabel("completed surveys behind one hospital-year (log scale)"); ax.set_ylabel("hospital-years")
@@ -120,7 +121,7 @@ rep.fig(fig, "response_rate", f"Few surveyed patients answer: the median respons
 # %%
 hh = dev.drop_duplicates("fid")
 st = hh.state.value_counts().head(15)
-fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+fig, ax = plt.subplots(1, 2, figsize=(12, 4), layout="constrained")
 ax[0].barh(st.index.astype(str)[::-1], st.values[::-1], color=BLUE); ax[0].set_title("15 biggest states by hospitals"); ax[0].grid(axis="y", alpha=0)
 ow = hh.own.value_counts()
 ax[1].barh(ow.index.astype(str)[::-1], ow.values[::-1], color=GREEN); ax[1].set_title("owner"); ax[1].grid(axis="y", alpha=0); ax[1].tick_params(axis="y", labelsize=7)
@@ -135,7 +136,7 @@ rep.fig(fig, "states_and_owners", f"The file covers {hh.state.nunique()} states 
 cnt = pd.DataFrame({"development hospitals": dev.groupby("year").size(), "sealed hospitals": sealed.groupby("year").size()}).fillna(0)
 cnt.loc[2020] = [(exam.fid.isin(dev.fid)).sum(), (exam.fid.isin(sealed.fid)).sum()]
 fig, ax = plt.subplots(figsize=(7, 3.6)); ax.bar(cnt.index, cnt.iloc[:, 0], color=BLUE, label="development hospitals"); ax.bar(cnt.index, cnt.iloc[:, 1], bottom=cnt.iloc[:, 0], color=RED, label="sealed hospitals")
-ax.axvspan(2019.5, 2020.5, color=GOLD, alpha=.2, label="2020 locked for everyone"); ax.set_ylabel("hospital-year rows"); ax.legend(frameon=False, fontsize=8, loc="lower left")
+ax.axvspan(2019.5, 2020.5, color=GOLD, alpha=.2, label="2020 locked for everyone"); ax.set_ylabel("hospital-year rows"); ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.1))
 R["sealed share of hospitals"] = hc.SEALED_SHARE
 rep.fig(fig, "sealed_split", f"{sealed.fid.nunique():,} of {d.fid.nunique():,} hospitals ({sealed.fid.nunique()/d.fid.nunique()*100:.0f}%) are sealed for good, and all {len(exam):,} rows of 2020 are sealed too.", S)
 

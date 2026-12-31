@@ -279,7 +279,7 @@ pin.round(3)
 # %%
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.7)); pin.plot.bar(ax=ax[0], rot=0, color=[GREY, BLUE]); ax[0].set_ylabel("pinball loss (lower is better)"); ax[0].set_title("Error of each percentile prediction")
 ax[1].bar(["rule table", "boosting"], [100 * cov_rule["coverage"], 100 * cov_mod["coverage"]], color=[GREY, BLUE]); ax[1].axhline(80, color=RED, ls="--"); ax[1].set_ylabel("% of flights inside the 10th-90th range"); ax[1].set_title("Coverage (target: dashed line, 80%)")
-for i, (c, w_) in enumerate([(cov_rule["coverage"], cov_rule["width"]), (cov_mod["coverage"], cov_mod["width"])]): ax[1].text(i, 100 * c, f"{100*c:.1f}%\nwidth {w_:.0f} min", ha="center", va="bottom", fontsize=8)
+for i, (c, w_) in enumerate([(cov_rule["coverage"], cov_rule["width"]), (cov_mod["coverage"], cov_mod["width"])]): ax[1].text(i, 100 * c - 4, f"{100*c:.1f}%\nwidth {w_:.0f} min", ha="center", va="top", fontsize=8, color="white", fontweight="bold")
 ax[1].set_ylim(0, 105)
 better = (pin["boosting"] < pin["rule table"]).sum()
 rep.fig(fig, "quantile_scores", f"On 1-15 October the boosting percentiles have lower pinball loss than the rule table in {better} of 3 cases (median: {pin.loc['q50','boosting']:.2f} against {pin.loc['q50','rule table']:.2f}). The 10th-90th range covers {100*cov_mod['coverage']:.1f}% of flights for boosting (average width {cov_mod['width']:.0f} minutes) and {100*cov_rule['coverage']:.1f}% for the rule table ({cov_rule['width']:.0f} minutes); the target is 80%.", "17. Minutes late")
@@ -293,7 +293,7 @@ lo_c, hi_c = q_mod[:, 0] - qhat, q_mod[:, 2] + qhat; cov_c = interval_stats(tuA.
 CFG["cqr_offset"] = qhat
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.8)); ax[0].hist(np.clip(E, -60, 120), bins=60, color=BLUE); ax[0].axvline(qhat, color=RED, ls="--"); ax[0].set_xlabel("minutes outside the range (negative = inside), 16-31 Oct"); ax[0].set_ylabel("flights"); ax[0].set_title("Calibration scores")
 ax[1].bar(["before", "after"], [100 * cov_mod["coverage"], 100 * cov_c["coverage"]], color=[GREY, BLUE]); ax[1].axhline(80, color=RED, ls="--"); ax[1].set_ylabel("coverage on 1-15 October (%)"); ax[1].set_ylim(0, 105); ax[1].set_title("Calibration on 16-31 October, test on 1-15")
-for i, (c, w_) in enumerate([(cov_mod["coverage"], cov_mod["width"]), (cov_c["coverage"], cov_c["width"])]): ax[1].text(i, 100 * c, f"{100*c:.1f}%\nwidth {w_:.0f} min", ha="center", va="bottom", fontsize=8)
+for i, (c, w_) in enumerate([(cov_mod["coverage"], cov_mod["width"]), (cov_c["coverage"], cov_c["width"])]): ax[1].text(i, 100 * c - 4, f"{100*c:.1f}%\nwidth {w_:.0f} min", ha="center", va="top", fontsize=8, color="white", fontweight="bold")
 rep.fig(fig, "conformal", f"The calibration set says the ranges need to move by {qhat:+.1f} minutes on each side to reach 80% coverage ({'widen' if qhat > 0 else 'tighten'}). On the other half of October, coverage goes from {100*cov_mod['coverage']:.1f}% to {100*cov_c['coverage']:.1f}% and the average width from {cov_mod['width']:.0f} to {cov_c['width']:.0f} minutes. The model is fit on January-September only; the offset uses 16-31 October, which the evaluation half never sees.", "17. Minutes late")
 rep.result("conformal offset (minutes per side)", round(qhat, 2)); rep.result("tune-A coverage after calibration %", round(100 * cov_c["coverage"], 2))
 

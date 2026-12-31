@@ -140,7 +140,7 @@
  "logodds_words": {
   "n": 24,
   "file": "24_logodds_words.png",
-  "takeaway": "Strongest positive words: unique, immersive, rpg, skills, stunning. Strongest negative: proper, loved, worse, log, worst. Stop words are dropped for this chart and words used under 8 times are skipped. Note that a past-tense praise word (loved) leans negative: players look back fondly before complaining.",
+  "takeaway": "Strongest positive words: unique, immersive, skills, rpg, stunning. Strongest negative: loved, proper, log, worse, worst. Stop words are dropped for this chart and words used under 8 times are skipped. Note that a past-tense praise word (loved) leans negative: players look back fondly before complaining.",
   "section": "3. Words and phrases"
  },
  "logodds_bigrams": {
@@ -260,7 +260,7 @@
  "speed_vs_accuracy": {
   "n": 44,
   "file": "44_speed_vs_accuracy.png",
-  "takeaway": "Training one fold takes 20 to 27 ms across the seven models. Even the slowest is quick on 755 reviews, so cost never decides here; the accuracy range is 0.761 to 0.807.",
+  "takeaway": "Training one fold takes 24 to 31 ms across the seven models. Even the slowest is quick on 755 reviews, so cost never decides here; the accuracy range is 0.761 to 0.807.",
   "section": "4. Model family and strength"
  },
  "feature_sets": {
