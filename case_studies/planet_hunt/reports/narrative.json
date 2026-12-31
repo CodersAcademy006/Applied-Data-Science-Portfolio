@@ -1,0 +1,75 @@
+{
+ "title": "Planet hunt: a blind search of Kepler light curves",
+ "abstract": "A box search looked for transits in 300 Kepler stars using brightness alone, and the planet lists were opened only to score it. On exam stars it recovered 92% of listed planets and invented 4 finds per 100 flipped stars. On 200 stars with no listed planet or candidate the frozen rule claimed 7 signals, and 2 of them also pass every named check. The same stars turned upside down, where nothing real can be found, gave 4 claims and 2 that pass every check. So this study has no evidence of a new planet. The signals left are candidate signals nobody has confirmed, and they look like noise.",
+ "aim": "To measure what a blind transit search can find, how often it invents, what an empty result rules out, and whether anything unlisted survives.",
+ "questions": [
+  "Can a blind search recover listed planets?",
+  "How often does it invent one?",
+  "What does an empty result rule out?",
+  "Does anything unlisted survive?"
+ ],
+ "data": "300 stars, 17,215,184 long cadence measurements from MAST, with star properties and lists from the NASA Exoplanet Archive and an eclipsing binary catalogue from VizieR.",
+ "method": [
+  "Each quarter is scaled, a two day running median is removed and a box search tries periods from 1 to 60 days.",
+  "The same search runs on flipped curves and on curves with planted planets.",
+  "Strength lines, named vetting tests and two models are compared on development stars, the rule is frozen, and exam stars are opened once."
+ ],
+ "section_notes": {
+  "What a transit looks like": "The signal being searched for.",
+  "What we have": "The raw material.",
+  "What the search found": "Recovered and missed planets.",
+  "What an empty result rules out": "Turning a blank into a limit.",
+  "Cleaning and noise": "What is left after slow changes are removed.",
+  "Rejects, with reasons": "The reject pile.",
+  "Choosing the rule": "Picked on development stars only.",
+  "Flipped curves": "The control that prices every claim.",
+  "Written guesses": "Guesses first, verdicts computed after.",
+  "Planted planets": "What the search can see.",
+  "Vetting tests": "Physical reasons to reject.",
+  "The hunt": "Stars with nothing listed.",
+  "The exam": "Unseen stars, opened once."
+ },
+ "figures": {
+  "sky": "Where the searched stars sit on the sky, coloured by brightness.",
+  "gallery_curves": "Four years of brightness for twelve random stars.",
+  "detrend_example": "A lively star before and after the slow part is subtracted.",
+  "red_noise": "How noise falls as points are averaged, against the ideal for independent points.",
+  "verdicts": "The five guesses written before looking, with what was measured.",
+  "periodogram_demo": "Dip strength at every trial period for one planted planet.",
+  "snr_flipped": "Best dip strength per star, upright and flipped.",
+  "snr_sde": "Every strong signal with a known truth, on the two strength measures.",
+  "completeness_development": "Share of planted planets found, by size and period.",
+  "detrenders": "Share of planted planets found with each way of removing slow changes.",
+  "test_ablation": "What each vetting test rejects among good and bad signals.",
+  "tradeoff": "Planets kept against finds invented for each pair of strength lines.",
+  "model_roc": "How well each score separates good signals from bad ones.",
+  "exam_summary": "Recovery and false claims on exam stars, development stars and the plain line.",
+  "exam_invented": "Invented finds per 100 flipped stars, with the budget.",
+  "agree_period": "Blind periods against catalogue periods.",
+  "recovered_faintest": "The faintest listed planets the search found, folded on its own period.",
+  "missed_why": "Why listed planets were missed.",
+  "reject_same_period_comes_back_after_c": "Signals that return after being cut out, the mark of a continuous wave.",
+  "reject_second_dip__eclipsing_pair": "Signals with a second dip half an orbit or so later, the mark of two stars.",
+  "completeness_check": "Predicted chance of being found against what happened on exam stars.",
+  "completeness_map": "Chance of finding a planet by size and period, averaged over blank stars.",
+  "ruled_out_10d": "Smallest planet ruled out on a 10 day orbit, star by star.",
+  "hunt_funnel": "How many dips survive each stage, with the flipped control.",
+  "candidate_checks": "Every claim on a blank star, with the lists and named checks.",
+  "candidate_1": "The full record of the first signal left.",
+  "candidate_2": "The full record of the second signal left."
+ },
+ "discussion": [
+  "The search itself is strong on listed planets; judging is the hard part, and the plain strength line invents 118 per 100 stars.",
+  "The model keeps more planets than the named tests at the same price, but on blank stars it claimed some stars' own waves, so both views are shown."
+ ],
+ "conclusions": [
+  "On 200 stars with no listed planet or candidate the frozen rule claimed 7 signals, and 2 of them also pass every named check. The same stars turned upside down, where nothing real can be found, gave 4 claims and 2 that pass every check. So this study has no evidence of a new planet. The signals left are candidate signals nobody has confirmed, and they look like noise.",
+  "On a 10 day orbit the middle blank star rules out planets above 1.34 Earth radii."
+ ],
+ "limitations": [
+  "Periods from 1 to 60 days only.",
+  "No pixel level checks and no follow up observations.",
+  "Small samples, so the false find rate has a wide range.",
+  "The stars used for scoring were picked using the lists; the search never saw them."
+ ]
+}
