@@ -413,24 +413,14 @@ claims["oldest_hemisphere"] = {"hemisphere": "south" if south_dens > north_dens 
 
 # %%
 S = "Impact basins"
-def scan(coeffs, sign=1.0):
-    return [sign*M.ring_minus_disc(coeffs, sh_low, r) for r in M.BASIN_RADII]
-
 def find_basins(real_coeffs, fake_coeffs, sector_grid, sign=1.0):
-    fk = [scan(f, sign) for f in fake_coeffs]
-    sd = np.array([np.std([f[i] for f in fk]) for i in range(len(M.BASIN_RADII))])
-    fmax = np.array([max((f[i]/sd[i]).max() for i in range(len(sd))) for f in fk])
-    maps = [m_/sd[i] for i, m_ in enumerate(scan(real_coeffs, sign))]
-    found = M.detect(maps, sh_low, M.BASIN_RADII, float(np.median(fmax)))
-    for c in found:
-        floor, sec = M.ring_profile(sector_grid, c["lat"], c["lon"], c["radius_km"])
-        c["sectors"] = int((sign*(sec - floor) > 0).sum())
-        c["depth"] = float(sign*(sec.mean() - floor))
-        c["tier"] = "strong" if c["score"] > np.quantile(fmax, .95) else "tentative"
-    return [c for c in found if c["sectors"] >= 10], maps, fmax
+    sd, fmax = M.calibrate_basins(fake_coeffs, sh_low, sign)
+    found, maps = M.find_basins(real_coeffs, sh_low, sector_grid, sd, float(np.median(fmax)), float(np.quantile(fmax, .95)), sign)
+    return found, maps, fmax, sd
 
-basins, maps, fmax = find_basins(ct_no1, fakes, topo1_no1)
+basins, maps, fmax, sd = find_basins(ct_no1, fakes, topo1_no1)
 thr95, thr50 = float(np.quantile(fmax, .95)), float(np.median(fmax))
+json.dump({"sd": sd.tolist(), "thr50": thr50, "thr95": thr95}, open("../reports/basin_calibration.json", "w"))
 
 # %%
 fig, ax = plt.subplots(figsize=(7, 3.6))
@@ -482,7 +472,7 @@ ba1 = M.block_mean(L["bouguer"].astype(float), 2); cb = sh.analyse(ba1)
 cb_no1 = cb.copy(); cb_no1[:, 1] = 0
 bpow = M.degree_power(cb_no1)
 bfakes = [M.random_planet(bpow, rng) for _ in range(NFAKE)]
-gbasins, gmaps, gfmax = find_basins(cb_no1, bfakes, ba1, sign=-1.0)
+gbasins, gmaps, gfmax, _ = find_basins(cb_no1, bfakes, ba1, sign=-1.0)
 fig = plt.figure(figsize=(10, 5.6)); ax = fig.add_subplot(111, projection="mollweide")
 M.mollweide(ax, L["bouguer"], "berlin", -700, 700, "Bouguer anomaly (mGal)", title="Round patches of thin crust found in gravity")
 draw_basins(ax, gbasins[:10], "G")
@@ -635,7 +625,8 @@ claims["magnetic"] = {"lat": mlat, "lon": mlon, "weak_in_large_basins": bool(len
 # ## H. Can the other layers predict crater age?
 # Target: log of N(16) around each point. The question is how much of the age pattern the other measurements
 # carry. One fifth of the 30 degree blocks is set aside now and opened only in notebook 03. Folds are whole
-# blocks, because neighbouring points are near copies of each other.
+# blocks, because neighbouring points are near copies of each other. Each target counts craters within 300 km,
+# so training points closer than 600 km to a test point are dropped too: the two circles would share craters.
 
 # %%
 S = "Predicting age"
@@ -654,7 +645,8 @@ dev = use[~use.exam]
 def cv(make, cols):
     scores = []
     for tr, te in GroupKFold(5).split(dev, groups=dev.block):
-        a_, b_ = dev.iloc[tr], dev.iloc[te]
+        b_ = dev.iloc[te]
+        a_ = M.clear_of(dev.iloc[tr], b_)
         if make == "mean":
             pred = np.full(len(b_), a_.ly.mean())
         elif make == "province":

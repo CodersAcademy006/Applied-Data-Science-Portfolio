@@ -31,9 +31,9 @@ Other numbers:
 * Three surface materials come out in 13 of 15 smoothing settings.
 * 4 of 7 topography bowls, 5 of 8 gravity highs and 7 of 12 mountains match nothing in the reference list.
 * Provinces built without craters explain 0.43 of the variation in large-crater density, against 0.21 for height bands and 0.26 for latitude bands.
-* Age from the other layers, on 30 degree blocks held back until the end: boosted trees R^2 0.38 (90% range 0.20 to 0.52). Province averages score -0.09 there, after 0.48 in cross validation, so they do not carry to new regions.
-* On 100 unused fake planets the strong basin tier fires 4% of the time.
-* A 2,000 km bowl 4 km deep is recovered 92% of the time, a 600 km bowl 1 km deep never.
+* Age from the other layers, on 30 degree blocks held back until the end: boosted trees R^2 0.17 (90% range -0.09 to 0.41, so it may be no better than the average). Province averages score -0.28 there, after 0.44 in cross validation, so they do not carry to new regions. Training points within 600 km of a test point are left out, because their crater circles overlap.
+* On 100 unused fake planets the strong basin tier fires 4% of the time and the tentative tier 48%, with the full detector including the sector test.
+* A 2,000 km bowl 4 km deep is recovered 100% of the time, a 600 km bowl 1 km deep never.
 
 ## Questions, one by one
 **Two sides.** Thought: one round low region will explain the heights. Done: searched every centre and size. Turned out: it explains 36%, and fake planets with the same spectrum do as well (p 0.67). Consequence: the split is real in the data but the circle fit is weak evidence, and resampling moves the size between 25% and 50%. Verdict: SPLIT.

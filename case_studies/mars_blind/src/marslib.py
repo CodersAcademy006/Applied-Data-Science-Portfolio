@@ -350,6 +350,29 @@ def ring_profile(grid, lat, lon, radius_km, nsec=12):
     return float((grid[disc] * w[disc]).sum() / w[disc].sum()), num / np.maximum(den, 1e-30)
 
 
+def scan_basins(coeffs, sh, sign=1.0):
+    return [sign * ring_minus_disc(coeffs, sh, r) for r in BASIN_RADII]
+
+
+def calibrate_basins(fake_coeffs, sh, sign=1.0):
+    """Spread of the filter at each radius, and the best score each fake planet reaches."""
+    fk = [scan_basins(f, sh, sign) for f in fake_coeffs]
+    sd = np.array([np.std([f[i] for f in fk]) for i in range(len(BASIN_RADII))])
+    return sd, np.array([max((f[i] / sd[i]).max() for i in range(len(sd))) for f in fk])
+
+
+def find_basins(coeffs, sh, sector_grid, sd, thr50, thr95, sign=1.0):
+    """The whole detector: scan, peaks above the halfway mark, then at least 10 of 12 ring sectors above the floor."""
+    maps = [m_ / sd[i] for i, m_ in enumerate(scan_basins(coeffs, sh, sign))]
+    found = detect(maps, sh, BASIN_RADII, thr50)
+    for c in found:
+        floor, sec = ring_profile(sector_grid, c["lat"], c["lon"], c["radius_km"])
+        c["sectors"] = int((sign * (sec - floor) > 0).sum())
+        c["depth"] = float(sign * (sec.mean() - floor))
+        c["tier"] = "strong" if c["score"] > thr95 else "tentative"
+    return [c for c in found if c["sectors"] >= 10], maps
+
+
 def dome_candidates(grid, tree, V, radius_km=300, min_relief=2000.0, spacing_km=500):
     """Isolated, roughly round mountains: a summit that stands above its surroundings in nearly every direction.
 
@@ -499,6 +522,12 @@ def samples(n=40000, density_radius_km=300):
     for dmin in (5, 16):
         d[f"n{dmin}"] = CraterField(c, dmin).density(lat, lon, density_radius_km)
     return d
+
+
+def clear_of(train, test, radius_km=300):
+    """Training rows whose crater-counting circle does not overlap the circle of any test row."""
+    d, _ = cKDTree(xyz(test.lat.values, test.lon.values)).query(xyz(train.lat.values, train.lon.values))
+    return train[d >= chord(2 * radius_km)]
 
 
 def rotation_test(field_grid, lat, lon, other, n=500, seed=SEED):

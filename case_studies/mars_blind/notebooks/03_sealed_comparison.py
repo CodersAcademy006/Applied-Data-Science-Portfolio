@@ -176,29 +176,32 @@ R.fig(fig, "compare_magnetic", f"The found peak sits {np.degrees(M.dist_km(mg['l
 
 # %% [markdown]
 # ## How often does the basin detector fire on nothing, and what can it not see?
-# Both questions use fresh fake planets that played no part in setting the thresholds. In the second test an
-# artificial bowl with a raised rim is dug into a fake planet at a random place.
+# Both questions use fresh fake planets that played no part in setting the thresholds. The spread and thresholds
+# are the ones saved by notebook 02, and every planet goes through the same full detector as the real one:
+# degree 1 removed, peaks, then the 10 of 12 sector test. In the second test an artificial bowl with a raised
+# rim is dug into a smoother fake planet at a random place.
 
 # %%
 S = "Detector checks"
 sh = M.SH(90, 180, 360); low = M.SH(90, 90, 180)
-W1 = M.cell_area_weights(180, 360)
-ct = sh.analyse(M.block_mean(topo, 2)); ct[:, 1] = 0
-power = M.degree_power(ct)
-rng = np.random.default_rng(1234)
-cal = [M.random_planet(power, np.random.default_rng(M.SEED+1000+i)) for i in range(200)]
-sc_ = [[M.ring_minus_disc(f, low, r) for r in M.BASIN_RADII] for f in cal]
-sd = np.array([np.std([s_[i] for s_ in sc_[:100]]) for i in range(len(M.BASIN_RADII))])
-fmax = np.array([max((s_[i]/sd[i]).max() for i in range(len(sd))) for s_ in sc_])
-thr95 = np.quantile(fmax[:100], .95); thr50 = np.median(fmax[:100])
-fa95 = float((fmax[100:] > thr95).mean()); fa50 = float((fmax[100:] > thr50).mean())
+power = M.degree_power(sh.analyse(M.block_mean(topo, 2)))
+cal = json.load(open("../reports/basin_calibration.json"))
+
+def detector(coeffs):
+    coeffs = coeffs.copy(); coeffs[:, 1] = 0
+    return M.find_basins(coeffs, low, sh.synth(coeffs), np.array(cal["sd"]), cal["thr50"], cal["thr95"])[0]
+
+unused = [detector(M.random_planet(power, np.random.default_rng(M.SEED+1100+i))) for i in range(100)]
+fa95 = float(np.mean([any(c["tier"] == "strong" for c in f) for f in unused]))
+fa50 = float(np.mean([len(f) > 0 for f in unused]))
 R.result("false alarm rate, strong", fa95); R.result("false alarm rate, tentative", fa50)
 fig, ax = plt.subplots(figsize=(6, 3.4))
 ax.bar(["strong (aim 5%)", "tentative (aim 50%)"], [100*fa95, 100*fa50], color=["#440154", "#31688e"]); ax.set_ylabel("% of new fake planets with a detection")
-R.fig(fig, "false_alarm_rate", f"On 100 unused fake planets the strong tier fires {100*fa95:.0f}% of the time and the tentative tier {100*fa50:.0f}%, before the sector test.", S)
+R.fig(fig, "false_alarm_rate", f"On 100 unused fake planets the strong tier fires {100*fa95:.0f}% of the time and the tentative tier {100*fa50:.0f}%, with the sector test included.", S)
 
 # %%
 LAg, LOg = np.meshgrid(*M.centres(180, 360), indexing="ij")
+power[1] = 0
 radii, depths = [300, 600, 1000, 1600], [1000, 2000, 4000, 6000]
 rec = np.zeros((len(depths), len(radii)))
 base = [M.random_planet(power*.5, np.random.default_rng(5000+i)) for i in range(12)]
@@ -209,9 +212,7 @@ for j, r in enumerate(radii):
         bowl = np.where(x < 1, -1 + x**2, 0) + .25*np.exp(-((x-1.1)/.25)**2)
         cbowl = sh.analyse(bowl)
         for i, depth in enumerate(depths):
-            coeffs = base[k] + depth*cbowl
-            maps = [M.ring_minus_disc(coeffs, low, rr)/sd[n] for n, rr in enumerate(M.BASIN_RADII)]
-            found = M.detect(maps, low, M.BASIN_RADII, thr50)
+            found = detector(base[k] + depth*cbowl)
             rec[i, j] += any(M.dist_km(spots[0][k], spots[1][k], f["lat"], f["lon"]) < .5*r for f in found)/12
 fig, ax = plt.subplots(figsize=(6, 4.2))
 im = ax.imshow(rec, cmap="viridis", vmin=0, vmax=1, origin="lower"); ax.grid(False)
@@ -303,7 +304,9 @@ R.fig(fig, "interpret_permutation", f"A forest that imitates the map leans most 
 # %%
 S = "Held-back exam"
 params = json.load(open("../reports/final_params.json"))
-dev, ex = use[~use.exam], use[use.exam].copy()
+ex = use[use.exam].copy()
+dev = M.clear_of(use[~use.exam], ex)
+R.result("exam training points dropped near held-back blocks", int((~use.exam).sum() - len(dev)))
 model = LGBMRegressor(n_estimators=150, learning_rate=.03, random_state=0, n_jobs=1, verbose=-1, **params).fit(dev[M.FEATURES], dev.ly)
 ex["pred"] = model.predict(ex[M.FEATURES])
 ex["base"] = ex.prov.map(dev.groupby("prov").ly.mean())

@@ -398,13 +398,13 @@
  "age_model_cv": {
   "n": 67,
   "file": "67_age_model_cv.png",
-  "takeaway": "random forest scores highest with mean R$^2$ 0.62; the straight line on height reaches -0.02.",
+  "takeaway": "random forest scores highest with mean R$^2$ 0.56; the straight line on height reaches -0.11.",
   "section": "Predicting age"
  },
  "age_model_tuning": {
   "n": 68,
   "file": "68_age_model_tuning.png",
-  "takeaway": "Settings move R$^2$ only between 0.59 and 0.61; 15 leaves and 50 points per leaf are kept.",
+  "takeaway": "Settings move R$^2$ only between 0.53 and 0.56; 7 leaves and 200 points per leaf are kept.",
   "section": "Predicting age"
  },
  "frozen_claims": {
@@ -464,13 +464,13 @@
  "false_alarm_rate": {
   "n": 78,
   "file": "78_false_alarm_rate.png",
-  "takeaway": "On 100 unused fake planets the strong tier fires 4% of the time and the tentative tier 39%, before the sector test.",
+  "takeaway": "On 100 unused fake planets the strong tier fires 4% of the time and the tentative tier 48%, with the sector test included.",
   "section": "Detector checks"
  },
  "injected_basin_recovery": {
   "n": 79,
   "file": "79_injected_basin_recovery.png",
-  "takeaway": "A 2,000 km bowl 4 km deep is recovered 92% of the time and a 600 km bowl 1 km deep 0% of the time, which bounds what the survey could have missed.",
+  "takeaway": "A 2,000 km bowl 4 km deep is recovered 100% of the time and a 600 km bowl 1 km deep 0% of the time, which bounds what the survey could have missed.",
   "section": "Detector checks"
  },
  "recovery_by_size": {
@@ -506,19 +506,19 @@
  "exam_bootstrap": {
   "n": 85,
   "file": "85_exam_bootstrap.png",
-  "takeaway": "On the 14 held-back blocks the model scores R$^2$ 0.38 (90% range 0.20 to 0.52) against -0.09 for province averages.",
+  "takeaway": "On the 14 held-back blocks the model scores R$^2$ 0.17 (90% range -0.09 to 0.41) against -0.28 for province averages.",
   "section": "Held-back exam"
  },
  "exam_calibration": {
   "n": 86,
   "file": "86_exam_calibration.png",
-  "takeaway": "Predicted and observed crowding differ by 0.07 in log10 units on average across tenths, a factor of 1.19.",
+  "takeaway": "Predicted and observed crowding differ by 0.12 in log10 units on average across tenths, a factor of 1.30.",
   "section": "Held-back exam"
  },
  "exam_subgroups": {
   "n": 87,
   "file": "87_exam_subgroups.png",
-  "takeaway": "The error is largest in the north band (0.43) and smallest in the far south band (0.21).",
+  "takeaway": "The error is largest in the north band (0.52) and smallest in the far south band (0.22).",
   "section": "Held-back exam"
  },
  "exam_interpretation": {

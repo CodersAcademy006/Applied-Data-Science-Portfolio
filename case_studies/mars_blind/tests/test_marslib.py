@@ -43,3 +43,10 @@ def test_ring_filter_finds_a_dug_bowl():
     out = M.ring_minus_disc(sh.analyse(bowl), sh, 1000)
     j, i = np.unravel_index(out.argmax(), out.shape)
     assert M.dist_km(20, 100, lat[j], lon[i]) < 300
+
+
+def test_clear_of_drops_overlapping_crater_circles():
+    import pandas as pd
+    test = pd.DataFrame({"lat": [0.], "lon": [0.]})
+    train = pd.DataFrame({"lat": [0., 0.], "lon": [9., 11.]})   # about 530 km and 650 km away
+    assert list(M.clear_of(train, test).lon) == [11.]
