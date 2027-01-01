@@ -1,0 +1,280 @@
+{
+ "basins": [
+  {
+   "depth": 3815.9392265911547,
+   "lat": -9.0,
+   "lon": 287.0,
+   "radius_km": 300.0,
+   "score": 7.027684662477271,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 6137.254508178563,
+   "lat": -41.0,
+   "lon": 67.0,
+   "radius_km": 1000.0,
+   "score": 6.458622225209769,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 2759.7892187455736,
+   "lat": -15.0,
+   "lon": 313.0,
+   "radius_km": 300.0,
+   "score": 5.293841095727841,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 2408.909819416528,
+   "lat": -9.0,
+   "lon": 323.0,
+   "radius_km": 300.0,
+   "score": 4.632036857144522,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 3214.524719897735,
+   "lat": -49.0,
+   "lon": 317.0,
+   "radius_km": 600.0,
+   "score": 4.608950483060553,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 2371.1267392479276,
+   "lat": 15.0,
+   "lon": 251.0,
+   "radius_km": 300.0,
+   "score": 4.472038687994781,
+   "sectors": 12,
+   "tier": "tentative"
+  },
+  {
+   "depth": 2708.607110452001,
+   "lat": 11.0,
+   "lon": 85.0,
+   "radius_km": 600.0,
+   "score": 3.8859021457799736,
+   "sectors": 12,
+   "tier": "tentative"
+  }
+ ],
+ "gravity_basins": [
+  {
+   "depth": 482.7596890171813,
+   "lat": 11.0,
+   "lon": 87.0,
+   "radius_km": 450.0,
+   "score": 10.084496507541896,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 277.2372925425495,
+   "lat": 19.0,
+   "lon": 225.0,
+   "radius_km": 300.0,
+   "score": 7.506017268295247,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 357.0081697679949,
+   "lat": -49.0,
+   "lon": 317.0,
+   "radius_km": 450.0,
+   "score": 7.498404563621647,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 518.8422802588709,
+   "lat": -41.0,
+   "lon": 67.0,
+   "radius_km": 1000.0,
+   "score": 6.939204344769809,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 196.83449686194987,
+   "lat": 29.0,
+   "lon": 223.0,
+   "radius_km": 300.0,
+   "score": 5.248296737036883,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 190.9857199266844,
+   "lat": -33.0,
+   "lon": 95.0,
+   "radius_km": 300.0,
+   "score": 5.139018958540806,
+   "sectors": 10,
+   "tier": "strong"
+  },
+  {
+   "depth": 178.32510804402017,
+   "lat": 53.0,
+   "lon": 285.0,
+   "radius_km": 300.0,
+   "score": 4.661097379208879,
+   "sectors": 12,
+   "tier": "strong"
+  },
+  {
+   "depth": 170.00644713752445,
+   "lat": 71.0,
+   "lon": 61.0,
+   "radius_km": 300.0,
+   "score": 4.472748363827898,
+   "sectors": 12,
+   "tier": "tentative"
+  }
+ ],
+ "hypsometry": {
+  "bimodal": true,
+  "unimodal_after_centre_shift": true
+ },
+ "lowland_cap": {
+  "fraction": 0.4131759111665348,
+  "lat": 79.95355485768593,
+  "lon": 141.33928657543515
+ },
+ "magnetic": {
+  "lat": -51.0,
+  "lon": 173.0,
+  "weak_in_large_basins": true
+ },
+ "oldest_hemisphere": {
+  "hemisphere": "south"
+ },
+ "scoring_rules": {
+  "basins": "hit: centre within a quarter of the published diameter and size within a factor 1.5; partial: centre within half the diameter",
+  "hypsometry": "hit: both statements match; partial: one matches",
+  "lowland_cap": "hit: centre within 20 degrees of the published centre and size within 3 points of the published range; partial: centre within 40 degrees and size within 10 points",
+  "magnetic": "hit: peak inside the published box; partial: within 60 degrees of its centre",
+  "oldest_hemisphere": "hit or miss",
+  "surface_units": "hit: same count; partial: off by one",
+  "volcanoes": "hit: within 300 km; partial: within 700 km"
+ },
+ "surface_units": {
+  "count": 3
+ },
+ "volcanoes": [
+  {
+   "height_m": 20527.34375,
+   "lat": 17.500000000000004,
+   "lon": 227.49999999999997,
+   "n5": 10.190535334253093,
+   "relief_m": 17169.20361328125,
+   "tier": "strong",
+   "weakest_side_m": 11455.203125
+  },
+  {
+   "height_m": 17037.95703125,
+   "lat": 11.500000000000002,
+   "lon": 255.49999999999997,
+   "n5": 25.476338335632732,
+   "relief_m": 13166.765625,
+   "tier": "strong",
+   "weakest_side_m": 10114.576171875
+  },
+  {
+   "height_m": 10907.55078125,
+   "lat": 24.500000000000004,
+   "lon": 146.5,
+   "n5": 91.71481800827783,
+   "relief_m": 9851.3537109375,
+   "tier": "strong",
+   "weakest_side_m": 9579.206380208334
+  },
+  {
+   "height_m": 16844.01171875,
+   "lat": -8.500000000000002,
+   "lon": 238.50000000000003,
+   "n5": 15.285803001379637,
+   "relief_m": 8716.535807291666,
+   "tier": "strong",
+   "weakest_side_m": 7393.7255859375
+  },
+  {
+   "height_m": 13208.25390625,
+   "lat": 0.5,
+   "lon": 246.49999999999997,
+   "n5": 0.0,
+   "relief_m": 7387.163671875,
+   "tier": "strong",
+   "weakest_side_m": 5737.263671875
+  },
+  {
+   "height_m": 1818.6328125,
+   "lat": -8.5,
+   "lon": 174.5,
+   "n5": 168.14383301517603,
+   "relief_m": 4017.680338541667,
+   "tier": "strong",
+   "weakest_side_m": 3073.821614583333
+  },
+  {
+   "height_m": 7863.56640625,
+   "lat": -40.5,
+   "lon": 267.5,
+   "n5": 463.6693577085157,
+   "relief_m": 3754.172200520833,
+   "tier": "strong",
+   "weakest_side_m": 2750.576171875
+  },
+  {
+   "height_m": 5441.890625,
+   "lat": -9.5,
+   "lon": 294.5,
+   "n5": 168.14383301517603,
+   "relief_m": 3333.33056640625,
+   "tier": "strong",
+   "weakest_side_m": 2436.1393229166665
+  },
+  {
+   "height_m": 5188.484375,
+   "lat": 13.5,
+   "lon": 268.5,
+   "n5": 30.571606002759275,
+   "relief_m": 3325.275390625,
+   "tier": "strong",
+   "weakest_side_m": 2304.1220703125
+  },
+  {
+   "height_m": 2883.69921875,
+   "lat": -55.50000000000001,
+   "lon": 325.5,
+   "n5": 321.0018630289724,
+   "relief_m": 3031.76123046875,
+   "tier": "tentative",
+   "weakest_side_m": 1966.251674107143
+  },
+  {
+   "height_m": 7791.13671875,
+   "lat": -27.5,
+   "lon": 259.5,
+   "n5": 356.66873669885825,
+   "relief_m": 2624.12958984375,
+   "tier": "tentative",
+   "weakest_side_m": 1461.59765625
+  },
+  {
+   "height_m": -811.8359375,
+   "lat": -4.5,
+   "lon": 328.5,
+   "n5": 280.23972169196,
+   "relief_m": 2363.8255859375,
+   "tier": "tentative",
+   "weakest_side_m": 1064.321875
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "item":"low region (two-sided planet)",
+  "found":"80\u00b0, 141\u00b0E, 41%",
+  "published":"67\u00b0, 208\u00b0E, 33 to 42%",
+  "verdict":"partial"
+ },
+ {
+  "item":"two height levels that merge after a centre shift",
+  "found":"two: True, merge: True",
+  "published":"two: True, merge: True",
+  "verdict":"hit"
+ },
+ {
+  "item":"number of surface materials",
+  "found":"3",
+  "published":"3",
+  "verdict":"hit"
+ },
+ {
+  "item":"strongest magnetised region",
+  "found":"-51\u00b0, 173\u00b0E",
+  "published":"-40\u00b0, 180\u00b0E box",
+  "verdict":"hit"
+ },
+ {
+  "item":"magnetism erased in large basins",
+  "found":"True",
+  "published":"True",
+  "verdict":"hit"
+ },
+ {
+  "item":"which half is older",
+  "found":"south",
+  "published":"south",
+  "verdict":"hit"
+ },
+ {
+  "item":"basin Utopia",
+  "found":"nothing there",
+  "published":"46.7\u00b0, 117.5\u00b0E, 3,300 km",
+  "verdict":"miss"
+ },
+ {
+  "item":"basin Hellas",
+  "found":"-41\u00b0, 67\u00b0E, 2,000 km (topography, strong)",
+  "published":"-42.4\u00b0, 70.5\u00b0E, 2,300 km",
+  "verdict":"hit"
+ },
+ {
+  "item":"basin Argyre",
+  "found":"-49\u00b0, 317\u00b0E, 1,200 km (topography, strong)",
+  "published":"-49.7\u00b0, 316.0\u00b0E, 1,700 km",
+  "verdict":"hit"
+ },
+ {
+  "item":"basin Isidis",
+  "found":"11\u00b0, 87\u00b0E, 900 km (gravity, strong)",
+  "published":"12.9\u00b0, 87.0\u00b0E, 1,200 km",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Olympus Mons",
+  "found":"V1, 100 km away",
+  "published":"18.65\u00b0, 226.2\u00b0E",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Ascraeus Mons",
+  "found":"V2, 35 km away",
+  "published":"11.92\u00b0, 255.92\u00b0E",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Pavonis Mons",
+  "found":"V5, 66 km away",
+  "published":"1.48\u00b0, 247.04\u00b0E",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Arsia Mons",
+  "found":"V4, 83 km away",
+  "published":"-8.4\u00b0, 239.91\u00b0E",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Elysium Mons",
+  "found":"V3, 49 km away",
+  "published":"25.02\u00b0, 147.21\u00b0E",
+  "verdict":"hit"
+ },
+ {
+  "item":"volcano Alba Mons",
+  "found":"nothing within 700 km",
+  "published":"41.1\u00b0, 249.3\u00b0E",
+  "verdict":"miss"
+ }
+]
